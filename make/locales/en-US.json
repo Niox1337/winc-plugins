@@ -1,0 +1,14 @@
+{
+  "plugin.name": "Make",
+  "plugin.description": "Build, clean and test Makefile projects with make, with compiler errors in the editor.",
+
+  "input.target.title": "Target",
+  "input.target.description": "The make target to build, for example install or run. A variable assignment such as DEBUG=1 also works.",
+  "input.target.placeholder": "install",
+  "input.target.patternMessage": "Enter one target without spaces. It cannot start with a hyphen.",
+
+  "command.build": "Make: Build",
+  "command.buildTarget": "Make: Build Target…",
+  "command.clean": "Make: Clean",
+  "command.test": "Make: Test"
+}

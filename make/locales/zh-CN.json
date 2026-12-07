@@ -1,0 +1,14 @@
+{
+  "plugin.name": "Make",
+  "plugin.description": "使用 make 构建、清理并测试 Makefile 项目，并在编辑器中显示编译错误。",
+
+  "input.target.title": "目标",
+  "input.target.description": "要构建的 make 目标，例如 install 或 run。也可以填写 DEBUG=1 这样的变量赋值。",
+  "input.target.placeholder": "install",
+  "input.target.patternMessage": "请输入一个不含空格的目标，且不能以连字符开头。",
+
+  "command.build": "Make：构建",
+  "command.buildTarget": "Make：构建目标…",
+  "command.clean": "Make：清理",
+  "command.test": "Make：运行测试"
+}

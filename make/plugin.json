@@ -1,0 +1,160 @@
+{
+  "$schema": "https://niox1337.github.io/winc-plugin-docs/schema/plugin.schema.json",
+  "id": "winc.make",
+  "name": "%plugin.name%",
+  "version": "1.0.0",
+  "winc": ">=0.2.713",
+  "description": "%plugin.description%",
+  "permissions": [{ "kind": "process", "command": "make" }],
+  "contributes": {
+    "inputs": [
+      {
+        "key": "target",
+        "title": "%input.target.title%",
+        "description": "%input.target.description%",
+        "type": "text",
+        "placeholder": "%input.target.placeholder%",
+        "pattern": "[^\\s-]\\S*",
+        "patternMessage": "%input.target.patternMessage%"
+      }
+    ],
+    "commands": [
+      {
+        "id": "build",
+        "title": "%command.build%",
+        "command": "make",
+        "cwd": "${project:root}",
+        "in": "background",
+        "save": "all",
+        "when": { "projectFiles": ["GNUmakefile", "makefile", "Makefile"] },
+        "problemPattern": [
+          {
+            "regexp": "^(.+?):(\\d+):(\\d+): (?:fatal )?(error|warning): (.*?)(?: \\[([^\\]]+)\\])?$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "severity": 4,
+            "message": 5,
+            "code": 6
+          },
+          {
+            "regexp": "^(.+?):(\\d+): (?:fatal )?(error|warning): (.*)$",
+            "file": 1,
+            "line": 2,
+            "severity": 3,
+            "message": 4
+          },
+          {
+            "regexp": "^((?:[A-Za-z]:)?[^:\\s]*(?:GNUmakefile|[Mm]akefile|\\.mk)):(\\d+): (?:(warning): |\\*\\*\\* )?(.*)$",
+            "file": 1,
+            "line": 2,
+            "severity": 3,
+            "message": 4
+          }
+        ]
+      },
+      {
+        "id": "build-target",
+        "title": "%command.buildTarget%",
+        "command": "make",
+        "args": ["${input:target}"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "when": { "projectFiles": ["GNUmakefile", "makefile", "Makefile"] },
+        "problemPattern": [
+          {
+            "regexp": "^(.+?):(\\d+):(\\d+): (?:fatal )?(error|warning): (.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "severity": 4,
+            "message": 5
+          },
+          {
+            "regexp": "^((?:[A-Za-z]:)?[^:\\s]*(?:GNUmakefile|[Mm]akefile|\\.mk)):(\\d+): (?:(warning): |\\*\\*\\* )?(.*)$",
+            "file": 1,
+            "line": 2,
+            "severity": 3,
+            "message": 4
+          },
+          {
+            "regexp": "^(?:[^\\s:]+: )?((?:[A-Za-z]:)?[^\\s:]+\\.(?:c|cc|cpp|cxx|c\\+\\+|h|hh|hpp|hxx|m|mm)):(\\d+):(?:(\\d+):)? (.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "message": 4
+          },
+          {
+            "regexp": "^(Assertion failed: .*), file (.+), line (\\d+)\\.?$",
+            "file": 2,
+            "line": 3,
+            "message": 1
+          }
+        ]
+      },
+      {
+        "id": "clean",
+        "title": "%command.clean%",
+        "command": "make",
+        "args": ["clean"],
+        "cwd": "${project:root}",
+        "in": "background",
+        "when": { "projectFiles": ["GNUmakefile", "makefile", "Makefile"] },
+        "problemPattern": {
+          "regexp": "^((?:[A-Za-z]:)?[^:\\s]*(?:GNUmakefile|[Mm]akefile|\\.mk)):(\\d+): (?:(warning): |\\*\\*\\* )?(.*)$",
+          "file": 1,
+          "line": 2,
+          "severity": 3,
+          "message": 4
+        }
+      },
+      {
+        "id": "test",
+        "title": "%command.test%",
+        "command": "make",
+        "args": ["test"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "when": { "projectFiles": ["GNUmakefile", "makefile", "Makefile"] },
+        "problemPattern": [
+          {
+            "regexp": "^(.+?):(\\d+):(\\d+): (?:fatal )?(error|warning): (.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "severity": 4,
+            "message": 5
+          },
+          {
+            "regexp": "^((?:[A-Za-z]:)?[^:\\s]*(?:GNUmakefile|[Mm]akefile|\\.mk)):(\\d+): (?:(warning): |\\*\\*\\* )?(.*)$",
+            "file": 1,
+            "line": 2,
+            "severity": 3,
+            "message": 4
+          },
+          {
+            "regexp": "^(?:[^\\s:]+: )?((?:[A-Za-z]:)?[^\\s:]+\\.(?:c|cc|cpp|cxx|c\\+\\+|h|hh|hpp|hxx|m|mm)):(\\d+):(?:(\\d+):)? (.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "message": 4
+          },
+          {
+            "regexp": "^(Assertion failed: .*), file (.+), line (\\d+)\\.?$",
+            "file": 2,
+            "line": 3,
+            "message": 1
+          }
+        ]
+      }
+    ],
+    "menus": [
+      { "command": "winc.make.build", "where": ["folder"] },
+      { "command": "winc.make.build-target", "where": ["folder"] },
+      { "command": "winc.make.clean", "where": ["folder"] },
+      { "command": "winc.make.test", "where": ["folder"] }
+    ]
+  }
+}
