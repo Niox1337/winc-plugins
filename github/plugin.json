@@ -459,6 +459,36 @@
     ],
     "menus": [
       {
+        "command": "winc.github.publish",
+        "where": [
+          "project"
+        ]
+      },
+      {
+        "command": "winc.github.open-repo",
+        "where": [
+          "project"
+        ]
+      },
+      {
+        "command": "winc.github.create-pr",
+        "where": [
+          "project"
+        ]
+      },
+      {
+        "command": "winc.github.open-issues",
+        "where": [
+          "project"
+        ]
+      },
+      {
+        "command": "winc.github.open-actions",
+        "where": [
+          "project"
+        ]
+      },
+      {
         "command": "winc.github.open-file",
         "where": [
           "tab",
