@@ -1,0 +1,16 @@
+{
+  "plugin.name": "Scala",
+  "plugin.description": "Run Scala files with Scala CLI, and compile, run and test sbt projects.",
+
+  "command.runFile": "Scala: Run File",
+  "command.sbtCompile": "Scala: sbt Compile",
+  "command.sbtRun": "Scala: sbt Run",
+  "command.sbtTest": "Scala: sbt Test",
+
+  "button.runFile": "Run File",
+
+  "menu.runFile": "Run File",
+  "menu.sbtCompile": "sbt Compile",
+  "menu.sbtRun": "sbt Run",
+  "menu.sbtTest": "sbt Test"
+}
