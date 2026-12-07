@@ -1,0 +1,18 @@
+{
+  "plugin.name": "Erlang",
+  "plugin.description": "Run Erlang scripts with escript, and compile, test and open a shell in rebar3 projects.",
+
+  "command.runFile": "Erlang: Run File",
+  "command.compile": "Erlang: rebar3 Compile",
+  "command.shell": "Erlang: rebar3 Shell",
+  "command.eunit": "Erlang: rebar3 EUnit",
+  "command.ct": "Erlang: rebar3 Common Test",
+
+  "button.runFile": "Run File",
+
+  "menu.runFile": "Run File",
+  "menu.compile": "rebar3 Compile",
+  "menu.shell": "rebar3 Shell",
+  "menu.eunit": "rebar3 EUnit",
+  "menu.ct": "rebar3 Common Test"
+}

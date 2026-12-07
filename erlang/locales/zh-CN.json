@@ -1,0 +1,18 @@
+{
+  "plugin.name": "Erlang",
+  "plugin.description": "使用 escript 运行 Erlang 脚本，并在 rebar3 项目中编译、测试与打开交互式环境。",
+
+  "command.runFile": "Erlang：运行文件",
+  "command.compile": "Erlang：rebar3 编译",
+  "command.shell": "Erlang：rebar3 交互式环境",
+  "command.eunit": "Erlang：rebar3 EUnit 测试",
+  "command.ct": "Erlang：rebar3 Common Test 测试",
+
+  "button.runFile": "运行文件",
+
+  "menu.runFile": "运行文件",
+  "menu.compile": "rebar3 编译",
+  "menu.shell": "rebar3 交互式环境",
+  "menu.eunit": "rebar3 EUnit 测试",
+  "menu.ct": "rebar3 Common Test 测试"
+}

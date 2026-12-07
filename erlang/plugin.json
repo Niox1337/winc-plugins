@@ -1,0 +1,331 @@
+{
+  "$schema": "https://niox1337.github.io/winc-plugin-docs/schema/plugin.schema.json",
+  "id": "winc.erlang",
+  "name": "%plugin.name%",
+  "version": "1.0.0",
+  "winc": ">=0.2.713",
+  "description": "%plugin.description%",
+  "permissions": [
+    { "kind": "process", "command": "escript" },
+    { "kind": "process", "command": "rebar3" },
+    { "kind": "process", "command": "rebar3.cmd" }
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "id": "run-file",
+        "title": "%command.runFile%",
+        "command": "escript",
+        "args": ["${file:path}"],
+        "cwd": "${file:dir}",
+        "in": "terminal",
+        "save": "file",
+        "when": { "extensions": ["escript", "erl"] },
+        "problemPattern": [
+          {
+            "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:erl|hrl|escript|src)):(\\d+)(?::(\\d+))?: (?:([Ww]arning): )?(.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "severity": 4,
+            "message": 5
+          },
+          {
+            "regexp": "^(.*?\\(((?:[A-Za-z]:)?[^(),]+?\\.(?:[eh]rl|escript)), line (\\d+)\\).*)$",
+            "file": 2,
+            "line": 3,
+            "message": 1
+          },
+          {
+            "regexp": "^(.*?\\{file,\"([^\"]+?\\.(?:[eh]rl|escript))\"\\},\\s*\\{line,(\\d+)\\}.*)$",
+            "file": 2,
+            "line": 3,
+            "message": 1
+          }
+        ]
+      },
+      {
+        "id": "compile",
+        "title": "%command.compile%",
+        "command": "rebar3",
+        "args": ["compile"],
+        "cwd": "${project:root}",
+        "in": "background",
+        "save": "all",
+        "platforms": ["macos", "linux"],
+        "when": { "projectFiles": ["rebar.config"] },
+        "problemPattern": {
+          "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:erl|hrl|escript|src)):(\\d+)(?::(\\d+))?: (?:([Ww]arning): )?(.*)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "severity": 4,
+          "message": 5
+        }
+      },
+      {
+        "id": "compile",
+        "title": "%command.compile%",
+        "command": "rebar3.cmd",
+        "args": ["compile"],
+        "cwd": "${project:root}",
+        "in": "background",
+        "save": "all",
+        "platforms": ["windows"],
+        "when": { "projectFiles": ["rebar.config"] },
+        "problemPattern": {
+          "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:erl|hrl|escript|src)):(\\d+)(?::(\\d+))?: (?:([Ww]arning): )?(.*)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "severity": 4,
+          "message": 5
+        }
+      },
+      {
+        "id": "shell",
+        "title": "%command.shell%",
+        "command": "rebar3",
+        "args": ["shell"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["macos", "linux"],
+        "when": { "projectFiles": ["rebar.config"] },
+        "problemPattern": [
+          {
+            "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:erl|hrl|escript|src)):(\\d+)(?::(\\d+))?: (?:([Ww]arning): )?(.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "severity": 4,
+            "message": 5
+          },
+          {
+            "regexp": "^(.*?\\(((?:[A-Za-z]:)?[^(),]+?\\.(?:[eh]rl|escript)), line (\\d+)\\).*)$",
+            "file": 2,
+            "line": 3,
+            "message": 1
+          },
+          {
+            "regexp": "^(.*?\\{file,\"([^\"]+?\\.(?:[eh]rl|escript))\"\\},\\s*\\{line,(\\d+)\\}.*)$",
+            "file": 2,
+            "line": 3,
+            "message": 1
+          }
+        ]
+      },
+      {
+        "id": "shell",
+        "title": "%command.shell%",
+        "command": "rebar3.cmd",
+        "args": ["shell"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["windows"],
+        "when": { "projectFiles": ["rebar.config"] },
+        "problemPattern": [
+          {
+            "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:erl|hrl|escript|src)):(\\d+)(?::(\\d+))?: (?:([Ww]arning): )?(.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "severity": 4,
+            "message": 5
+          },
+          {
+            "regexp": "^(.*?\\(((?:[A-Za-z]:)?[^(),]+?\\.(?:[eh]rl|escript)), line (\\d+)\\).*)$",
+            "file": 2,
+            "line": 3,
+            "message": 1
+          },
+          {
+            "regexp": "^(.*?\\{file,\"([^\"]+?\\.(?:[eh]rl|escript))\"\\},\\s*\\{line,(\\d+)\\}.*)$",
+            "file": 2,
+            "line": 3,
+            "message": 1
+          }
+        ]
+      },
+      {
+        "id": "eunit",
+        "title": "%command.eunit%",
+        "command": "rebar3",
+        "args": ["eunit"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["macos", "linux"],
+        "when": { "projectFiles": ["rebar.config"] },
+        "problemPattern": [
+          {
+            "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:erl|hrl|escript|src)):(\\d+)(?::(\\d+))?: (?:([Ww]arning): )?(.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "severity": 4,
+            "message": 5
+          },
+          {
+            "regexp": "^\\s*%% ((?:[A-Za-z]:)?[^:\\s][^:]*?\\.erl):(\\d+):\\s*(.*)$",
+            "file": 1,
+            "line": 2,
+            "message": 3
+          },
+          {
+            "regexp": "^(.*?\\(((?:[A-Za-z]:)?[^(),]+?\\.(?:[eh]rl|escript)), line (\\d+)\\).*)$",
+            "file": 2,
+            "line": 3,
+            "message": 1
+          },
+          {
+            "regexp": "^(.*?\\{file,\"([^\"]+?\\.(?:[eh]rl|escript))\"\\},\\s*\\{line,(\\d+)\\}.*)$",
+            "file": 2,
+            "line": 3,
+            "message": 1
+          }
+        ]
+      },
+      {
+        "id": "eunit",
+        "title": "%command.eunit%",
+        "command": "rebar3.cmd",
+        "args": ["eunit"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["windows"],
+        "when": { "projectFiles": ["rebar.config"] },
+        "problemPattern": [
+          {
+            "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:erl|hrl|escript|src)):(\\d+)(?::(\\d+))?: (?:([Ww]arning): )?(.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "severity": 4,
+            "message": 5
+          },
+          {
+            "regexp": "^\\s*%% ((?:[A-Za-z]:)?[^:\\s][^:]*?\\.erl):(\\d+):\\s*(.*)$",
+            "file": 1,
+            "line": 2,
+            "message": 3
+          },
+          {
+            "regexp": "^(.*?\\(((?:[A-Za-z]:)?[^(),]+?\\.(?:[eh]rl|escript)), line (\\d+)\\).*)$",
+            "file": 2,
+            "line": 3,
+            "message": 1
+          },
+          {
+            "regexp": "^(.*?\\{file,\"([^\"]+?\\.(?:[eh]rl|escript))\"\\},\\s*\\{line,(\\d+)\\}.*)$",
+            "file": 2,
+            "line": 3,
+            "message": 1
+          }
+        ]
+      },
+      {
+        "id": "ct",
+        "title": "%command.ct%",
+        "command": "rebar3",
+        "args": ["ct"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["macos", "linux"],
+        "when": { "projectFiles": ["rebar.config"] },
+        "problemPattern": [
+          {
+            "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:erl|hrl|escript|src)):(\\d+)(?::(\\d+))?: (?:([Ww]arning): )?(.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "severity": 4,
+            "message": 5
+          },
+          {
+            "regexp": "^\\s*%% ((?:[A-Za-z]:)?[^:\\s][^:]*?\\.erl):(\\d+):\\s*(.*)$",
+            "file": 1,
+            "line": 2,
+            "message": 3
+          },
+          {
+            "regexp": "^(.*?\\(((?:[A-Za-z]:)?[^(),]+?\\.(?:[eh]rl|escript)), line (\\d+)\\).*)$",
+            "file": 2,
+            "line": 3,
+            "message": 1
+          },
+          {
+            "regexp": "^(.*?\\{file,\"([^\"]+?\\.(?:[eh]rl|escript))\"\\},\\s*\\{line,(\\d+)\\}.*)$",
+            "file": 2,
+            "line": 3,
+            "message": 1
+          }
+        ]
+      },
+      {
+        "id": "ct",
+        "title": "%command.ct%",
+        "command": "rebar3.cmd",
+        "args": ["ct"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["windows"],
+        "when": { "projectFiles": ["rebar.config"] },
+        "problemPattern": [
+          {
+            "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:erl|hrl|escript|src)):(\\d+)(?::(\\d+))?: (?:([Ww]arning): )?(.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "severity": 4,
+            "message": 5
+          },
+          {
+            "regexp": "^\\s*%% ((?:[A-Za-z]:)?[^:\\s][^:]*?\\.erl):(\\d+):\\s*(.*)$",
+            "file": 1,
+            "line": 2,
+            "message": 3
+          },
+          {
+            "regexp": "^(.*?\\(((?:[A-Za-z]:)?[^(),]+?\\.(?:[eh]rl|escript)), line (\\d+)\\).*)$",
+            "file": 2,
+            "line": 3,
+            "message": 1
+          },
+          {
+            "regexp": "^(.*?\\{file,\"([^\"]+?\\.(?:[eh]rl|escript))\"\\},\\s*\\{line,(\\d+)\\}.*)$",
+            "file": 2,
+            "line": 3,
+            "message": 1
+          }
+        ]
+      }
+    ],
+    "keybindings": [{ "key": "ctrl+alt+n", "command": "winc.erlang.run-file", "language": "erlang" }],
+    "buttons": [
+      {
+        "command": "winc.erlang.run-file",
+        "where": "tabBar",
+        "title": "%button.runFile%",
+        "icon": "icons/run.svg",
+        "when": { "languages": ["erlang"] }
+      }
+    ],
+    "menus": [
+      {
+        "command": "winc.erlang.run-file",
+        "where": ["file", "tab", "editor"],
+        "title": "%menu.runFile%",
+        "when": { "extensions": ["escript", "erl"] }
+      },
+      { "command": "winc.erlang.compile", "where": ["folder"], "title": "%menu.compile%" },
+      { "command": "winc.erlang.shell", "where": ["folder"], "title": "%menu.shell%" },
+      { "command": "winc.erlang.eunit", "where": ["folder"], "title": "%menu.eunit%" },
+      { "command": "winc.erlang.ct", "where": ["folder"], "title": "%menu.ct%" }
+    ]
+  }
+}
