@@ -1,0 +1,27 @@
+{
+  "plugin.name": ".NET",
+  "plugin.description": "Run, build, test and watch C#, F# and Visual Basic projects with the dotnet command, and run single C# files and F# scripts.",
+
+  "input.project.title": "Project to run",
+  "input.project.description": "The project file that Run and Watch Run start. Defaults to the first .csproj, .fsproj or .vbproj file found in the project folder, then in src/*/, then in the other subfolders.",
+
+  "command.runFile": ".NET: Run C# File",
+  "command.runScript": ".NET: Run F# Script",
+  "command.run": ".NET: Run",
+  "command.watch": ".NET: Watch Run",
+  "command.build": ".NET: Build",
+  "command.test": ".NET: Test",
+  "command.clean": ".NET: Clean",
+  "command.restore": ".NET: Restore",
+
+  "button.runFile": "Run File",
+
+  "menu.runFile": "Run File",
+  "menu.runScript": "Run F# Script",
+  "menu.run": "Run",
+  "menu.watch": "Watch Run",
+  "menu.build": "Build",
+  "menu.test": "Test",
+  "menu.clean": "Clean",
+  "menu.restore": "Restore"
+}

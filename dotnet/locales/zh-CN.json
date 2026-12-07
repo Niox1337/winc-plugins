@@ -1,0 +1,27 @@
+{
+  "plugin.name": ".NET",
+  "plugin.description": "使用 dotnet 命令运行、构建、测试与监视 C#、F# 和 Visual Basic 项目，并运行单个 C# 文件与 F# 脚本。",
+
+  "input.project.title": "要运行的项目",
+  "input.project.description": "「运行」与「监视运行」启动的项目文件。默认依次在项目目录、src/*/ 以及其他子目录中查找，取第一个 .csproj、.fsproj 或 .vbproj 文件。",
+
+  "command.runFile": ".NET：运行 C# 文件",
+  "command.runScript": ".NET：运行 F# 脚本",
+  "command.run": ".NET：运行",
+  "command.watch": ".NET：监视运行",
+  "command.build": ".NET：构建",
+  "command.test": ".NET：测试",
+  "command.clean": ".NET：清理",
+  "command.restore": ".NET：还原依赖",
+
+  "button.runFile": "运行文件",
+
+  "menu.runFile": "运行文件",
+  "menu.runScript": "运行 F# 脚本",
+  "menu.run": "运行",
+  "menu.watch": "监视运行",
+  "menu.build": "构建",
+  "menu.test": "测试",
+  "menu.clean": "清理",
+  "menu.restore": "还原依赖"
+}
