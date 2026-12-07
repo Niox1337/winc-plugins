@@ -1,0 +1,17 @@
+{
+  "plugin.name": "Bazel",
+  "plugin.description": "使用 bazelisk 或 bazel 构建、测试并运行 Bazel 目标，并在编辑器中显示编译错误。",
+
+  "input.target.title": "目标",
+  "input.target.description": "要构建的 Bazel 标签或目标模式，例如 //src:app 或 //src/...。",
+  "input.target.placeholder": "//src:app",
+  "input.target.patternMessage": "请输入一个不含空格的标签，且不能以连字符开头。",
+  "input.runTarget.title": "要运行的目标",
+  "input.runTarget.description": "可执行目标的标签，例如 cc_binary、py_binary 或 sh_binary。",
+  "input.runTarget.placeholder": "//src:app",
+
+  "command.buildAll": "Bazel：构建全部",
+  "command.testAll": "Bazel：测试全部",
+  "command.buildTarget": "Bazel：构建目标…",
+  "command.runTarget": "Bazel：运行目标…"
+}

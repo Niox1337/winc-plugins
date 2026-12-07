@@ -1,0 +1,459 @@
+{
+  "$schema": "https://niox1337.github.io/winc-plugin-docs/schema/plugin.schema.json",
+  "id": "winc.bazel",
+  "name": "%plugin.name%",
+  "version": "1.0.0",
+  "winc": ">=0.2.713",
+  "description": "%plugin.description%",
+  "permissions": [
+    { "kind": "process", "command": "sh" },
+    { "kind": "process", "command": "powershell" },
+    { "kind": "process", "command": "bazel" },
+    { "kind": "process", "command": "bazelisk" }
+  ],
+  "contributes": {
+    "inputs": [
+      {
+        "key": "target",
+        "title": "%input.target.title%",
+        "description": "%input.target.description%",
+        "type": "text",
+        "placeholder": "%input.target.placeholder%",
+        "pattern": "[^\\s-]\\S*",
+        "patternMessage": "%input.target.patternMessage%"
+      },
+      {
+        "key": "runTarget",
+        "title": "%input.runTarget.title%",
+        "description": "%input.runTarget.description%",
+        "type": "text",
+        "placeholder": "%input.runTarget.placeholder%",
+        "pattern": "[^\\s-]\\S*",
+        "patternMessage": "%input.target.patternMessage%"
+      }
+    ],
+    "commands": [
+      {
+        "id": "build-all",
+        "title": "%command.buildAll%",
+        "command": "sh",
+        "args": [
+          "-c",
+          "b=bazel\nif command -v bazelisk >/dev/null 2>&1; then b=bazelisk; fi\nexec \"$b\" \"$@\"",
+          "sh",
+          "build",
+          "//..."
+        ],
+        "cwd": "${project:root}",
+        "in": "background",
+        "save": "all",
+        "platforms": ["macos", "linux"],
+        "when": { "projectFiles": ["MODULE.bazel", "WORKSPACE", "WORKSPACE.bazel"] },
+        "problemPattern": [
+          {
+            "regexp": "^(.+?):(\\d+):(\\d+): (?:fatal )?(error|warning): (.*?)(?: \\[([^\\]]+)\\])?$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "severity": 4,
+            "message": 5,
+            "code": 6
+          },
+          {
+            "regexp": "^(.+?):(\\d+): (?:fatal )?(error|warning): (.*)$",
+            "file": 1,
+            "line": 2,
+            "severity": 3,
+            "message": 4
+          },
+          {
+            "regexp": "^\\s*(?:\\d+>)?((?:[A-Za-z]:)?[^:(]+?)\\((\\d+)(?:,(\\d+))?\\)\\s*: (?:fatal )?(error|warning)(?: ([A-Za-z]+\\d+))?: (.*?)(?: \\[[^\\]]*\\])?$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "severity": 4,
+            "code": 5,
+            "message": 6
+          },
+          {
+            "regexp": "^(ERROR|WARNING): ((?:[A-Za-z]:)?[^:]+?):(\\d+):(\\d+): (.*)$",
+            "file": 2,
+            "line": 3,
+            "column": 4,
+            "severity": 1,
+            "message": 5
+          }
+        ]
+      },
+      {
+        "id": "build-all",
+        "title": "%command.buildAll%",
+        "command": "powershell",
+        "args": [
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "$LASTEXITCODE = 1; $b = 'bazel'; if (Get-Command bazelisk -CommandType Application -ErrorAction SilentlyContinue) { $b = 'bazelisk' }; & $b build '//...'; exit $LASTEXITCODE"
+        ],
+        "cwd": "${project:root}",
+        "in": "background",
+        "save": "all",
+        "platforms": ["windows"],
+        "when": { "projectFiles": ["MODULE.bazel", "WORKSPACE", "WORKSPACE.bazel"] },
+        "problemPattern": [
+          {
+            "regexp": "^(.+?):(\\d+):(\\d+): (?:fatal )?(error|warning): (.*?)(?: \\[([^\\]]+)\\])?$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "severity": 4,
+            "message": 5,
+            "code": 6
+          },
+          {
+            "regexp": "^(.+?):(\\d+): (?:fatal )?(error|warning): (.*)$",
+            "file": 1,
+            "line": 2,
+            "severity": 3,
+            "message": 4
+          },
+          {
+            "regexp": "^\\s*(?:\\d+>)?((?:[A-Za-z]:)?[^:(]+?)\\((\\d+)(?:,(\\d+))?\\)\\s*: (?:fatal )?(error|warning)(?: ([A-Za-z]+\\d+))?: (.*?)(?: \\[[^\\]]*\\])?$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "severity": 4,
+            "code": 5,
+            "message": 6
+          },
+          {
+            "regexp": "^(ERROR|WARNING): ((?:[A-Za-z]:)?[^:]+?):(\\d+):(\\d+): (.*)$",
+            "file": 2,
+            "line": 3,
+            "column": 4,
+            "severity": 1,
+            "message": 5
+          }
+        ]
+      },
+      {
+        "id": "test-all",
+        "title": "%command.testAll%",
+        "command": "sh",
+        "args": [
+          "-c",
+          "b=bazel\nif command -v bazelisk >/dev/null 2>&1; then b=bazelisk; fi\nexec \"$b\" \"$@\"",
+          "sh",
+          "test",
+          "--test_output=errors",
+          "//..."
+        ],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["macos", "linux"],
+        "when": { "projectFiles": ["MODULE.bazel", "WORKSPACE", "WORKSPACE.bazel"] },
+        "problemPattern": [
+          {
+            "regexp": "^(ERROR|WARNING): ((?:[A-Za-z]:)?[^:]+?):(\\d+):(\\d+): (.*)$",
+            "file": 2,
+            "line": 3,
+            "column": 4,
+            "severity": 1,
+            "message": 5
+          },
+          {
+            "regexp": "^(.+?):(\\d+):(\\d+): (?:fatal )?(error|warning): (.*?)(?: \\[([^\\]]+)\\])?$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "severity": 4,
+            "message": 5,
+            "code": 6
+          },
+          {
+            "regexp": "^(?:[^\\s:]+: )?((?:[A-Za-z]:)?[^\\s:]+\\.(?:c|cc|cpp|cxx|c\\+\\+|h|hh|hpp|hxx|m|mm|java|go|py|rs)):(\\d+):(?:(\\d+):)? (.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "message": 4
+          },
+          {
+            "regexp": "^\\s*(?:\\d+>)?((?:[A-Za-z]:)?[^:(]+?)\\((\\d+)(?:,(\\d+))?\\)\\s*: (?:fatal )?(error|warning)(?: ([A-Za-z]+\\d+))?: (.*?)(?: \\[[^\\]]*\\])?$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "severity": 4,
+            "code": 5,
+            "message": 6
+          }
+        ]
+      },
+      {
+        "id": "test-all",
+        "title": "%command.testAll%",
+        "command": "powershell",
+        "args": [
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "$LASTEXITCODE = 1; $b = 'bazel'; if (Get-Command bazelisk -CommandType Application -ErrorAction SilentlyContinue) { $b = 'bazelisk' }; & $b test '--test_output=errors' '//...'; exit $LASTEXITCODE"
+        ],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["windows"],
+        "when": { "projectFiles": ["MODULE.bazel", "WORKSPACE", "WORKSPACE.bazel"] },
+        "problemPattern": [
+          {
+            "regexp": "^(ERROR|WARNING): ((?:[A-Za-z]:)?[^:]+?):(\\d+):(\\d+): (.*)$",
+            "file": 2,
+            "line": 3,
+            "column": 4,
+            "severity": 1,
+            "message": 5
+          },
+          {
+            "regexp": "^(.+?):(\\d+):(\\d+): (?:fatal )?(error|warning): (.*?)(?: \\[([^\\]]+)\\])?$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "severity": 4,
+            "message": 5,
+            "code": 6
+          },
+          {
+            "regexp": "^(?:[^\\s:]+: )?((?:[A-Za-z]:)?[^\\s:]+\\.(?:c|cc|cpp|cxx|c\\+\\+|h|hh|hpp|hxx|m|mm|java|go|py|rs)):(\\d+):(?:(\\d+):)? (.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "message": 4
+          },
+          {
+            "regexp": "^\\s*(?:\\d+>)?((?:[A-Za-z]:)?[^:(]+?)\\((\\d+)(?:,(\\d+))?\\)\\s*: (?:fatal )?(error|warning)(?: ([A-Za-z]+\\d+))?: (.*?)(?: \\[[^\\]]*\\])?$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "severity": 4,
+            "code": 5,
+            "message": 6
+          }
+        ]
+      },
+      {
+        "id": "build-target",
+        "title": "%command.buildTarget%",
+        "command": "sh",
+        "args": [
+          "-c",
+          "b=bazel\nif command -v bazelisk >/dev/null 2>&1; then b=bazelisk; fi\nexec \"$b\" \"$@\"",
+          "sh",
+          "build",
+          "${input:target}"
+        ],
+        "cwd": "${project:root}",
+        "in": "background",
+        "save": "all",
+        "platforms": ["macos", "linux"],
+        "when": { "projectFiles": ["MODULE.bazel", "WORKSPACE", "WORKSPACE.bazel"] },
+        "problemPattern": [
+          {
+            "regexp": "^(.+?):(\\d+):(\\d+): (?:fatal )?(error|warning): (.*?)(?: \\[([^\\]]+)\\])?$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "severity": 4,
+            "message": 5,
+            "code": 6
+          },
+          {
+            "regexp": "^(.+?):(\\d+): (?:fatal )?(error|warning): (.*)$",
+            "file": 1,
+            "line": 2,
+            "severity": 3,
+            "message": 4
+          },
+          {
+            "regexp": "^\\s*(?:\\d+>)?((?:[A-Za-z]:)?[^:(]+?)\\((\\d+)(?:,(\\d+))?\\)\\s*: (?:fatal )?(error|warning)(?: ([A-Za-z]+\\d+))?: (.*?)(?: \\[[^\\]]*\\])?$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "severity": 4,
+            "code": 5,
+            "message": 6
+          },
+          {
+            "regexp": "^(ERROR|WARNING): ((?:[A-Za-z]:)?[^:]+?):(\\d+):(\\d+): (.*)$",
+            "file": 2,
+            "line": 3,
+            "column": 4,
+            "severity": 1,
+            "message": 5
+          }
+        ]
+      },
+      {
+        "id": "build-target",
+        "title": "%command.buildTarget%",
+        "command": "powershell",
+        "args": [
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "$LASTEXITCODE = 1; $b = 'bazel'; if (Get-Command bazelisk -CommandType Application -ErrorAction SilentlyContinue) { $b = 'bazelisk' }; & $b build $env:WINC_TARGET; exit $LASTEXITCODE"
+        ],
+        "env": { "WINC_TARGET": "${input:target}" },
+        "cwd": "${project:root}",
+        "in": "background",
+        "save": "all",
+        "platforms": ["windows"],
+        "when": { "projectFiles": ["MODULE.bazel", "WORKSPACE", "WORKSPACE.bazel"] },
+        "problemPattern": [
+          {
+            "regexp": "^(.+?):(\\d+):(\\d+): (?:fatal )?(error|warning): (.*?)(?: \\[([^\\]]+)\\])?$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "severity": 4,
+            "message": 5,
+            "code": 6
+          },
+          {
+            "regexp": "^(.+?):(\\d+): (?:fatal )?(error|warning): (.*)$",
+            "file": 1,
+            "line": 2,
+            "severity": 3,
+            "message": 4
+          },
+          {
+            "regexp": "^\\s*(?:\\d+>)?((?:[A-Za-z]:)?[^:(]+?)\\((\\d+)(?:,(\\d+))?\\)\\s*: (?:fatal )?(error|warning)(?: ([A-Za-z]+\\d+))?: (.*?)(?: \\[[^\\]]*\\])?$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "severity": 4,
+            "code": 5,
+            "message": 6
+          },
+          {
+            "regexp": "^(ERROR|WARNING): ((?:[A-Za-z]:)?[^:]+?):(\\d+):(\\d+): (.*)$",
+            "file": 2,
+            "line": 3,
+            "column": 4,
+            "severity": 1,
+            "message": 5
+          }
+        ]
+      },
+      {
+        "id": "run-target",
+        "title": "%command.runTarget%",
+        "command": "sh",
+        "args": [
+          "-c",
+          "b=bazel\nif command -v bazelisk >/dev/null 2>&1; then b=bazelisk; fi\nexec \"$b\" \"$@\"",
+          "sh",
+          "run",
+          "${input:runTarget}"
+        ],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["macos", "linux"],
+        "when": { "projectFiles": ["MODULE.bazel", "WORKSPACE", "WORKSPACE.bazel"] },
+        "problemPattern": [
+          {
+            "regexp": "^(ERROR|WARNING): ((?:[A-Za-z]:)?[^:]+?):(\\d+):(\\d+): (.*)$",
+            "file": 2,
+            "line": 3,
+            "column": 4,
+            "severity": 1,
+            "message": 5
+          },
+          {
+            "regexp": "^(.+?):(\\d+):(\\d+): (?:fatal )?(error|warning): (.*?)(?: \\[([^\\]]+)\\])?$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "severity": 4,
+            "message": 5,
+            "code": 6
+          },
+          {
+            "regexp": "^(?:[^\\s:]+: )?((?:[A-Za-z]:)?[^\\s:]+\\.(?:c|cc|cpp|cxx|c\\+\\+|h|hh|hpp|hxx|m|mm|java|go|py|rs)):(\\d+):(?:(\\d+):)? (.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "message": 4
+          },
+          {
+            "regexp": "^\\s*(?:\\d+>)?((?:[A-Za-z]:)?[^:(]+?)\\((\\d+)(?:,(\\d+))?\\)\\s*: (?:fatal )?(error|warning)(?: ([A-Za-z]+\\d+))?: (.*?)(?: \\[[^\\]]*\\])?$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "severity": 4,
+            "code": 5,
+            "message": 6
+          }
+        ]
+      },
+      {
+        "id": "run-target",
+        "title": "%command.runTarget%",
+        "command": "powershell",
+        "args": [
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "$LASTEXITCODE = 1; $b = 'bazel'; if (Get-Command bazelisk -CommandType Application -ErrorAction SilentlyContinue) { $b = 'bazelisk' }; & $b run $env:WINC_TARGET; exit $LASTEXITCODE"
+        ],
+        "env": { "WINC_TARGET": "${input:runTarget}" },
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["windows"],
+        "when": { "projectFiles": ["MODULE.bazel", "WORKSPACE", "WORKSPACE.bazel"] },
+        "problemPattern": [
+          {
+            "regexp": "^(ERROR|WARNING): ((?:[A-Za-z]:)?[^:]+?):(\\d+):(\\d+): (.*)$",
+            "file": 2,
+            "line": 3,
+            "column": 4,
+            "severity": 1,
+            "message": 5
+          },
+          {
+            "regexp": "^(.+?):(\\d+):(\\d+): (?:fatal )?(error|warning): (.*?)(?: \\[([^\\]]+)\\])?$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "severity": 4,
+            "message": 5,
+            "code": 6
+          },
+          {
+            "regexp": "^(?:[^\\s:]+: )?((?:[A-Za-z]:)?[^\\s:]+\\.(?:c|cc|cpp|cxx|c\\+\\+|h|hh|hpp|hxx|m|mm|java|go|py|rs)):(\\d+):(?:(\\d+):)? (.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "message": 4
+          },
+          {
+            "regexp": "^\\s*(?:\\d+>)?((?:[A-Za-z]:)?[^:(]+?)\\((\\d+)(?:,(\\d+))?\\)\\s*: (?:fatal )?(error|warning)(?: ([A-Za-z]+\\d+))?: (.*?)(?: \\[[^\\]]*\\])?$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "severity": 4,
+            "code": 5,
+            "message": 6
+          }
+        ]
+      }
+    ],
+    "menus": [
+      { "command": "winc.bazel.build-all", "where": ["folder"] },
+      { "command": "winc.bazel.test-all", "where": ["folder"] },
+      { "command": "winc.bazel.build-target", "where": ["folder"] },
+      { "command": "winc.bazel.run-target", "where": ["folder"] }
+    ]
+  }
+}

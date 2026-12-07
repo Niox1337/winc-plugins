@@ -1,0 +1,17 @@
+{
+  "plugin.name": "Bazel",
+  "plugin.description": "Build, test and run Bazel targets with bazelisk or bazel, with compiler errors in the editor.",
+
+  "input.target.title": "Target",
+  "input.target.description": "The Bazel label or target pattern to build, for example //src:app or //src/....",
+  "input.target.placeholder": "//src:app",
+  "input.target.patternMessage": "Enter one label without spaces. It cannot start with a hyphen.",
+  "input.runTarget.title": "Target to run",
+  "input.runTarget.description": "The label of an executable target, such as a cc_binary, py_binary or sh_binary.",
+  "input.runTarget.placeholder": "//src:app",
+
+  "command.buildAll": "Bazel: Build All",
+  "command.testAll": "Bazel: Test All",
+  "command.buildTarget": "Bazel: Build Target…",
+  "command.runTarget": "Bazel: Run Target…"
+}
