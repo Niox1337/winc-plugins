@@ -1,0 +1,12 @@
+{
+  "plugin.name": "Kotlin",
+  "plugin.description": "Compile and run single Kotlin files and run Kotlin scripts with kotlinc.",
+
+  "command.runFile": "Kotlin: Run File",
+  "command.runScript": "Kotlin: Run Script",
+
+  "button.runFile": "Run File",
+
+  "menu.runFile": "Run File",
+  "menu.runScript": "Run Script"
+}

@@ -1,0 +1,12 @@
+{
+  "plugin.name": "Kotlin",
+  "plugin.description": "使用 kotlinc 编译并运行单个 Kotlin 文件，以及运行 Kotlin 脚本。",
+
+  "command.runFile": "Kotlin：运行文件",
+  "command.runScript": "Kotlin：运行脚本",
+
+  "button.runFile": "运行文件",
+
+  "menu.runFile": "运行文件",
+  "menu.runScript": "运行脚本"
+}
