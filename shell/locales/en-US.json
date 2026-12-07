@@ -1,0 +1,12 @@
+{
+  "plugin.name": "Shell Scripts",
+  "plugin.description": "Run sh, bash, zsh and PowerShell scripts, and check shell scripts with ShellCheck.",
+
+  "command.runFile": "Shell: Run File",
+  "command.shellcheck": "Shell: Check with ShellCheck",
+
+  "button.runFile": "Run File",
+
+  "menu.runFile": "Run File",
+  "menu.shellcheck": "Check with ShellCheck"
+}

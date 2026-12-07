@@ -1,0 +1,12 @@
+{
+  "plugin.name": "Shell 脚本",
+  "plugin.description": "运行 sh、bash、zsh 与 PowerShell 脚本，并使用 ShellCheck 检查 shell 脚本。",
+
+  "command.runFile": "Shell：运行文件",
+  "command.shellcheck": "Shell：使用 ShellCheck 检查",
+
+  "button.runFile": "运行文件",
+
+  "menu.runFile": "运行文件",
+  "menu.shellcheck": "使用 ShellCheck 检查"
+}
