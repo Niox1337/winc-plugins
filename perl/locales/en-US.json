@@ -1,0 +1,13 @@
+{
+  "plugin.name": "Perl",
+  "plugin.description": "Run Perl scripts, check their syntax and run the project's tests with prove.",
+
+  "command.runFile": "Perl: Run File",
+  "command.syntaxCheck": "Perl: Syntax Check",
+  "command.prove": "Perl: Run Tests",
+
+  "button.runFile": "Run File",
+
+  "menu.runFile": "Run File",
+  "menu.prove": "Run Tests"
+}

@@ -1,0 +1,13 @@
+{
+  "plugin.name": "Perl",
+  "plugin.description": "运行 Perl 脚本，检查其语法，并使用 prove 运行项目的测试。",
+
+  "command.runFile": "Perl：运行文件",
+  "command.syntaxCheck": "Perl：语法检查",
+  "command.prove": "Perl：运行测试",
+
+  "button.runFile": "运行文件",
+
+  "menu.runFile": "运行文件",
+  "menu.prove": "运行测试"
+}

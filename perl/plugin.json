@@ -1,0 +1,90 @@
+{
+  "$schema": "https://niox1337.github.io/winc-plugin-docs/schema/plugin.schema.json",
+  "id": "winc.perl",
+  "name": "%plugin.name%",
+  "version": "1.0.0",
+  "winc": ">=0.2.713",
+  "description": "%plugin.description%",
+  "permissions": [
+    { "kind": "process", "command": "perl" },
+    { "kind": "process", "command": "prove" },
+    { "kind": "process", "command": "prove.bat" }
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "id": "run-file",
+        "title": "%command.runFile%",
+        "command": "perl",
+        "args": ["${file:path}"],
+        "cwd": "${file:dir}",
+        "in": "terminal",
+        "save": "file",
+        "when": { "extensions": ["pl", "t"] },
+        "problemPattern": [
+          { "regexp": "^\\s*([^#\\s].*) at (.+?) line (\\d+)(?:[.,].*)?$", "file": 2, "line": 3, "message": 1 }
+        ]
+      },
+      {
+        "id": "syntax-check",
+        "title": "%command.syntaxCheck%",
+        "command": "perl",
+        "args": ["-c", "${file:path}"],
+        "cwd": "${file:dir}",
+        "in": "background",
+        "save": "file",
+        "when": { "extensions": ["pl", "pm", "t"] },
+        "problemPattern": { "regexp": "^\\s*([^#\\s].*) at (.+?) line (\\d+)(?:[.,].*)?$", "file": 2, "line": 3, "message": 1 }
+      },
+      {
+        "id": "prove",
+        "title": "%command.prove%",
+        "command": "prove",
+        "args": ["-lr", "t"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["macos", "linux"],
+        "when": { "projectFiles": ["t"] },
+        "problemPattern": [
+          { "regexp": "^#\\s+((?:.* )?at (.+?) line (\\d+)\\.)$", "file": 2, "line": 3, "message": 1 },
+          { "regexp": "^\\s*([^#\\s].*) at (.+?) line (\\d+)(?:[.,].*)?$", "file": 2, "line": 3, "message": 1 }
+        ]
+      },
+      {
+        "id": "prove",
+        "title": "%command.prove%",
+        "command": "prove.bat",
+        "args": ["-lr", "t"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["windows"],
+        "when": { "projectFiles": ["t"] },
+        "problemPattern": [
+          { "regexp": "^#\\s+((?:.* )?at (.+?) line (\\d+)\\.)$", "file": 2, "line": 3, "message": 1 },
+          { "regexp": "^\\s*([^#\\s].*) at (.+?) line (\\d+)(?:[.,].*)?$", "file": 2, "line": 3, "message": 1 }
+        ]
+      }
+    ],
+    "keybindings": [{ "key": "ctrl+alt+n", "command": "winc.perl.run-file", "language": "perl" }],
+    "buttons": [
+      {
+        "command": "winc.perl.run-file",
+        "where": "tabBar",
+        "title": "%button.runFile%",
+        "icon": "icons/run.svg",
+        "when": { "languages": ["perl"] }
+      }
+    ],
+    "menus": [
+      {
+        "command": "winc.perl.run-file",
+        "where": ["file", "tab", "editor"],
+        "title": "%menu.runFile%",
+        "when": { "extensions": ["pl", "t"] }
+      },
+      { "command": "winc.perl.prove", "where": ["folder"], "title": "%menu.prove%" }
+    ]
+  }
+}
