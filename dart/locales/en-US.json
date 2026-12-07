@@ -1,0 +1,35 @@
+{
+  "plugin.name": "Dart & Flutter",
+  "plugin.description": "Run Dart files, test, analyze and format Dart packages, and run, test and build Flutter apps.",
+
+  "input.buildTarget.title": "Build target",
+  "input.buildTarget.description": "The platform that Flutter: Build builds for. iOS and macOS need a Mac, Windows needs Windows and Linux needs Linux.",
+  "input.buildTarget.apk": "Android APK",
+  "input.buildTarget.ios": "iOS",
+  "input.buildTarget.web": "Web",
+  "input.buildTarget.macos": "macOS",
+  "input.buildTarget.windows": "Windows",
+  "input.buildTarget.linux": "Linux",
+
+  "command.runFile": "Dart: Run File",
+  "command.test": "Dart: Run Tests",
+  "command.analyze": "Dart: Analyze",
+  "command.format": "Dart: Format Project",
+  "command.pubGet": "Dart: Get Packages",
+  "command.flutterRun": "Flutter: Run",
+  "command.flutterTest": "Flutter: Run Tests",
+  "command.flutterBuild": "Flutter: Build",
+  "command.flutterPubGet": "Flutter: Get Packages",
+
+  "button.runFile": "Run File",
+
+  "menu.runFile": "Run File",
+  "menu.test": "Dart: Run Tests",
+  "menu.analyze": "Dart: Analyze",
+  "menu.format": "Dart: Format Project",
+  "menu.pubGet": "Dart: Get Packages",
+  "menu.flutterRun": "Flutter: Run",
+  "menu.flutterTest": "Flutter: Run Tests",
+  "menu.flutterBuild": "Flutter: Build",
+  "menu.flutterPubGet": "Flutter: Get Packages"
+}

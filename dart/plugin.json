@@ -1,0 +1,489 @@
+{
+  "$schema": "https://niox1337.github.io/winc-plugin-docs/schema/plugin.schema.json",
+  "id": "winc.dart",
+  "name": "%plugin.name%",
+  "version": "1.0.0",
+  "winc": ">=0.2.713",
+  "description": "%plugin.description%",
+  "permissions": [
+    { "kind": "process", "command": "dart" },
+    { "kind": "process", "command": "flutter" },
+    { "kind": "process", "command": "flutter.bat" },
+    { "kind": "process", "command": "powershell" }
+  ],
+  "contributes": {
+    "inputs": [
+      {
+        "key": "buildTarget",
+        "title": "%input.buildTarget.title%",
+        "description": "%input.buildTarget.description%",
+        "type": "choice",
+        "options": ["apk", "ios", "web", "macos", "windows", "linux"],
+        "optionLabels": [
+          "%input.buildTarget.apk%",
+          "%input.buildTarget.ios%",
+          "%input.buildTarget.web%",
+          "%input.buildTarget.macos%",
+          "%input.buildTarget.windows%",
+          "%input.buildTarget.linux%"
+        ],
+        "default": "apk"
+      }
+    ],
+    "commands": [
+      {
+        "id": "run-file",
+        "title": "%command.runFile%",
+        "command": "dart",
+        "args": ["run", "${file:path}"],
+        "cwd": "${file:dir}",
+        "in": "terminal",
+        "save": "file",
+        "platforms": ["macos", "linux"],
+        "when": { "extensions": ["dart"] },
+        "problemPattern": [
+          {
+            "regexp": "^(.+?\\.dart):(\\d+):(\\d+): (Error|Warning): (.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "severity": 4,
+            "message": 5
+          },
+          {
+            "regexp": "^(#\\d+\\s+.*?\\(file:///?((?:[A-Za-z]:)?/[^()]*?\\.dart):(\\d+)(?::(\\d+))?\\))$",
+            "file": 2,
+            "line": 3,
+            "column": 4,
+            "message": 1
+          }
+        ]
+      },
+      {
+        "id": "run-file",
+        "title": "%command.runFile%",
+        "command": "powershell",
+        "args": ["-NoProfile", "-NonInteractive", "-Command", "$LASTEXITCODE = 1; & dart run $env:WINC_FILE; exit $LASTEXITCODE"],
+        "env": { "WINC_FILE": "${file:path}" },
+        "cwd": "${file:dir}",
+        "in": "terminal",
+        "save": "file",
+        "platforms": ["windows"],
+        "when": { "extensions": ["dart"] },
+        "problemPattern": [
+          {
+            "regexp": "^(.+?\\.dart):(\\d+):(\\d+): (Error|Warning): (.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "severity": 4,
+            "message": 5
+          },
+          {
+            "regexp": "^(#\\d+\\s+.*?\\(file:///?((?:[A-Za-z]:)?/[^()]*?\\.dart):(\\d+)(?::(\\d+))?\\))$",
+            "file": 2,
+            "line": 3,
+            "column": 4,
+            "message": 1
+          }
+        ]
+      },
+      {
+        "id": "test",
+        "title": "%command.test%",
+        "command": "dart",
+        "args": ["test"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["macos", "linux"],
+        "when": { "projectFiles": ["pubspec.yaml"] },
+        "problemPattern": [
+          {
+            "regexp": "^(.+?\\.dart):(\\d+):(\\d+): (Error|Warning): (.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "severity": 4,
+            "message": 5
+          },
+          {
+            "regexp": "^(#\\d+\\s+.*?\\(file:///?((?:[A-Za-z]:)?/[^()]*?\\.dart):(\\d+)(?::(\\d+))?\\))$",
+            "file": 2,
+            "line": 3,
+            "column": 4,
+            "message": 1
+          },
+          {
+            "regexp": "^\\s*([^\\s:]+\\.dart) (\\d+)(?::(\\d+))? +(.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "message": 4
+          }
+        ]
+      },
+      {
+        "id": "test",
+        "title": "%command.test%",
+        "command": "powershell",
+        "args": ["-NoProfile", "-NonInteractive", "-Command", "$LASTEXITCODE = 1; & dart test; exit $LASTEXITCODE"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["windows"],
+        "when": { "projectFiles": ["pubspec.yaml"] },
+        "problemPattern": [
+          {
+            "regexp": "^(.+?\\.dart):(\\d+):(\\d+): (Error|Warning): (.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "severity": 4,
+            "message": 5
+          },
+          {
+            "regexp": "^(#\\d+\\s+.*?\\(file:///?((?:[A-Za-z]:)?/[^()]*?\\.dart):(\\d+)(?::(\\d+))?\\))$",
+            "file": 2,
+            "line": 3,
+            "column": 4,
+            "message": 1
+          },
+          {
+            "regexp": "^\\s*([^\\s:]+\\.dart) (\\d+)(?::(\\d+))? +(.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "message": 4
+          }
+        ]
+      },
+      {
+        "id": "analyze",
+        "title": "%command.analyze%",
+        "command": "dart",
+        "args": ["analyze"],
+        "cwd": "${project:root}",
+        "in": "background",
+        "save": "all",
+        "platforms": ["macos", "linux"],
+        "when": { "projectFiles": ["pubspec.yaml"] },
+        "problemPattern": {
+          "regexp": "^\\s*(error|warning|info) [-•] (.+?):(\\d+):(\\d+) [-•] (.*?)(?: [-•] ([A-Za-z0-9_]+))?$",
+          "severity": 1,
+          "file": 2,
+          "line": 3,
+          "column": 4,
+          "message": 5,
+          "code": 6
+        }
+      },
+      {
+        "id": "analyze",
+        "title": "%command.analyze%",
+        "command": "powershell",
+        "args": ["-NoProfile", "-NonInteractive", "-Command", "$LASTEXITCODE = 1; & dart analyze; exit $LASTEXITCODE"],
+        "cwd": "${project:root}",
+        "in": "background",
+        "save": "all",
+        "platforms": ["windows"],
+        "when": { "projectFiles": ["pubspec.yaml"] },
+        "problemPattern": {
+          "regexp": "^\\s*(error|warning|info) [-•] (.+?):(\\d+):(\\d+) [-•] (.*?)(?: [-•] ([A-Za-z0-9_]+))?$",
+          "severity": 1,
+          "file": 2,
+          "line": 3,
+          "column": 4,
+          "message": 5,
+          "code": 6
+        }
+      },
+      {
+        "id": "format",
+        "title": "%command.format%",
+        "command": "dart",
+        "args": ["format", "."],
+        "cwd": "${project:root}",
+        "in": "background",
+        "save": "all",
+        "platforms": ["macos", "linux"],
+        "when": { "projectFiles": ["pubspec.yaml"] },
+        "problemPattern": {
+          "regexp": "^line (\\d+), column (\\d+) of (.+?): (.*)$",
+          "line": 1,
+          "column": 2,
+          "file": 3,
+          "message": 4
+        }
+      },
+      {
+        "id": "format",
+        "title": "%command.format%",
+        "command": "powershell",
+        "args": ["-NoProfile", "-NonInteractive", "-Command", "$LASTEXITCODE = 1; & dart format .; exit $LASTEXITCODE"],
+        "cwd": "${project:root}",
+        "in": "background",
+        "save": "all",
+        "platforms": ["windows"],
+        "when": { "projectFiles": ["pubspec.yaml"] },
+        "problemPattern": {
+          "regexp": "^line (\\d+), column (\\d+) of (.+?): (.*)$",
+          "line": 1,
+          "column": 2,
+          "file": 3,
+          "message": 4
+        }
+      },
+      {
+        "id": "pub-get",
+        "title": "%command.pubGet%",
+        "command": "dart",
+        "args": ["pub", "get"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["macos", "linux"],
+        "when": { "projectFiles": ["pubspec.yaml"] }
+      },
+      {
+        "id": "pub-get",
+        "title": "%command.pubGet%",
+        "command": "powershell",
+        "args": ["-NoProfile", "-NonInteractive", "-Command", "$LASTEXITCODE = 1; & dart pub get; exit $LASTEXITCODE"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["windows"],
+        "when": { "projectFiles": ["pubspec.yaml"] }
+      },
+      {
+        "id": "flutter-run",
+        "title": "%command.flutterRun%",
+        "command": "flutter",
+        "args": ["run"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["macos", "linux"],
+        "when": {
+          "projectFiles": [".metadata", "ios/Runner.xcodeproj", "macos/Runner.xcodeproj", "windows/runner", "linux/runner"]
+        },
+        "problemPattern": [
+          {
+            "regexp": "^(.+?\\.dart):(\\d+):(\\d+): (Error|Warning): (.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "severity": 4,
+            "message": 5
+          },
+          {
+            "regexp": "^(#\\d+\\s+.*?\\(file:///?((?:[A-Za-z]:)?/[^()]*?\\.dart):(\\d+)(?::(\\d+))?\\))$",
+            "file": 2,
+            "line": 3,
+            "column": 4,
+            "message": 1
+          }
+        ]
+      },
+      {
+        "id": "flutter-run",
+        "title": "%command.flutterRun%",
+        "command": "flutter.bat",
+        "args": ["run"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["windows"],
+        "when": {
+          "projectFiles": [".metadata", "ios/Runner.xcodeproj", "macos/Runner.xcodeproj", "windows/runner", "linux/runner"]
+        },
+        "problemPattern": [
+          {
+            "regexp": "^(.+?\\.dart):(\\d+):(\\d+): (Error|Warning): (.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "severity": 4,
+            "message": 5
+          },
+          {
+            "regexp": "^(#\\d+\\s+.*?\\(file:///?((?:[A-Za-z]:)?/[^()]*?\\.dart):(\\d+)(?::(\\d+))?\\))$",
+            "file": 2,
+            "line": 3,
+            "column": 4,
+            "message": 1
+          }
+        ]
+      },
+      {
+        "id": "flutter-test",
+        "title": "%command.flutterTest%",
+        "command": "flutter",
+        "args": ["test"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["macos", "linux"],
+        "when": {
+          "projectFiles": [".metadata", "ios/Runner.xcodeproj", "macos/Runner.xcodeproj", "windows/runner", "linux/runner"]
+        },
+        "problemPattern": [
+          {
+            "regexp": "^(.+?\\.dart):(\\d+):(\\d+): (Error|Warning): (.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "severity": 4,
+            "message": 5
+          },
+          {
+            "regexp": "^(#\\d+\\s+.*?\\(file:///?((?:[A-Za-z]:)?/[^()]*?\\.dart):(\\d+)(?::(\\d+))?\\))$",
+            "file": 2,
+            "line": 3,
+            "column": 4,
+            "message": 1
+          },
+          {
+            "regexp": "^\\s*([^\\s:]+\\.dart) (\\d+)(?::(\\d+))? +(.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "message": 4
+          }
+        ]
+      },
+      {
+        "id": "flutter-test",
+        "title": "%command.flutterTest%",
+        "command": "flutter.bat",
+        "args": ["test"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["windows"],
+        "when": {
+          "projectFiles": [".metadata", "ios/Runner.xcodeproj", "macos/Runner.xcodeproj", "windows/runner", "linux/runner"]
+        },
+        "problemPattern": [
+          {
+            "regexp": "^(.+?\\.dart):(\\d+):(\\d+): (Error|Warning): (.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "severity": 4,
+            "message": 5
+          },
+          {
+            "regexp": "^(#\\d+\\s+.*?\\(file:///?((?:[A-Za-z]:)?/[^()]*?\\.dart):(\\d+)(?::(\\d+))?\\))$",
+            "file": 2,
+            "line": 3,
+            "column": 4,
+            "message": 1
+          },
+          {
+            "regexp": "^\\s*([^\\s:]+\\.dart) (\\d+)(?::(\\d+))? +(.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "message": 4
+          }
+        ]
+      },
+      {
+        "id": "flutter-build",
+        "title": "%command.flutterBuild%",
+        "command": "flutter",
+        "args": ["build", "${input:buildTarget}"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["macos", "linux"],
+        "when": {
+          "projectFiles": [".metadata", "ios/Runner.xcodeproj", "macos/Runner.xcodeproj", "windows/runner", "linux/runner"]
+        },
+        "problemPattern": {
+          "regexp": "^(.+?\\.dart):(\\d+):(\\d+): (Error|Warning): (.*)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "severity": 4,
+          "message": 5
+        }
+      },
+      {
+        "id": "flutter-build",
+        "title": "%command.flutterBuild%",
+        "command": "flutter.bat",
+        "args": ["build", "${input:buildTarget}"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["windows"],
+        "when": {
+          "projectFiles": [".metadata", "ios/Runner.xcodeproj", "macos/Runner.xcodeproj", "windows/runner", "linux/runner"]
+        },
+        "problemPattern": {
+          "regexp": "^(.+?\\.dart):(\\d+):(\\d+): (Error|Warning): (.*)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "severity": 4,
+          "message": 5
+        }
+      },
+      {
+        "id": "flutter-pub-get",
+        "title": "%command.flutterPubGet%",
+        "command": "flutter",
+        "args": ["pub", "get"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["macos", "linux"],
+        "when": {
+          "projectFiles": [".metadata", "ios/Runner.xcodeproj", "macos/Runner.xcodeproj", "windows/runner", "linux/runner"]
+        }
+      },
+      {
+        "id": "flutter-pub-get",
+        "title": "%command.flutterPubGet%",
+        "command": "flutter.bat",
+        "args": ["pub", "get"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["windows"],
+        "when": {
+          "projectFiles": [".metadata", "ios/Runner.xcodeproj", "macos/Runner.xcodeproj", "windows/runner", "linux/runner"]
+        }
+      }
+    ],
+    "keybindings": [{ "key": "ctrl+alt+n", "command": "winc.dart.run-file", "language": "dart" }],
+    "buttons": [
+      {
+        "command": "winc.dart.run-file",
+        "where": "tabBar",
+        "title": "%button.runFile%",
+        "icon": "icons/run.svg",
+        "when": { "languages": ["dart"] }
+      }
+    ],
+    "menus": [
+      {
+        "command": "winc.dart.run-file",
+        "where": ["file", "tab", "editor"],
+        "title": "%menu.runFile%",
+        "when": { "extensions": ["dart"] }
+      },
+      { "command": "winc.dart.test", "where": ["folder"], "title": "%menu.test%" },
+      { "command": "winc.dart.analyze", "where": ["folder"], "title": "%menu.analyze%" },
+      { "command": "winc.dart.format", "where": ["folder"], "title": "%menu.format%" },
+      { "command": "winc.dart.pub-get", "where": ["folder"], "title": "%menu.pubGet%" },
+      { "command": "winc.dart.flutter-run", "where": ["folder"], "title": "%menu.flutterRun%" },
+      { "command": "winc.dart.flutter-test", "where": ["folder"], "title": "%menu.flutterTest%" },
+      { "command": "winc.dart.flutter-build", "where": ["folder"], "title": "%menu.flutterBuild%" },
+      { "command": "winc.dart.flutter-pub-get", "where": ["folder"], "title": "%menu.flutterPubGet%" }
+    ]
+  }
+}

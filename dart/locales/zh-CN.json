@@ -1,0 +1,35 @@
+{
+  "plugin.name": "Dart 与 Flutter",
+  "plugin.description": "运行 Dart 文件，测试、分析与格式化 Dart 包，并运行、测试与构建 Flutter 应用。",
+
+  "input.buildTarget.title": "构建目标",
+  "input.buildTarget.description": "「Flutter：构建」所面向的平台。iOS 与 macOS 需要在 Mac 上构建，Windows 需要在 Windows 上构建，Linux 需要在 Linux 上构建。",
+  "input.buildTarget.apk": "Android APK",
+  "input.buildTarget.ios": "iOS",
+  "input.buildTarget.web": "Web",
+  "input.buildTarget.macos": "macOS",
+  "input.buildTarget.windows": "Windows",
+  "input.buildTarget.linux": "Linux",
+
+  "command.runFile": "Dart：运行文件",
+  "command.test": "Dart：运行测试",
+  "command.analyze": "Dart：分析代码",
+  "command.format": "Dart：格式化项目",
+  "command.pubGet": "Dart：获取依赖包",
+  "command.flutterRun": "Flutter：运行",
+  "command.flutterTest": "Flutter：运行测试",
+  "command.flutterBuild": "Flutter：构建",
+  "command.flutterPubGet": "Flutter：获取依赖包",
+
+  "button.runFile": "运行文件",
+
+  "menu.runFile": "运行文件",
+  "menu.test": "Dart：运行测试",
+  "menu.analyze": "Dart：分析代码",
+  "menu.format": "Dart：格式化项目",
+  "menu.pubGet": "Dart：获取依赖包",
+  "menu.flutterRun": "Flutter：运行",
+  "menu.flutterTest": "Flutter：运行测试",
+  "menu.flutterBuild": "Flutter：构建",
+  "menu.flutterPubGet": "Flutter：获取依赖包"
+}
