@@ -2,14 +2,15 @@
   "$schema": "https://niox1337.github.io/winc-plugin-docs/schema/plugin.schema.json",
   "id": "winc.github",
   "name": "%plugin.name%",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "winc": ">=0.2.713",
   "description": "%plugin.description%",
   "permissions": [
     { "kind": "process", "command": "sh" },
     { "kind": "process", "command": "powershell" },
     { "kind": "process", "command": "git" },
-    { "kind": "process", "command": "curl" }
+    { "kind": "process", "command": "curl" },
+    { "kind": "process", "command": "gh" }
   ],
   "contributes": {
     "settings": [
@@ -92,6 +93,14 @@
         "description": "%input.gistPublic.description%",
         "type": "boolean",
         "default": false,
+        "remember": false
+      },
+      {
+        "key": "prNumber",
+        "title": "%input.prNumber.title%",
+        "type": "number",
+        "integer": true,
+        "min": 1,
         "remember": false
       }
     ],
@@ -235,6 +244,144 @@
         ]
       },
       {
+        "id": "copy-permalink",
+        "title": "%command.copyPermalink%",
+        "command": "sh",
+        "args": [
+          "-c",
+          "u=$(git remote get-url origin 2>/dev/null) || { echo 'This repository has no origin remote.' >&2; exit 1; }; r=$(printf '%s\\n' \"$u\" | sed -E -n -e 's#/+$##' -e 's#\\.git$##' -e 's#^([a-z][a-z0-9+.-]*://)?([^@/]+@)?(www\\.|ssh\\.)?github\\.com(:[0-9]+)?[:/]([^/]+/[^/]+)$#\\5#p'); [ -n \"$r\" ] || { echo 'The origin remote is not a github.com repository.' >&2; exit 1; }; rel=$(git --literal-pathspecs ls-files -z --full-name -- \"$1\" | tr -d '\\000'); [ -n \"$rel\" ] || { echo 'This file is not tracked by Git.' >&2; exit 1; }; git cat-file -e \"HEAD:$rel\" 2>/dev/null || { echo 'This file is not in the current commit. Commit and push it first.' >&2; exit 1; }; [ -n \"$(git branch -r --contains HEAD 2>/dev/null)\" ] || { echo 'The current commit is not on any remote branch. Push it first.' >&2; exit 1; }; sha=$(git rev-parse HEAD); path=$(printf '%s\\n' \"$rel\" | LC_ALL=C awk 'BEGIN { for (i = 1; i < 256; i++) ord[sprintf(\"%c\", i)] = i } { s = \"\"; for (i = 1; i <= length($0); i++) { c = substr($0, i, 1); s = s (c ~ /[A-Za-z0-9._~\\/-]/ ? c : sprintf(\"%%%02X\", ord[c])) } printf \"%s\", s }'); case $rel in *.md|*.markdown|*.rst|*.adoc|*.ipynb|*.csv|*.tsv|*.svg) q='?plain=1' ;; *) q='' ;; esac; url=\"https://github.com/$r/blob/$sha/$path$q#L$2\"; printf '%s' \"$url\"",
+          "sh",
+          "${file:name}",
+          "${file:line}"
+        ],
+        "cwd": "${file:dir}",
+        "in": "background",
+        "output": "clipboard",
+        "when": {
+          "projectFiles": [
+            ".git"
+          ]
+        },
+        "platforms": [
+          "macos",
+          "linux"
+        ]
+      },
+      {
+        "id": "copy-permalink",
+        "title": "%command.copyPermalink%",
+        "command": "powershell",
+        "args": [
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "$LASTEXITCODE = 1; [Console]::OutputEncoding = [Text.Encoding]::UTF8; $u = git remote get-url origin 2>$null; if (-not $u) { [Console]::Error.WriteLine('This repository has no origin remote.'); exit 1 }; if ($u -match '^([a-z][a-z0-9+.-]*://)?([^@/]+@)?(www\\.|ssh\\.)?github\\.com(:[0-9]+)?[:/]([^/]+/[^/]+?)(\\.git)?/*$') { $r = $Matches[5] } else { [Console]::Error.WriteLine('The origin remote is not a github.com repository.'); exit 1 }; $rel = git -c core.quotePath=false --literal-pathspecs ls-files --full-name -- $env:WINC_FILE_NAME; if (-not $rel) { [Console]::Error.WriteLine('This file is not tracked by Git.'); exit 1 }; git cat-file -e ('HEAD:' + $rel) 2>$null; if ($LASTEXITCODE) { [Console]::Error.WriteLine('This file is not in the current commit. Commit and push it first.'); exit 1 }; if (-not (git branch -r --contains HEAD 2>$null)) { [Console]::Error.WriteLine('The current commit is not on any remote branch. Push it first.'); exit 1 }; $sha = git rev-parse HEAD; $path = ($rel -split '/' | ForEach-Object { [Uri]::EscapeDataString($_) }) -join '/'; $q = ''; if ($rel -match '\\.(md|markdown|rst|adoc|ipynb|csv|tsv|svg)$') { $q = '?plain=1' }; $url = 'https://github.com/' + $r + '/blob/' + $sha + '/' + $path + $q + '#L' + $env:WINC_FILE_LINE; [Console]::Out.Write($url)"
+        ],
+        "cwd": "${file:dir}",
+        "env": {
+          "WINC_FILE_NAME": "${file:name}",
+          "WINC_FILE_LINE": "${file:line}"
+        },
+        "in": "background",
+        "output": "clipboard",
+        "when": {
+          "projectFiles": [
+            ".git"
+          ]
+        },
+        "platforms": [
+          "windows"
+        ]
+      },
+      {
+        "id": "open-blame",
+        "title": "%command.openBlame%",
+        "command": "sh",
+        "args": [
+          "-c",
+          "u=$(git remote get-url origin 2>/dev/null) || { echo 'This repository has no origin remote.' >&2; exit 1; }; r=$(printf '%s\\n' \"$u\" | sed -E -n -e 's#/+$##' -e 's#\\.git$##' -e 's#^([a-z][a-z0-9+.-]*://)?([^@/]+@)?(www\\.|ssh\\.)?github\\.com(:[0-9]+)?[:/]([^/]+/[^/]+)$#\\5#p'); [ -n \"$r\" ] || { echo 'The origin remote is not a github.com repository.' >&2; exit 1; }; rel=$(git --literal-pathspecs ls-files -z --full-name -- \"$1\" | tr -d '\\000'); [ -n \"$rel\" ] || { echo 'This file is not tracked by Git.' >&2; exit 1; }; git cat-file -e \"HEAD:$rel\" 2>/dev/null || { echo 'This file is not in the current commit. Commit and push it first.' >&2; exit 1; }; [ -n \"$(git branch -r --contains HEAD 2>/dev/null)\" ] || { echo 'The current commit is not on any remote branch. Push it first.' >&2; exit 1; }; sha=$(git rev-parse HEAD); path=$(printf '%s\\n' \"$rel\" | LC_ALL=C awk 'BEGIN { for (i = 1; i < 256; i++) ord[sprintf(\"%c\", i)] = i } { s = \"\"; for (i = 1; i <= length($0); i++) { c = substr($0, i, 1); s = s (c ~ /[A-Za-z0-9._~\\/-]/ ? c : sprintf(\"%%%02X\", ord[c])) } printf \"%s\", s }'); case $rel in *.md|*.markdown|*.rst|*.adoc|*.ipynb|*.csv|*.tsv|*.svg) q='?plain=1' ;; *) q='' ;; esac; url=\"https://github.com/$r/blame/$sha/$path#L$2\"; if [ \"$(uname -s)\" = Darwin ]; then open \"$url\"; else xdg-open \"$url\" >/dev/null; fi",
+          "sh",
+          "${file:name}",
+          "${file:line}"
+        ],
+        "cwd": "${file:dir}",
+        "in": "background",
+        "when": {
+          "projectFiles": [
+            ".git"
+          ]
+        },
+        "platforms": [
+          "macos",
+          "linux"
+        ]
+      },
+      {
+        "id": "open-blame",
+        "title": "%command.openBlame%",
+        "command": "powershell",
+        "args": [
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "$LASTEXITCODE = 1; [Console]::OutputEncoding = [Text.Encoding]::UTF8; $u = git remote get-url origin 2>$null; if (-not $u) { [Console]::Error.WriteLine('This repository has no origin remote.'); exit 1 }; if ($u -match '^([a-z][a-z0-9+.-]*://)?([^@/]+@)?(www\\.|ssh\\.)?github\\.com(:[0-9]+)?[:/]([^/]+/[^/]+?)(\\.git)?/*$') { $r = $Matches[5] } else { [Console]::Error.WriteLine('The origin remote is not a github.com repository.'); exit 1 }; $rel = git -c core.quotePath=false --literal-pathspecs ls-files --full-name -- $env:WINC_FILE_NAME; if (-not $rel) { [Console]::Error.WriteLine('This file is not tracked by Git.'); exit 1 }; git cat-file -e ('HEAD:' + $rel) 2>$null; if ($LASTEXITCODE) { [Console]::Error.WriteLine('This file is not in the current commit. Commit and push it first.'); exit 1 }; if (-not (git branch -r --contains HEAD 2>$null)) { [Console]::Error.WriteLine('The current commit is not on any remote branch. Push it first.'); exit 1 }; $sha = git rev-parse HEAD; $path = ($rel -split '/' | ForEach-Object { [Uri]::EscapeDataString($_) }) -join '/'; $q = ''; if ($rel -match '\\.(md|markdown|rst|adoc|ipynb|csv|tsv|svg)$') { $q = '?plain=1' }; $url = 'https://github.com/' + $r + '/blame/' + $sha + '/' + $path + '#L' + $env:WINC_FILE_LINE; Start-Process $url"
+        ],
+        "cwd": "${file:dir}",
+        "env": {
+          "WINC_FILE_NAME": "${file:name}",
+          "WINC_FILE_LINE": "${file:line}"
+        },
+        "in": "background",
+        "when": {
+          "projectFiles": [
+            ".git"
+          ]
+        },
+        "platforms": [
+          "windows"
+        ]
+      },
+      {
+        "id": "open-commit",
+        "title": "%command.openCommit%",
+        "command": "sh",
+        "args": [
+          "-c",
+          "u=$(git remote get-url origin 2>/dev/null) || { echo 'This repository has no origin remote.' >&2; exit 1; }; r=$(printf '%s\\n' \"$u\" | sed -E -n -e 's#/+$##' -e 's#\\.git$##' -e 's#^([a-z][a-z0-9+.-]*://)?([^@/]+@)?(www\\.|ssh\\.)?github\\.com(:[0-9]+)?[:/]([^/]+/[^/]+)$#\\5#p'); [ -n \"$r\" ] || { echo 'The origin remote is not a github.com repository.' >&2; exit 1; }; sha=$(git rev-parse -q --verify HEAD) || { echo 'This repository has no commits yet.' >&2; exit 1; }; [ -n \"$(git branch -r --contains HEAD 2>/dev/null)\" ] || { echo 'The current commit is not on any remote branch. Push it first.' >&2; exit 1; }; url=\"https://github.com/$r/commit/$sha\"; if [ \"$(uname -s)\" = Darwin ]; then open \"$url\"; else xdg-open \"$url\" >/dev/null; fi",
+          "sh"
+        ],
+        "in": "background",
+        "when": {
+          "projectFiles": [
+            ".git"
+          ]
+        },
+        "platforms": [
+          "macos",
+          "linux"
+        ]
+      },
+      {
+        "id": "open-commit",
+        "title": "%command.openCommit%",
+        "command": "powershell",
+        "args": [
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "$LASTEXITCODE = 1; [Console]::OutputEncoding = [Text.Encoding]::UTF8; $u = git remote get-url origin 2>$null; if (-not $u) { [Console]::Error.WriteLine('This repository has no origin remote.'); exit 1 }; if ($u -match '^([a-z][a-z0-9+.-]*://)?([^@/]+@)?(www\\.|ssh\\.)?github\\.com(:[0-9]+)?[:/]([^/]+/[^/]+?)(\\.git)?/*$') { $r = $Matches[5] } else { [Console]::Error.WriteLine('The origin remote is not a github.com repository.'); exit 1 }; $sha = git rev-parse -q --verify HEAD; if (-not $sha) { [Console]::Error.WriteLine('This repository has no commits yet.'); exit 1 }; if (-not (git branch -r --contains HEAD 2>$null)) { [Console]::Error.WriteLine('The current commit is not on any remote branch. Push it first.'); exit 1 }; Start-Process ('https://github.com/' + $r + '/commit/' + $sha)"
+        ],
+        "in": "background",
+        "when": {
+          "projectFiles": [
+            ".git"
+          ]
+        },
+        "platforms": [
+          "windows"
+        ]
+      },
+      {
         "id": "create-pr",
         "title": "%command.createPr%",
         "command": "sh",
@@ -264,6 +411,136 @@
           "-Command",
           "$LASTEXITCODE = 1; [Console]::OutputEncoding = [Text.Encoding]::UTF8; $u = git remote get-url origin 2>$null; if (-not $u) { [Console]::Error.WriteLine('This repository has no origin remote.'); exit 1 }; if ($u -match '^([a-z][a-z0-9+.-]*://)?([^@/]+@)?(www\\.|ssh\\.)?github\\.com(:[0-9]+)?[:/]([^/]+/[^/]+?)(\\.git)?/*$') { $r = $Matches[5] } else { [Console]::Error.WriteLine('The origin remote is not a github.com repository.'); exit 1 }; $b = git symbolic-ref --short -q HEAD; if (-not $b) { [Console]::Error.WriteLine('HEAD is detached. Check out a branch first.'); exit 1 }; $up = git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>$null; if (-not $up) { git push -u origin HEAD; if ($LASTEXITCODE) { exit 1 }; $t = $b } elseif ($up.StartsWith('origin/')) { $t = $up.Substring(7) } else { $t = $b }; $url = 'https://github.com/' + $r + '/compare/' + $t + '?expand=1'; Write-Output ('Opening ' + $url); Start-Process $url"
         ],
+        "in": "terminal",
+        "when": {
+          "projectFiles": [
+            ".git"
+          ]
+        },
+        "platforms": [
+          "windows"
+        ]
+      },
+      {
+        "id": "open-pr",
+        "title": "%command.openPr%",
+        "command": "sh",
+        "args": [
+          "-c",
+          "u=$(git remote get-url origin 2>/dev/null) || { echo 'This repository has no origin remote.' >&2; exit 1; }; r=$(printf '%s\\n' \"$u\" | sed -E -n -e 's#/+$##' -e 's#\\.git$##' -e 's#^([a-z][a-z0-9+.-]*://)?([^@/]+@)?(www\\.|ssh\\.)?github\\.com(:[0-9]+)?[:/]([^/]+/[^/]+)$#\\5#p'); [ -n \"$r\" ] || { echo 'The origin remote is not a github.com repository.' >&2; exit 1; }; b=$(git symbolic-ref --short -q HEAD) || { echo 'HEAD is detached. Check out a branch first.' >&2; exit 1; }; up=$(git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>/dev/null) || up=''; case $up in origin/*) t=${up#origin/} ;; *) t=$b ;; esac; if command -v gh >/dev/null 2>&1 && gh pr view \"$t\" --web >/dev/null 2>&1; then exit 0; fi; q=$(printf '%s\\n' \"is:pr head:$t\" | LC_ALL=C awk 'BEGIN { for (i = 1; i < 256; i++) ord[sprintf(\"%c\", i)] = i } { s = \"\"; for (i = 1; i <= length($0); i++) { c = substr($0, i, 1); s = s (c ~ /[A-Za-z0-9._~\\/-]/ ? c : sprintf(\"%%%02X\", ord[c])) } printf \"%s\", s }'); url=\"https://github.com/$r/pulls?q=$q\"; if [ \"$(uname -s)\" = Darwin ]; then open \"$url\"; else xdg-open \"$url\" >/dev/null; fi",
+          "sh"
+        ],
+        "in": "background",
+        "when": {
+          "projectFiles": [
+            ".git"
+          ]
+        },
+        "platforms": [
+          "macos",
+          "linux"
+        ]
+      },
+      {
+        "id": "open-pr",
+        "title": "%command.openPr%",
+        "command": "powershell",
+        "args": [
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "$LASTEXITCODE = 1; [Console]::OutputEncoding = [Text.Encoding]::UTF8; $u = git remote get-url origin 2>$null; if (-not $u) { [Console]::Error.WriteLine('This repository has no origin remote.'); exit 1 }; if ($u -match '^([a-z][a-z0-9+.-]*://)?([^@/]+@)?(www\\.|ssh\\.)?github\\.com(:[0-9]+)?[:/]([^/]+/[^/]+?)(\\.git)?/*$') { $r = $Matches[5] } else { [Console]::Error.WriteLine('The origin remote is not a github.com repository.'); exit 1 }; $b = git symbolic-ref --short -q HEAD; if (-not $b) { [Console]::Error.WriteLine('HEAD is detached. Check out a branch first.'); exit 1 }; $up = git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>$null; if ($up -and $up.StartsWith('origin/')) { $t = $up.Substring(7) } else { $t = $b }; if (Get-Command gh -CommandType Application -ErrorAction SilentlyContinue) { gh pr view $t --web *> $null; if ($LASTEXITCODE -eq 0) { exit 0 } }; Start-Process ('https://github.com/' + $r + '/pulls?q=' + [Uri]::EscapeDataString('is:pr head:' + $t))"
+        ],
+        "in": "background",
+        "when": {
+          "projectFiles": [
+            ".git"
+          ]
+        },
+        "platforms": [
+          "windows"
+        ]
+      },
+      {
+        "id": "open-pulls",
+        "title": "%command.openPulls%",
+        "command": "sh",
+        "args": [
+          "-c",
+          "u=$(git remote get-url origin 2>/dev/null) || { echo 'This repository has no origin remote.' >&2; exit 1; }; r=$(printf '%s\\n' \"$u\" | sed -E -n -e 's#/+$##' -e 's#\\.git$##' -e 's#^([a-z][a-z0-9+.-]*://)?([^@/]+@)?(www\\.|ssh\\.)?github\\.com(:[0-9]+)?[:/]([^/]+/[^/]+)$#\\5#p'); [ -n \"$r\" ] || { echo 'The origin remote is not a github.com repository.' >&2; exit 1; }; url=\"https://github.com/$r$1\"; if [ \"$(uname -s)\" = Darwin ]; then open \"$url\"; else xdg-open \"$url\" >/dev/null; fi",
+          "sh",
+          "/pulls"
+        ],
+        "in": "background",
+        "when": {
+          "projectFiles": [
+            ".git"
+          ]
+        },
+        "platforms": [
+          "macos",
+          "linux"
+        ]
+      },
+      {
+        "id": "open-pulls",
+        "title": "%command.openPulls%",
+        "command": "powershell",
+        "args": [
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "[Console]::OutputEncoding = [Text.Encoding]::UTF8; $u = git remote get-url origin 2>$null; if (-not $u) { [Console]::Error.WriteLine('This repository has no origin remote.'); exit 1 }; if ($u -match '^([a-z][a-z0-9+.-]*://)?([^@/]+@)?(www\\.|ssh\\.)?github\\.com(:[0-9]+)?[:/]([^/]+/[^/]+?)(\\.git)?/*$') { $r = $Matches[5] } else { [Console]::Error.WriteLine('The origin remote is not a github.com repository.'); exit 1 }; Start-Process ('https://github.com/' + $r + $env:WINC_GITHUB_PATH)"
+        ],
+        "env": {
+          "WINC_GITHUB_PATH": "/pulls"
+        },
+        "in": "background",
+        "when": {
+          "projectFiles": [
+            ".git"
+          ]
+        },
+        "platforms": [
+          "windows"
+        ]
+      },
+      {
+        "id": "checkout-pr",
+        "title": "%command.checkoutPr%",
+        "command": "sh",
+        "args": [
+          "-c",
+          "u=$(git remote get-url origin 2>/dev/null) || { echo 'This repository has no origin remote.' >&2; exit 1; }; r=$(printf '%s\\n' \"$u\" | sed -E -n -e 's#/+$##' -e 's#\\.git$##' -e 's#^([a-z][a-z0-9+.-]*://)?([^@/]+@)?(www\\.|ssh\\.)?github\\.com(:[0-9]+)?[:/]([^/]+/[^/]+)$#\\5#p'); [ -n \"$r\" ] || { echo 'The origin remote is not a github.com repository.' >&2; exit 1; }; n=$1; case $n in ''|*[!0-9]*) echo 'Enter a pull request number.' >&2; exit 1 ;; esac; if command -v gh >/dev/null 2>&1 && gh auth status >/dev/null 2>&1; then exec gh pr checkout \"$n\"; fi; git fetch origin \"pull/$n/head:pr-$n\" && git checkout \"pr-$n\"",
+          "sh",
+          "${input:prNumber}"
+        ],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "when": {
+          "projectFiles": [
+            ".git"
+          ]
+        },
+        "platforms": [
+          "macos",
+          "linux"
+        ]
+      },
+      {
+        "id": "checkout-pr",
+        "title": "%command.checkoutPr%",
+        "command": "powershell",
+        "args": [
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "$LASTEXITCODE = 1; [Console]::OutputEncoding = [Text.Encoding]::UTF8; $u = git remote get-url origin 2>$null; if (-not $u) { [Console]::Error.WriteLine('This repository has no origin remote.'); exit 1 }; if ($u -match '^([a-z][a-z0-9+.-]*://)?([^@/]+@)?(www\\.|ssh\\.)?github\\.com(:[0-9]+)?[:/]([^/]+/[^/]+?)(\\.git)?/*$') { $r = $Matches[5] } else { [Console]::Error.WriteLine('The origin remote is not a github.com repository.'); exit 1 }; $n = [string]$env:WINC_PR_NUMBER; if ($n -notmatch '^[0-9]+$') { [Console]::Error.WriteLine('Enter a pull request number.'); exit 1 }; if (Get-Command gh -CommandType Application -ErrorAction SilentlyContinue) { gh auth status *> $null; if ($LASTEXITCODE -eq 0) { gh pr checkout $n; exit $LASTEXITCODE } }; git fetch origin ('pull/' + $n + '/head:pr-' + $n); if ($LASTEXITCODE) { exit $LASTEXITCODE }; git checkout ('pr-' + $n); exit $LASTEXITCODE"
+        ],
+        "cwd": "${project:root}",
+        "env": {
+          "WINC_PR_NUMBER": "${input:prNumber}"
+        },
         "in": "terminal",
         "when": {
           "projectFiles": [
@@ -319,6 +596,50 @@
         ]
       },
       {
+        "id": "new-issue",
+        "title": "%command.newIssue%",
+        "command": "sh",
+        "args": [
+          "-c",
+          "u=$(git remote get-url origin 2>/dev/null) || { echo 'This repository has no origin remote.' >&2; exit 1; }; r=$(printf '%s\\n' \"$u\" | sed -E -n -e 's#/+$##' -e 's#\\.git$##' -e 's#^([a-z][a-z0-9+.-]*://)?([^@/]+@)?(www\\.|ssh\\.)?github\\.com(:[0-9]+)?[:/]([^/]+/[^/]+)$#\\5#p'); [ -n \"$r\" ] || { echo 'The origin remote is not a github.com repository.' >&2; exit 1; }; url=\"https://github.com/$r$1\"; if [ \"$(uname -s)\" = Darwin ]; then open \"$url\"; else xdg-open \"$url\" >/dev/null; fi",
+          "sh",
+          "/issues/new"
+        ],
+        "in": "background",
+        "when": {
+          "projectFiles": [
+            ".git"
+          ]
+        },
+        "platforms": [
+          "macos",
+          "linux"
+        ]
+      },
+      {
+        "id": "new-issue",
+        "title": "%command.newIssue%",
+        "command": "powershell",
+        "args": [
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "[Console]::OutputEncoding = [Text.Encoding]::UTF8; $u = git remote get-url origin 2>$null; if (-not $u) { [Console]::Error.WriteLine('This repository has no origin remote.'); exit 1 }; if ($u -match '^([a-z][a-z0-9+.-]*://)?([^@/]+@)?(www\\.|ssh\\.)?github\\.com(:[0-9]+)?[:/]([^/]+/[^/]+?)(\\.git)?/*$') { $r = $Matches[5] } else { [Console]::Error.WriteLine('The origin remote is not a github.com repository.'); exit 1 }; Start-Process ('https://github.com/' + $r + $env:WINC_GITHUB_PATH)"
+        ],
+        "env": {
+          "WINC_GITHUB_PATH": "/issues/new"
+        },
+        "in": "background",
+        "when": {
+          "projectFiles": [
+            ".git"
+          ]
+        },
+        "platforms": [
+          "windows"
+        ]
+      },
+      {
         "id": "open-actions",
         "title": "%command.openActions%",
         "command": "sh",
@@ -351,6 +672,50 @@
         ],
         "env": {
           "WINC_GITHUB_PATH": "/actions"
+        },
+        "in": "background",
+        "when": {
+          "projectFiles": [
+            ".git"
+          ]
+        },
+        "platforms": [
+          "windows"
+        ]
+      },
+      {
+        "id": "open-releases",
+        "title": "%command.openReleases%",
+        "command": "sh",
+        "args": [
+          "-c",
+          "u=$(git remote get-url origin 2>/dev/null) || { echo 'This repository has no origin remote.' >&2; exit 1; }; r=$(printf '%s\\n' \"$u\" | sed -E -n -e 's#/+$##' -e 's#\\.git$##' -e 's#^([a-z][a-z0-9+.-]*://)?([^@/]+@)?(www\\.|ssh\\.)?github\\.com(:[0-9]+)?[:/]([^/]+/[^/]+)$#\\5#p'); [ -n \"$r\" ] || { echo 'The origin remote is not a github.com repository.' >&2; exit 1; }; url=\"https://github.com/$r$1\"; if [ \"$(uname -s)\" = Darwin ]; then open \"$url\"; else xdg-open \"$url\" >/dev/null; fi",
+          "sh",
+          "/releases"
+        ],
+        "in": "background",
+        "when": {
+          "projectFiles": [
+            ".git"
+          ]
+        },
+        "platforms": [
+          "macos",
+          "linux"
+        ]
+      },
+      {
+        "id": "open-releases",
+        "title": "%command.openReleases%",
+        "command": "powershell",
+        "args": [
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "[Console]::OutputEncoding = [Text.Encoding]::UTF8; $u = git remote get-url origin 2>$null; if (-not $u) { [Console]::Error.WriteLine('This repository has no origin remote.'); exit 1 }; if ($u -match '^([a-z][a-z0-9+.-]*://)?([^@/]+@)?(www\\.|ssh\\.)?github\\.com(:[0-9]+)?[:/]([^/]+/[^/]+?)(\\.git)?/*$') { $r = $Matches[5] } else { [Console]::Error.WriteLine('The origin remote is not a github.com repository.'); exit 1 }; Start-Process ('https://github.com/' + $r + $env:WINC_GITHUB_PATH)"
+        ],
+        "env": {
+          "WINC_GITHUB_PATH": "/releases"
         },
         "in": "background",
         "when": {
@@ -477,6 +842,12 @@
         ]
       },
       {
+        "command": "winc.github.open-pr",
+        "where": [
+          "project"
+        ]
+      },
+      {
         "command": "winc.github.open-issues",
         "where": [
           "project"
@@ -490,6 +861,20 @@
       },
       {
         "command": "winc.github.open-file",
+        "where": [
+          "tab",
+          "editor"
+        ]
+      },
+      {
+        "command": "winc.github.copy-permalink",
+        "where": [
+          "tab",
+          "editor"
+        ]
+      },
+      {
+        "command": "winc.github.open-blame",
         "where": [
           "tab",
           "editor"

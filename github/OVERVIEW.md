@@ -1,7 +1,8 @@
 # GitHub
 
 Work with github.com from Winc: publish a project as a new repository, open the repository, the
-current file, a pull request, issues or actions in the browser, and share code as a gist.
+current file, its blame, the current commit, pull requests, issues, actions or releases in the
+browser, copy a permalink to the current line, check out a pull request, and share code as a gist.
 
 Only github.com is supported. GitHub Enterprise Server and other hosts are not.
 
@@ -11,11 +12,14 @@ Only github.com is supported. GitHub Enterprise Server and other hosts are not.
 | ---------- | ------------------------------------------ | --------------------------------------- | -------------------------------- |
 | git        | every command                              | `xcode-select --install` or `brew install git`, `sudo apt install git` | `winget install --id Git.Git` |
 | curl       | publishing and gists                       | included in macOS, `sudo apt install curl` | not needed                     |
+| gh         | optional, pull request of the current branch and checking out pull requests | `brew install gh`, `sudo apt install gh` | `winget install --id GitHub.cli` |
 | sh         | runs the commands                          | included                                | not needed                       |
 | PowerShell | runs the commands                          | not needed                              | included in Windows              |
 
-Winc starts `sh` on macOS and Linux and `powershell` on Windows, and these run git and curl. On
-Linux, opening the browser uses `xdg-open`.
+Winc starts `sh` on macOS and Linux and `powershell` on Windows, and these run git, curl and gh. On
+Linux, opening the browser uses `xdg-open`. The GitHub CLI is optional. When it is installed and
+signed in (`gh auth login`), two commands use it as described below. It keeps its own sign-in and
+never sees the token from the plugin settings.
 
 ### Access token
 
@@ -44,11 +48,23 @@ needs an open project. The gist commands work on any saved file.
 | Publish to GitHub          | Asks for a name, visibility and description, then creates the repository and pushes. See below |
 | Open Repository on GitHub  | Opens the repository page                                                   |
 | Open File on GitHub        | Opens the current file at the cursor line, linked to the current commit so the link stays valid. Also in the tab and editor menus |
+| Copy GitHub Permalink      | Copies the same link to the clipboard instead of opening it. Also in the tab and editor menus |
+| Open Blame on GitHub       | Opens the blame view of the current file at the cursor line, for the current commit. Also in the tab and editor menus |
+| Open Commit on GitHub      | Opens the current commit                                                    |
 | Create Pull Request        | Pushes the current branch when it has no upstream, then opens the compare page for a new pull request. Runs in the terminal so Git can ask for credentials |
+| Open Pull Request for Current Branch | Opens the pull request of the current branch with `gh pr view --web`. Without gh, or when gh finds none, opens the pull request list filtered by the branch |
+| Open Pull Requests on GitHub | Opens the pull request list                                               |
+| Check Out Pull Request     | Asks for a pull request number and checks it out in the terminal with `gh pr checkout`. Without a signed in gh, fetches `pull/<number>/head` from `origin` into a local branch `pr-<number>` and checks it out |
 | Open Issues on GitHub      | Opens the issues page                                                       |
+| New Issue on GitHub        | Opens the page for a new issue                                              |
 | Open Actions on GitHub     | Opens the Actions page                                                      |
+| Open Releases on GitHub    | Opens the releases page                                                     |
 | Create Gist from Selection | Uploads the selected text as a gist named after the current file. Also in the editor menu when text is selected |
 | Create Gist from File      | Uploads the whole file as a gist. Also in the tab and file tree menus       |
+
+The project menu, opened from the project name, has Publish to GitHub, Open Repository, Create
+Pull Request, Open Pull Request for Current Branch, Open Issues and Open Actions, grouped under
+GitHub. The other commands are in the command palette.
 
 Owner and repository are read from the `origin` remote. HTTPS, `git@github.com:owner/repo` and
 `ssh://` forms are understood, with or without `.git`. Any other remote gives a clear error.
@@ -86,8 +102,14 @@ the clipboard and opened in the browser.
 ## Known limits
 
 - github.com only.
-- Open File on GitHub needs the file to be committed and the current commit to be on a remote
-  branch, otherwise GitHub would show a missing page. The command says so instead.
+- Open File, Copy Permalink and Open Blame need the file to be committed and the current commit to
+  be on a remote branch, otherwise GitHub would show a missing page. The commands say so instead.
+  The same holds for Open Commit.
+- The links point to the cursor line. A range of lines from a selection is not linked.
+- Open Pull Request for Current Branch and Check Out Pull Request use the branch and pull request
+  of `origin`. For a fork, gh may pick the parent repository, as `gh pr view` does in the terminal.
+- Check Out Pull Request without gh cannot update an existing `pr-<number>` branch that has
+  diverged. Delete or rename that branch first.
 - Create Pull Request compares the branch with the default branch of the repository. Pushing new
   commits to a branch that already has an upstream is left to you.
 - Gist content drops control characters other than tab, form feed and line breaks. Binary files
@@ -100,7 +122,7 @@ the clipboard and opened in the browser.
 
 # 中文
 
-在 Winc 中使用 github.com：将项目发布为新仓库，在浏览器中打开仓库、当前文件、拉取请求、议题或 Actions，以及将代码分享为 Gist。
+在 Winc 中使用 github.com：将项目发布为新仓库，在浏览器中打开仓库、当前文件、文件的 Blame、当前提交、拉取请求、议题、Actions 或发行版，复制指向当前行的永久链接，检出拉取请求，以及将代码分享为 Gist。
 
 仅支持 github.com，不支持 GitHub Enterprise Server 及其他托管服务。
 
@@ -110,10 +132,11 @@ the clipboard and opened in the browser.
 | ---------- | ------------------ | --------------------------------------- | -------------------------------- |
 | git        | 所有命令           | `xcode-select --install` 或 `brew install git`，`sudo apt install git` | `winget install --id Git.Git` |
 | curl       | 发布与 Gist        | macOS 已自带，`sudo apt install curl`    | 不需要                           |
+| gh         | 可选，用于当前分支的拉取请求和检出拉取请求 | `brew install gh`，`sudo apt install gh` | `winget install --id GitHub.cli` |
 | sh         | 运行命令           | 系统自带                                | 不需要                           |
 | PowerShell | 运行命令           | 不需要                                  | Windows 自带                     |
 
-Winc 在 macOS 和 Linux 上启动 `sh`，在 Windows 上启动 `powershell`，再由它们运行 git 和 curl。在 Linux 上通过 `xdg-open` 打开浏览器。
+Winc 在 macOS 和 Linux 上启动 `sh`，在 Windows 上启动 `powershell`，再由它们运行 git、curl 和 gh。在 Linux 上通过 `xdg-open` 打开浏览器。GitHub CLI 为可选程序。已安装并登录（`gh auth login`）时，下文所述的两个命令会使用它。gh 使用自己的登录信息，不会获得插件设置中的令牌。
 
 ### 访问令牌
 
@@ -135,11 +158,21 @@ Winc 在 macOS 和 Linux 上启动 `sh`，在 Windows 上启动 `powershell`，�
 | 发布到 GitHub         | 询问名称、可见性和说明，然后创建仓库并推送，详见下文                            |
 | 在 GitHub 上打开仓库  | 打开仓库主页                                                                  |
 | 在 GitHub 上打开文件  | 打开当前文件并定位到光标所在行，链接指向当前提交，因此链接长期有效。标签和编辑区的右键菜单中也提供此命令 |
+| 复制 GitHub 永久链接  | 将同一链接复制到剪贴板，而不是打开它。标签和编辑区的右键菜单中也提供此命令      |
+| 在 GitHub 上查看 Blame | 打开当前文件在当前提交下的 Blame 视图，并定位到光标所在行。标签和编辑区的右键菜单中也提供此命令 |
+| 在 GitHub 上打开当前提交 | 打开当前提交的页面                                                         |
 | 创建拉取请求          | 当前分支没有上游分支时先推送，然后打开新建拉取请求的比较页面。在终端中运行，以便 Git 询问凭据 |
+| 打开当前分支的拉取请求 | 通过 `gh pr view --web` 打开当前分支的拉取请求。未安装 gh 或 gh 未找到拉取请求时，打开按该分支筛选的拉取请求列表 |
+| 在 GitHub 上打开拉取请求列表 | 打开拉取请求列表                                                       |
+| 检出拉取请求          | 询问拉取请求编号，然后在终端中通过 `gh pr checkout` 检出。gh 未登录或未安装时，从 `origin` 获取 `pull/<编号>/head` 到本地分支 `pr-<编号>` 并检出该分支 |
 | 在 GitHub 上打开议题  | 打开议题页面                                                                  |
+| 在 GitHub 上新建议题  | 打开新建议题的页面                                                            |
 | 在 GitHub 上打开 Actions | 打开 Actions 页面                                                          |
+| 在 GitHub 上打开发行版 | 打开发行版页面                                                               |
 | 以所选内容创建 Gist   | 将所选文本上传为以当前文件命名的 Gist。有选中文本时，编辑区的右键菜单中也提供此命令 |
 | 以文件创建 Gist       | 将整个文件上传为 Gist。标签和文件树的右键菜单中也提供此命令                     |
+
+从项目名称打开的项目菜单中提供「发布到 GitHub」「在 GitHub 上打开仓库」「创建拉取请求」「打开当前分支的拉取请求」「在 GitHub 上打开议题」和「在 GitHub 上打开 Actions」，归入 GitHub 子菜单。其他命令位于命令面板中。
 
 所有者和仓库名称取自 `origin` 远程地址，支持 HTTPS、`git@github.com:owner/repo` 和 `ssh://` 形式，带或不带 `.git` 均可。其他远程地址会给出明确的错误提示。
 
@@ -170,7 +203,10 @@ Winc 在 macOS 和 Linux 上启动 `sh`，在 Windows 上启动 `powershell`，�
 ## 已知限制
 
 - 仅支持 github.com。
-- 「在 GitHub 上打开文件」要求文件已提交，且当前提交已位于某个远程分支上，否则 GitHub 会显示页面不存在。此时命令会给出提示。
+- 「在 GitHub 上打开文件」「复制 GitHub 永久链接」和「在 GitHub 上查看 Blame」要求文件已提交，且当前提交已位于某个远程分支上，否则 GitHub 会显示页面不存在。此时命令会给出提示。「在 GitHub 上打开当前提交」同样如此。
+- 链接指向光标所在行，不支持以选区指定的行范围。
+- 「打开当前分支的拉取请求」和「检出拉取请求」使用 `origin` 的分支和拉取请求。对于派生仓库，gh 可能选择上游仓库，与在终端中运行 `gh pr view` 时相同。
+- 未使用 gh 检出时，已存在且已分叉的 `pr-<编号>` 分支无法更新，请先删除或重命名该分支。
 - 「创建拉取请求」将当前分支与仓库的默认分支比较。已有上游分支时，新提交须由您自行推送。
 - Gist 内容会去掉制表符、换页符和换行符以外的控制字符。无法上传二进制文件。
 - 在远程项目和 WSL 项目中，git 和 curl 须安装在远程主机上，浏览器也在该主机上打开，因此浏览器相关命令适用于本机项目。
