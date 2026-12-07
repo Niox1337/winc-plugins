@@ -1,0 +1,14 @@
+{
+  "plugin.name": "MPI",
+  "plugin.description": "以 mpicc 或 mpicxx 编译 C 与 C++ 文件，并以 mpirun 或 mpiexec 在多个进程上运行。",
+  "setting.processes.title": "进程数",
+  "setting.processes.description": "运行 MPI 命令时默认提供的进程数。各项目可以记住各自的进程数。",
+  "setting.oversubscribe.title": "允许进程数超过核心数",
+  "setting.oversubscribe.description": "向 mpirun 传入 --oversubscribe。Open MPI 启动多于本机核心数的进程时需要此选项。MPICH 不接受此选项，使用 MPICH 时请关闭。Windows 上不使用此设置。",
+  "input.np.title": "进程数",
+  "input.np.description": "要启动的 MPI 进程数。",
+  "input.executable.title": "可执行文件",
+  "input.executable.description": "要运行的已编译 MPI 程序。",
+  "command.compileRun": "MPI 编译并运行",
+  "command.runExecutable": "MPI 运行可执行文件…"
+}

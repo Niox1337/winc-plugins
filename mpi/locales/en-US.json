@@ -1,0 +1,14 @@
+{
+  "plugin.name": "MPI",
+  "plugin.description": "Compile C and C++ files with mpicc or mpicxx and run them on several processes with mpirun or mpiexec.",
+  "setting.processes.title": "Number of processes",
+  "setting.processes.description": "The default process count offered when an MPI command runs. A project can remember its own count.",
+  "setting.oversubscribe.title": "Allow more processes than cores",
+  "setting.oversubscribe.description": "Pass --oversubscribe to mpirun. Open MPI needs it to start more processes than the machine has cores. Turn it off for MPICH, which rejects the option. Not used on Windows.",
+  "input.np.title": "Processes",
+  "input.np.description": "How many MPI processes to start.",
+  "input.executable.title": "Executable",
+  "input.executable.description": "A compiled MPI program to run.",
+  "command.compileRun": "MPI Compile and Run",
+  "command.runExecutable": "MPI Run Executable…"
+}
