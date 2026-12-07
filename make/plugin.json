@@ -6,6 +6,31 @@
   "winc": ">=0.2.713",
   "description": "%plugin.description%",
   "permissions": [{ "kind": "process", "command": "make" }],
+  "problemPatterns": {
+    "target": [
+      "winc:gcc",
+      {
+        "regexp": "^((?:[A-Za-z]:)?[^:\\s]*(?:GNUmakefile|[Mm]akefile|\\.mk)):(\\d+): (?:(warning): |\\*\\*\\* )?(.*)$",
+        "file": 1,
+        "line": 2,
+        "severity": 3,
+        "message": 4
+      },
+      {
+        "regexp": "^(?:[^\\s:]+: )?((?:[A-Za-z]:)?[^\\s:]+\\.(?:c|cc|cpp|cxx|c\\+\\+|h|hh|hpp|hxx|m|mm)):(\\d+):(?:(\\d+):)? (.*)$",
+        "file": 1,
+        "line": 2,
+        "column": 3,
+        "message": 4
+      },
+      {
+        "regexp": "^(Assertion failed: .*), file (.+), line (\\d+)\\.?$",
+        "file": 2,
+        "line": 3,
+        "message": 1
+      }
+    ]
+  },
   "contributes": {
     "inputs": [
       {
@@ -29,22 +54,7 @@
         "save": "all",
         "when": { "projectFiles": ["GNUmakefile", "makefile", "Makefile"] },
         "problemPattern": [
-          {
-            "regexp": "^(.+?):(\\d+):(\\d+): (?:fatal )?(error|warning): (.*?)(?: \\[([^\\]]+)\\])?$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "severity": 4,
-            "message": 5,
-            "code": 6
-          },
-          {
-            "regexp": "^(.+?):(\\d+): (?:fatal )?(error|warning): (.*)$",
-            "file": 1,
-            "line": 2,
-            "severity": 3,
-            "message": 4
-          },
+          "winc:gcc",
           {
             "regexp": "^((?:[A-Za-z]:)?[^:\\s]*(?:GNUmakefile|[Mm]akefile|\\.mk)):(\\d+): (?:(warning): |\\*\\*\\* )?(.*)$",
             "file": 1,
@@ -64,36 +74,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["GNUmakefile", "makefile", "Makefile"] },
-        "problemPattern": [
-          {
-            "regexp": "^(.+?):(\\d+):(\\d+): (?:fatal )?(error|warning): (.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "severity": 4,
-            "message": 5
-          },
-          {
-            "regexp": "^((?:[A-Za-z]:)?[^:\\s]*(?:GNUmakefile|[Mm]akefile|\\.mk)):(\\d+): (?:(warning): |\\*\\*\\* )?(.*)$",
-            "file": 1,
-            "line": 2,
-            "severity": 3,
-            "message": 4
-          },
-          {
-            "regexp": "^(?:[^\\s:]+: )?((?:[A-Za-z]:)?[^\\s:]+\\.(?:c|cc|cpp|cxx|c\\+\\+|h|hh|hpp|hxx|m|mm)):(\\d+):(?:(\\d+):)? (.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "message": 4
-          },
-          {
-            "regexp": "^(Assertion failed: .*), file (.+), line (\\d+)\\.?$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          }
-        ]
+        "problemPattern": "target"
       },
       {
         "id": "clean",
@@ -122,36 +103,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["GNUmakefile", "makefile", "Makefile"] },
-        "problemPattern": [
-          {
-            "regexp": "^(.+?):(\\d+):(\\d+): (?:fatal )?(error|warning): (.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "severity": 4,
-            "message": 5
-          },
-          {
-            "regexp": "^((?:[A-Za-z]:)?[^:\\s]*(?:GNUmakefile|[Mm]akefile|\\.mk)):(\\d+): (?:(warning): |\\*\\*\\* )?(.*)$",
-            "file": 1,
-            "line": 2,
-            "severity": 3,
-            "message": 4
-          },
-          {
-            "regexp": "^(?:[^\\s:]+: )?((?:[A-Za-z]:)?[^\\s:]+\\.(?:c|cc|cpp|cxx|c\\+\\+|h|hh|hpp|hxx|m|mm)):(\\d+):(?:(\\d+):)? (.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "message": 4
-          },
-          {
-            "regexp": "^(Assertion failed: .*), file (.+), line (\\d+)\\.?$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          }
-        ]
+        "problemPattern": "target"
       }
     ],
     "buttons": [

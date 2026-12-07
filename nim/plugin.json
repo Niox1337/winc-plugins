@@ -6,6 +6,25 @@
   "winc": ">=0.2.713",
   "description": "%plugin.description%",
   "permissions": [{ "kind": "process", "command": "nim" }, { "kind": "process", "command": "nimble" }],
+  "problemPatterns": {
+    "run": [
+      {
+        "regexp": "^\\s*((?:[A-Za-z]:)?[^():]*?\\.nims?)\\((\\d+), (\\d+)\\):? (?:(Error|Warning|Hint): )?(.*?)(?: \\[(\\w+)\\])?$",
+        "file": 1,
+        "line": 2,
+        "column": 3,
+        "severity": 4,
+        "message": 5,
+        "code": 6
+      },
+      {
+        "regexp": "^((?:[A-Za-z]:)?[^():\\s][^():]*?\\.nims?)\\((\\d+)\\)\\s+(\\S.*)$",
+        "file": 1,
+        "line": 2,
+        "message": 3
+      }
+    ]
+  },
   "contributes": {
     "commands": [
       {
@@ -18,23 +37,7 @@
         "in": "terminal",
         "save": "file",
         "when": { "extensions": ["nim"] },
-        "problemPattern": [
-          {
-            "regexp": "^\\s*((?:[A-Za-z]:)?[^():]*?\\.nims?)\\((\\d+), (\\d+)\\):? (?:(Error|Warning|Hint): )?(.*?)(?: \\[(\\w+)\\])?$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "severity": 4,
-            "message": 5,
-            "code": 6
-          },
-          {
-            "regexp": "^((?:[A-Za-z]:)?[^():\\s][^():]*?\\.nims?)\\((\\d+)\\)\\s+(\\S.*)$",
-            "file": 1,
-            "line": 2,
-            "message": 3
-          }
-        ]
+        "problemPattern": "run"
       },
       {
         "id": "nimble-build",
@@ -66,23 +69,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["*.nimble"] },
-        "problemPattern": [
-          {
-            "regexp": "^\\s*((?:[A-Za-z]:)?[^():]*?\\.nims?)\\((\\d+), (\\d+)\\):? (?:(Error|Warning|Hint): )?(.*?)(?: \\[(\\w+)\\])?$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "severity": 4,
-            "message": 5,
-            "code": 6
-          },
-          {
-            "regexp": "^((?:[A-Za-z]:)?[^():\\s][^():]*?\\.nims?)\\((\\d+)\\)\\s+(\\S.*)$",
-            "file": 1,
-            "line": 2,
-            "message": 3
-          }
-        ]
+        "problemPattern": "run"
       }
     ],
     "buttons": [

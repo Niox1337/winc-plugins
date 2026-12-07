@@ -16,6 +16,18 @@
     { "kind": "process", "command": "sh" },
     { "kind": "process", "command": "powershell" }
   ],
+  "problemPatterns": {
+    "test": [
+      {
+        "regexp": "^\\s*(?:from |# )?((?:[A-Za-z]:)?[^\\s:#][^:]*?(?:\\.(?:rb|rake|gemspec|ru)|[Rr]akefile|Gemfile)):(\\d+):\\s*(.*)$",
+        "file": 1,
+        "line": 2,
+        "message": 3
+      },
+      { "regexp": "^rspec ((?:[A-Za-z]:)?[^\\s:][^:]*?\\.rb):(\\d+) # (.*)$", "file": 1, "line": 2, "message": 3 },
+      { "regexp": "^\\s*(.+?) \\[((?:[A-Za-z]:)?[^\\[\\]:]+?\\.rb):(\\d+)\\]:?$", "file": 2, "line": 3, "message": 1 }
+    ]
+  },
   "contributes": {
     "inputs": [
       {
@@ -82,16 +94,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["Rakefile", "rakefile", "Rakefile.rb", "rakefile.rb"] },
-        "problemPattern": [
-          {
-            "regexp": "^\\s*(?:from |# )?((?:[A-Za-z]:)?[^\\s:#][^:]*?(?:\\.(?:rb|rake|gemspec|ru)|[Rr]akefile|Gemfile)):(\\d+):\\s*(.*)$",
-            "file": 1,
-            "line": 2,
-            "message": 3
-          },
-          { "regexp": "^rspec ((?:[A-Za-z]:)?[^\\s:][^:]*?\\.rb):(\\d+) # (.*)$", "file": 1, "line": 2, "message": 3 },
-          { "regexp": "^\\s*(.+?) \\[((?:[A-Za-z]:)?[^\\[\\]:]+?\\.rb):(\\d+)\\]:?$", "file": 2, "line": 3, "message": 1 }
-        ]
+        "problemPattern": "test"
       },
       {
         "id": "run-tests",
@@ -113,16 +116,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["Gemfile", "Rakefile", "rakefile", "Rakefile.rb", "rakefile.rb", ".rspec", "spec"] },
-        "problemPattern": [
-          {
-            "regexp": "^\\s*(?:from |# )?((?:[A-Za-z]:)?[^\\s:#][^:]*?(?:\\.(?:rb|rake|gemspec|ru)|[Rr]akefile|Gemfile)):(\\d+):\\s*(.*)$",
-            "file": 1,
-            "line": 2,
-            "message": 3
-          },
-          { "regexp": "^rspec ((?:[A-Za-z]:)?[^\\s:][^:]*?\\.rb):(\\d+) # (.*)$", "file": 1, "line": 2, "message": 3 },
-          { "regexp": "^\\s*(.+?) \\[((?:[A-Za-z]:)?[^\\[\\]:]+?\\.rb):(\\d+)\\]:?$", "file": 2, "line": 3, "message": 1 }
-        ]
+        "problemPattern": "test"
       }
     ],
     "keybindings": [{ "key": "ctrl+alt+n", "command": "winc.ruby.run-file", "language": "ruby" }],

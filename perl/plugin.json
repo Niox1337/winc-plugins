@@ -10,6 +10,9 @@
     { "kind": "process", "command": "prove" },
     { "kind": "process", "command": "prove.bat" }
   ],
+  "problemPatterns": {
+    "die": { "regexp": "^\\s*([^#\\s].*) at (.+?) line (\\d+)(?:[.,].*)?$", "file": 2, "line": 3, "message": 1 }
+  },
   "contributes": {
     "commands": [
       {
@@ -22,9 +25,7 @@
         "in": "terminal",
         "save": "file",
         "when": { "extensions": ["pl", "t"] },
-        "problemPattern": [
-          { "regexp": "^\\s*([^#\\s].*) at (.+?) line (\\d+)(?:[.,].*)?$", "file": 2, "line": 3, "message": 1 }
-        ]
+        "problemPattern": "die"
       },
       {
         "id": "syntax-check",
@@ -36,7 +37,7 @@
         "in": "background",
         "save": "file",
         "when": { "extensions": ["pl", "pm", "t"] },
-        "problemPattern": { "regexp": "^\\s*([^#\\s].*) at (.+?) line (\\d+)(?:[.,].*)?$", "file": 2, "line": 3, "message": 1 }
+        "problemPattern": "die"
       },
       {
         "id": "prove",

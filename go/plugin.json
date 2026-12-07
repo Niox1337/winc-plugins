@@ -10,6 +10,17 @@
     { "kind": "process", "command": "sh" },
     { "kind": "process", "command": "powershell" }
   ],
+  "problemPatterns": {
+    "run": [
+      "winc:go",
+      {
+        "regexp": "^\\s+(((?:/|[A-Za-z]:[\\\\/])\\S*?\\.go):(\\d+)(?: \\+0x[0-9a-f]+)?)$",
+        "file": 2,
+        "line": 3,
+        "message": 1
+      }
+    ]
+  },
   "contributes": {
     "inputs": [
       {
@@ -39,21 +50,7 @@
         "in": "terminal",
         "save": "file",
         "when": { "extensions": ["go"] },
-        "problemPattern": [
-          {
-            "regexp": "^(?:vet: )?((?:[A-Za-z]:)?[^:\\s][^:]*?\\.go):(\\d+):(\\d+): (.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "message": 4
-          },
-          {
-            "regexp": "^\\s+(((?:/|[A-Za-z]:[\\\\/])\\S*?\\.go):(\\d+)(?: \\+0x[0-9a-f]+)?)$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          }
-        ]
+        "problemPattern": "run"
       },
       {
         "id": "run-package",
@@ -65,21 +62,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "extensions": ["go"], "projectFiles": ["go.mod"] },
-        "problemPattern": [
-          {
-            "regexp": "^(?:vet: )?((?:[A-Za-z]:)?[^:\\s][^:]*?\\.go):(\\d+):(\\d+): (.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "message": 4
-          },
-          {
-            "regexp": "^\\s+(((?:/|[A-Za-z]:[\\\\/])\\S*?\\.go):(\\d+)(?: \\+0x[0-9a-f]+)?)$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          }
-        ]
+        "problemPattern": "run"
       },
       {
         "id": "run-package-args",
@@ -99,21 +82,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "extensions": ["go"], "projectFiles": ["go.mod"] },
-        "problemPattern": [
-          {
-            "regexp": "^(?:vet: )?((?:[A-Za-z]:)?[^:\\s][^:]*?\\.go):(\\d+):(\\d+): (.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "message": 4
-          },
-          {
-            "regexp": "^\\s+(((?:/|[A-Za-z]:[\\\\/])\\S*?\\.go):(\\d+)(?: \\+0x[0-9a-f]+)?)$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          }
-        ]
+        "problemPattern": "run"
       },
       {
         "id": "run-tests",
@@ -125,21 +94,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["go.mod"] },
-        "problemPattern": [
-          {
-            "regexp": "^(?:vet: )?((?:[A-Za-z]:)?[^:\\s][^:]*?\\.go):(\\d+):(\\d+): (.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "message": 4
-          },
-          {
-            "regexp": "^\\s+(((?:/|[A-Za-z]:[\\\\/])\\S*?\\.go):(\\d+)(?: \\+0x[0-9a-f]+)?)$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          }
-        ]
+        "problemPattern": "run"
       },
       {
         "id": "test-package",
@@ -151,22 +106,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "extensions": ["go"], "projectFiles": ["go.mod"] },
-        "problemPattern": [
-          {
-            "regexp": "^(?:vet: )?((?:[A-Za-z]:)?[^:\\s][^:]*?\\.go):(\\d+):(\\d+): (.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "message": 4
-          },
-          {
-            "regexp": "^\\s+(((?:/|[A-Za-z]:[\\\\/])\\S*?\\.go):(\\d+)(?: \\+0x[0-9a-f]+)?)$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          },
-          { "regexp": "^\\s+([^\\s/\\\\]+_test\\.go):(\\d+): (.*)$", "file": 1, "line": 2, "message": 3 }
-        ]
+        "problemPattern": "run"
       },
       {
         "id": "test-at-cursor",
@@ -195,22 +135,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "extensions": ["go"], "projectFiles": ["go.mod"] },
-        "problemPattern": [
-          {
-            "regexp": "^(?:vet: )?((?:[A-Za-z]:)?[^:\\s][^:]*?\\.go):(\\d+):(\\d+): (.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "message": 4
-          },
-          {
-            "regexp": "^\\s+(((?:/|[A-Za-z]:[\\\\/])\\S*?\\.go):(\\d+)(?: \\+0x[0-9a-f]+)?)$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          },
-          { "regexp": "^\\s+([^\\s/\\\\]+_test\\.go):(\\d+): (.*)$", "file": 1, "line": 2, "message": 3 }
-        ]
+        "problemPattern": "run"
       },
       {
         "id": "test-matching",
@@ -222,21 +147,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["go.mod"] },
-        "problemPattern": [
-          {
-            "regexp": "^(?:vet: )?((?:[A-Za-z]:)?[^:\\s][^:]*?\\.go):(\\d+):(\\d+): (.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "message": 4
-          },
-          {
-            "regexp": "^\\s+(((?:/|[A-Za-z]:[\\\\/])\\S*?\\.go):(\\d+)(?: \\+0x[0-9a-f]+)?)$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          }
-        ]
+        "problemPattern": "run"
       },
       {
         "id": "build",
@@ -248,13 +159,7 @@
         "in": "background",
         "save": "all",
         "when": { "projectFiles": ["go.mod"] },
-        "problemPattern": {
-          "regexp": "^(?:vet: )?((?:[A-Za-z]:)?[^:\\s][^:]*?\\.go):(\\d+):(\\d+): (.*)$",
-          "file": 1,
-          "line": 2,
-          "column": 3,
-          "message": 4
-        }
+        "problemPattern": "winc:go"
       },
       {
         "id": "vet",
@@ -266,13 +171,7 @@
         "in": "background",
         "save": "all",
         "when": { "projectFiles": ["go.mod"] },
-        "problemPattern": {
-          "regexp": "^(?:vet: )?((?:[A-Za-z]:)?[^:\\s][^:]*?\\.go):(\\d+):(\\d+): (.*)$",
-          "file": 1,
-          "line": 2,
-          "column": 3,
-          "message": 4
-        }
+        "problemPattern": "winc:go"
       },
       {
         "id": "fmt",
@@ -295,21 +194,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["go.mod"] },
-        "problemPattern": [
-          {
-            "regexp": "^(?:vet: )?((?:[A-Za-z]:)?[^:\\s][^:]*?\\.go):(\\d+):(\\d+): (.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "message": 4
-          },
-          {
-            "regexp": "^\\s+(((?:/|[A-Za-z]:[\\\\/])\\S*?\\.go):(\\d+)(?: \\+0x[0-9a-f]+)?)$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          }
-        ]
+        "problemPattern": "run"
       },
       {
         "id": "mod-tidy",

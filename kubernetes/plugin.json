@@ -10,6 +10,14 @@
     { "kind": "process", "command": "sh" },
     { "kind": "process", "command": "powershell" }
   ],
+  "problemPatterns": {
+    "yaml": {
+      "regexp": "^(?:error: )?error parsing (.+?): error converting YAML to JSON: yaml: line (\\d+): (.*)$",
+      "file": 1,
+      "line": 2,
+      "message": 3
+    }
+  },
   "contributes": {
     "snippets": [
       { "language": "yaml", "path": "snippets/kubernetes.json" }
@@ -87,12 +95,7 @@
         "save": "file",
         "confirm": "%command.applyFile.confirm%",
         "when": { "extensions": ["yaml", "yml"] },
-        "problemPattern": {
-          "regexp": "^(?:error: )?error parsing (.+?): error converting YAML to JSON: yaml: line (\\d+): (.*)$",
-          "file": 1,
-          "line": 2,
-          "message": 3
-        }
+        "problemPattern": "yaml"
       },
       {
         "id": "diff-file",
@@ -104,12 +107,7 @@
         "in": "terminal",
         "save": "file",
         "when": { "extensions": ["yaml", "yml"] },
-        "problemPattern": {
-          "regexp": "^(?:error: )?error parsing (.+?): error converting YAML to JSON: yaml: line (\\d+): (.*)$",
-          "file": 1,
-          "line": 2,
-          "message": 3
-        }
+        "problemPattern": "yaml"
       },
       {
         "id": "delete-file",
@@ -135,12 +133,7 @@
         "save": "file",
         "confirm": "%command.deleteFile.confirm%",
         "when": { "extensions": ["yaml", "yml"] },
-        "problemPattern": {
-          "regexp": "^(?:error: )?error parsing (.+?): error converting YAML to JSON: yaml: line (\\d+): (.*)$",
-          "file": 1,
-          "line": 2,
-          "message": 3
-        }
+        "problemPattern": "yaml"
       },
       {
         "id": "get-pods",

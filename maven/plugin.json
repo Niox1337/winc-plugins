@@ -13,6 +13,16 @@
     { "kind": "process", "command": "mvnw" },
     { "kind": "process", "command": "mvnw.cmd" }
   ],
+  "problemPatterns": {
+    "maven": {
+      "regexp": "^\\[(ERROR|WARNING)\\] ((?:[A-Za-z]:)?[^:\\[\\]\\s][^:\\[\\]]*?):\\[(\\d+),(\\d+)\\] (.*)$",
+      "severity": 1,
+      "file": 2,
+      "line": 3,
+      "column": 4,
+      "message": 5
+    }
+  },
   "contributes": {
     "settings": [
       {
@@ -83,14 +93,7 @@
         "in": "background",
         "save": "all",
         "when": { "projectFiles": ["pom.xml"] },
-        "problemPattern": {
-          "regexp": "^\\[(ERROR|WARNING)\\] ((?:[A-Za-z]:)?[^:\\[\\]\\s][^:\\[\\]]*?):\\[(\\d+),(\\d+)\\] (.*)$",
-          "severity": 1,
-          "file": 2,
-          "line": 3,
-          "column": 4,
-          "message": 5
-        }
+        "problemPattern": "maven"
       },
       {
         "id": "test",
@@ -126,14 +129,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["pom.xml"] },
-        "problemPattern": {
-          "regexp": "^\\[(ERROR|WARNING)\\] ((?:[A-Za-z]:)?[^:\\[\\]\\s][^:\\[\\]]*?):\\[(\\d+),(\\d+)\\] (.*)$",
-          "severity": 1,
-          "file": 2,
-          "line": 3,
-          "column": 4,
-          "message": 5
-        }
+        "problemPattern": "maven"
       },
       {
         "id": "package",
@@ -169,14 +165,7 @@
         "in": "background",
         "save": "all",
         "when": { "projectFiles": ["pom.xml"] },
-        "problemPattern": {
-          "regexp": "^\\[(ERROR|WARNING)\\] ((?:[A-Za-z]:)?[^:\\[\\]\\s][^:\\[\\]]*?):\\[(\\d+),(\\d+)\\] (.*)$",
-          "severity": 1,
-          "file": 2,
-          "line": 3,
-          "column": 4,
-          "message": 5
-        }
+        "problemPattern": "maven"
       },
       {
         "id": "install",
@@ -212,14 +201,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["pom.xml"] },
-        "problemPattern": {
-          "regexp": "^\\[(ERROR|WARNING)\\] ((?:[A-Za-z]:)?[^:\\[\\]\\s][^:\\[\\]]*?):\\[(\\d+),(\\d+)\\] (.*)$",
-          "severity": 1,
-          "file": 2,
-          "line": 3,
-          "column": 4,
-          "message": 5
-        }
+        "problemPattern": "maven"
       },
       {
         "id": "clean",
@@ -290,14 +272,7 @@
         "in": "background",
         "save": "all",
         "when": { "projectFiles": ["pom.xml"] },
-        "problemPattern": {
-          "regexp": "^\\[(ERROR|WARNING)\\] ((?:[A-Za-z]:)?[^:\\[\\]\\s][^:\\[\\]]*?):\\[(\\d+),(\\d+)\\] (.*)$",
-          "severity": 1,
-          "file": 2,
-          "line": 3,
-          "column": 4,
-          "message": 5
-        }
+        "problemPattern": "maven"
       },
       {
         "id": "run-goal",
@@ -333,14 +308,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["pom.xml"] },
-        "problemPattern": {
-          "regexp": "^\\[(ERROR|WARNING)\\] ((?:[A-Za-z]:)?[^:\\[\\]\\s][^:\\[\\]]*?):\\[(\\d+),(\\d+)\\] (.*)$",
-          "severity": 1,
-          "file": 2,
-          "line": 3,
-          "column": 4,
-          "message": 5
-        }
+        "problemPattern": "maven"
       },
       {
         "id": "test-class",
@@ -380,14 +348,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "extensions": ["java"], "projectFiles": ["pom.xml"] },
-        "problemPattern": {
-          "regexp": "^\\[(ERROR|WARNING)\\] ((?:[A-Za-z]:)?[^:\\[\\]\\s][^:\\[\\]]*?):\\[(\\d+),(\\d+)\\] (.*)$",
-          "severity": 1,
-          "file": 2,
-          "line": 3,
-          "column": 4,
-          "message": 5
-        }
+        "problemPattern": "maven"
       },
       {
         "id": "dependency-tree",

@@ -10,6 +10,51 @@
     { "kind": "process", "command": "cabal" },
     { "kind": "process", "command": "stack" }
   ],
+  "problemPatterns": {
+    "build": [
+      {
+        "regexp": "^(?:\\S+> )?((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:hs|lhs|hs-boot)):(\\d+):(\\d+)(?:-\\d+)?: ((error|warning):?(?: \\[(GHC-\\d+)\\])?.*)$",
+        "file": 1,
+        "line": 2,
+        "column": 3,
+        "severity": 5,
+        "code": 6,
+        "message": 4
+      },
+      {
+        "regexp": "^(?:\\S+> )?((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:hs|lhs|hs-boot)):\\((\\d+),(\\d+)\\)-\\(\\d+,\\d+\\): ((error|warning):?(?: \\[(GHC-\\d+)\\])?.*)$",
+        "file": 1,
+        "line": 2,
+        "column": 3,
+        "severity": 5,
+        "code": 6,
+        "message": 4
+      }
+    ],
+    "run": [
+      {
+        "regexp": "^(?:\\S+> )?\\s*(((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:hs|lhs|hs-boot)):(\\d+):(\\d+)(?:-\\d+)?:.*)$",
+        "file": 2,
+        "line": 3,
+        "column": 4,
+        "message": 1
+      },
+      {
+        "regexp": "^(?:\\S+> )?\\s*(((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:hs|lhs|hs-boot)):\\((\\d+),(\\d+)\\)-\\(\\d+,\\d+\\):.*)$",
+        "file": 2,
+        "line": 3,
+        "column": 4,
+        "message": 1
+      },
+      {
+        "regexp": "^(?:\\S+> )?\\s+(\\S+, called at ((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:hs|lhs)):(\\d+):(\\d+) in \\S+)$",
+        "file": 2,
+        "line": 3,
+        "column": 4,
+        "message": 1
+      }
+    ]
+  },
   "contributes": {
     "commands": [
       {
@@ -56,26 +101,7 @@
         "in": "background",
         "save": "all",
         "when": { "projectFiles": ["*.cabal", "cabal.project"] },
-        "problemPattern": [
-          {
-            "regexp": "^(?:\\S+> )?((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:hs|lhs|hs-boot)):(\\d+):(\\d+)(?:-\\d+)?: ((error|warning):?(?: \\[(GHC-\\d+)\\])?.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "severity": 5,
-            "code": 6,
-            "message": 4
-          },
-          {
-            "regexp": "^(?:\\S+> )?((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:hs|lhs|hs-boot)):\\((\\d+),(\\d+)\\)-\\(\\d+,\\d+\\): ((error|warning):?(?: \\[(GHC-\\d+)\\])?.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "severity": 5,
-            "code": 6,
-            "message": 4
-          }
-        ]
+        "problemPattern": "build"
       },
       {
         "id": "cabal-run",
@@ -87,29 +113,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["*.cabal", "cabal.project"] },
-        "problemPattern": [
-          {
-            "regexp": "^(?:\\S+> )?\\s*(((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:hs|lhs|hs-boot)):(\\d+):(\\d+)(?:-\\d+)?:.*)$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          },
-          {
-            "regexp": "^(?:\\S+> )?\\s*(((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:hs|lhs|hs-boot)):\\((\\d+),(\\d+)\\)-\\(\\d+,\\d+\\):.*)$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          },
-          {
-            "regexp": "^(?:\\S+> )?\\s+(\\S+, called at ((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:hs|lhs)):(\\d+):(\\d+) in \\S+)$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          }
-        ]
+        "problemPattern": "run"
       },
       {
         "id": "cabal-test",
@@ -121,29 +125,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["*.cabal", "cabal.project"] },
-        "problemPattern": [
-          {
-            "regexp": "^(?:\\S+> )?\\s*(((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:hs|lhs|hs-boot)):(\\d+):(\\d+)(?:-\\d+)?:.*)$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          },
-          {
-            "regexp": "^(?:\\S+> )?\\s*(((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:hs|lhs|hs-boot)):\\((\\d+),(\\d+)\\)-\\(\\d+,\\d+\\):.*)$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          },
-          {
-            "regexp": "^(?:\\S+> )?\\s+(\\S+, called at ((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:hs|lhs)):(\\d+):(\\d+) in \\S+)$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          }
-        ]
+        "problemPattern": "run"
       },
       {
         "id": "stack-build",
@@ -155,26 +137,7 @@
         "in": "background",
         "save": "all",
         "when": { "projectFiles": ["stack.yaml"] },
-        "problemPattern": [
-          {
-            "regexp": "^(?:\\S+> )?((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:hs|lhs|hs-boot)):(\\d+):(\\d+)(?:-\\d+)?: ((error|warning):?(?: \\[(GHC-\\d+)\\])?.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "severity": 5,
-            "code": 6,
-            "message": 4
-          },
-          {
-            "regexp": "^(?:\\S+> )?((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:hs|lhs|hs-boot)):\\((\\d+),(\\d+)\\)-\\(\\d+,\\d+\\): ((error|warning):?(?: \\[(GHC-\\d+)\\])?.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "severity": 5,
-            "code": 6,
-            "message": 4
-          }
-        ]
+        "problemPattern": "build"
       },
       {
         "id": "stack-run",
@@ -186,29 +149,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["stack.yaml"] },
-        "problemPattern": [
-          {
-            "regexp": "^(?:\\S+> )?\\s*(((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:hs|lhs|hs-boot)):(\\d+):(\\d+)(?:-\\d+)?:.*)$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          },
-          {
-            "regexp": "^(?:\\S+> )?\\s*(((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:hs|lhs|hs-boot)):\\((\\d+),(\\d+)\\)-\\(\\d+,\\d+\\):.*)$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          },
-          {
-            "regexp": "^(?:\\S+> )?\\s+(\\S+, called at ((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:hs|lhs)):(\\d+):(\\d+) in \\S+)$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          }
-        ]
+        "problemPattern": "run"
       },
       {
         "id": "stack-test",
@@ -220,29 +161,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["stack.yaml"] },
-        "problemPattern": [
-          {
-            "regexp": "^(?:\\S+> )?\\s*(((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:hs|lhs|hs-boot)):(\\d+):(\\d+)(?:-\\d+)?:.*)$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          },
-          {
-            "regexp": "^(?:\\S+> )?\\s*(((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:hs|lhs|hs-boot)):\\((\\d+),(\\d+)\\)-\\(\\d+,\\d+\\):.*)$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          },
-          {
-            "regexp": "^(?:\\S+> )?\\s+(\\S+, called at ((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:hs|lhs)):(\\d+):(\\d+) in \\S+)$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          }
-        ]
+        "problemPattern": "run"
       }
     ],
     "keybindings": [

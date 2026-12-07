@@ -83,16 +83,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "extensions": ["rs"] },
-        "problemPattern": [
-          { "regexp": "^\\s*(--> (.+?):(\\d+):(\\d+))$", "file": 2, "line": 3, "column": 4, "message": 1 },
-          {
-            "regexp": "^(thread '[^']*'(?: \\(\\d+\\))? panicked) at (.+?):(\\d+):(\\d+):?$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          }
-        ]
+        "problemPattern": "winc:rustc"
       },
       {
         "id": "run-file",
@@ -127,16 +118,7 @@
         "in": "terminal",
         "save": "file",
         "when": { "extensions": ["rs"] },
-        "problemPattern": [
-          { "regexp": "^\\s*(--> (.+?):(\\d+):(\\d+))$", "file": 2, "line": 3, "column": 4, "message": 1 },
-          {
-            "regexp": "^(thread '[^']*'(?: \\(\\d+\\))? panicked) at (.+?):(\\d+):(\\d+):?$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          }
-        ]
+        "problemPattern": "winc:rustc"
       },
       {
         "id": "run-target",
@@ -171,16 +153,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "extensions": ["rs"], "projectFiles": ["Cargo.toml"] },
-        "problemPattern": [
-          { "regexp": "^\\s*(--> (.+?):(\\d+):(\\d+))$", "file": 2, "line": 3, "column": 4, "message": 1 },
-          {
-            "regexp": "^(thread '[^']*'(?: \\(\\d+\\))? panicked) at (.+?):(\\d+):(\\d+):?$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          }
-        ]
+        "problemPattern": "winc:rustc"
       },
       {
         "id": "test-file",
@@ -204,16 +177,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "extensions": ["rs"], "projectFiles": ["Cargo.toml"] },
-        "problemPattern": [
-          { "regexp": "^\\s*(--> (.+?):(\\d+):(\\d+))$", "file": 2, "line": 3, "column": 4, "message": 1 },
-          {
-            "regexp": "^(thread '[^']*'(?: \\(\\d+\\))? panicked) at (.+?):(\\d+):(\\d+):?$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          }
-        ]
+        "problemPattern": "winc:rustc"
       },
       {
         "id": "test-at-cursor",
@@ -241,16 +205,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "extensions": ["rs"], "projectFiles": ["Cargo.toml"] },
-        "problemPattern": [
-          { "regexp": "^\\s*(--> (.+?):(\\d+):(\\d+))$", "file": 2, "line": 3, "column": 4, "message": 1 },
-          {
-            "regexp": "^(thread '[^']*'(?: \\(\\d+\\))? panicked) at (.+?):(\\d+):(\\d+):?$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          }
-        ]
+        "problemPattern": "winc:rustc"
       },
       {
         "id": "cargo-run",
@@ -261,16 +216,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["Cargo.toml"] },
-        "problemPattern": [
-          { "regexp": "^\\s*(--> (.+?):(\\d+):(\\d+))$", "file": 2, "line": 3, "column": 4, "message": 1 },
-          {
-            "regexp": "^(thread '[^']*'(?: \\(\\d+\\))? panicked) at (.+?):(\\d+):(\\d+):?$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          }
-        ]
+        "problemPattern": "winc:rustc"
       },
       {
         "id": "cargo-run-args",
@@ -289,16 +235,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["Cargo.toml"] },
-        "problemPattern": [
-          { "regexp": "^\\s*(--> (.+?):(\\d+):(\\d+))$", "file": 2, "line": 3, "column": 4, "message": 1 },
-          {
-            "regexp": "^(thread '[^']*'(?: \\(\\d+\\))? panicked) at (.+?):(\\d+):(\\d+):?$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          }
-        ]
+        "problemPattern": "winc:rustc"
       },
       {
         "id": "cargo-build",
@@ -309,15 +246,7 @@
         "in": "background",
         "save": "all",
         "when": { "projectFiles": ["Cargo.toml"] },
-        "problemPattern": {
-          "regexp": "^(.+?):(\\d+):(\\d+): (error|warning)(?:\\[([\\w:]+)\\])?: (.*)$",
-          "file": 1,
-          "line": 2,
-          "column": 3,
-          "severity": 4,
-          "code": 5,
-          "message": 6
-        }
+        "problemPattern": "winc:rustc"
       },
       {
         "id": "cargo-build-release",
@@ -328,15 +257,7 @@
         "in": "background",
         "save": "all",
         "when": { "projectFiles": ["Cargo.toml"] },
-        "problemPattern": {
-          "regexp": "^(.+?):(\\d+):(\\d+): (error|warning)(?:\\[([\\w:]+)\\])?: (.*)$",
-          "file": 1,
-          "line": 2,
-          "column": 3,
-          "severity": 4,
-          "code": 5,
-          "message": 6
-        }
+        "problemPattern": "winc:rustc"
       },
       {
         "id": "cargo-test",
@@ -347,16 +268,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["Cargo.toml"] },
-        "problemPattern": [
-          { "regexp": "^\\s*(--> (.+?):(\\d+):(\\d+))$", "file": 2, "line": 3, "column": 4, "message": 1 },
-          {
-            "regexp": "^(thread '[^']*'(?: \\(\\d+\\))? panicked) at (.+?):(\\d+):(\\d+):?$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          }
-        ]
+        "problemPattern": "winc:rustc"
       },
       {
         "id": "cargo-check",
@@ -367,15 +279,7 @@
         "in": "background",
         "save": "all",
         "when": { "projectFiles": ["Cargo.toml"] },
-        "problemPattern": {
-          "regexp": "^(.+?):(\\d+):(\\d+): (error|warning)(?:\\[([\\w:]+)\\])?: (.*)$",
-          "file": 1,
-          "line": 2,
-          "column": 3,
-          "severity": 4,
-          "code": 5,
-          "message": 6
-        }
+        "problemPattern": "winc:rustc"
       },
       {
         "id": "cargo-clippy",
@@ -386,15 +290,7 @@
         "in": "background",
         "save": "all",
         "when": { "projectFiles": ["Cargo.toml"], "settings": { "clippyPedantic": false } },
-        "problemPattern": {
-          "regexp": "^(.+?):(\\d+):(\\d+): (error|warning)(?:\\[([\\w:]+)\\])?: (.*)$",
-          "file": 1,
-          "line": 2,
-          "column": 3,
-          "severity": 4,
-          "code": 5,
-          "message": 6
-        }
+        "problemPattern": "winc:rustc"
       },
       {
         "id": "cargo-clippy",
@@ -405,15 +301,7 @@
         "in": "background",
         "save": "all",
         "when": { "projectFiles": ["Cargo.toml"], "settings": { "clippyPedantic": true } },
-        "problemPattern": {
-          "regexp": "^(.+?):(\\d+):(\\d+): (error|warning)(?:\\[([\\w:]+)\\])?: (.*)$",
-          "file": 1,
-          "line": 2,
-          "column": 3,
-          "severity": 4,
-          "code": 5,
-          "message": 6
-        }
+        "problemPattern": "winc:rustc"
       },
       {
         "id": "cargo-fmt",

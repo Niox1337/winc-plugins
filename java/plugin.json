@@ -12,6 +12,22 @@
     { "kind": "process", "command": "sh" },
     { "kind": "process", "command": "powershell" }
   ],
+  "problemPatterns": {
+    "run": [
+      {
+        "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.java):(\\d+): (.*)$",
+        "file": 1,
+        "line": 2,
+        "message": 3
+      },
+      {
+        "regexp": "^\\s+(at [\\w$.]+\\(([^:()/\\\\]+\\.java):(\\d+)\\))$",
+        "file": 2,
+        "line": 3,
+        "message": 1
+      }
+    ]
+  },
   "contributes": {
     "settings": [
       {
@@ -43,20 +59,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "languages": ["java"] },
-        "problemPattern": [
-          {
-            "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.java):(\\d+): (.*)$",
-            "file": 1,
-            "line": 2,
-            "message": 3
-          },
-          {
-            "regexp": "^\\s+(at [\\w$.]+\\(([^:()/\\\\]+\\.java):(\\d+)\\))$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          }
-        ]
+        "problemPattern": "run"
       },
       {
         "id": "run-file-args",
@@ -79,20 +82,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "languages": ["java"] },
-        "problemPattern": [
-          {
-            "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.java):(\\d+): (.*)$",
-            "file": 1,
-            "line": 2,
-            "message": 3
-          },
-          {
-            "regexp": "^\\s+(at [\\w$.]+\\(([^:()/\\\\]+\\.java):(\\d+)\\))$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          }
-        ]
+        "problemPattern": "run"
       },
       {
         "id": "compile-file",
@@ -122,13 +112,7 @@
         "in": "background",
         "save": "all",
         "when": { "languages": ["java"] },
-        "problemPattern": {
-          "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.java):(\\d+): (error|warning): (.*)$",
-          "file": 1,
-          "line": 2,
-          "severity": 3,
-          "message": 4
-        }
+        "problemPattern": "winc:gcc"
       },
       {
         "id": "jshell-file",

@@ -6,6 +6,18 @@
   "winc": ">=0.2.713",
   "description": "%plugin.description%",
   "permissions": [{ "kind": "process", "command": "swift" }],
+  "problemPatterns": {
+    "build": [
+      "winc:gcc",
+      {
+        "regexp": "^error: (.+?\\.swift):(\\d+):(\\d+) (.*)$",
+        "file": 1,
+        "line": 2,
+        "column": 3,
+        "message": 4
+      }
+    ]
+  },
   "contributes": {
     "commands": [
       {
@@ -18,17 +30,7 @@
         "in": "terminal",
         "save": "file",
         "when": { "extensions": ["swift"] },
-        "problemPattern": [
-          {
-            "regexp": "^(.+?):(\\d+):(\\d+): (error|warning): (.*?)(?: \\[#([^\\]]+)\\])?$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "severity": 4,
-            "message": 5,
-            "code": 6
-          }
-        ]
+        "problemPattern": "winc:gcc"
       },
       {
         "id": "build",
@@ -40,24 +42,7 @@
         "in": "background",
         "save": "all",
         "when": { "projectFiles": ["Package.swift"] },
-        "problemPattern": [
-          {
-            "regexp": "^(.+?):(\\d+):(\\d+): (error|warning): (.*?)(?: \\[#([^\\]]+)\\])?$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "severity": 4,
-            "message": 5,
-            "code": 6
-          },
-          {
-            "regexp": "^error: (.+?\\.swift):(\\d+):(\\d+) (.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "message": 4
-          }
-        ]
+        "problemPattern": "build"
       },
       {
         "id": "run",
@@ -69,24 +54,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["Package.swift"] },
-        "problemPattern": [
-          {
-            "regexp": "^(.+?):(\\d+):(\\d+): (error|warning): (.*?)(?: \\[#([^\\]]+)\\])?$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "severity": 4,
-            "message": 5,
-            "code": 6
-          },
-          {
-            "regexp": "^error: (.+?\\.swift):(\\d+):(\\d+) (.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "message": 4
-          }
-        ]
+        "problemPattern": "build"
       },
       {
         "id": "test",
@@ -98,31 +66,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["Package.swift"] },
-        "problemPattern": [
-          {
-            "regexp": "^(.+?):(\\d+):(\\d+): (error|warning): (.*?)(?: \\[#([^\\]]+)\\])?$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "severity": 4,
-            "message": 5,
-            "code": 6
-          },
-          {
-            "regexp": "^error: (.+?\\.swift):(\\d+):(\\d+) (.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "message": 4
-          },
-          {
-            "regexp": "^(.+?\\.swift):(\\d+): (error): (.*)$",
-            "file": 1,
-            "line": 2,
-            "severity": 3,
-            "message": 4
-          }
-        ]
+        "problemPattern": "build"
       },
       {
         "id": "resolve",

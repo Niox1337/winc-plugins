@@ -13,6 +13,30 @@
     { "kind": "process", "command": "gradlew" },
     { "kind": "process", "command": "gradlew.bat" }
   ],
+  "problemPatterns": {
+    "run": [
+      {
+        "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.java):(\\d+): (.*)$",
+        "file": 1,
+        "line": 2,
+        "message": 3
+      },
+      {
+        "regexp": "^[ew]: file:///?((?:[A-Za-z]:)?/[^:]*?\\.kts?):(\\d+):(\\d+) (.*)$",
+        "file": 1,
+        "line": 2,
+        "column": 3,
+        "message": 4
+      },
+      {
+        "regexp": "^[ew]: ((?:[A-Za-z]:)?[^:\\s][^:]*?\\.kts?): \\((\\d+), (\\d+)\\): (.*)$",
+        "file": 1,
+        "line": 2,
+        "column": 3,
+        "message": 4
+      }
+    ]
+  },
   "contributes": {
     "settings": [
       {
@@ -91,13 +115,7 @@
           ]
         },
         "problemPattern": [
-          {
-            "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.java):(\\d+): (error|warning): (.*)$",
-            "file": 1,
-            "line": 2,
-            "severity": 3,
-            "message": 4
-          },
+          "winc:gcc",
           {
             "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.java):(\\d+): (?:错误|エラー|Fehler): (.*)$",
             "file": 1,
@@ -161,28 +179,7 @@
             "settings.gradle.kts"
           ]
         },
-        "problemPattern": [
-          {
-            "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.java):(\\d+): (.*)$",
-            "file": 1,
-            "line": 2,
-            "message": 3
-          },
-          {
-            "regexp": "^[ew]: file:///?((?:[A-Za-z]:)?/[^:]*?\\.kts?):(\\d+):(\\d+) (.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "message": 4
-          },
-          {
-            "regexp": "^[ew]: ((?:[A-Za-z]:)?[^:\\s][^:]*?\\.kts?): \\((\\d+), (\\d+)\\): (.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "message": 4
-          }
-        ]
+        "problemPattern": "run"
       },
       {
         "id": "clean",
@@ -267,28 +264,7 @@
             "settings.gradle.kts"
           ]
         },
-        "problemPattern": [
-          {
-            "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.java):(\\d+): (.*)$",
-            "file": 1,
-            "line": 2,
-            "message": 3
-          },
-          {
-            "regexp": "^[ew]: file:///?((?:[A-Za-z]:)?/[^:]*?\\.kts?):(\\d+):(\\d+) (.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "message": 4
-          },
-          {
-            "regexp": "^[ew]: ((?:[A-Za-z]:)?[^:\\s][^:]*?\\.kts?): \\((\\d+), (\\d+)\\): (.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "message": 4
-          }
-        ]
+        "problemPattern": "run"
       },
       {
         "id": "run-task",
@@ -331,28 +307,7 @@
             "settings.gradle.kts"
           ]
         },
-        "problemPattern": [
-          {
-            "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.java):(\\d+): (.*)$",
-            "file": 1,
-            "line": 2,
-            "message": 3
-          },
-          {
-            "regexp": "^[ew]: file:///?((?:[A-Za-z]:)?/[^:]*?\\.kts?):(\\d+):(\\d+) (.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "message": 4
-          },
-          {
-            "regexp": "^[ew]: ((?:[A-Za-z]:)?[^:\\s][^:]*?\\.kts?): \\((\\d+), (\\d+)\\): (.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "message": 4
-          }
-        ]
+        "problemPattern": "run"
       },
       {
         "id": "test-class",
@@ -400,28 +355,7 @@
             "settings.gradle.kts"
           ]
         },
-        "problemPattern": [
-          {
-            "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.java):(\\d+): (.*)$",
-            "file": 1,
-            "line": 2,
-            "message": 3
-          },
-          {
-            "regexp": "^[ew]: file:///?((?:[A-Za-z]:)?/[^:]*?\\.kts?):(\\d+):(\\d+) (.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "message": 4
-          },
-          {
-            "regexp": "^[ew]: ((?:[A-Za-z]:)?[^:\\s][^:]*?\\.kts?): \\((\\d+), (\\d+)\\): (.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "message": 4
-          }
-        ]
+        "problemPattern": "run"
       },
       {
         "id": "tasks",

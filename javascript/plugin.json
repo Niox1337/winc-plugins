@@ -18,6 +18,45 @@
     { "kind": "process", "command": "sh" },
     { "kind": "process", "command": "powershell" }
   ],
+  "problemPatterns": {
+    "stack-trace": [
+      {
+        "regexp": "^\\s+(at (?:.*? \\()?(?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+):(\\d+)\\)?)$",
+        "file": 2,
+        "line": 3,
+        "column": 4,
+        "message": 1
+      },
+      {
+        "regexp": "^((?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+))$",
+        "file": 2,
+        "line": 3,
+        "message": 1
+      }
+    ],
+    "test": [
+      {
+        "regexp": "^\\s+(at (?:.*? \\()?(?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+):(\\d+)\\)?)$",
+        "file": 2,
+        "line": 3,
+        "column": 4,
+        "message": 1
+      },
+      {
+        "regexp": "^((?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+))$",
+        "file": 2,
+        "line": 3,
+        "message": 1
+      },
+      {
+        "regexp": "^\\s*❯ (([^\\s:()]+\\.[cm]?[jt]sx?):(\\d+):(\\d+))$",
+        "file": 2,
+        "line": 3,
+        "column": 4,
+        "message": 1
+      }
+    ]
+  },
   "contributes": {
     "settings": [
       {
@@ -76,21 +115,7 @@
         "in": "terminal",
         "save": "file",
         "when": { "extensions": ["js", "mjs", "cjs"] },
-        "problemPattern": [
-          {
-            "regexp": "^\\s+(at (?:.*? \\()?(?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+):(\\d+)\\)?)$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          },
-          {
-            "regexp": "^((?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+))$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          }
-        ]
+        "problemPattern": "stack-trace"
       },
       {
         "id": "run-file",
@@ -102,21 +127,7 @@
         "in": "terminal",
         "save": "file",
         "when": { "extensions": ["ts", "mts", "cts"], "settings": { "typescriptRunner": "node" } },
-        "problemPattern": [
-          {
-            "regexp": "^\\s+(at (?:.*? \\()?(?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+):(\\d+)\\)?)$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          },
-          {
-            "regexp": "^((?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+))$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          }
-        ]
+        "problemPattern": "stack-trace"
       },
       {
         "id": "run-file",
@@ -137,21 +148,7 @@
           "extensions": ["ts", "mts", "cts", "tsx"],
           "settings": { "typescriptRunner": ["tsx", "ts-node"] }
         },
-        "problemPattern": [
-          {
-            "regexp": "^\\s+(at (?:.*? \\()?(?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+):(\\d+)\\)?)$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          },
-          {
-            "regexp": "^((?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+))$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          }
-        ]
+        "problemPattern": "stack-trace"
       },
       {
         "id": "run-file-args",
@@ -169,21 +166,7 @@
         "in": "terminal",
         "save": "file",
         "when": { "extensions": ["js", "mjs", "cjs", "ts", "mts", "cts"] },
-        "problemPattern": [
-          {
-            "regexp": "^\\s+(at (?:.*? \\()?(?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+):(\\d+)\\)?)$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          },
-          {
-            "regexp": "^((?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+))$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          }
-        ]
+        "problemPattern": "stack-trace"
       },
       {
         "id": "run-file-args",
@@ -201,21 +184,7 @@
         "in": "terminal",
         "save": "file",
         "when": { "extensions": ["tsx"], "settings": { "typescriptRunner": ["tsx", "ts-node"] } },
-        "problemPattern": [
-          {
-            "regexp": "^\\s+(at (?:.*? \\()?(?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+):(\\d+)\\)?)$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          },
-          {
-            "regexp": "^((?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+))$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          }
-        ]
+        "problemPattern": "stack-trace"
       },
       {
         "id": "test-file",
@@ -233,28 +202,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "extensions": ["js", "mjs", "cjs", "jsx", "ts", "mts", "cts", "tsx"] },
-        "problemPattern": [
-          {
-            "regexp": "^\\s+(at (?:.*? \\()?(?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+):(\\d+)\\)?)$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          },
-          {
-            "regexp": "^((?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+))$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          },
-          {
-            "regexp": "^\\s*❯ (([^\\s:()]+\\.[cm]?[jt]sx?):(\\d+):(\\d+))$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          }
-        ]
+        "problemPattern": "test"
       },
       {
         "id": "test-at-cursor",
@@ -272,28 +220,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "extensions": ["js", "mjs", "cjs", "jsx", "ts", "mts", "cts", "tsx"] },
-        "problemPattern": [
-          {
-            "regexp": "^\\s+(at (?:.*? \\()?(?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+):(\\d+)\\)?)$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          },
-          {
-            "regexp": "^((?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+))$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          },
-          {
-            "regexp": "^\\s*❯ (([^\\s:()]+\\.[cm]?[jt]sx?):(\\d+):(\\d+))$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          }
-        ]
+        "problemPattern": "test"
       },
       {
         "id": "install",
@@ -340,21 +267,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["package.json"] },
-        "problemPattern": [
-          {
-            "regexp": "^\\s+(at (?:.*? \\()?(?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+):(\\d+)\\)?)$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          },
-          {
-            "regexp": "^((?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+))$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          }
-        ]
+        "problemPattern": "stack-trace"
       },
       {
         "id": "start",
@@ -378,21 +291,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["package.json"] },
-        "problemPattern": [
-          {
-            "regexp": "^\\s+(at (?:.*? \\()?(?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+):(\\d+)\\)?)$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          },
-          {
-            "regexp": "^((?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+))$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          }
-        ]
+        "problemPattern": "stack-trace"
       },
       {
         "id": "build",
@@ -417,21 +316,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["package.json"] },
-        "problemPattern": [
-          {
-            "regexp": "^\\s+(at (?:.*? \\()?(?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+):(\\d+)\\)?)$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          },
-          {
-            "regexp": "^((?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+))$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          }
-        ]
+        "problemPattern": "stack-trace"
       },
       {
         "id": "run-script",
@@ -457,21 +342,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["package.json"] },
-        "problemPattern": [
-          {
-            "regexp": "^\\s+(at (?:.*? \\()?(?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+):(\\d+)\\)?)$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          },
-          {
-            "regexp": "^((?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+))$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          }
-        ]
+        "problemPattern": "stack-trace"
       },
       {
         "id": "type-check",
@@ -530,15 +401,7 @@
             ".eslintrc"
           ]
         },
-        "problemPattern": {
-          "regexp": "^(.+?):(\\d+):(\\d+): (error|warning): (.*?)(?: \\[([^\\]]+)\\])?$",
-          "file": 1,
-          "line": 2,
-          "column": 3,
-          "severity": 4,
-          "message": 5,
-          "code": 6
-        }
+        "problemPattern": "winc:gcc"
       },
       {
         "id": "lint-fix",
@@ -570,15 +433,7 @@
             ".eslintrc"
           ]
         },
-        "problemPattern": {
-          "regexp": "^(.+?):(\\d+):(\\d+): (error|warning): (.*?)(?: \\[([^\\]]+)\\])?$",
-          "file": 1,
-          "line": 2,
-          "column": 3,
-          "severity": 4,
-          "message": 5,
-          "code": 6
-        }
+        "problemPattern": "winc:gcc"
       },
       {
         "id": "lint-file",
@@ -610,15 +465,7 @@
             ".eslintrc"
           ]
         },
-        "problemPattern": {
-          "regexp": "^(.+?):(\\d+):(\\d+): (error|warning): (.*?)(?: \\[([^\\]]+)\\])?$",
-          "file": 1,
-          "line": 2,
-          "column": 3,
-          "severity": 4,
-          "message": 5,
-          "code": 6
-        },
+        "problemPattern": "winc:gcc",
         "runOnSave": {
           "extensions": ["js", "mjs", "cjs", "jsx", "ts", "mts", "cts", "tsx"],
           "settings": { "lintOnSave": true }

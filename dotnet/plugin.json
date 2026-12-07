@@ -6,6 +6,27 @@
   "winc": ">=0.2.713",
   "description": "%plugin.description%",
   "permissions": [{ "kind": "process", "command": "dotnet" }],
+  "problemPatterns": {
+    "run": [
+      {
+        "regexp": "^\\s*(.+?)\\((\\d+)(?:,(\\d+)(?:,(\\d+),(\\d+))?)?\\): (error|warning)(?: ([A-Za-z]+\\d+))?: (.*?)(?: \\[[^\\]]+\\])?$",
+        "file": 1,
+        "line": 2,
+        "column": 3,
+        "endLine": 4,
+        "endColumn": 5,
+        "severity": 6,
+        "code": 7,
+        "message": 8
+      },
+      {
+        "regexp": "^\\s+(at .+ in (.+):line (\\d+))$",
+        "file": 2,
+        "line": 3,
+        "message": 1
+      }
+    ]
+  },
   "contributes": {
     "inputs": [
       {
@@ -38,25 +59,7 @@
         "in": "terminal",
         "save": "file",
         "when": { "extensions": ["cs"] },
-        "problemPattern": [
-          {
-            "regexp": "^\\s*(.+?)\\((\\d+)(?:,(\\d+)(?:,(\\d+),(\\d+))?)?\\): (error|warning)(?: ([A-Za-z]+\\d+))?: (.*?)(?: \\[[^\\]]+\\])?$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "endLine": 4,
-            "endColumn": 5,
-            "severity": 6,
-            "code": 7,
-            "message": 8
-          },
-          {
-            "regexp": "^\\s+(at .+ in (.+):line (\\d+))$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          }
-        ]
+        "problemPattern": "run"
       },
       {
         "id": "run-script",
@@ -68,25 +71,7 @@
         "in": "terminal",
         "save": "file",
         "when": { "extensions": ["fsx"] },
-        "problemPattern": [
-          {
-            "regexp": "^\\s*(.+?)\\((\\d+)(?:,(\\d+)(?:,(\\d+),(\\d+))?)?\\): (error|warning)(?: ([A-Za-z]+\\d+))?: (.*?)(?: \\[[^\\]]+\\])?$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "endLine": 4,
-            "endColumn": 5,
-            "severity": 6,
-            "code": 7,
-            "message": 8
-          },
-          {
-            "regexp": "^\\s+(at .+ in (.+):line (\\d+))$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          }
-        ]
+        "problemPattern": "run"
       },
       {
         "id": "run",
@@ -98,25 +83,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["*.csproj", "*.fsproj", "*.vbproj", "*.sln", "*.slnx"] },
-        "problemPattern": [
-          {
-            "regexp": "^\\s*(.+?)\\((\\d+)(?:,(\\d+)(?:,(\\d+),(\\d+))?)?\\): (error|warning)(?: ([A-Za-z]+\\d+))?: (.*?)(?: \\[[^\\]]+\\])?$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "endLine": 4,
-            "endColumn": 5,
-            "severity": 6,
-            "code": 7,
-            "message": 8
-          },
-          {
-            "regexp": "^\\s+(at .+ in (.+):line (\\d+))$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          }
-        ]
+        "problemPattern": "run"
       },
       {
         "id": "watch",
@@ -128,25 +95,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["*.csproj", "*.fsproj", "*.vbproj", "*.sln", "*.slnx"] },
-        "problemPattern": [
-          {
-            "regexp": "^\\s*(.+?)\\((\\d+)(?:,(\\d+)(?:,(\\d+),(\\d+))?)?\\): (error|warning)(?: ([A-Za-z]+\\d+))?: (.*?)(?: \\[[^\\]]+\\])?$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "endLine": 4,
-            "endColumn": 5,
-            "severity": 6,
-            "code": 7,
-            "message": 8
-          },
-          {
-            "regexp": "^\\s+(at .+ in (.+):line (\\d+))$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          }
-        ]
+        "problemPattern": "run"
       },
       {
         "id": "build",
@@ -180,25 +129,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["*.csproj", "*.fsproj", "*.vbproj", "*.sln", "*.slnx"] },
-        "problemPattern": [
-          {
-            "regexp": "^\\s*(.+?)\\((\\d+)(?:,(\\d+)(?:,(\\d+),(\\d+))?)?\\): (error|warning)(?: ([A-Za-z]+\\d+))?: (.*?)(?: \\[[^\\]]+\\])?$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "endLine": 4,
-            "endColumn": 5,
-            "severity": 6,
-            "code": 7,
-            "message": 8
-          },
-          {
-            "regexp": "^\\s+(at .+ in (.+):line (\\d+))$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          }
-        ]
+        "problemPattern": "run"
       },
       {
         "id": "clean",

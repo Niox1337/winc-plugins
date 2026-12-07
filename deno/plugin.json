@@ -10,6 +10,32 @@
     { "kind": "process", "command": "sh" },
     { "kind": "process", "command": "powershell" }
   ],
+  "problemPatterns": {
+    "stack-trace": [
+      {
+        "regexp": "^\\s+(at (?:.*? \\()?(?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+):(\\d+)\\)?)$",
+        "file": 2,
+        "line": 3,
+        "column": 4,
+        "message": 1
+      },
+      {
+        "regexp": "^((?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+))$",
+        "file": 2,
+        "line": 3,
+        "message": 1
+      }
+    ],
+    "lint": {
+      "regexp": "^(.+?):(\\d+):(\\d+): (error|warning) ([A-Za-z0-9-]+): (.*)$",
+      "file": 1,
+      "line": 2,
+      "column": 3,
+      "severity": 4,
+      "code": 5,
+      "message": 6
+    }
+  },
   "contributes": {
     "settings": [
       {
@@ -47,21 +73,7 @@
           "extensions": ["js", "mjs", "cjs", "jsx", "ts", "mts", "cts", "tsx"],
           "settings": { "permissions": "prompt" }
         },
-        "problemPattern": [
-          {
-            "regexp": "^\\s+(at (?:.*? \\()?(?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+):(\\d+)\\)?)$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          },
-          {
-            "regexp": "^((?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+))$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          }
-        ]
+        "problemPattern": "stack-trace"
       },
       {
         "id": "run-file",
@@ -76,21 +88,7 @@
           "extensions": ["js", "mjs", "cjs", "jsx", "ts", "mts", "cts", "tsx"],
           "settings": { "permissions": "allow-all" }
         },
-        "problemPattern": [
-          {
-            "regexp": "^\\s+(at (?:.*? \\()?(?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+):(\\d+)\\)?)$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          },
-          {
-            "regexp": "^((?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+))$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          }
-        ]
+        "problemPattern": "stack-trace"
       },
       {
         "id": "test",
@@ -129,21 +127,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["deno.json", "deno.jsonc"] },
-        "problemPattern": [
-          {
-            "regexp": "^\\s+(at (?:.*? \\()?(?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+):(\\d+)\\)?)$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          },
-          {
-            "regexp": "^((?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+))$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          }
-        ]
+        "problemPattern": "stack-trace"
       },
       {
         "id": "check",
@@ -168,15 +152,7 @@
         "in": "background",
         "save": "all",
         "when": { "projectFiles": ["deno.json", "deno.jsonc"] },
-        "problemPattern": {
-          "regexp": "^(.+?):(\\d+):(\\d+): (error|warning) ([A-Za-z0-9-]+): (.*)$",
-          "file": 1,
-          "line": 2,
-          "column": 3,
-          "severity": 4,
-          "code": 5,
-          "message": 6
-        }
+        "problemPattern": "lint"
       },
       {
         "id": "lint",
@@ -201,15 +177,7 @@
         "in": "background",
         "save": "all",
         "when": { "projectFiles": ["deno.json", "deno.jsonc"] },
-        "problemPattern": {
-          "regexp": "^(.+?):(\\d+):(\\d+): (error|warning) ([A-Za-z0-9-]+): (.*)$",
-          "file": 1,
-          "line": 2,
-          "column": 3,
-          "severity": 4,
-          "code": 5,
-          "message": 6
-        }
+        "problemPattern": "lint"
       },
       {
         "id": "fmt",

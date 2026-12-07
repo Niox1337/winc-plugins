@@ -84,22 +84,7 @@
         "save": "all",
         "when": { "projectFiles": ["meson.build"] },
         "problemPattern": [
-          {
-            "regexp": "^(.+?):(\\d+):(\\d+): (?:fatal )?(error|warning): (.*?)(?: \\[([^\\]]+)\\])?$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "severity": 4,
-            "message": 5,
-            "code": 6
-          },
-          {
-            "regexp": "^(.+?):(\\d+): (?:fatal )?(error|warning): (.*)$",
-            "file": 1,
-            "line": 2,
-            "severity": 3,
-            "message": 4
-          },
+          "winc:gcc",
           {
             "regexp": "^\\s*(?:\\d+>)?((?:[A-Za-z]:)?[^:(]+?)\\((\\d+)(?:,(\\d+))?\\)\\s*: (?:fatal )?(error|warning)(?: ([A-Za-z]+\\d+))?: (.*?)(?: \\[[^\\]]*\\])?$",
             "file": 1,
@@ -129,14 +114,7 @@
         "save": "all",
         "when": { "projectFiles": ["meson.build"] },
         "problemPattern": [
-          {
-            "regexp": "^(.+?):(\\d+):(\\d+): (?:fatal )?(error|warning): (.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "severity": 4,
-            "message": 5
-          },
+          "winc:gcc",
           {
             "regexp": "^(?:[^\\s:]+: )?((?:[A-Za-z]:)?[^\\s:]+\\.(?:c|cc|cpp|cxx|c\\+\\+|h|hh|hpp|hxx|m|mm)):(\\d+):(?:(\\d+):)? (.*)$",
             "file": 1,

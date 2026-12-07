@@ -10,6 +10,58 @@
     { "kind": "process", "command": "rebar3" },
     { "kind": "process", "command": "rebar3.cmd" }
   ],
+  "problemPatterns": {
+    "run": [
+      {
+        "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:erl|hrl|escript|src)):(\\d+)(?::(\\d+))?: (?:([Ww]arning): )?(.*)$",
+        "file": 1,
+        "line": 2,
+        "column": 3,
+        "severity": 4,
+        "message": 5
+      },
+      {
+        "regexp": "^(.*?\\(((?:[A-Za-z]:)?[^(),]+?\\.(?:[eh]rl|escript)), line (\\d+)\\).*)$",
+        "file": 2,
+        "line": 3,
+        "message": 1
+      },
+      {
+        "regexp": "^(.*?\\{file,\"([^\"]+?\\.(?:[eh]rl|escript))\"\\},\\s*\\{line,(\\d+)\\}.*)$",
+        "file": 2,
+        "line": 3,
+        "message": 1
+      }
+    ],
+    "test": [
+      {
+        "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:erl|hrl|escript|src)):(\\d+)(?::(\\d+))?: (?:([Ww]arning): )?(.*)$",
+        "file": 1,
+        "line": 2,
+        "column": 3,
+        "severity": 4,
+        "message": 5
+      },
+      {
+        "regexp": "^\\s*%% ((?:[A-Za-z]:)?[^:\\s][^:]*?\\.erl):(\\d+):\\s*(.*)$",
+        "file": 1,
+        "line": 2,
+        "message": 3
+      },
+      {
+        "regexp": "^(.*?\\(((?:[A-Za-z]:)?[^(),]+?\\.(?:[eh]rl|escript)), line (\\d+)\\).*)$",
+        "file": 2,
+        "line": 3,
+        "message": 1
+      },
+      {
+        "regexp": "^(.*?\\{file,\"([^\"]+?\\.(?:[eh]rl|escript))\"\\},\\s*\\{line,(\\d+)\\}.*)$",
+        "file": 2,
+        "line": 3,
+        "message": 1
+      }
+    ]
+  },
   "contributes": {
     "commands": [
       {
@@ -22,28 +74,7 @@
         "in": "terminal",
         "save": "file",
         "when": { "extensions": ["escript", "erl"] },
-        "problemPattern": [
-          {
-            "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:erl|hrl|escript|src)):(\\d+)(?::(\\d+))?: (?:([Ww]arning): )?(.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "severity": 4,
-            "message": 5
-          },
-          {
-            "regexp": "^(.*?\\(((?:[A-Za-z]:)?[^(),]+?\\.(?:[eh]rl|escript)), line (\\d+)\\).*)$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          },
-          {
-            "regexp": "^(.*?\\{file,\"([^\"]+?\\.(?:[eh]rl|escript))\"\\},\\s*\\{line,(\\d+)\\}.*)$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          }
-        ]
+        "problemPattern": "run"
       },
       {
         "id": "compile",
@@ -74,28 +105,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["rebar.config"] },
-        "problemPattern": [
-          {
-            "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:erl|hrl|escript|src)):(\\d+)(?::(\\d+))?: (?:([Ww]arning): )?(.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "severity": 4,
-            "message": 5
-          },
-          {
-            "regexp": "^(.*?\\(((?:[A-Za-z]:)?[^(),]+?\\.(?:[eh]rl|escript)), line (\\d+)\\).*)$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          },
-          {
-            "regexp": "^(.*?\\{file,\"([^\"]+?\\.(?:[eh]rl|escript))\"\\},\\s*\\{line,(\\d+)\\}.*)$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          }
-        ]
+        "problemPattern": "run"
       },
       {
         "id": "eunit",
@@ -107,34 +117,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["rebar.config"] },
-        "problemPattern": [
-          {
-            "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:erl|hrl|escript|src)):(\\d+)(?::(\\d+))?: (?:([Ww]arning): )?(.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "severity": 4,
-            "message": 5
-          },
-          {
-            "regexp": "^\\s*%% ((?:[A-Za-z]:)?[^:\\s][^:]*?\\.erl):(\\d+):\\s*(.*)$",
-            "file": 1,
-            "line": 2,
-            "message": 3
-          },
-          {
-            "regexp": "^(.*?\\(((?:[A-Za-z]:)?[^(),]+?\\.(?:[eh]rl|escript)), line (\\d+)\\).*)$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          },
-          {
-            "regexp": "^(.*?\\{file,\"([^\"]+?\\.(?:[eh]rl|escript))\"\\},\\s*\\{line,(\\d+)\\}.*)$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          }
-        ]
+        "problemPattern": "test"
       },
       {
         "id": "ct",
@@ -146,34 +129,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["rebar.config"] },
-        "problemPattern": [
-          {
-            "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:erl|hrl|escript|src)):(\\d+)(?::(\\d+))?: (?:([Ww]arning): )?(.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "severity": 4,
-            "message": 5
-          },
-          {
-            "regexp": "^\\s*%% ((?:[A-Za-z]:)?[^:\\s][^:]*?\\.erl):(\\d+):\\s*(.*)$",
-            "file": 1,
-            "line": 2,
-            "message": 3
-          },
-          {
-            "regexp": "^(.*?\\(((?:[A-Za-z]:)?[^(),]+?\\.(?:[eh]rl|escript)), line (\\d+)\\).*)$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          },
-          {
-            "regexp": "^(.*?\\{file,\"([^\"]+?\\.(?:[eh]rl|escript))\"\\},\\s*\\{line,(\\d+)\\}.*)$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          }
-        ]
+        "problemPattern": "test"
       }
     ],
     "keybindings": [{ "key": "ctrl+alt+n", "command": "winc.erlang.run-file", "language": "erlang" }],

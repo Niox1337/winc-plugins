@@ -12,6 +12,20 @@
     { "kind": "process", "command": "poetry" },
     { "kind": "process", "command": "jupyter" }
   ],
+  "problemPatterns": {
+    "pytest": [
+      "winc:python",
+      { "regexp": "^(\\S+\\.py):(\\d+): (.+)$", "file": 1, "line": 2, "message": 3 }
+    ],
+    "ruff": {
+      "regexp": "^(.+?\\.pyi?):(\\d+):(\\d+): ([A-Z]+[0-9]+|[a-z]+(?:-[a-z]+)*):? (?:\\[\\*\\] )?(.*)$",
+      "file": 1,
+      "line": 2,
+      "column": 3,
+      "code": 4,
+      "message": 5
+    }
+  },
   "contributes": {
     "settings": [
       {
@@ -124,9 +138,7 @@
         "in": "terminal",
         "save": "file",
         "when": { "extensions": ["py", "pyw"] },
-        "problemPattern": [
-          { "regexp": "^\\s*(File \"([^\"<][^\"]*)\", line (\\d+).*)$", "file": 2, "line": 3, "message": 1 }
-        ]
+        "problemPattern": "winc:python"
       },
       {
         "id": "run-file-args",
@@ -162,9 +174,7 @@
         "in": "terminal",
         "save": "file",
         "when": { "extensions": ["py", "pyw"] },
-        "problemPattern": [
-          { "regexp": "^\\s*(File \"([^\"<][^\"]*)\", line (\\d+).*)$", "file": 2, "line": 3, "message": 1 }
-        ]
+        "problemPattern": "winc:python"
       },
       {
         "id": "run-project",
@@ -198,9 +208,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "*.py"] },
-        "problemPattern": [
-          { "regexp": "^\\s*(File \"([^\"<][^\"]*)\", line (\\d+).*)$", "file": 2, "line": 3, "message": 1 }
-        ]
+        "problemPattern": "winc:python"
       },
       {
         "id": "run-module",
@@ -236,9 +244,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "*.py"] },
-        "problemPattern": [
-          { "regexp": "^\\s*(File \"([^\"<][^\"]*)\", line (\\d+).*)$", "file": 2, "line": 3, "message": 1 }
-        ]
+        "problemPattern": "winc:python"
       },
       {
         "id": "run-tests",
@@ -272,10 +278,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "*.py"] },
-        "problemPattern": [
-          { "regexp": "^\\s*(File \"([^\"<][^\"]*)\", line (\\d+).*)$", "file": 2, "line": 3, "message": 1 },
-          { "regexp": "^(\\S+\\.py):(\\d+): (.+)$", "file": 1, "line": 2, "message": 3 }
-        ]
+        "problemPattern": "pytest"
       },
       {
         "id": "run-test-file",
@@ -314,10 +317,7 @@
           "extensions": ["py"],
           "projectFiles": ["pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "*.py"]
         },
-        "problemPattern": [
-          { "regexp": "^\\s*(File \"([^\"<][^\"]*)\", line (\\d+).*)$", "file": 2, "line": 3, "message": 1 },
-          { "regexp": "^(\\S+\\.py):(\\d+): (.+)$", "file": 1, "line": 2, "message": 3 }
-        ]
+        "problemPattern": "pytest"
       },
       {
         "id": "run-test-at-cursor",
@@ -358,10 +358,7 @@
           "extensions": ["py"],
           "projectFiles": ["pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "*.py"]
         },
-        "problemPattern": [
-          { "regexp": "^\\s*(File \"([^\"<][^\"]*)\", line (\\d+).*)$", "file": 2, "line": 3, "message": 1 },
-          { "regexp": "^(\\S+\\.py):(\\d+): (.+)$", "file": 1, "line": 2, "message": 3 }
-        ]
+        "problemPattern": "pytest"
       },
       {
         "id": "ruff-check",
@@ -394,16 +391,7 @@
         "in": "background",
         "save": "all",
         "when": { "projectFiles": ["pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "*.py"] },
-        "problemPattern": [
-          {
-            "regexp": "^(.+?\\.pyi?):(\\d+):(\\d+): ([A-Z]+[0-9]+|[a-z]+(?:-[a-z]+)*):? (?:\\[\\*\\] )?(.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "code": 4,
-            "message": 5
-          }
-        ]
+        "problemPattern": "ruff"
       },
       {
         "id": "ruff-fix",
@@ -436,16 +424,7 @@
         "in": "background",
         "save": "all",
         "when": { "projectFiles": ["pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "*.py"] },
-        "problemPattern": [
-          {
-            "regexp": "^(.+?\\.pyi?):(\\d+):(\\d+): ([A-Z]+[0-9]+|[a-z]+(?:-[a-z]+)*):? (?:\\[\\*\\] )?(.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "code": 4,
-            "message": 5
-          }
-        ]
+        "problemPattern": "ruff"
       },
       {
         "id": "ruff-format",
@@ -510,17 +489,7 @@
         "in": "background",
         "save": "all",
         "when": { "projectFiles": ["pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "*.py"] },
-        "problemPattern": [
-          {
-            "regexp": "^(.+?\\.pyi?):(\\d+):(?:(\\d+):)? (error|warning|note): (.*?)(?:  \\[([a-z0-9-]+)\\])?$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "severity": 4,
-            "message": 5,
-            "code": 6
-          }
-        ]
+        "problemPattern": "winc:python"
       },
       {
         "id": "run-notebook",

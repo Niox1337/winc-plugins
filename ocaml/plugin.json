@@ -9,6 +9,23 @@
     { "kind": "process", "command": "ocaml" },
     { "kind": "process", "command": "dune" }
   ],
+  "problemPatterns": {
+    "run": [
+      {
+        "regexp": "^\\s*(File \"([^\"]+)\", lines? (\\d+)(?:-(\\d+))?(?:, characters \\d+-\\d+)?:)$",
+        "file": 2,
+        "line": 3,
+        "endLine": 4,
+        "message": 1
+      },
+      {
+        "regexp": "^(.* in file \"([^\"]+)\", line (\\d+).*)$",
+        "file": 2,
+        "line": 3,
+        "message": 1
+      }
+    ]
+  },
   "contributes": {
     "inputs": [
       {
@@ -31,21 +48,7 @@
         "in": "terminal",
         "save": "file",
         "when": { "extensions": ["ml"] },
-        "problemPattern": [
-          {
-            "regexp": "^\\s*(File \"([^\"]+)\", lines? (\\d+)(?:-(\\d+))?(?:, characters \\d+-\\d+)?:)$",
-            "file": 2,
-            "line": 3,
-            "endLine": 4,
-            "message": 1
-          },
-          {
-            "regexp": "^(.* in file \"([^\"]+)\", line (\\d+).*)$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          }
-        ]
+        "problemPattern": "run"
       },
       {
         "id": "dune-build",
@@ -75,21 +78,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["dune-project"] },
-        "problemPattern": [
-          {
-            "regexp": "^\\s*(File \"([^\"]+)\", lines? (\\d+)(?:-(\\d+))?(?:, characters \\d+-\\d+)?:)$",
-            "file": 2,
-            "line": 3,
-            "endLine": 4,
-            "message": 1
-          },
-          {
-            "regexp": "^(.* in file \"([^\"]+)\", line (\\d+).*)$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          }
-        ]
+        "problemPattern": "run"
       },
       {
         "id": "dune-test",
@@ -101,21 +90,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["dune-project"] },
-        "problemPattern": [
-          {
-            "regexp": "^\\s*(File \"([^\"]+)\", lines? (\\d+)(?:-(\\d+))?(?:, characters \\d+-\\d+)?:)$",
-            "file": 2,
-            "line": 3,
-            "endLine": 4,
-            "message": 1
-          },
-          {
-            "regexp": "^(.* in file \"([^\"]+)\", line (\\d+).*)$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          }
-        ]
+        "problemPattern": "run"
       },
       {
         "id": "dune-fmt",

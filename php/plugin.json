@@ -10,6 +10,19 @@
     { "kind": "process", "command": "composer" },
     { "kind": "process", "command": "composer.bat" }
   ],
+  "problemPatterns": {
+    "run": [
+      { "regexp": "^(?:\\[[^\\]]*\\] )?(?:PHP )?(\\w[\\w ]*:\\s+.+|\\s+thrown) in (.+?) on line (\\d+)$", "file": 2, "line": 3, "message": 1 },
+      { "regexp": "^(?:\\[[^\\]]*\\] )?(?:PHP )?(Fatal error:\\s+Uncaught .+) in (.+?):(\\d+)$", "file": 2, "line": 3, "message": 1 },
+      { "regexp": "^#\\d+ ((?:[A-Za-z]:)?[\\\\/][^(]*?)\\((\\d+)\\): (.*)$", "file": 1, "line": 2, "message": 3 }
+    ],
+    "test": [
+      { "regexp": "^(?:\\[[^\\]]*\\] )?(?:PHP )?(\\w[\\w ]*:\\s+.+|\\s+thrown) in (.+?) on line (\\d+)$", "file": 2, "line": 3, "message": 1 },
+      { "regexp": "^(?:\\[[^\\]]*\\] )?(?:PHP )?(Fatal error:\\s+Uncaught .+) in (.+?):(\\d+)$", "file": 2, "line": 3, "message": 1 },
+      { "regexp": "^#\\d+ ((?:[A-Za-z]:)?[\\\\/][^(]*?)\\((\\d+)\\): (.*)$", "file": 1, "line": 2, "message": 3 },
+      { "regexp": "^(((?:[A-Za-z]:)?[\\\\/][^:]*?\\.php):(\\d+))$", "file": 2, "line": 3, "message": 1 }
+    ]
+  },
   "contributes": {
     "settings": [
       {
@@ -52,11 +65,7 @@
         "in": "terminal",
         "save": "file",
         "when": { "extensions": ["php"] },
-        "problemPattern": [
-          { "regexp": "^(?:\\[[^\\]]*\\] )?(?:PHP )?(\\w[\\w ]*:\\s+.+|\\s+thrown) in (.+?) on line (\\d+)$", "file": 2, "line": 3, "message": 1 },
-          { "regexp": "^(?:\\[[^\\]]*\\] )?(?:PHP )?(Fatal error:\\s+Uncaught .+) in (.+?):(\\d+)$", "file": 2, "line": 3, "message": 1 },
-          { "regexp": "^#\\d+ ((?:[A-Za-z]:)?[\\\\/][^(]*?)\\((\\d+)\\): (.*)$", "file": 1, "line": 2, "message": 3 }
-        ]
+        "problemPattern": "run"
       },
       {
         "id": "serve",
@@ -68,11 +77,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["composer.json", "*.php", "public/*.php", "web/*.php", "htdocs/*.php"] },
-        "problemPattern": [
-          { "regexp": "^(?:\\[[^\\]]*\\] )?(?:PHP )?(\\w[\\w ]*:\\s+.+|\\s+thrown) in (.+?) on line (\\d+)$", "file": 2, "line": 3, "message": 1 },
-          { "regexp": "^(?:\\[[^\\]]*\\] )?(?:PHP )?(Fatal error:\\s+Uncaught .+) in (.+?):(\\d+)$", "file": 2, "line": 3, "message": 1 },
-          { "regexp": "^#\\d+ ((?:[A-Za-z]:)?[\\\\/][^(]*?)\\((\\d+)\\): (.*)$", "file": 1, "line": 2, "message": 3 }
-        ]
+        "problemPattern": "run"
       },
       {
         "id": "serve-file-folder",
@@ -84,11 +89,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "extensions": ["php"] },
-        "problemPattern": [
-          { "regexp": "^(?:\\[[^\\]]*\\] )?(?:PHP )?(\\w[\\w ]*:\\s+.+|\\s+thrown) in (.+?) on line (\\d+)$", "file": 2, "line": 3, "message": 1 },
-          { "regexp": "^(?:\\[[^\\]]*\\] )?(?:PHP )?(Fatal error:\\s+Uncaught .+) in (.+?):(\\d+)$", "file": 2, "line": 3, "message": 1 },
-          { "regexp": "^#\\d+ ((?:[A-Za-z]:)?[\\\\/][^(]*?)\\((\\d+)\\): (.*)$", "file": 1, "line": 2, "message": 3 }
-        ]
+        "problemPattern": "run"
       },
       {
         "id": "composer-install",
@@ -133,12 +134,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["composer.json"] },
-        "problemPattern": [
-          { "regexp": "^(?:\\[[^\\]]*\\] )?(?:PHP )?(\\w[\\w ]*:\\s+.+|\\s+thrown) in (.+?) on line (\\d+)$", "file": 2, "line": 3, "message": 1 },
-          { "regexp": "^(?:\\[[^\\]]*\\] )?(?:PHP )?(Fatal error:\\s+Uncaught .+) in (.+?):(\\d+)$", "file": 2, "line": 3, "message": 1 },
-          { "regexp": "^#\\d+ ((?:[A-Za-z]:)?[\\\\/][^(]*?)\\((\\d+)\\): (.*)$", "file": 1, "line": 2, "message": 3 },
-          { "regexp": "^(((?:[A-Za-z]:)?[\\\\/][^:]*?\\.php):(\\d+))$", "file": 2, "line": 3, "message": 1 }
-        ]
+        "problemPattern": "test"
       },
       {
         "id": "run-tests",
@@ -150,12 +146,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["vendor/bin/phpunit"] },
-        "problemPattern": [
-          { "regexp": "^(?:\\[[^\\]]*\\] )?(?:PHP )?(\\w[\\w ]*:\\s+.+|\\s+thrown) in (.+?) on line (\\d+)$", "file": 2, "line": 3, "message": 1 },
-          { "regexp": "^(?:\\[[^\\]]*\\] )?(?:PHP )?(Fatal error:\\s+Uncaught .+) in (.+?):(\\d+)$", "file": 2, "line": 3, "message": 1 },
-          { "regexp": "^#\\d+ ((?:[A-Za-z]:)?[\\\\/][^(]*?)\\((\\d+)\\): (.*)$", "file": 1, "line": 2, "message": 3 },
-          { "regexp": "^(((?:[A-Za-z]:)?[\\\\/][^:]*?\\.php):(\\d+))$", "file": 2, "line": 3, "message": 1 }
-        ]
+        "problemPattern": "test"
       }
     ],
     "keybindings": [{ "key": "ctrl+alt+n", "command": "winc.php.run-file", "language": "php" }],

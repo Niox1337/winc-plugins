@@ -6,6 +6,35 @@
   "winc": ">=0.2.713",
   "description": "%plugin.description%",
   "permissions": [{ "kind": "process", "command": "julia" }],
+  "problemPatterns": {
+    "run": [
+      {
+        "regexp": "^\\s*(@ (?:[A-Za-z_][\\w.]* )?(.+?\\.jl):(\\d+))(?: \\[inlined\\])?\\s*$",
+        "message": 1,
+        "file": 2,
+        "line": 3
+      },
+      {
+        "regexp": "(in expression starting at (.+?\\.jl):(\\d+))\\s*$",
+        "message": 1,
+        "file": 2,
+        "line": 3
+      },
+      {
+        "regexp": "^(# Error @ (.+?\\.jl):(\\d+):(\\d+))\\s*$",
+        "message": 1,
+        "file": 2,
+        "line": 3,
+        "column": 4
+      },
+      {
+        "regexp": "(Test Failed at (.+?\\.jl):(\\d+))\\s*$",
+        "message": 1,
+        "file": 2,
+        "line": 3
+      }
+    ]
+  },
   "contributes": {
     "inputs": [
       {
@@ -28,33 +57,7 @@
         "in": "terminal",
         "save": "file",
         "when": { "extensions": ["jl"] },
-        "problemPattern": [
-          {
-            "regexp": "^\\s*(@ (?:[A-Za-z_][\\w.]* )?(.+?\\.jl):(\\d+))(?: \\[inlined\\])?\\s*$",
-            "message": 1,
-            "file": 2,
-            "line": 3
-          },
-          {
-            "regexp": "(in expression starting at (.+?\\.jl):(\\d+))\\s*$",
-            "message": 1,
-            "file": 2,
-            "line": 3
-          },
-          {
-            "regexp": "^(# Error @ (.+?\\.jl):(\\d+):(\\d+))\\s*$",
-            "message": 1,
-            "file": 2,
-            "line": 3,
-            "column": 4
-          },
-          {
-            "regexp": "(Test Failed at (.+?\\.jl):(\\d+))\\s*$",
-            "message": 1,
-            "file": 2,
-            "line": 3
-          }
-        ]
+        "problemPattern": "run"
       },
       {
         "id": "run-project",
@@ -66,33 +69,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["Project.toml"] },
-        "problemPattern": [
-          {
-            "regexp": "^\\s*(@ (?:[A-Za-z_][\\w.]* )?(.+?\\.jl):(\\d+))(?: \\[inlined\\])?\\s*$",
-            "message": 1,
-            "file": 2,
-            "line": 3
-          },
-          {
-            "regexp": "(in expression starting at (.+?\\.jl):(\\d+))\\s*$",
-            "message": 1,
-            "file": 2,
-            "line": 3
-          },
-          {
-            "regexp": "^(# Error @ (.+?\\.jl):(\\d+):(\\d+))\\s*$",
-            "message": 1,
-            "file": 2,
-            "line": 3,
-            "column": 4
-          },
-          {
-            "regexp": "(Test Failed at (.+?\\.jl):(\\d+))\\s*$",
-            "message": 1,
-            "file": 2,
-            "line": 3
-          }
-        ]
+        "problemPattern": "run"
       },
       {
         "id": "instantiate",
@@ -115,33 +92,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["Project.toml"] },
-        "problemPattern": [
-          {
-            "regexp": "^\\s*(@ (?:[A-Za-z_][\\w.]* )?(.+?\\.jl):(\\d+))(?: \\[inlined\\])?\\s*$",
-            "message": 1,
-            "file": 2,
-            "line": 3
-          },
-          {
-            "regexp": "(in expression starting at (.+?\\.jl):(\\d+))\\s*$",
-            "message": 1,
-            "file": 2,
-            "line": 3
-          },
-          {
-            "regexp": "^(# Error @ (.+?\\.jl):(\\d+):(\\d+))\\s*$",
-            "message": 1,
-            "file": 2,
-            "line": 3,
-            "column": 4
-          },
-          {
-            "regexp": "(Test Failed at (.+?\\.jl):(\\d+))\\s*$",
-            "message": 1,
-            "file": 2,
-            "line": 3
-          }
-        ]
+        "problemPattern": "run"
       }
     ],
     "keybindings": [{ "key": "ctrl+alt+n", "command": "winc.julia.run-file", "language": "julia" }],

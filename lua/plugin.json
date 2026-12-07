@@ -68,14 +68,7 @@
         "when": { "projectFiles": ["*.rockspec"] },
         "problemPattern": [
           { "regexp": "^(?:\\S+: |\\s+)?((?:[A-Za-z]:)?[^\\s:\\[][^:]*?\\.lua):(\\d+): (.*)$", "file": 1, "line": 2, "message": 3 },
-          {
-            "regexp": "^((?:[A-Za-z]:)?[^\\s:][^:]*?\\.(?:c|h|cc|cpp)):(\\d+):(\\d+): (?:fatal )?(error|warning|note): (.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "severity": 4,
-            "message": 5
-          }
+          "winc:gcc"
         ]
       }
     ],

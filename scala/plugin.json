@@ -10,6 +10,27 @@
     { "kind": "process", "command": "sbt" },
     { "kind": "process", "command": "sbt.bat" }
   ],
+  "problemPatterns": {
+    "sbt": [
+      {
+        "regexp": "^\\[(error|warn)\\] ((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:scala|sc|java)):(\\d+)(?::(\\d+))?: (.*)$",
+        "file": 2,
+        "line": 3,
+        "column": 4,
+        "severity": 1,
+        "message": 5
+      },
+      {
+        "regexp": "^\\[(error|warn)\\] -- (?:\\[(E\\d+)\\] )?(.*?): ((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:scala|sc|java)):(\\d+):(\\d+)[ -]*$",
+        "file": 4,
+        "line": 5,
+        "column": 6,
+        "severity": 1,
+        "code": 2,
+        "message": 3
+      }
+    ]
+  },
   "contributes": {
     "commands": [
       {
@@ -66,25 +87,7 @@
         "in": "background",
         "save": "all",
         "when": { "projectFiles": ["build.sbt"] },
-        "problemPattern": [
-          {
-            "regexp": "^\\[(error|warn)\\] ((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:scala|sc|java)):(\\d+)(?::(\\d+))?: (.*)$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "severity": 1,
-            "message": 5
-          },
-          {
-            "regexp": "^\\[(error|warn)\\] -- (?:\\[(E\\d+)\\] )?(.*?): ((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:scala|sc|java)):(\\d+):(\\d+)[ -]*$",
-            "file": 4,
-            "line": 5,
-            "column": 6,
-            "severity": 1,
-            "code": 2,
-            "message": 3
-          }
-        ]
+        "problemPattern": "sbt"
       },
       {
         "id": "sbt-run",
@@ -96,25 +99,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["build.sbt"] },
-        "problemPattern": [
-          {
-            "regexp": "^\\[(error|warn)\\] ((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:scala|sc|java)):(\\d+)(?::(\\d+))?: (.*)$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "severity": 1,
-            "message": 5
-          },
-          {
-            "regexp": "^\\[(error|warn)\\] -- (?:\\[(E\\d+)\\] )?(.*?): ((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:scala|sc|java)):(\\d+):(\\d+)[ -]*$",
-            "file": 4,
-            "line": 5,
-            "column": 6,
-            "severity": 1,
-            "code": 2,
-            "message": 3
-          }
-        ]
+        "problemPattern": "sbt"
       },
       {
         "id": "sbt-test",

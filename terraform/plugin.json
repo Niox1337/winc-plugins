@@ -11,6 +11,9 @@
     { "kind": "process", "command": "sh" },
     { "kind": "process", "command": "powershell" }
   ],
+  "problemPatterns": {
+    "diagnostic": { "regexp": "^\\W*\\s(on (.+?) line (\\d+)\\b.*)$", "file": 2, "line": 3, "message": 1 }
+  },
   "contributes": {
     "snippets": [
       { "language": "hcl", "path": "snippets/terraform.json" }
@@ -52,7 +55,7 @@
           "projectFiles": ["*.tf", "*.tf.json", "*.tofu", "*.tofu.json"],
           "settings": { "program": "terraform" }
         },
-        "problemPattern": { "regexp": "^\\W*\\s(on (.+?) line (\\d+)\\b.*)$", "file": 2, "line": 3, "message": 1 }
+        "problemPattern": "diagnostic"
       },
       {
         "id": "init",
@@ -67,7 +70,7 @@
           "projectFiles": ["*.tf", "*.tf.json", "*.tofu", "*.tofu.json"],
           "settings": { "program": "tofu" }
         },
-        "problemPattern": { "regexp": "^\\W*\\s(on (.+?) line (\\d+)\\b.*)$", "file": 2, "line": 3, "message": 1 }
+        "problemPattern": "diagnostic"
       },
       {
         "id": "validate",
@@ -92,14 +95,7 @@
         "in": "background",
         "save": "all",
         "when": { "projectFiles": ["*.tf", "*.tf.json", "*.tofu", "*.tofu.json"] },
-        "problemPattern": {
-          "regexp": "^(.+?):(\\d+):(?:(\\d+):)? (error|warning): (.*)$",
-          "file": 1,
-          "line": 2,
-          "column": 3,
-          "severity": 4,
-          "message": 5
-        }
+        "problemPattern": "winc:gcc"
       },
       {
         "id": "plan",
@@ -114,7 +110,7 @@
           "projectFiles": ["*.tf", "*.tf.json", "*.tofu", "*.tofu.json"],
           "settings": { "program": "terraform" }
         },
-        "problemPattern": { "regexp": "^\\W*\\s(on (.+?) line (\\d+)\\b.*)$", "file": 2, "line": 3, "message": 1 }
+        "problemPattern": "diagnostic"
       },
       {
         "id": "plan",
@@ -129,7 +125,7 @@
           "projectFiles": ["*.tf", "*.tf.json", "*.tofu", "*.tofu.json"],
           "settings": { "program": "tofu" }
         },
-        "problemPattern": { "regexp": "^\\W*\\s(on (.+?) line (\\d+)\\b.*)$", "file": 2, "line": 3, "message": 1 }
+        "problemPattern": "diagnostic"
       },
       {
         "id": "apply",
@@ -145,7 +141,7 @@
           "projectFiles": ["*.tf", "*.tf.json", "*.tofu", "*.tofu.json"],
           "settings": { "program": "terraform" }
         },
-        "problemPattern": { "regexp": "^\\W*\\s(on (.+?) line (\\d+)\\b.*)$", "file": 2, "line": 3, "message": 1 }
+        "problemPattern": "diagnostic"
       },
       {
         "id": "apply",
@@ -161,7 +157,7 @@
           "projectFiles": ["*.tf", "*.tf.json", "*.tofu", "*.tofu.json"],
           "settings": { "program": "tofu" }
         },
-        "problemPattern": { "regexp": "^\\W*\\s(on (.+?) line (\\d+)\\b.*)$", "file": 2, "line": 3, "message": 1 }
+        "problemPattern": "diagnostic"
       },
       {
         "id": "fmt",

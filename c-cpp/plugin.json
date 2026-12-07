@@ -6,6 +6,18 @@
   "winc": ">=0.2.713",
   "description": "%plugin.description%",
   "permissions": [{ "kind": "process", "command": "sh" }, { "kind": "process", "command": "powershell" }],
+  "problemPatterns": {
+    "run": [
+      "winc:gcc",
+      {
+        "regexp": "^\\s+(#\\d+ 0x[0-9a-f]+ in \\S+) ((?:[A-Za-z]:)?[^:\\s]+):(\\d+)(?::(\\d+))?$",
+        "file": 2,
+        "line": 3,
+        "column": 4,
+        "message": 1
+      }
+    ]
+  },
   "contributes": {
     "settings": [
       {
@@ -138,31 +150,7 @@
         "in": "terminal",
         "save": "file",
         "when": { "extensions": ["c", "cpp", "cc", "cxx", "c++"] },
-        "problemPattern": [
-          {
-            "regexp": "^(.+?):(\\d+):(\\d+): (?:fatal )?(error|warning|note|runtime error): (.*?)(?: \\[([^\\]]+)\\])?$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "severity": 4,
-            "message": 5,
-            "code": 6
-          },
-          {
-            "regexp": "^(.+?):(\\d+): (?:fatal )?(error|warning|note): (.*)$",
-            "file": 1,
-            "line": 2,
-            "severity": 3,
-            "message": 4
-          },
-          {
-            "regexp": "^\\s+(#\\d+ 0x[0-9a-f]+ in \\S+) ((?:[A-Za-z]:)?[^:\\s]+):(\\d+)(?::(\\d+))?$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          }
-        ]
+        "problemPattern": "run"
       },
       {
         "id": "run-file-args",
@@ -211,31 +199,7 @@
         "in": "terminal",
         "save": "file",
         "when": { "extensions": ["c", "cpp", "cc", "cxx", "c++"] },
-        "problemPattern": [
-          {
-            "regexp": "^(.+?):(\\d+):(\\d+): (?:fatal )?(error|warning|note|runtime error): (.*?)(?: \\[([^\\]]+)\\])?$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "severity": 4,
-            "message": 5,
-            "code": 6
-          },
-          {
-            "regexp": "^(.+?):(\\d+): (?:fatal )?(error|warning|note): (.*)$",
-            "file": 1,
-            "line": 2,
-            "severity": 3,
-            "message": 4
-          },
-          {
-            "regexp": "^\\s+(#\\d+ 0x[0-9a-f]+ in \\S+) ((?:[A-Za-z]:)?[^:\\s]+):(\\d+)(?::(\\d+))?$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          }
-        ]
+        "problemPattern": "run"
       },
       {
         "id": "run-sanitized",
@@ -261,31 +225,7 @@
         "save": "file",
         "platforms": ["macos", "linux"],
         "when": { "extensions": ["c", "cpp", "cc", "cxx", "c++"] },
-        "problemPattern": [
-          {
-            "regexp": "^(.+?):(\\d+):(\\d+): (?:fatal )?(error|warning|note|runtime error): (.*?)(?: \\[([^\\]]+)\\])?$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "severity": 4,
-            "message": 5,
-            "code": 6
-          },
-          {
-            "regexp": "^(.+?):(\\d+): (?:fatal )?(error|warning|note): (.*)$",
-            "file": 1,
-            "line": 2,
-            "severity": 3,
-            "message": 4
-          },
-          {
-            "regexp": "^\\s+(#\\d+ 0x[0-9a-f]+ in \\S+) ((?:[A-Za-z]:)?[^:\\s]+):(\\d+)(?::(\\d+))?$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          }
-        ]
+        "problemPattern": "run"
       },
       {
         "id": "compile-file",
@@ -332,24 +272,7 @@
         "in": "background",
         "save": "file",
         "when": { "extensions": ["c", "cpp", "cc", "cxx", "c++"] },
-        "problemPattern": [
-          {
-            "regexp": "^(.+?):(\\d+):(\\d+): (?:fatal )?(error|warning|note|runtime error): (.*?)(?: \\[([^\\]]+)\\])?$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "severity": 4,
-            "message": 5,
-            "code": 6
-          },
-          {
-            "regexp": "^(.+?):(\\d+): (?:fatal )?(error|warning|note): (.*)$",
-            "file": 1,
-            "line": 2,
-            "severity": 3,
-            "message": 4
-          }
-        ]
+        "problemPattern": "winc:gcc"
       },
       {
         "id": "check-file",
@@ -396,24 +319,7 @@
         "in": "background",
         "save": "file",
         "when": { "extensions": ["c", "cpp", "cc", "cxx", "c++"] },
-        "problemPattern": [
-          {
-            "regexp": "^(.+?):(\\d+):(\\d+): (?:fatal )?(error|warning|note|runtime error): (.*?)(?: \\[([^\\]]+)\\])?$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "severity": 4,
-            "message": 5,
-            "code": 6
-          },
-          {
-            "regexp": "^(.+?):(\\d+): (?:fatal )?(error|warning|note): (.*)$",
-            "file": 1,
-            "line": 2,
-            "severity": 3,
-            "message": 4
-          }
-        ],
+        "problemPattern": "winc:gcc",
         "runOnSave": { "extensions": ["c", "cpp", "cc", "cxx", "c++"], "settings": { "checkOnSave": true } }
       }
     ],

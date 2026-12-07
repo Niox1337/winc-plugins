@@ -6,6 +6,15 @@
   "winc": ">=0.2.713",
   "description": "%plugin.description%",
   "permissions": [{ "kind": "process", "command": "zig" }],
+  "problemPatterns": {
+    "location": {
+      "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:zig|zon)):(\\d+):(\\d+): (.*)$",
+      "file": 1,
+      "line": 2,
+      "column": 3,
+      "message": 4
+    }
+  },
   "contributes": {
     "commands": [
       {
@@ -18,13 +27,7 @@
         "in": "terminal",
         "save": "file",
         "when": { "extensions": ["zig"] },
-        "problemPattern": {
-          "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:zig|zon)):(\\d+):(\\d+): (.*)$",
-          "file": 1,
-          "line": 2,
-          "column": 3,
-          "message": 4
-        }
+        "problemPattern": "location"
       },
       {
         "id": "build",
@@ -36,14 +39,7 @@
         "in": "background",
         "save": "all",
         "when": { "projectFiles": ["build.zig"] },
-        "problemPattern": {
-          "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:zig|zon)):(\\d+):(\\d+): (error|warning|note): (.*)$",
-          "file": 1,
-          "line": 2,
-          "column": 3,
-          "severity": 4,
-          "message": 5
-        }
+        "problemPattern": "winc:gcc"
       },
       {
         "id": "build-run",
@@ -55,13 +51,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["build.zig"] },
-        "problemPattern": {
-          "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:zig|zon)):(\\d+):(\\d+): (.*)$",
-          "file": 1,
-          "line": 2,
-          "column": 3,
-          "message": 4
-        }
+        "problemPattern": "location"
       },
       {
         "id": "build-test",
@@ -73,13 +63,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["build.zig"] },
-        "problemPattern": {
-          "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:zig|zon)):(\\d+):(\\d+): (.*)$",
-          "file": 1,
-          "line": 2,
-          "column": 3,
-          "message": 4
-        }
+        "problemPattern": "location"
       },
       {
         "id": "fmt",
@@ -91,13 +75,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["build.zig"] },
-        "problemPattern": {
-          "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:zig|zon)):(\\d+):(\\d+): (.*)$",
-          "file": 1,
-          "line": 2,
-          "column": 3,
-          "message": 4
-        }
+        "problemPattern": "location"
       }
     ],
     "keybindings": [{ "key": "ctrl+alt+n", "command": "winc.zig.run-file", "language": "zig" }],

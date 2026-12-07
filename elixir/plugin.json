@@ -13,6 +13,36 @@
     { "kind": "process", "command": "sh" },
     { "kind": "process", "command": "powershell" }
   ],
+  "problemPatterns": {
+    "run": [
+      {
+        "regexp": "^\\*\\* (\\([\\w.]+\\) (?:[^:]*? )?((?:[A-Za-z]:)?[^:\\s]+?\\.(?:exs|ex|heex|eex|leex)):(\\d+)(?::(\\d+))?:.*)$",
+        "file": 2,
+        "line": 3,
+        "column": 4,
+        "message": 1
+      },
+      {
+        "regexp": "^\\s*└─ (((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:exs|ex|heex|eex|leex)):(\\d+)(?::(\\d+))?.*)$",
+        "file": 2,
+        "line": 3,
+        "column": 4,
+        "message": 1
+      },
+      {
+        "regexp": "^\\s+(?:\\(\\w+ [\\w.+-]+\\) )?(((?:[A-Za-z]:)?[^:\\s]+?\\.(?:exs|ex|heex|eex|leex)):(\\d+): .*)$",
+        "file": 2,
+        "line": 3,
+        "message": 1
+      },
+      {
+        "regexp": "^\\s+(((?:[A-Za-z]:)?[^:\\s]+?\\.(?:exs|ex|heex|eex|leex)):(\\d+))$",
+        "file": 2,
+        "line": 3,
+        "message": 1
+      }
+    ]
+  },
   "contributes": {
     "settings": [
       {
@@ -34,34 +64,7 @@
         "in": "terminal",
         "save": "file",
         "when": { "extensions": ["exs", "ex"] },
-        "problemPattern": [
-          {
-            "regexp": "^\\*\\* (\\([\\w.]+\\) (?:[^:]*? )?((?:[A-Za-z]:)?[^:\\s]+?\\.(?:exs|ex|heex|eex|leex)):(\\d+)(?::(\\d+))?:.*)$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          },
-          {
-            "regexp": "^\\s*└─ (((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:exs|ex|heex|eex|leex)):(\\d+)(?::(\\d+))?.*)$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          },
-          {
-            "regexp": "^\\s+(?:\\(\\w+ [\\w.+-]+\\) )?(((?:[A-Za-z]:)?[^:\\s]+?\\.(?:exs|ex|heex|eex|leex)):(\\d+): .*)$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          },
-          {
-            "regexp": "^\\s+(((?:[A-Za-z]:)?[^:\\s]+?\\.(?:exs|ex|heex|eex|leex)):(\\d+))$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          }
-        ]
+        "problemPattern": "run"
       },
       {
         "id": "mix-compile",
@@ -85,14 +88,7 @@
         "save": "all",
         "when": { "projectFiles": ["mix.exs"] },
         "problemPattern": [
-          {
-            "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:exs|ex|heex|eex|leex)):(\\d+)(?::(\\d+))?: (error|warning): (.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "severity": 4,
-            "message": 5
-          },
+          "winc:gcc",
           {
             "regexp": "^\\*\\* \\(([\\w.]+)\\) ((?:[A-Za-z]:)?[^:\\s]+?\\.(?:exs|ex|heex|eex|leex)):(\\d+)(?::(\\d+))?: (\\S.*)$",
             "file": 2,
@@ -113,34 +109,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["mix.exs"] },
-        "problemPattern": [
-          {
-            "regexp": "^\\*\\* (\\([\\w.]+\\) (?:[^:]*? )?((?:[A-Za-z]:)?[^:\\s]+?\\.(?:exs|ex|heex|eex|leex)):(\\d+)(?::(\\d+))?:.*)$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          },
-          {
-            "regexp": "^\\s*└─ (((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:exs|ex|heex|eex|leex)):(\\d+)(?::(\\d+))?.*)$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          },
-          {
-            "regexp": "^\\s+(?:\\(\\w+ [\\w.+-]+\\) )?(((?:[A-Za-z]:)?[^:\\s]+?\\.(?:exs|ex|heex|eex|leex)):(\\d+): .*)$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          },
-          {
-            "regexp": "^\\s+(((?:[A-Za-z]:)?[^:\\s]+?\\.(?:exs|ex|heex|eex|leex)):(\\d+))$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          }
-        ]
+        "problemPattern": "run"
       },
       {
         "id": "mix-run",
@@ -152,34 +121,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["mix.exs"], "settings": { "runNoHalt": true } },
-        "problemPattern": [
-          {
-            "regexp": "^\\*\\* (\\([\\w.]+\\) (?:[^:]*? )?((?:[A-Za-z]:)?[^:\\s]+?\\.(?:exs|ex|heex|eex|leex)):(\\d+)(?::(\\d+))?:.*)$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          },
-          {
-            "regexp": "^\\s*└─ (((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:exs|ex|heex|eex|leex)):(\\d+)(?::(\\d+))?.*)$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          },
-          {
-            "regexp": "^\\s+(?:\\(\\w+ [\\w.+-]+\\) )?(((?:[A-Za-z]:)?[^:\\s]+?\\.(?:exs|ex|heex|eex|leex)):(\\d+): .*)$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          },
-          {
-            "regexp": "^\\s+(((?:[A-Za-z]:)?[^:\\s]+?\\.(?:exs|ex|heex|eex|leex)):(\\d+))$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          }
-        ]
+        "problemPattern": "run"
       },
       {
         "id": "mix-run",
@@ -191,34 +133,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["mix.exs"], "settings": { "runNoHalt": false } },
-        "problemPattern": [
-          {
-            "regexp": "^\\*\\* (\\([\\w.]+\\) (?:[^:]*? )?((?:[A-Za-z]:)?[^:\\s]+?\\.(?:exs|ex|heex|eex|leex)):(\\d+)(?::(\\d+))?:.*)$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          },
-          {
-            "regexp": "^\\s*└─ (((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:exs|ex|heex|eex|leex)):(\\d+)(?::(\\d+))?.*)$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          },
-          {
-            "regexp": "^\\s+(?:\\(\\w+ [\\w.+-]+\\) )?(((?:[A-Za-z]:)?[^:\\s]+?\\.(?:exs|ex|heex|eex|leex)):(\\d+): .*)$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          },
-          {
-            "regexp": "^\\s+(((?:[A-Za-z]:)?[^:\\s]+?\\.(?:exs|ex|heex|eex|leex)):(\\d+))$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          }
-        ]
+        "problemPattern": "run"
       },
       {
         "id": "deps-get",
@@ -241,34 +156,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["lib/*_web/endpoint.ex", "apps/*_web/lib/*_web/endpoint.ex"] },
-        "problemPattern": [
-          {
-            "regexp": "^\\*\\* (\\([\\w.]+\\) (?:[^:]*? )?((?:[A-Za-z]:)?[^:\\s]+?\\.(?:exs|ex|heex|eex|leex)):(\\d+)(?::(\\d+))?:.*)$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          },
-          {
-            "regexp": "^\\s*└─ (((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:exs|ex|heex|eex|leex)):(\\d+)(?::(\\d+))?.*)$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          },
-          {
-            "regexp": "^\\s+(?:\\(\\w+ [\\w.+-]+\\) )?(((?:[A-Za-z]:)?[^:\\s]+?\\.(?:exs|ex|heex|eex|leex)):(\\d+): .*)$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          },
-          {
-            "regexp": "^\\s+(((?:[A-Za-z]:)?[^:\\s]+?\\.(?:exs|ex|heex|eex|leex)):(\\d+))$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          }
-        ]
+        "problemPattern": "run"
       }
     ],
     "keybindings": [

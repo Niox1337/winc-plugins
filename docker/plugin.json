@@ -10,6 +10,14 @@
     { "kind": "process", "command": "sh" },
     { "kind": "process", "command": "powershell" }
   ],
+  "problemPatterns": {
+    "dockerfile": {
+      "regexp": "^(([^\\s:]*(?:Dockerfile|Containerfile|dockerfile)[^\\s:]*):(\\d+))$",
+      "file": 2,
+      "line": 3,
+      "message": 1
+    }
+  },
   "contributes": {
     "snippets": [
       { "language": "dockerfile", "path": "snippets/dockerfile.json" },
@@ -81,12 +89,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["Dockerfile"] },
-        "problemPattern": {
-          "regexp": "^(([^\\s:]*(?:Dockerfile|Containerfile|dockerfile)[^\\s:]*):(\\d+))$",
-          "file": 2,
-          "line": 3,
-          "message": 1
-        }
+        "problemPattern": "dockerfile"
       },
       {
         "id": "build-file",
@@ -98,12 +101,7 @@
         "in": "terminal",
         "save": "file",
         "when": { "languages": ["dockerfile"] },
-        "problemPattern": {
-          "regexp": "^(([^\\s:]*(?:Dockerfile|Containerfile|dockerfile)[^\\s:]*):(\\d+))$",
-          "file": 2,
-          "line": 3,
-          "message": 1
-        }
+        "problemPattern": "dockerfile"
       },
       {
         "id": "build-run-file",
@@ -128,12 +126,7 @@
         "in": "terminal",
         "save": "file",
         "when": { "languages": ["dockerfile"] },
-        "problemPattern": {
-          "regexp": "^(([^\\s:]*(?:Dockerfile|Containerfile|dockerfile)[^\\s:]*):(\\d+))$",
-          "file": 2,
-          "line": 3,
-          "message": 1
-        }
+        "problemPattern": "dockerfile"
       },
       {
         "id": "check-file",
@@ -162,7 +155,7 @@
         "in": "background",
         "save": "file",
         "when": { "languages": ["dockerfile"] },
-        "problemPattern": { "regexp": "^(.+?):(\\d+): (error|warning): (.*)$", "file": 1, "line": 2, "severity": 3, "message": 4 }
+        "problemPattern": "winc:gcc"
       },
       {
         "id": "run-image",

@@ -11,6 +11,55 @@
     { "kind": "process", "command": "bazel" },
     { "kind": "process", "command": "bazelisk" }
   ],
+  "problemPatterns": {
+    "build": [
+      "winc:gcc",
+      {
+        "regexp": "^\\s*(?:\\d+>)?((?:[A-Za-z]:)?[^:(]+?)\\((\\d+)(?:,(\\d+))?\\)\\s*: (?:fatal )?(error|warning)(?: ([A-Za-z]+\\d+))?: (.*?)(?: \\[[^\\]]*\\])?$",
+        "file": 1,
+        "line": 2,
+        "column": 3,
+        "severity": 4,
+        "code": 5,
+        "message": 6
+      },
+      {
+        "regexp": "^(ERROR|WARNING): ((?:[A-Za-z]:)?[^:]+?):(\\d+):(\\d+): (.*)$",
+        "file": 2,
+        "line": 3,
+        "column": 4,
+        "severity": 1,
+        "message": 5
+      }
+    ],
+    "run": [
+      {
+        "regexp": "^(ERROR|WARNING): ((?:[A-Za-z]:)?[^:]+?):(\\d+):(\\d+): (.*)$",
+        "file": 2,
+        "line": 3,
+        "column": 4,
+        "severity": 1,
+        "message": 5
+      },
+      "winc:gcc",
+      {
+        "regexp": "^(?:[^\\s:]+: )?((?:[A-Za-z]:)?[^\\s:]+\\.(?:c|cc|cpp|cxx|c\\+\\+|h|hh|hpp|hxx|m|mm|java|go|py|rs)):(\\d+):(?:(\\d+):)? (.*)$",
+        "file": 1,
+        "line": 2,
+        "column": 3,
+        "message": 4
+      },
+      {
+        "regexp": "^\\s*(?:\\d+>)?((?:[A-Za-z]:)?[^:(]+?)\\((\\d+)(?:,(\\d+))?\\)\\s*: (?:fatal )?(error|warning)(?: ([A-Za-z]+\\d+))?: (.*?)(?: \\[[^\\]]*\\])?$",
+        "file": 1,
+        "line": 2,
+        "column": 3,
+        "severity": 4,
+        "code": 5,
+        "message": 6
+      }
+    ]
+  },
   "contributes": {
     "inputs": [
       {
@@ -56,41 +105,7 @@
         "in": "background",
         "save": "all",
         "when": { "projectFiles": ["MODULE.bazel", "WORKSPACE", "WORKSPACE.bazel"] },
-        "problemPattern": [
-          {
-            "regexp": "^(.+?):(\\d+):(\\d+): (?:fatal )?(error|warning): (.*?)(?: \\[([^\\]]+)\\])?$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "severity": 4,
-            "message": 5,
-            "code": 6
-          },
-          {
-            "regexp": "^(.+?):(\\d+): (?:fatal )?(error|warning): (.*)$",
-            "file": 1,
-            "line": 2,
-            "severity": 3,
-            "message": 4
-          },
-          {
-            "regexp": "^\\s*(?:\\d+>)?((?:[A-Za-z]:)?[^:(]+?)\\((\\d+)(?:,(\\d+))?\\)\\s*: (?:fatal )?(error|warning)(?: ([A-Za-z]+\\d+))?: (.*?)(?: \\[[^\\]]*\\])?$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "severity": 4,
-            "code": 5,
-            "message": 6
-          },
-          {
-            "regexp": "^(ERROR|WARNING): ((?:[A-Za-z]:)?[^:]+?):(\\d+):(\\d+): (.*)$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "severity": 1,
-            "message": 5
-          }
-        ]
+        "problemPattern": "build"
       },
       {
         "id": "test-all",
@@ -116,41 +131,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["MODULE.bazel", "WORKSPACE", "WORKSPACE.bazel"] },
-        "problemPattern": [
-          {
-            "regexp": "^(ERROR|WARNING): ((?:[A-Za-z]:)?[^:]+?):(\\d+):(\\d+): (.*)$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "severity": 1,
-            "message": 5
-          },
-          {
-            "regexp": "^(.+?):(\\d+):(\\d+): (?:fatal )?(error|warning): (.*?)(?: \\[([^\\]]+)\\])?$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "severity": 4,
-            "message": 5,
-            "code": 6
-          },
-          {
-            "regexp": "^(?:[^\\s:]+: )?((?:[A-Za-z]:)?[^\\s:]+\\.(?:c|cc|cpp|cxx|c\\+\\+|h|hh|hpp|hxx|m|mm|java|go|py|rs)):(\\d+):(?:(\\d+):)? (.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "message": 4
-          },
-          {
-            "regexp": "^\\s*(?:\\d+>)?((?:[A-Za-z]:)?[^:(]+?)\\((\\d+)(?:,(\\d+))?\\)\\s*: (?:fatal )?(error|warning)(?: ([A-Za-z]+\\d+))?: (.*?)(?: \\[[^\\]]*\\])?$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "severity": 4,
-            "code": 5,
-            "message": 6
-          }
-        ]
+        "problemPattern": "run"
       },
       {
         "id": "build-target",
@@ -176,41 +157,7 @@
         "in": "background",
         "save": "all",
         "when": { "projectFiles": ["MODULE.bazel", "WORKSPACE", "WORKSPACE.bazel"] },
-        "problemPattern": [
-          {
-            "regexp": "^(.+?):(\\d+):(\\d+): (?:fatal )?(error|warning): (.*?)(?: \\[([^\\]]+)\\])?$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "severity": 4,
-            "message": 5,
-            "code": 6
-          },
-          {
-            "regexp": "^(.+?):(\\d+): (?:fatal )?(error|warning): (.*)$",
-            "file": 1,
-            "line": 2,
-            "severity": 3,
-            "message": 4
-          },
-          {
-            "regexp": "^\\s*(?:\\d+>)?((?:[A-Za-z]:)?[^:(]+?)\\((\\d+)(?:,(\\d+))?\\)\\s*: (?:fatal )?(error|warning)(?: ([A-Za-z]+\\d+))?: (.*?)(?: \\[[^\\]]*\\])?$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "severity": 4,
-            "code": 5,
-            "message": 6
-          },
-          {
-            "regexp": "^(ERROR|WARNING): ((?:[A-Za-z]:)?[^:]+?):(\\d+):(\\d+): (.*)$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "severity": 1,
-            "message": 5
-          }
-        ]
+        "problemPattern": "build"
       },
       {
         "id": "run-target",
@@ -236,41 +183,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["MODULE.bazel", "WORKSPACE", "WORKSPACE.bazel"] },
-        "problemPattern": [
-          {
-            "regexp": "^(ERROR|WARNING): ((?:[A-Za-z]:)?[^:]+?):(\\d+):(\\d+): (.*)$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "severity": 1,
-            "message": 5
-          },
-          {
-            "regexp": "^(.+?):(\\d+):(\\d+): (?:fatal )?(error|warning): (.*?)(?: \\[([^\\]]+)\\])?$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "severity": 4,
-            "message": 5,
-            "code": 6
-          },
-          {
-            "regexp": "^(?:[^\\s:]+: )?((?:[A-Za-z]:)?[^\\s:]+\\.(?:c|cc|cpp|cxx|c\\+\\+|h|hh|hpp|hxx|m|mm|java|go|py|rs)):(\\d+):(?:(\\d+):)? (.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "message": 4
-          },
-          {
-            "regexp": "^\\s*(?:\\d+>)?((?:[A-Za-z]:)?[^:(]+?)\\((\\d+)(?:,(\\d+))?\\)\\s*: (?:fatal )?(error|warning)(?: ([A-Za-z]+\\d+))?: (.*?)(?: \\[[^\\]]*\\])?$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "severity": 4,
-            "code": 5,
-            "message": 6
-          }
-        ]
+        "problemPattern": "run"
       }
     ],
     "buttons": [

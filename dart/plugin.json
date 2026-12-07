@@ -11,6 +11,49 @@
     { "kind": "process", "command": "flutter.bat" },
     { "kind": "process", "command": "powershell" }
   ],
+  "problemPatterns": {
+    "run": [
+      {
+        "regexp": "^(.+?\\.dart):(\\d+):(\\d+): (Error|Warning): (.*)$",
+        "file": 1,
+        "line": 2,
+        "column": 3,
+        "severity": 4,
+        "message": 5
+      },
+      {
+        "regexp": "^(#\\d+\\s+.*?\\(file:///?((?:[A-Za-z]:)?/[^()]*?\\.dart):(\\d+)(?::(\\d+))?\\))$",
+        "file": 2,
+        "line": 3,
+        "column": 4,
+        "message": 1
+      }
+    ],
+    "test": [
+      {
+        "regexp": "^(.+?\\.dart):(\\d+):(\\d+): (Error|Warning): (.*)$",
+        "file": 1,
+        "line": 2,
+        "column": 3,
+        "severity": 4,
+        "message": 5
+      },
+      {
+        "regexp": "^(#\\d+\\s+.*?\\(file:///?((?:[A-Za-z]:)?/[^()]*?\\.dart):(\\d+)(?::(\\d+))?\\))$",
+        "file": 2,
+        "line": 3,
+        "column": 4,
+        "message": 1
+      },
+      {
+        "regexp": "^\\s*([^\\s:]+\\.dart) (\\d+)(?::(\\d+))? +(.*)$",
+        "file": 1,
+        "line": 2,
+        "column": 3,
+        "message": 4
+      }
+    ]
+  },
   "contributes": {
     "inputs": [
       {
@@ -44,23 +87,7 @@
         "in": "terminal",
         "save": "file",
         "when": { "extensions": ["dart"] },
-        "problemPattern": [
-          {
-            "regexp": "^(.+?\\.dart):(\\d+):(\\d+): (Error|Warning): (.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "severity": 4,
-            "message": 5
-          },
-          {
-            "regexp": "^(#\\d+\\s+.*?\\(file:///?((?:[A-Za-z]:)?/[^()]*?\\.dart):(\\d+)(?::(\\d+))?\\))$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          }
-        ]
+        "problemPattern": "run"
       },
       {
         "id": "test",
@@ -74,30 +101,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "projectFiles": ["pubspec.yaml"] },
-        "problemPattern": [
-          {
-            "regexp": "^(.+?\\.dart):(\\d+):(\\d+): (Error|Warning): (.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "severity": 4,
-            "message": 5
-          },
-          {
-            "regexp": "^(#\\d+\\s+.*?\\(file:///?((?:[A-Za-z]:)?/[^()]*?\\.dart):(\\d+)(?::(\\d+))?\\))$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          },
-          {
-            "regexp": "^\\s*([^\\s:]+\\.dart) (\\d+)(?::(\\d+))? +(.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "message": 4
-          }
-        ]
+        "problemPattern": "test"
       },
       {
         "id": "analyze",
@@ -166,23 +170,7 @@
         "when": {
           "projectFiles": [".metadata", "ios/Runner.xcodeproj", "macos/Runner.xcodeproj", "windows/runner", "linux/runner"]
         },
-        "problemPattern": [
-          {
-            "regexp": "^(.+?\\.dart):(\\d+):(\\d+): (Error|Warning): (.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "severity": 4,
-            "message": 5
-          },
-          {
-            "regexp": "^(#\\d+\\s+.*?\\(file:///?((?:[A-Za-z]:)?/[^()]*?\\.dart):(\\d+)(?::(\\d+))?\\))$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          }
-        ]
+        "problemPattern": "run"
       },
       {
         "id": "flutter-test",
@@ -196,30 +184,7 @@
         "when": {
           "projectFiles": [".metadata", "ios/Runner.xcodeproj", "macos/Runner.xcodeproj", "windows/runner", "linux/runner"]
         },
-        "problemPattern": [
-          {
-            "regexp": "^(.+?\\.dart):(\\d+):(\\d+): (Error|Warning): (.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "severity": 4,
-            "message": 5
-          },
-          {
-            "regexp": "^(#\\d+\\s+.*?\\(file:///?((?:[A-Za-z]:)?/[^()]*?\\.dart):(\\d+)(?::(\\d+))?\\))$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          },
-          {
-            "regexp": "^\\s*([^\\s:]+\\.dart) (\\d+)(?::(\\d+))? +(.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "message": 4
-          }
-        ]
+        "problemPattern": "test"
       },
       {
         "id": "flutter-build",

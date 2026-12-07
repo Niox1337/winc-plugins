@@ -6,6 +6,14 @@
   "winc": ">=0.2.713",
   "description": "%plugin.description%",
   "permissions": [{ "kind": "process", "command": "latexmk" }],
+  "problemPatterns": {
+    "build": {
+      "regexp": "^((?:[A-Za-z]:)?[^(:\\s][^:]*?\\.(?:tex|sty|cls|ltx|dtx|bib|bbl)):(\\d+): (.+)$",
+      "file": 1,
+      "line": 2,
+      "message": 3
+    }
+  },
   "contributes": {
     "settings": [
       {
@@ -36,12 +44,7 @@
         "save": "all",
         "output": { "to": "open", "path": "${file:dir}/${file:stem}.pdf" },
         "when": { "extensions": ["tex"] },
-        "problemPattern": {
-          "regexp": "^((?:[A-Za-z]:)?[^(:\\s][^:]*?\\.(?:tex|sty|cls|ltx|dtx|bib|bbl)):(\\d+): (.+)$",
-          "file": 1,
-          "line": 2,
-          "message": 3
-        }
+        "problemPattern": "build"
       },
       {
         "id": "watch",
@@ -61,12 +64,7 @@
         "in": "terminal",
         "save": "all",
         "when": { "extensions": ["tex"] },
-        "problemPattern": {
-          "regexp": "^((?:[A-Za-z]:)?[^(:\\s][^:]*?\\.(?:tex|sty|cls|ltx|dtx|bib|bbl)):(\\d+): (.+)$",
-          "file": 1,
-          "line": 2,
-          "message": 3
-        }
+        "problemPattern": "build"
       },
       {
         "id": "clean",
