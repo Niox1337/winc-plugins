@@ -1,0 +1,20 @@
+{
+  "plugin.name": "Meson",
+  "plugin.description": "Set up, compile and test Meson projects, and list their targets, with compiler errors in the editor.",
+
+  "setting.buildDir.title": "Build folder",
+  "setting.buildDir.description": "The build folder, relative to the project folder. Setup creates it, and Compile, Run Tests and List Targets run inside it.",
+  "setting.buildDir.patternMessage": "Enter a path inside the project folder, such as build or out/debug. Use letters, digits, dots, hyphens, plus signs and underscores, with / between folders.",
+  "setting.buildType.title": "Build type",
+  "setting.buildType.description": "Passed to meson setup as --buildtype. Run Setup again after changing it.",
+  "setting.buildType.debug": "Debug",
+  "setting.buildType.debugoptimized": "Debug, optimized",
+  "setting.buildType.release": "Release",
+  "setting.buildType.minsize": "Minimum size",
+  "setting.buildType.plain": "Plain (no extra flags)",
+
+  "command.setup": "Meson: Setup",
+  "command.compile": "Meson: Compile",
+  "command.test": "Meson: Run Tests",
+  "command.introspectTargets": "Meson: List Targets"
+}

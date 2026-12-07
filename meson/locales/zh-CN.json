@@ -1,0 +1,20 @@
+{
+  "plugin.name": "Meson",
+  "plugin.description": "配置、编译并测试 Meson 项目，列出项目的目标，并在编辑器中显示编译错误。",
+
+  "setting.buildDir.title": "构建目录",
+  "setting.buildDir.description": "构建目录，相对于项目目录。「配置」创建此目录，「编译」「运行测试」与「列出目标」在此目录中运行。",
+  "setting.buildDir.patternMessage": "请输入项目目录之内的路径，例如 build 或 out/debug。只能使用字母、数字、点号、连字符、加号和下划线，各级目录之间以 / 分隔。",
+  "setting.buildType.title": "构建类型",
+  "setting.buildType.description": "作为 --buildtype 传给 meson setup。更改后请重新运行「配置」。",
+  "setting.buildType.debug": "调试",
+  "setting.buildType.debugoptimized": "调试（已优化）",
+  "setting.buildType.release": "发布",
+  "setting.buildType.minsize": "最小体积",
+  "setting.buildType.plain": "无附加选项",
+
+  "command.setup": "Meson：配置",
+  "command.compile": "Meson：编译",
+  "command.test": "Meson：运行测试",
+  "command.introspectTargets": "Meson：列出目标"
+}
