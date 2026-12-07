@@ -1,0 +1,28 @@
+{
+  "plugin.name": "Deno",
+  "plugin.description": "以 Deno 运行 JavaScript 与 TypeScript 文件，并在 Deno 项目中执行 deno test、任务、check、lint 与 fmt。",
+
+  "setting.permissions.title": "运行文件的权限",
+  "setting.permissions.description": "「询问」在程序首次访问文件系统、网络或环境变量时于终端中询问。「全部允许」传入 --allow-all。",
+  "setting.permissions.prompt": "询问",
+  "setting.permissions.allowAll": "全部允许",
+
+  "input.task.title": "任务",
+  "input.task.description": "deno.json 中的任务名称。",
+  "input.task.placeholder": "dev",
+  "input.task.patternMessage": "请输入一个不含空格的任务名称，且不能以连字符开头。",
+
+  "command.runFile": "Deno：运行文件",
+  "command.test": "Deno：测试",
+  "command.task": "Deno：运行任务…",
+  "command.check": "Deno：类型检查",
+  "command.lint": "Deno：代码检查",
+  "command.fmt": "Deno：格式化",
+
+  "menu.runFile": "以 Deno 运行文件",
+  "menu.test": "deno test",
+  "menu.task": "运行 Deno 任务…",
+  "menu.check": "deno check",
+  "menu.lint": "deno lint",
+  "menu.fmt": "deno fmt"
+}

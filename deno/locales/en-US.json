@@ -1,0 +1,28 @@
+{
+  "plugin.name": "Deno",
+  "plugin.description": "Run JavaScript and TypeScript files with Deno, and run deno test, tasks, check, lint and fmt in Deno projects.",
+
+  "setting.permissions.title": "Run File permissions",
+  "setting.permissions.description": "Prompt asks in the terminal when the program first uses the file system, network or environment. Allow all passes --allow-all.",
+  "setting.permissions.prompt": "Prompt",
+  "setting.permissions.allowAll": "Allow all",
+
+  "input.task.title": "Task",
+  "input.task.description": "The name of a task in deno.json.",
+  "input.task.placeholder": "dev",
+  "input.task.patternMessage": "Enter one task name without spaces. It cannot start with a hyphen.",
+
+  "command.runFile": "Deno: Run File",
+  "command.test": "Deno: Test",
+  "command.task": "Deno: Run Task…",
+  "command.check": "Deno: Type Check",
+  "command.lint": "Deno: Lint",
+  "command.fmt": "Deno: Format",
+
+  "menu.runFile": "Run File with Deno",
+  "menu.test": "deno test",
+  "menu.task": "Run Deno Task…",
+  "menu.check": "deno check",
+  "menu.lint": "deno lint",
+  "menu.fmt": "deno fmt"
+}
