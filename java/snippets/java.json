@@ -1,0 +1,29 @@
+{
+  "Main method": {
+    "prefix": ["main", "psvm"],
+    "body": [
+      "public static void main(String[] args) {",
+      "\t$0",
+      "}"
+    ],
+    "description": "The entry point of a program"
+  },
+  "Class": {
+    "prefix": ["class"],
+    "body": [
+      "public class ${1:$TM_FILENAME_BASE} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "A public class named after the file"
+  },
+  "Record": {
+    "prefix": ["record"],
+    "body": [
+      "public record ${1:$TM_FILENAME_BASE}(${2:String name}) {",
+      "\t$0",
+      "}"
+    ],
+    "description": "A record named after the file. Needs Java 16 or later."
+  }
+}

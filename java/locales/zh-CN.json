@@ -1,0 +1,15 @@
+{
+  "plugin.name": "Java",
+  "plugin.description": "以 java 启动器运行 Java 源文件，并以 javac 检查源文件。",
+
+  "setting.lintAll.title": "全部 javac 警告",
+  "setting.lintAll.description": "「编译文件」向 javac 传递 -Xlint:all，报告全部 lint 警告，而不只是默认的警告。",
+
+  "command.runFile": "Java：运行文件",
+  "command.compileFile": "Java：编译文件",
+
+  "button.runFile": "运行文件",
+
+  "menu.runFile": "运行文件",
+  "menu.compileFile": "编译文件"
+}

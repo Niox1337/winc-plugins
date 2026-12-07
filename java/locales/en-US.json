@@ -1,0 +1,15 @@
+{
+  "plugin.name": "Java",
+  "plugin.description": "Run Java source files with the java launcher and check them with javac.",
+
+  "setting.lintAll.title": "All javac warnings",
+  "setting.lintAll.description": "Compile File passes -Xlint:all to javac, which reports every lint warning, not only the default ones.",
+
+  "command.runFile": "Java: Run File",
+  "command.compileFile": "Java: Compile File",
+
+  "button.runFile": "Run File",
+
+  "menu.runFile": "Run File",
+  "menu.compileFile": "Compile File"
+}
