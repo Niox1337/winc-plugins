@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.0
+
+- Run, on the toolbar and `ctrl+alt+n`, compiles files outside a Cargo package with `rustc` and runs
+  the example, binary or main binary of files inside a package with Cargo.
+- Test Current File and Test Function at Cursor run the tests of the current file, module or
+  function.
+- Cargo Run with Arguments, Cargo Build Release, Cargo Format and Cargo Add Dependency.
+- Cargo Check and Cargo Clippy now cover all targets, including tests and examples. The Pedantic
+  Clippy lints setting adds `clippy::pedantic`.
+- Compiler message locations and panic locations in the terminal are links.
+- Toolbar buttons for Run, Test Current File and Cargo Clippy.
+- Run File is now named Run File with rustc.
+- 40 snippets.
+
 ## 1.0.0
 
 - Cargo Run, Cargo Build, Cargo Test, Cargo Check, Cargo Clippy and Cargo Doc for projects with `Cargo.toml`.
