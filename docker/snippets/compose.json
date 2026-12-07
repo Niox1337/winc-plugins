@@ -1,0 +1,217 @@
+{
+  "Compose file": {
+    "prefix": [
+      "compose"
+    ],
+    "body": [
+      "services:",
+      "  ${1:app}:",
+      "    build: ${2:.}",
+      "    ports:",
+      "      - \"${3:8080}:${4:8080}\"",
+      "    environment:",
+      "      ${5:KEY}: ${6:value}",
+      "    restart: unless-stopped",
+      "$0"
+    ],
+    "description": "Compose file with one service built from the project folder"
+  },
+  "Compose service with build": {
+    "prefix": [
+      "compose-build",
+      "compose-service"
+    ],
+    "body": [
+      "${1:app}:",
+      "  build:",
+      "    context: ${2:.}",
+      "    dockerfile: ${3:Dockerfile}",
+      "  ports:",
+      "    - \"${4:8080}:${5:8080}\"",
+      "  restart: unless-stopped",
+      "$0"
+    ],
+    "description": "Service built from a Dockerfile. Insert under services"
+  },
+  "Compose service with image": {
+    "prefix": [
+      "compose-image"
+    ],
+    "body": [
+      "${1:web}:",
+      "  image: ${2:nginx:alpine}",
+      "  ports:",
+      "    - \"${3:8080}:${4:80}\"",
+      "  restart: unless-stopped",
+      "$0"
+    ],
+    "description": "Service running an existing image. Insert under services"
+  },
+  "Compose PostgreSQL": {
+    "prefix": [
+      "compose-postgres",
+      "compose-db"
+    ],
+    "body": [
+      "${1:db}:",
+      "  image: postgres:${2:17}",
+      "  environment:",
+      "    POSTGRES_USER: ${3:app}",
+      "    POSTGRES_PASSWORD: ${4:app}",
+      "    POSTGRES_DB: ${5:app}",
+      "  volumes:",
+      "    - ${6:db-data}:/var/lib/postgresql/data",
+      "  healthcheck:",
+      "    test: [\"CMD-SHELL\", \"pg_isready -U ${3} -d ${5}\"]",
+      "    interval: 5s",
+      "    timeout: 5s",
+      "    retries: 10",
+      "$0"
+    ],
+    "description": "PostgreSQL service with a named volume and a readiness healthcheck. Declare the volume under volumes"
+  },
+  "Compose Redis": {
+    "prefix": [
+      "compose-redis"
+    ],
+    "body": [
+      "${1:redis}:",
+      "  image: redis:${2:7-alpine}",
+      "  volumes:",
+      "    - ${3:redis-data}:/data",
+      "  healthcheck:",
+      "    test: [\"CMD\", \"redis-cli\", \"ping\"]",
+      "    interval: 5s",
+      "    timeout: 3s",
+      "    retries: 10",
+      "$0"
+    ],
+    "description": "Redis service with a named volume and a ping healthcheck. Declare the volume under volumes"
+  },
+  "Compose volume": {
+    "prefix": [
+      "compose-volume"
+    ],
+    "body": [
+      "volumes:",
+      "  ${1:data}:",
+      "$0"
+    ],
+    "description": "Top-level named volume that services mount by name"
+  },
+  "Compose network": {
+    "prefix": [
+      "compose-network"
+    ],
+    "body": [
+      "networks:",
+      "  ${1:backend}:",
+      "    driver: ${2:bridge}",
+      "$0"
+    ],
+    "description": "Top-level network. List it under networks in each service that joins it"
+  },
+  "Compose healthcheck": {
+    "prefix": [
+      "compose-healthcheck"
+    ],
+    "body": [
+      "healthcheck:",
+      "  test: [\"CMD\", \"${1:curl}\", \"-f\", \"${2:http://localhost:8080/health}\"]",
+      "  interval: ${3:30s}",
+      "  timeout: ${4:5s}",
+      "  retries: ${5:3}",
+      "  start_period: ${6:10s}",
+      "$0"
+    ],
+    "description": "Healthcheck for a service. Insert inside a service"
+  },
+  "Compose depends_on with condition": {
+    "prefix": [
+      "compose-depends",
+      "depends_on"
+    ],
+    "body": [
+      "depends_on:",
+      "  ${1:db}:",
+      "    condition: ${2|service_healthy,service_started,service_completed_successfully|}",
+      "$0"
+    ],
+    "description": "Start a service only after another one is healthy, started or finished"
+  },
+  "Compose environment file": {
+    "prefix": [
+      "compose-env"
+    ],
+    "body": [
+      "env_file:",
+      "  - ${1:.env}",
+      "environment:",
+      "  ${2:KEY}: ${3:value}",
+      "$0"
+    ],
+    "description": "Load variables from a file and set extra ones. Insert inside a service"
+  },
+  "Compose bind mount": {
+    "prefix": [
+      "compose-bind"
+    ],
+    "body": [
+      "volumes:",
+      "  - ${1:./src}:${2:/app/src}${3::ro}",
+      "$0"
+    ],
+    "description": "Mount a project folder into the container. Insert inside a service"
+  },
+  "Compose develop watch": {
+    "prefix": [
+      "compose-watch"
+    ],
+    "body": [
+      "develop:",
+      "  watch:",
+      "    - action: ${1|sync,rebuild,sync+restart|}",
+      "      path: ${2:./src}",
+      "      target: ${3:/app/src}",
+      "$0"
+    ],
+    "description": "Sync or rebuild on file changes with docker compose watch. Insert inside a service"
+  },
+  "Compose resource limits": {
+    "prefix": [
+      "compose-resources",
+      "compose-limits"
+    ],
+    "body": [
+      "deploy:",
+      "  resources:",
+      "    limits:",
+      "      cpus: \"${1:0.5}\"",
+      "      memory: ${2:512M}",
+      "$0"
+    ],
+    "description": "CPU and memory limits for a service. Insert inside a service"
+  },
+  "Compose secret": {
+    "prefix": [
+      "compose-secret"
+    ],
+    "body": [
+      "secrets:",
+      "  ${1:db_password}:",
+      "    file: ${2:./secrets/db_password.txt}",
+      "$0"
+    ],
+    "description": "Top-level secret read from a file. List it under secrets in a service to mount it at /run/secrets"
+  },
+  "Compose profiles": {
+    "prefix": [
+      "compose-profiles"
+    ],
+    "body": [
+      "profiles: [\"${1:debug}\"]",
+      "$0"
+    ],
+    "description": "Start this service only when its profile is enabled with --profile. Insert inside a service"
+  }
+}

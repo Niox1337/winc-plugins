@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.1.0
+
+- Build Current Dockerfile with a tag and a build context.
+- Check Dockerfile runs `docker build --check` and shows build check warnings and syntax errors in
+  the editor.
+- Run Image asks for ports to publish. Its title no longer ends with an ellipsis.
+- Compose Up (Attached), Compose Restart Service, List Containers, Open Shell in Container and
+  Prune Unused Data, which asks for confirmation.
+- Plugin toolbar buttons for Dockerfiles and Compose files, and Compose items in the file, tab and
+  editor menus of Compose files.
+- 20 Dockerfile snippets and 15 Compose snippets.
+
 ## 1.0.0
 
 - First release.
