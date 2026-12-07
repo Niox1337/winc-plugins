@@ -89,7 +89,7 @@
         "command": "winc.latex.watch",
         "where": "toolbar",
         "title": "%button.watch%",
-        "icon": "icons/refresh.svg",
+        "icon": "winc:refresh",
         "when": { "extensions": ["tex"] }
       }
     ],

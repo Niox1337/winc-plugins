@@ -364,7 +364,7 @@
         "command": "winc.rust.run",
         "where": "toolbar",
         "title": "%button.run%",
-        "icon": "icons/run.svg",
+        "icon": "winc:run",
         "when": { "languages": ["rust"] }
       },
       {

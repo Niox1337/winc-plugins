@@ -84,7 +84,7 @@
         "command": "winc.zig.run-file",
         "where": "toolbar",
         "title": "%button.runFile%",
-        "icon": "icons/run.svg",
+        "icon": "winc:run",
         "when": { "languages": ["zig"] }
       },
       {
@@ -98,7 +98,7 @@
         "command": "winc.zig.build-test",
         "where": "toolbar",
         "title": "%button.buildTest%",
-        "icon": "icons/test.svg",
+        "icon": "winc:test",
         "when": { "languages": ["zig"], "projectFiles": ["build.zig"] }
       }
     ],

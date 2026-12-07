@@ -86,7 +86,7 @@
         "command": "winc.swift.run-file",
         "where": "toolbar",
         "title": "%button.runFile%",
-        "icon": "icons/run.svg",
+        "icon": "winc:run",
         "when": { "languages": ["swift"] }
       },
       {
@@ -100,7 +100,7 @@
         "command": "winc.swift.test",
         "where": "toolbar",
         "title": "%button.test%",
-        "icon": "icons/test.svg",
+        "icon": "winc:test",
         "when": { "languages": ["swift"], "projectFiles": ["Package.swift"] }
       }
     ],

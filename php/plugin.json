@@ -155,14 +155,14 @@
         "command": "winc.php.run-file",
         "where": "toolbar",
         "title": "%button.runFile%",
-        "icon": "icons/run.svg",
+        "icon": "winc:run",
         "when": { "languages": ["php"] }
       },
       {
         "command": "winc.php.serve",
         "where": "toolbar",
         "title": "%button.serve%",
-        "icon": "icons/server.svg",
+        "icon": "winc:server",
         "when": {
           "languages": ["php"],
           "projectFiles": ["composer.json", "*.php", "public/*.php", "web/*.php", "htdocs/*.php"]
@@ -172,7 +172,7 @@
         "command": "winc.php.run-tests",
         "where": "toolbar",
         "title": "%button.runTests%",
-        "icon": "icons/test.svg",
+        "icon": "winc:test",
         "when": { "languages": ["php"], "projectFiles": ["vendor/bin/phpunit"] }
       }
     ],

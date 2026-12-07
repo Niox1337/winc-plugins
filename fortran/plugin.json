@@ -148,7 +148,7 @@
         "command": "winc.fortran.run-file",
         "where": "toolbar",
         "title": "%button.runFile%",
-        "icon": "icons/run.svg",
+        "icon": "winc:run",
         "when": { "extensions": ["f90", "f95", "f03", "f08", "f", "for", "ftn", "fpp"] }
       },
       {
@@ -165,7 +165,7 @@
         "command": "winc.fortran.fpm-test",
         "where": "toolbar",
         "title": "%button.fpmTest%",
-        "icon": "icons/test.svg",
+        "icon": "winc:test",
         "when": {
           "extensions": ["f90", "f95", "f03", "f08", "f", "for", "ftn", "fpp"],
           "projectFiles": ["fpm.toml"]

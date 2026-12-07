@@ -273,7 +273,7 @@
         "command": "winc.terraform.validate",
         "where": "toolbar",
         "title": "%button.validate%",
-        "icon": "icons/check.svg",
+        "icon": "winc:check",
         "when": {
           "extensions": ["tf", "tfvars", "tofu"],
           "projectFiles": ["*.tf", "*.tf.json", "*.tofu", "*.tofu.json"]

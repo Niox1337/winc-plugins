@@ -291,21 +291,21 @@
         "command": "winc.docker.build-run-file",
         "where": "toolbar",
         "title": "%button.buildRunFile%",
-        "icon": "icons/run.svg",
+        "icon": "winc:run",
         "when": { "languages": ["dockerfile"] }
       },
       {
         "command": "winc.docker.compose-up",
         "where": "toolbar",
         "title": "%button.composeUp%",
-        "icon": "icons/run.svg",
+        "icon": "winc:run",
         "when": { "fileNames": ["compose.yaml", "compose.yml", "docker-compose.yml", "docker-compose.yaml"] }
       },
       {
         "command": "winc.docker.compose-down",
         "where": "toolbar",
         "title": "%button.composeDown%",
-        "icon": "icons/stop.svg",
+        "icon": "winc:stop",
         "when": { "fileNames": ["compose.yaml", "compose.yml", "docker-compose.yml", "docker-compose.yaml"] }
       }
     ],

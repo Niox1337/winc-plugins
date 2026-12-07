@@ -201,7 +201,7 @@
         "command": "winc.bazel.test-all",
         "where": "toolbar",
         "title": "%button.testAll%",
-        "icon": "icons/test.svg",
+        "icon": "winc:test",
         "when": {
           "extensions": ["bazel", "bzl"],
           "projectFiles": ["MODULE.bazel", "WORKSPACE", "WORKSPACE.bazel"]
@@ -221,7 +221,7 @@
         "command": "winc.bazel.test-all",
         "where": "toolbar",
         "title": "%button.testAll%",
-        "icon": "icons/test.svg",
+        "icon": "winc:test",
         "when": {
           "fileNames": ["BUILD", "WORKSPACE"],
           "projectFiles": ["MODULE.bazel", "WORKSPACE", "WORKSPACE.bazel"]

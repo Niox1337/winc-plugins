@@ -78,7 +78,7 @@
         "command": "winc.lua.run-file",
         "where": "toolbar",
         "title": "%button.runFile%",
-        "icon": "icons/run.svg",
+        "icon": "winc:run",
         "when": { "languages": ["lua"] }
       },
       {

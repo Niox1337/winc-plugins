@@ -93,14 +93,14 @@
         "command": "winc.kotlin.run-file",
         "where": "toolbar",
         "title": "%button.runFile%",
-        "icon": "icons/run.svg",
+        "icon": "winc:run",
         "when": { "languages": ["kotlin"] }
       },
       {
         "command": "winc.kotlin.run-script",
         "where": "toolbar",
         "title": "%button.runScript%",
-        "icon": "icons/run.svg",
+        "icon": "winc:run",
         "when": { "extensions": ["kts"] }
       }
     ],

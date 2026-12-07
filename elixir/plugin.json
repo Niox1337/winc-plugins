@@ -167,7 +167,7 @@
         "command": "winc.elixir.run-file",
         "where": "toolbar",
         "title": "%button.runFile%",
-        "icon": "icons/run.svg",
+        "icon": "winc:run",
         "when": { "languages": ["elixir"] }
       },
       {
@@ -181,7 +181,7 @@
         "command": "winc.elixir.mix-test",
         "where": "toolbar",
         "title": "%button.mixTest%",
-        "icon": "icons/test.svg",
+        "icon": "winc:test",
         "when": { "languages": ["elixir"], "projectFiles": ["mix.exs"] }
       }
     ],

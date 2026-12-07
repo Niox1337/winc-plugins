@@ -112,7 +112,7 @@
         "command": "winc.shell.run-file",
         "where": "toolbar",
         "title": "%button.runFile%",
-        "icon": "icons/run.svg",
+        "icon": "winc:run",
         "when": { "languages": ["shell", "powershell"] }
       },
       {

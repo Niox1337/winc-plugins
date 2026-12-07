@@ -212,7 +212,7 @@
         "command": "winc.kubernetes.apply-file",
         "where": "toolbar",
         "title": "%button.applyFile%",
-        "icon": "icons/upload.svg",
+        "icon": "winc:upload",
         "when": { "extensions": ["yaml", "yml"] }
       }
     ],

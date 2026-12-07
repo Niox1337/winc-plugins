@@ -174,7 +174,7 @@
         "command": "winc.meson.test",
         "where": "toolbar",
         "title": "%button.test%",
-        "icon": "icons/test.svg",
+        "icon": "winc:test",
         "when": {
           "fileNames": ["meson.build", "meson_options.txt", "meson.options"],
           "projectFiles": ["meson.build"]

@@ -101,14 +101,14 @@
         "command": "winc.julia.run-file",
         "where": "toolbar",
         "title": "%button.runFile%",
-        "icon": "icons/run.svg",
+        "icon": "winc:run",
         "when": { "languages": ["julia"] }
       },
       {
         "command": "winc.julia.test",
         "where": "toolbar",
         "title": "%button.test%",
-        "icon": "icons/test.svg",
+        "icon": "winc:test",
         "when": { "languages": ["julia"], "projectFiles": ["Project.toml"] }
       }
     ],

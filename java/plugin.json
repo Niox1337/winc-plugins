@@ -140,14 +140,14 @@
         "command": "winc.java.run-file",
         "where": "toolbar",
         "title": "%button.runFile%",
-        "icon": "icons/run.svg",
+        "icon": "winc:run",
         "when": { "languages": ["java"] }
       },
       {
         "command": "winc.java.compile-file",
         "where": "toolbar",
         "title": "%button.compileFile%",
-        "icon": "icons/check.svg",
+        "icon": "winc:check",
         "when": { "languages": ["java"] }
       }
     ],

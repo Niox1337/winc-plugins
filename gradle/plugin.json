@@ -457,7 +457,7 @@
         "command": "winc.gradle.test",
         "where": "toolbar",
         "title": "%button.test%",
-        "icon": "icons/test.svg",
+        "icon": "winc:test",
         "when": {
           "extensions": ["gradle", "kts", "java", "kt", "groovy", "scala"],
           "projectFiles": ["build.gradle", "build.gradle.kts", "settings.gradle", "settings.gradle.kts"]

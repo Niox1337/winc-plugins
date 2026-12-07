@@ -227,14 +227,14 @@
         "command": "winc.dart.run-file",
         "where": "toolbar",
         "title": "%button.runFile%",
-        "icon": "icons/run.svg",
+        "icon": "winc:run",
         "when": { "languages": ["dart"] }
       },
       {
         "command": "winc.dart.test",
         "where": "toolbar",
         "title": "%button.test%",
-        "icon": "icons/test.svg",
+        "icon": "winc:test",
         "when": { "languages": ["dart"], "projectFiles": ["pubspec.yaml"] }
       },
       {

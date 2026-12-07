@@ -110,7 +110,7 @@
         "command": "winc.ocaml.run-file",
         "where": "toolbar",
         "title": "%button.runFile%",
-        "icon": "icons/run.svg",
+        "icon": "winc:run",
         "when": { "languages": ["ocaml"] }
       },
       {
@@ -124,7 +124,7 @@
         "command": "winc.ocaml.dune-test",
         "where": "toolbar",
         "title": "%button.duneTest%",
-        "icon": "icons/test.svg",
+        "icon": "winc:test",
         "when": { "languages": ["ocaml"], "projectFiles": ["dune-project"] }
       }
     ],

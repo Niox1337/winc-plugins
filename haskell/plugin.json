@@ -172,7 +172,7 @@
         "command": "winc.haskell.run-file",
         "where": "toolbar",
         "title": "%button.runFile%",
-        "icon": "icons/run.svg",
+        "icon": "winc:run",
         "when": { "languages": ["haskell"] }
       },
       {
@@ -186,7 +186,7 @@
         "command": "winc.haskell.cabal-test",
         "where": "toolbar",
         "title": "%button.cabalTest%",
-        "icon": "icons/test.svg",
+        "icon": "winc:test",
         "when": { "languages": ["haskell"], "projectFiles": ["*.cabal", "cabal.project"] }
       }
     ],

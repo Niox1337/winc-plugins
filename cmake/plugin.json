@@ -348,7 +348,7 @@
         "command": "winc.cmake.run-tests",
         "where": "toolbar",
         "title": "%button.runTests%",
-        "icon": "icons/test.svg",
+        "icon": "winc:test",
         "when": { "languages": ["cmake"], "projectFiles": ["CMakeLists.txt"] }
       },
       {

@@ -162,14 +162,14 @@
         "command": "winc.dotnet.run-file",
         "where": "toolbar",
         "title": "%button.runFile%",
-        "icon": "icons/run.svg",
+        "icon": "winc:run",
         "when": { "languages": ["csharp"] }
       },
       {
         "command": "winc.dotnet.run-script",
         "where": "toolbar",
         "title": "%button.runScript%",
-        "icon": "icons/run.svg",
+        "icon": "winc:run",
         "when": { "extensions": ["fsx"] }
       },
       {
@@ -186,7 +186,7 @@
         "command": "winc.dotnet.test",
         "where": "toolbar",
         "title": "%button.test%",
-        "icon": "icons/test.svg",
+        "icon": "winc:test",
         "when": {
           "extensions": ["cs", "fs", "fsi", "vb", "razor", "csproj", "fsproj", "vbproj", "sln", "slnx"],
           "projectFiles": ["*.csproj", "*.fsproj", "*.vbproj", "*.sln", "*.slnx"]

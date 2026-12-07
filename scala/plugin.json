@@ -144,7 +144,7 @@
         "command": "winc.scala.run-file",
         "where": "toolbar",
         "title": "%button.runFile%",
-        "icon": "icons/run.svg",
+        "icon": "winc:run",
         "when": { "languages": ["scala"] }
       },
       {
@@ -158,7 +158,7 @@
         "command": "winc.scala.sbt-test",
         "where": "toolbar",
         "title": "%button.sbtTest%",
-        "icon": "icons/test.svg",
+        "icon": "winc:test",
         "when": { "languages": ["scala"], "projectFiles": ["build.sbt"] }
       }
     ],

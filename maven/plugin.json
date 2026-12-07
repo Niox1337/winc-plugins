@@ -401,7 +401,7 @@
         "command": "winc.maven.test",
         "where": "toolbar",
         "title": "%button.test%",
-        "icon": "icons/test.svg",
+        "icon": "winc:test",
         "when": {
           "extensions": ["xml", "java", "kt", "scala", "groovy"],
           "projectFiles": ["pom.xml"]

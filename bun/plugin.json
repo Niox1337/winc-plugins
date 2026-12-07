@@ -89,7 +89,7 @@
         "command": "winc.bun.run-file",
         "where": "toolbar",
         "title": "%button.runFile%",
-        "icon": "icons/run.svg",
+        "icon": "winc:run",
         "when": {
           "extensions": ["js", "mjs", "cjs", "jsx", "ts", "mts", "cts", "tsx"],
           "projectFiles": ["bun.lock", "bun.lockb"]
@@ -99,7 +99,7 @@
         "command": "winc.bun.test",
         "where": "toolbar",
         "title": "%button.test%",
-        "icon": "icons/test.svg",
+        "icon": "winc:test",
         "when": {
           "extensions": ["js", "mjs", "cjs", "jsx", "ts", "mts", "cts", "tsx"],
           "projectFiles": ["bun.lock", "bun.lockb"]

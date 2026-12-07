@@ -335,21 +335,21 @@
         "command": "winc.c-cpp.run-file",
         "where": "toolbar",
         "title": "%button.runFile%",
-        "icon": "icons/run.svg",
+        "icon": "winc:run",
         "when": { "languages": ["c", "cpp"] }
       },
       {
         "command": "winc.c-cpp.run-sanitized",
         "where": "toolbar",
         "title": "%button.runSanitized%",
-        "icon": "icons/bug.svg",
+        "icon": "winc:debug",
         "when": { "languages": ["c", "cpp"] }
       },
       {
         "command": "winc.c-cpp.check-file",
         "where": "toolbar",
         "title": "%button.checkFile%",
-        "icon": "icons/check.svg",
+        "icon": "winc:check",
         "when": { "languages": ["c", "cpp"] }
       }
     ],

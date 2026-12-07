@@ -138,7 +138,7 @@
         "command": "winc.erlang.run-file",
         "where": "toolbar",
         "title": "%button.runFile%",
-        "icon": "icons/run.svg",
+        "icon": "winc:run",
         "when": { "languages": ["erlang"] }
       },
       {
@@ -152,7 +152,7 @@
         "command": "winc.erlang.eunit",
         "where": "toolbar",
         "title": "%button.eunit%",
-        "icon": "icons/test.svg",
+        "icon": "winc:test",
         "when": { "languages": ["erlang"], "projectFiles": ["rebar.config"] }
       }
     ],
