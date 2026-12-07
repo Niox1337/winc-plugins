@@ -1,0 +1,50 @@
+{
+  "plugin.name": "Python",
+  "plugin.description": "Run Python files, projects, tests and notebooks, and manage environments with venv, uv, Poetry or conda.",
+
+  "setting.testRunner.title": "Test runner",
+  "setting.testRunner.description": "Automatic uses pytest when the interpreter can import it, otherwise unittest.",
+  "setting.testRunner.auto": "Automatic",
+  "setting.testRunner.pytest": "pytest",
+  "setting.testRunner.unittest": "unittest",
+
+  "setting.condaEnv.title": "Conda environment",
+  "setting.condaEnv.description": "Name of a conda environment for projects without uv.lock, poetry.lock or .venv. The commands then run Python with conda run. Leave empty to use python3 (py on Windows).",
+  "setting.condaEnv.placeholder": "Not used",
+  "setting.condaEnv.patternMessage": "Use letters, digits, dots, hyphens and underscores, not starting with a dot or hyphen.",
+
+  "input.entry.title": "Entry file",
+  "input.entry.description": "The script to run. Defaults to the first of main.py, app.py, manage.py and src/*/__main__.py that exists.",
+
+  "input.packages.title": "Packages",
+  "input.packages.description": "One or more package requirements separated by spaces. Options such as --dev can be included.",
+  "input.packages.placeholder": "requests httpx>=0.27",
+  "input.packages.patternMessage": "Enter at least one package.",
+
+  "command.runFile": "Python: Run File",
+  "command.runProject": "Python: Run Project",
+  "command.runTests": "Python: Run Tests",
+  "command.runTestFile": "Python: Run Current Test File",
+  "command.runNotebook": "Python: Run Notebook",
+  "command.createVenv": "Python: Create Virtual Environment",
+  "command.installRequirements": "Python: Install Requirements",
+  "command.installEditable": "Python: Install Project in Editable Mode",
+  "command.uvSync": "Python: Sync Environment with uv",
+  "command.uvAdd": "Python: Add Packages with uv…",
+  "command.poetryInstall": "Python: Install with Poetry",
+
+  "confirm.runNotebook": "Runs every cell of the notebook and saves the outputs into the notebook file, replacing the current outputs.",
+
+  "button.runFile": "Run File",
+
+  "menu.runFile": "Run File",
+  "menu.runNotebook": "Run Notebook",
+  "menu.runProject": "Run Project",
+  "menu.runTests": "Run Tests",
+  "menu.createVenv": "Create Virtual Environment",
+  "menu.installRequirements": "Install Requirements",
+  "menu.installEditable": "Install Project in Editable Mode",
+  "menu.uvSync": "Sync Environment with uv",
+  "menu.uvAdd": "Add Packages with uv…",
+  "menu.poetryInstall": "Install with Poetry"
+}

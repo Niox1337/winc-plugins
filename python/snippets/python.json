@@ -1,0 +1,44 @@
+{
+  "Main guard": {
+    "prefix": ["main", "ifmain"],
+    "body": [
+      "def main() -> None:",
+      "\t${1:pass}",
+      "",
+      "",
+      "if __name__ == \"__main__\":",
+      "\tmain()",
+      "$0"
+    ],
+    "description": "A main function called when the module runs as a script"
+  },
+  "Dataclass": {
+    "prefix": ["dataclass", "dc"],
+    "body": [
+      "@dataclass",
+      "class ${1:Name}:",
+      "\t${2:field}: ${3:int}",
+      "\t$0"
+    ],
+    "description": "A dataclass. Needs `from dataclasses import dataclass`."
+  },
+  "Argparse skeleton": {
+    "prefix": ["argparse", "cli"],
+    "body": [
+      "import argparse",
+      "",
+      "",
+      "def main() -> None:",
+      "\tparser = argparse.ArgumentParser(description=\"${1:Describe the program.}\")",
+      "\tparser.add_argument(\"${2:path}\", help=\"${3:input file}\")",
+      "\tparser.add_argument(\"-v\", \"--verbose\", action=\"store_true\", help=\"print more output\")",
+      "\targs = parser.parse_args()",
+      "\t$0",
+      "",
+      "",
+      "if __name__ == \"__main__\":",
+      "\tmain()"
+    ],
+    "description": "A command line script that parses arguments with argparse"
+  }
+}

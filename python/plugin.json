@@ -1,0 +1,456 @@
+{
+  "$schema": "https://niox1337.github.io/winc-plugin-docs/schema/plugin.schema.json",
+  "id": "winc.python",
+  "name": "%plugin.name%",
+  "version": "1.0.0",
+  "winc": ">=0.2.713",
+  "description": "%plugin.description%",
+  "permissions": [
+    { "kind": "process", "command": "python3" },
+    { "kind": "process", "command": "py" },
+    { "kind": "process", "command": "sh" },
+    { "kind": "process", "command": "powershell" },
+    { "kind": "process", "command": "uv" },
+    { "kind": "process", "command": "poetry" },
+    { "kind": "process", "command": "conda" },
+    { "kind": "process", "command": "jupyter" }
+  ],
+  "contributes": {
+    "settings": [
+      {
+        "key": "testRunner",
+        "title": "%setting.testRunner.title%",
+        "description": "%setting.testRunner.description%",
+        "type": "choice",
+        "options": ["auto", "pytest", "unittest"],
+        "optionLabels": [
+          "%setting.testRunner.auto%",
+          "%setting.testRunner.pytest%",
+          "%setting.testRunner.unittest%"
+        ],
+        "default": "auto"
+      },
+      {
+        "key": "condaEnv",
+        "title": "%setting.condaEnv.title%",
+        "description": "%setting.condaEnv.description%",
+        "type": "string",
+        "default": "",
+        "placeholder": "%setting.condaEnv.placeholder%",
+        "pattern": "([A-Za-z0-9_][A-Za-z0-9._-]*)?",
+        "patternMessage": "%setting.condaEnv.patternMessage%"
+      }
+    ],
+    "inputs": [
+      {
+        "key": "entry",
+        "title": "%input.entry.title%",
+        "description": "%input.entry.description%",
+        "type": "file",
+        "extensions": ["py", "pyw"],
+        "default": ["main.py", "app.py", "manage.py", "src/*/__main__.py"]
+      },
+      {
+        "key": "packages",
+        "title": "%input.packages.title%",
+        "description": "%input.packages.description%",
+        "type": "text",
+        "placeholder": "%input.packages.placeholder%",
+        "pattern": "\\s*\\S.*",
+        "patternMessage": "%input.packages.patternMessage%",
+        "remember": false
+      }
+    ],
+    "commands": [
+      {
+        "id": "run-file",
+        "title": "%command.runFile%",
+        "command": "python3",
+        "args": ["${file:path}"],
+        "cwd": "${file:dir}",
+        "in": "terminal",
+        "save": "file",
+        "platforms": ["macos", "linux"],
+        "when": { "extensions": ["py", "pyw"] },
+        "problemPattern": [
+          {
+            "regexp": "^\\s*(File \"([^\"<][^\"]*)\", line (\\d+).*)$",
+            "file": 2,
+            "line": 3,
+            "message": 1
+          }
+        ]
+      },
+      {
+        "id": "run-file",
+        "title": "%command.runFile%",
+        "command": "py",
+        "args": ["${file:path}"],
+        "cwd": "${file:dir}",
+        "in": "terminal",
+        "save": "file",
+        "platforms": ["windows"],
+        "when": { "extensions": ["py", "pyw"] },
+        "problemPattern": [
+          {
+            "regexp": "^\\s*(File \"([^\"<][^\"]*)\", line (\\d+).*)$",
+            "file": 2,
+            "line": 3,
+            "message": 1
+          }
+        ]
+      },
+      {
+        "id": "run-project",
+        "title": "%command.runProject%",
+        "command": "sh",
+        "args": [
+          "-c",
+          "entry=$1 conda_env=$2\nif [ -f uv.lock ]; then set -- uv run python\nelif [ -f poetry.lock ]; then set -- poetry run python\nelif [ -x .venv/bin/python ]; then set -- .venv/bin/python\nelif [ -n \"$conda_env\" ]; then set -- conda run -n \"$conda_env\" --no-capture-output python\nelse set -- python3\nfi\npkg=$(dirname \"$entry\")\nif [ \"$(basename \"$entry\")\" = __main__.py ] && [ -f \"$pkg/__init__.py\" ]; then\n  PYTHONPATH=$(dirname \"$pkg\")${PYTHONPATH:+:$PYTHONPATH}\n  export PYTHONPATH\n  exec \"$@\" -m \"$(basename \"$pkg\")\"\nfi\nexec \"$@\" \"$entry\"",
+          "sh",
+          "${input:entry}",
+          "${setting:condaEnv}"
+        ],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["macos", "linux"],
+        "when": { "projectFiles": ["pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "*.py"] },
+        "problemPattern": [
+          {
+            "regexp": "^\\s*(File \"([^\"<][^\"]*)\", line (\\d+).*)$",
+            "file": 2,
+            "line": 3,
+            "message": 1
+          }
+        ]
+      },
+      {
+        "id": "run-project",
+        "title": "%command.runProject%",
+        "command": "powershell",
+        "args": [
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "$LASTEXITCODE = 1; $p = @('py'); $v = Join-Path (Get-Location).Path '.venv\\Scripts\\python.exe'; if (Test-Path -LiteralPath 'uv.lock') { $p = @('uv', 'run', 'python') } elseif (Test-Path -LiteralPath 'poetry.lock') { $p = @('poetry', 'run', 'python') } elseif (Test-Path -LiteralPath $v) { $p = @($v) } elseif ($env:WINC_CONDA_ENV) { $p = @('conda', 'run', '-n', $env:WINC_CONDA_ENV, '--no-capture-output', 'python') }; $exe = $p[0]; $pre = @($p | Select-Object -Skip 1); $e = $env:WINC_ENTRY; $pkg = Split-Path -Parent $e; if ((Split-Path -Leaf $e) -eq '__main__.py' -and (Test-Path -LiteralPath (Join-Path $pkg '__init__.py'))) { $parent = Split-Path -Parent $pkg; if ($env:PYTHONPATH) { $env:PYTHONPATH = $parent + ';' + $env:PYTHONPATH } else { $env:PYTHONPATH = $parent }; & $exe @pre -m (Split-Path -Leaf $pkg) } else { & $exe @pre $e }; exit $LASTEXITCODE"
+        ],
+        "env": { "WINC_ENTRY": "${input:entry}", "WINC_CONDA_ENV": "${setting:condaEnv}" },
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["windows"],
+        "when": { "projectFiles": ["pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "*.py"] },
+        "problemPattern": [
+          {
+            "regexp": "^\\s*(File \"([^\"<][^\"]*)\", line (\\d+).*)$",
+            "file": 2,
+            "line": 3,
+            "message": 1
+          }
+        ]
+      },
+      {
+        "id": "run-tests",
+        "title": "%command.runTests%",
+        "command": "sh",
+        "args": [
+          "-c",
+          "runner=$1 conda_env=$2\nif [ -f uv.lock ]; then set -- uv run python\nelif [ -f poetry.lock ]; then set -- poetry run python\nelif [ -x .venv/bin/python ]; then set -- .venv/bin/python\nelif [ -n \"$conda_env\" ]; then set -- conda run -n \"$conda_env\" --no-capture-output python\nelse set -- python3\nfi\nif [ \"$runner\" = auto ]; then\n  if \"$@\" -c 'import pytest' >/dev/null 2>&1; then runner=pytest; else runner=unittest; fi\nfi\nif [ \"$runner\" = pytest ]; then exec \"$@\" -m pytest; fi\nexec \"$@\" -m unittest discover",
+          "sh",
+          "${setting:testRunner}",
+          "${setting:condaEnv}"
+        ],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["macos", "linux"],
+        "when": { "projectFiles": ["pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "*.py"] },
+        "problemPattern": [
+          {
+            "regexp": "^\\s*(File \"([^\"<][^\"]*)\", line (\\d+).*)$",
+            "file": 2,
+            "line": 3,
+            "message": 1
+          },
+          { "regexp": "^(\\S+\\.py):(\\d+): (.+)$", "file": 1, "line": 2, "message": 3 }
+        ]
+      },
+      {
+        "id": "run-tests",
+        "title": "%command.runTests%",
+        "command": "powershell",
+        "args": [
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "$LASTEXITCODE = 1; $p = @('py'); $v = Join-Path (Get-Location).Path '.venv\\Scripts\\python.exe'; if (Test-Path -LiteralPath 'uv.lock') { $p = @('uv', 'run', 'python') } elseif (Test-Path -LiteralPath 'poetry.lock') { $p = @('poetry', 'run', 'python') } elseif (Test-Path -LiteralPath $v) { $p = @($v) } elseif ($env:WINC_CONDA_ENV) { $p = @('conda', 'run', '-n', $env:WINC_CONDA_ENV, '--no-capture-output', 'python') }; $exe = $p[0]; $pre = @($p | Select-Object -Skip 1); $r = $env:WINC_RUNNER; if ($r -eq 'auto') { & $exe @pre -c 'import pytest' 2>$null; if ($LASTEXITCODE -eq 0) { $r = 'pytest' } else { $r = 'unittest' } }; if ($r -eq 'pytest') { & $exe @pre -m pytest } else { & $exe @pre -m unittest discover }; exit $LASTEXITCODE"
+        ],
+        "env": { "WINC_RUNNER": "${setting:testRunner}", "WINC_CONDA_ENV": "${setting:condaEnv}" },
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["windows"],
+        "when": { "projectFiles": ["pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "*.py"] },
+        "problemPattern": [
+          {
+            "regexp": "^\\s*(File \"([^\"<][^\"]*)\", line (\\d+).*)$",
+            "file": 2,
+            "line": 3,
+            "message": 1
+          },
+          { "regexp": "^(\\S+\\.py):(\\d+): (.+)$", "file": 1, "line": 2, "message": 3 }
+        ]
+      },
+      {
+        "id": "run-test-file",
+        "title": "%command.runTestFile%",
+        "command": "sh",
+        "args": [
+          "-c",
+          "runner=$1 conda_env=$2 file=$3\nif [ -f uv.lock ]; then set -- uv run python\nelif [ -f poetry.lock ]; then set -- poetry run python\nelif [ -x .venv/bin/python ]; then set -- .venv/bin/python\nelif [ -n \"$conda_env\" ]; then set -- conda run -n \"$conda_env\" --no-capture-output python\nelse set -- python3\nfi\nif [ \"$runner\" = auto ]; then\n  if \"$@\" -c 'import pytest' >/dev/null 2>&1; then runner=pytest; else runner=unittest; fi\nfi\nif [ \"$runner\" = pytest ]; then exec \"$@\" -m pytest \"$file\"; fi\nexec \"$@\" -m unittest \"$file\"",
+          "sh",
+          "${setting:testRunner}",
+          "${setting:condaEnv}",
+          "${file:path}"
+        ],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["macos", "linux"],
+        "when": {
+          "extensions": ["py"],
+          "projectFiles": ["pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "*.py"]
+        },
+        "problemPattern": [
+          {
+            "regexp": "^\\s*(File \"([^\"<][^\"]*)\", line (\\d+).*)$",
+            "file": 2,
+            "line": 3,
+            "message": 1
+          },
+          { "regexp": "^(\\S+\\.py):(\\d+): (.+)$", "file": 1, "line": 2, "message": 3 }
+        ]
+      },
+      {
+        "id": "run-test-file",
+        "title": "%command.runTestFile%",
+        "command": "powershell",
+        "args": [
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "$LASTEXITCODE = 1; $p = @('py'); $v = Join-Path (Get-Location).Path '.venv\\Scripts\\python.exe'; if (Test-Path -LiteralPath 'uv.lock') { $p = @('uv', 'run', 'python') } elseif (Test-Path -LiteralPath 'poetry.lock') { $p = @('poetry', 'run', 'python') } elseif (Test-Path -LiteralPath $v) { $p = @($v) } elseif ($env:WINC_CONDA_ENV) { $p = @('conda', 'run', '-n', $env:WINC_CONDA_ENV, '--no-capture-output', 'python') }; $exe = $p[0]; $pre = @($p | Select-Object -Skip 1); $r = $env:WINC_RUNNER; if ($r -eq 'auto') { & $exe @pre -c 'import pytest' 2>$null; if ($LASTEXITCODE -eq 0) { $r = 'pytest' } else { $r = 'unittest' } }; if ($r -eq 'pytest') { & $exe @pre -m pytest $env:WINC_FILE } else { & $exe @pre -m unittest $env:WINC_FILE }; exit $LASTEXITCODE"
+        ],
+        "env": {
+          "WINC_RUNNER": "${setting:testRunner}",
+          "WINC_CONDA_ENV": "${setting:condaEnv}",
+          "WINC_FILE": "${file:path}"
+        },
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["windows"],
+        "when": {
+          "extensions": ["py"],
+          "projectFiles": ["pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "*.py"]
+        },
+        "problemPattern": [
+          {
+            "regexp": "^\\s*(File \"([^\"<][^\"]*)\", line (\\d+).*)$",
+            "file": 2,
+            "line": 3,
+            "message": 1
+          },
+          { "regexp": "^(\\S+\\.py):(\\d+): (.+)$", "file": 1, "line": 2, "message": 3 }
+        ]
+      },
+      {
+        "id": "run-notebook",
+        "title": "%command.runNotebook%",
+        "command": "jupyter",
+        "args": ["nbconvert", "--to", "notebook", "--execute", "--inplace", "${file:path}"],
+        "cwd": "${file:dir}",
+        "in": "terminal",
+        "save": "file",
+        "confirm": "%confirm.runNotebook%",
+        "when": { "extensions": ["ipynb"] }
+      },
+      {
+        "id": "create-venv",
+        "title": "%command.createVenv%",
+        "command": "python3",
+        "args": ["-m", "venv", ".venv"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "platforms": ["macos", "linux"],
+        "when": { "projectFiles": ["pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "*.py"] }
+      },
+      {
+        "id": "create-venv",
+        "title": "%command.createVenv%",
+        "command": "py",
+        "args": ["-m", "venv", ".venv"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "platforms": ["windows"],
+        "when": { "projectFiles": ["pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "*.py"] }
+      },
+      {
+        "id": "install-requirements",
+        "title": "%command.installRequirements%",
+        "command": "sh",
+        "args": [
+          "-c",
+          "conda_env=$1\nif [ -f uv.lock ]; then\n  echo \"Installing with uv pip\"\n  exec uv pip install -r requirements.txt\nfi\nif [ -f poetry.lock ]; then set -- poetry run python\nelif [ -x .venv/bin/python ]; then set -- .venv/bin/python\nelif [ -n \"$conda_env\" ]; then set -- conda run -n \"$conda_env\" --no-capture-output python\nelse set -- python3\nfi\necho \"Installing with $*\"\nexec \"$@\" -m pip install -r requirements.txt",
+          "sh",
+          "${setting:condaEnv}"
+        ],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["macos", "linux"],
+        "when": { "projectFiles": ["requirements.txt"] }
+      },
+      {
+        "id": "install-requirements",
+        "title": "%command.installRequirements%",
+        "command": "powershell",
+        "args": [
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "$LASTEXITCODE = 1; if (Test-Path -LiteralPath 'uv.lock') { Write-Output 'Installing with uv pip'; & uv pip install -r requirements.txt; exit $LASTEXITCODE }; $p = @('py'); $v = Join-Path (Get-Location).Path '.venv\\Scripts\\python.exe'; if (Test-Path -LiteralPath 'poetry.lock') { $p = @('poetry', 'run', 'python') } elseif (Test-Path -LiteralPath $v) { $p = @($v) } elseif ($env:WINC_CONDA_ENV) { $p = @('conda', 'run', '-n', $env:WINC_CONDA_ENV, '--no-capture-output', 'python') }; $exe = $p[0]; $pre = @($p | Select-Object -Skip 1); Write-Output ('Installing with ' + ($p -join ' ')); & $exe @pre -m pip install -r requirements.txt; exit $LASTEXITCODE"
+        ],
+        "env": { "WINC_CONDA_ENV": "${setting:condaEnv}" },
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["windows"],
+        "when": { "projectFiles": ["requirements.txt"] }
+      },
+      {
+        "id": "install-editable",
+        "title": "%command.installEditable%",
+        "command": "sh",
+        "args": [
+          "-c",
+          "conda_env=$1\nif [ -f uv.lock ]; then\n  echo \"Installing with uv pip\"\n  exec uv pip install -e .\nfi\nif [ -f poetry.lock ]; then set -- poetry run python\nelif [ -x .venv/bin/python ]; then set -- .venv/bin/python\nelif [ -n \"$conda_env\" ]; then set -- conda run -n \"$conda_env\" --no-capture-output python\nelse set -- python3\nfi\necho \"Installing with $*\"\nexec \"$@\" -m pip install -e .",
+          "sh",
+          "${setting:condaEnv}"
+        ],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["macos", "linux"],
+        "when": { "projectFiles": ["pyproject.toml"] }
+      },
+      {
+        "id": "install-editable",
+        "title": "%command.installEditable%",
+        "command": "powershell",
+        "args": [
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "$LASTEXITCODE = 1; if (Test-Path -LiteralPath 'uv.lock') { Write-Output 'Installing with uv pip'; & uv pip install -e .; exit $LASTEXITCODE }; $p = @('py'); $v = Join-Path (Get-Location).Path '.venv\\Scripts\\python.exe'; if (Test-Path -LiteralPath 'poetry.lock') { $p = @('poetry', 'run', 'python') } elseif (Test-Path -LiteralPath $v) { $p = @($v) } elseif ($env:WINC_CONDA_ENV) { $p = @('conda', 'run', '-n', $env:WINC_CONDA_ENV, '--no-capture-output', 'python') }; $exe = $p[0]; $pre = @($p | Select-Object -Skip 1); Write-Output ('Installing with ' + ($p -join ' ')); & $exe @pre -m pip install -e .; exit $LASTEXITCODE"
+        ],
+        "env": { "WINC_CONDA_ENV": "${setting:condaEnv}" },
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["windows"],
+        "when": { "projectFiles": ["pyproject.toml"] }
+      },
+      {
+        "id": "uv-sync",
+        "title": "%command.uvSync%",
+        "command": "uv",
+        "args": ["sync"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "when": { "projectFiles": ["uv.lock"] }
+      },
+      {
+        "id": "uv-add",
+        "title": "%command.uvAdd%",
+        "command": "sh",
+        "args": ["-c", "set -f\nexec uv add $1", "sh", "${input:packages}"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["macos", "linux"],
+        "when": { "projectFiles": ["uv.lock"] }
+      },
+      {
+        "id": "uv-add",
+        "title": "%command.uvAdd%",
+        "command": "powershell",
+        "args": [
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "$LASTEXITCODE = 1; $a = @($env:WINC_PACKAGES -split '\\s+' | Where-Object { $_ }); & uv add @a; exit $LASTEXITCODE"
+        ],
+        "env": { "WINC_PACKAGES": "${input:packages}" },
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["windows"],
+        "when": { "projectFiles": ["uv.lock"] }
+      },
+      {
+        "id": "poetry-install",
+        "title": "%command.poetryInstall%",
+        "command": "poetry",
+        "args": ["install"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "when": { "projectFiles": ["poetry.lock"] }
+      }
+    ],
+    "keybindings": [{ "key": "ctrl+alt+n", "command": "winc.python.run-file", "language": "python" }],
+    "buttons": [
+      {
+        "command": "winc.python.run-file",
+        "where": "tabBar",
+        "title": "%button.runFile%",
+        "icon": "icons/run.svg",
+        "when": { "languages": ["python"] }
+      }
+    ],
+    "menus": [
+      {
+        "command": "winc.python.run-file",
+        "where": ["file", "tab", "editor"],
+        "title": "%menu.runFile%",
+        "when": { "extensions": ["py", "pyw"] }
+      },
+      {
+        "command": "winc.python.run-notebook",
+        "where": ["file", "tab", "editor"],
+        "title": "%menu.runNotebook%",
+        "when": { "extensions": ["ipynb"] }
+      },
+      { "command": "winc.python.run-project", "where": ["folder"], "title": "%menu.runProject%" },
+      { "command": "winc.python.run-tests", "where": ["folder"], "title": "%menu.runTests%" },
+      { "command": "winc.python.create-venv", "where": ["folder"], "title": "%menu.createVenv%" },
+      {
+        "command": "winc.python.install-requirements",
+        "where": ["folder"],
+        "title": "%menu.installRequirements%"
+      },
+      {
+        "command": "winc.python.install-editable",
+        "where": ["folder"],
+        "title": "%menu.installEditable%"
+      },
+      { "command": "winc.python.uv-sync", "where": ["folder"], "title": "%menu.uvSync%" },
+      { "command": "winc.python.uv-add", "where": ["folder"], "title": "%menu.uvAdd%" },
+      { "command": "winc.python.poetry-install", "where": ["folder"], "title": "%menu.poetryInstall%" }
+    ],
+    "snippets": [{ "language": "python", "path": "snippets/python.json" }]
+  }
+}
