@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.0
+
+- Run File with Arguments asks for program arguments and can remember them per project.
+- Run File with Sanitizers builds with AddressSanitizer and UndefinedBehaviorSanitizer and runs the
+  program, with clickable locations in the reports (macOS and Linux).
+- Check File runs `-fsyntax-only` in the background, and the Check on save setting runs it after
+  each save.
+- Warnings setting (`-Wall`, `-Wextra`, `-Wpedantic`) and Extra flags setting, for example `-lm`.
+- Notes are now reported as information, and the warning option in brackets as the problem code.
+- Toolbar buttons for Run File with Sanitizers and Check File.
+- 34 C snippets and 40 C++ snippets.
+- The compilers are started through `sh` or `powershell`, so the plugin asks only for these two
+  programs.
+
 ## 1.0.0
 
 - Run File compiles the current C or C++ file into the temporary folder and runs it in the terminal.
