@@ -1,0 +1,21 @@
+{
+  "plugin.name": "Ruby",
+  "plugin.description": "运行 Ruby 文件，使用 Bundler 安装 gem，并运行 Rake 任务与测试。",
+
+  "input.task.title": "Rake 任务",
+  "input.task.description": "要运行的任务。任务需要参数时，在方括号中写出参数。",
+  "input.task.placeholder": "test",
+  "input.task.patternMessage": "请输入一个不含空格的任务名称，且不能以连字符开头。",
+
+  "command.runFile": "Ruby：运行文件",
+  "command.bundleInstall": "Bundler：安装依赖",
+  "command.rakeTask": "Rake：运行任务…",
+  "command.runTests": "Ruby：运行测试",
+
+  "button.runFile": "运行文件",
+
+  "menu.runFile": "运行文件",
+  "menu.bundleInstall": "bundle install",
+  "menu.rakeTask": "运行 Rake 任务…",
+  "menu.runTests": "运行测试"
+}

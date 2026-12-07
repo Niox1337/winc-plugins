@@ -1,0 +1,21 @@
+{
+  "plugin.name": "Ruby",
+  "plugin.description": "Run Ruby files, install gems with Bundler, and run Rake tasks and tests.",
+
+  "input.task.title": "Rake task",
+  "input.task.description": "The task to run, with arguments in brackets if it takes any.",
+  "input.task.placeholder": "test",
+  "input.task.patternMessage": "Enter one task name without spaces. It cannot start with a hyphen.",
+
+  "command.runFile": "Ruby: Run File",
+  "command.bundleInstall": "Bundler: Install",
+  "command.rakeTask": "Rake: Run Task…",
+  "command.runTests": "Ruby: Run Tests",
+
+  "button.runFile": "Run File",
+
+  "menu.runFile": "Run File",
+  "menu.bundleInstall": "bundle install",
+  "menu.rakeTask": "Run Rake Task…",
+  "menu.runTests": "Run Tests"
+}
