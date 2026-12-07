@@ -1,0 +1,332 @@
+{
+  "Terraform settings": {
+    "prefix": [
+      "terraform",
+      "required_providers"
+    ],
+    "body": [
+      "terraform {",
+      "\trequired_version = \"${1:>= 1.6}\"",
+      "",
+      "\trequired_providers {",
+      "\t\t${2:aws} = {",
+      "\t\t\tsource  = \"${3:hashicorp/aws}\"",
+      "\t\t\tversion = \"${4:~> 5.0}\"",
+      "\t\t}",
+      "\t}",
+      "}",
+      "$0"
+    ],
+    "description": "terraform block with the required version and a required provider"
+  },
+  "Provider": {
+    "prefix": [
+      "provider"
+    ],
+    "body": [
+      "provider \"${1:aws}\" {",
+      "\t${2:region} = \"${3:eu-central-1}\"",
+      "}",
+      "$0"
+    ],
+    "description": "Provider configuration"
+  },
+  "Provider alias": {
+    "prefix": [
+      "provider-alias"
+    ],
+    "body": [
+      "provider \"${1:aws}\" {",
+      "\talias  = \"${2:secondary}\"",
+      "\t${3:region} = \"${4:us-east-1}\"",
+      "}",
+      "$0"
+    ],
+    "description": "Second configuration of a provider, chosen in a resource with the provider argument"
+  },
+  "Resource": {
+    "prefix": [
+      "resource"
+    ],
+    "body": [
+      "resource \"${1:type}\" \"${2:name}\" {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Resource block"
+  },
+  "Data source": {
+    "prefix": [
+      "data"
+    ],
+    "body": [
+      "data \"${1:type}\" \"${2:name}\" {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Data source block"
+  },
+  "Variable": {
+    "prefix": [
+      "variable",
+      "var"
+    ],
+    "body": [
+      "variable \"${1:name}\" {",
+      "\ttype        = ${2|string,number,bool,list(string),map(string)|}",
+      "\tdescription = \"${3}\"",
+      "\tdefault     = ${4:null}",
+      "}",
+      "$0"
+    ],
+    "description": "Input variable with a type, description and default"
+  },
+  "Variable with validation": {
+    "prefix": [
+      "variable-validation",
+      "validation"
+    ],
+    "body": [
+      "variable \"${1:name}\" {",
+      "\ttype        = string",
+      "\tdescription = \"${2}\"",
+      "",
+      "\tvalidation {",
+      "\t\tcondition     = ${3:contains([\"dev\", \"prod\"], var.${1})}",
+      "\t\terror_message = \"${4:The value must be dev or prod.}\"",
+      "\t}",
+      "}",
+      "$0"
+    ],
+    "description": "Input variable with a validation rule"
+  },
+  "Sensitive variable": {
+    "prefix": [
+      "variable-sensitive"
+    ],
+    "body": [
+      "variable \"${1:password}\" {",
+      "\ttype        = string",
+      "\tdescription = \"${2}\"",
+      "\tsensitive   = true",
+      "}",
+      "$0"
+    ],
+    "description": "Input variable whose value is hidden in plans and output"
+  },
+  "Output": {
+    "prefix": [
+      "output"
+    ],
+    "body": [
+      "output \"${1:name}\" {",
+      "\tvalue       = ${2:value}",
+      "\tdescription = \"${3}\"",
+      "}",
+      "$0"
+    ],
+    "description": "Output value"
+  },
+  "Locals": {
+    "prefix": [
+      "locals"
+    ],
+    "body": [
+      "locals {",
+      "\t${1:name} = ${2:value}",
+      "}",
+      "$0"
+    ],
+    "description": "Local values"
+  },
+  "Module": {
+    "prefix": [
+      "module"
+    ],
+    "body": [
+      "module \"${1:name}\" {",
+      "\tsource = \"${2:./modules/${1}}\"",
+      "",
+      "\t$0",
+      "}"
+    ],
+    "description": "Module call with a local source"
+  },
+  "Module from registry": {
+    "prefix": [
+      "module-registry"
+    ],
+    "body": [
+      "module \"${1:name}\" {",
+      "\tsource  = \"${2:terraform-aws-modules/vpc/aws}\"",
+      "\tversion = \"${3:~> 5.0}\"",
+      "",
+      "\t$0",
+      "}"
+    ],
+    "description": "Module call from a registry with a version constraint"
+  },
+  "S3 backend": {
+    "prefix": [
+      "backend-s3"
+    ],
+    "body": [
+      "terraform {",
+      "\tbackend \"s3\" {",
+      "\t\tbucket       = \"${1:my-terraform-state}\"",
+      "\t\tkey          = \"${2:project/terraform.tfstate}\"",
+      "\t\tregion       = \"${3:eu-central-1}\"",
+      "\t\tuse_lockfile = true",
+      "\t}",
+      "}",
+      "$0"
+    ],
+    "description": "State stored in S3 with native state locking"
+  },
+  "Remote backend": {
+    "prefix": [
+      "backend-remote",
+      "cloud"
+    ],
+    "body": [
+      "terraform {",
+      "\tcloud {",
+      "\t\torganization = \"${1:my-org}\"",
+      "",
+      "\t\tworkspaces {",
+      "\t\t\tname = \"${2:my-workspace}\"",
+      "\t\t}",
+      "\t}",
+      "}",
+      "$0"
+    ],
+    "description": "State and runs in HCP Terraform"
+  },
+  "for_each": {
+    "prefix": [
+      "for_each",
+      "foreach"
+    ],
+    "body": [
+      "resource \"${1:type}\" \"${2:name}\" {",
+      "\tfor_each = ${3:toset([\"a\", \"b\"])}",
+      "",
+      "\t${4:name} = each.${5:key}",
+      "\t$0",
+      "}"
+    ],
+    "description": "Resource created once for each element of a map or set"
+  },
+  "count": {
+    "prefix": [
+      "count"
+    ],
+    "body": [
+      "resource \"${1:type}\" \"${2:name}\" {",
+      "\tcount = ${3:var.enabled ? 1 : 0}",
+      "",
+      "\t$0",
+      "}"
+    ],
+    "description": "Resource created a given number of times, often 0 or 1 to make it optional"
+  },
+  "Dynamic block": {
+    "prefix": [
+      "dynamic"
+    ],
+    "body": [
+      "dynamic \"${1:ingress}\" {",
+      "\tfor_each = ${2:var.${1}_rules}",
+      "\tcontent {",
+      "\t\t${3:port} = ${1}.value.${4:port}",
+      "\t}",
+      "}",
+      "$0"
+    ],
+    "description": "Nested block repeated for each element of a collection"
+  },
+  "Lifecycle": {
+    "prefix": [
+      "lifecycle"
+    ],
+    "body": [
+      "lifecycle {",
+      "\t${1|create_before_destroy = true,prevent_destroy = true,ignore_changes = [tags]|}",
+      "}",
+      "$0"
+    ],
+    "description": "Lifecycle rules for a resource. Insert inside a resource"
+  },
+  "Moved": {
+    "prefix": [
+      "moved"
+    ],
+    "body": [
+      "moved {",
+      "\tfrom = ${1:aws_instance.old}",
+      "\tto   = ${2:aws_instance.new}",
+      "}",
+      "$0"
+    ],
+    "description": "Record a renamed or moved resource so that Terraform does not recreate it"
+  },
+  "Import": {
+    "prefix": [
+      "import"
+    ],
+    "body": [
+      "import {",
+      "\tto = ${1:aws_s3_bucket.example}",
+      "\tid = \"${2:bucket-name}\"",
+      "}",
+      "$0"
+    ],
+    "description": "Bring an existing object under Terraform management during the next apply"
+  },
+  "Removed": {
+    "prefix": [
+      "removed"
+    ],
+    "body": [
+      "removed {",
+      "\tfrom = ${1:aws_instance.old}",
+      "",
+      "\tlifecycle {",
+      "\t\tdestroy = ${2:false}",
+      "\t}",
+      "}",
+      "$0"
+    ],
+    "description": "Remove a resource from the state without destroying the real object"
+  },
+  "Check": {
+    "prefix": [
+      "check"
+    ],
+    "body": [
+      "check \"${1:health}\" {",
+      "\tassert {",
+      "\t\tcondition     = ${2:condition}",
+      "\t\terror_message = \"${3:message}\"",
+      "\t}",
+      "}",
+      "$0"
+    ],
+    "description": "Continuous validation that warns when an assertion fails"
+  },
+  "Precondition": {
+    "prefix": [
+      "precondition"
+    ],
+    "body": [
+      "lifecycle {",
+      "\tprecondition {",
+      "\t\tcondition     = ${1:condition}",
+      "\t\terror_message = \"${2:message}\"",
+      "\t}",
+      "}",
+      "$0"
+    ],
+    "description": "Condition checked before a resource is planned. Insert inside a resource"
+  }
+}

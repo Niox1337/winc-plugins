@@ -1,22 +1,26 @@
 {
   "plugin.name": "Terraform",
-  "plugin.description": "初始化、校验、规划、应用与格式化 Terraform 或 OpenTofu 配置。",
-
+  "plugin.description": "初始化、校验、规划、应用与格式化 Terraform 或 OpenTofu 配置，切换工作区，并提供常用配置块的代码片段。",
   "setting.program.title": "程序",
   "setting.program.description": "插件所运行的命令：terraform，或用于 OpenTofu 的 tofu。",
   "setting.program.terraform": "Terraform（terraform）",
   "setting.program.tofu": "OpenTofu（tofu）",
-
+  "input.workspace.title": "工作区",
+  "input.workspace.description": "已有工作区的名称，可通过「Terraform：列出工作区」查看。",
+  "input.workspace.patternMessage": "工作区名称只能包含字母、数字、点号、连字符和下划线。",
   "command.init": "Terraform：初始化",
   "command.validate": "Terraform：校验",
   "command.plan": "Terraform：规划",
   "command.apply": "Terraform：应用",
   "command.apply.confirm": "是否应用此配置？此操作可能创建、更改或销毁真实的基础设施。终端会先显示执行计划，并请您输入 yes，确认后才会做出更改。",
   "command.fmt": "Terraform：格式化",
-
+  "command.fmtFile": "Terraform：格式化当前文件",
+  "command.workspaceList": "Terraform：列出工作区",
+  "command.workspaceSelect": "Terraform：选择工作区",
   "menu.init": "Terraform 初始化",
   "menu.validate": "Terraform 校验",
   "menu.plan": "Terraform 规划",
   "menu.apply": "Terraform 应用",
-  "menu.fmt": "Terraform 格式化"
+  "menu.fmt": "Terraform 格式化",
+  "menu.fmtFile": "使用 Terraform 格式化"
 }

@@ -2,7 +2,7 @@
   "$schema": "https://niox1337.github.io/winc-plugin-docs/schema/plugin.schema.json",
   "id": "winc.terraform",
   "name": "%plugin.name%",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "winc": ">=0.2.713",
   "description": "%plugin.description%",
   "permissions": [
@@ -12,6 +12,9 @@
     { "kind": "process", "command": "powershell" }
   ],
   "contributes": {
+    "snippets": [
+      { "language": "hcl", "path": "snippets/terraform.json" }
+    ],
     "settings": [
       {
         "key": "program",
@@ -21,6 +24,18 @@
         "options": ["terraform", "tofu"],
         "optionLabels": ["%setting.program.terraform%", "%setting.program.tofu%"],
         "default": "terraform"
+      }
+    ],
+    "inputs": [
+      {
+        "key": "workspace",
+        "title": "%input.workspace.title%",
+        "description": "%input.workspace.description%",
+        "type": "text",
+        "placeholder": "default",
+        "pattern": "^[A-Za-z0-9_.-]+$",
+        "patternMessage": "%input.workspace.patternMessage%",
+        "remember": false
       }
     ],
     "commands": [
@@ -35,7 +50,8 @@
         "when": {
           "projectFiles": ["*.tf", "*.tf.json", "*.tofu", "*.tofu.json"],
           "settings": { "program": "terraform" }
-        }
+        },
+        "problemPattern": { "regexp": "^\\W*\\s(on (.+?) line (\\d+)\\b.*)$", "file": 2, "line": 3, "message": 1 }
       },
       {
         "id": "init",
@@ -48,7 +64,8 @@
         "when": {
           "projectFiles": ["*.tf", "*.tf.json", "*.tofu", "*.tofu.json"],
           "settings": { "program": "tofu" }
-        }
+        },
+        "problemPattern": { "regexp": "^\\W*\\s(on (.+?) line (\\d+)\\b.*)$", "file": 2, "line": 3, "message": 1 }
       },
       {
         "id": "validate",
@@ -110,7 +127,8 @@
         "when": {
           "projectFiles": ["*.tf", "*.tf.json", "*.tofu", "*.tofu.json"],
           "settings": { "program": "terraform" }
-        }
+        },
+        "problemPattern": { "regexp": "^\\W*\\s(on (.+?) line (\\d+)\\b.*)$", "file": 2, "line": 3, "message": 1 }
       },
       {
         "id": "plan",
@@ -123,7 +141,8 @@
         "when": {
           "projectFiles": ["*.tf", "*.tf.json", "*.tofu", "*.tofu.json"],
           "settings": { "program": "tofu" }
-        }
+        },
+        "problemPattern": { "regexp": "^\\W*\\s(on (.+?) line (\\d+)\\b.*)$", "file": 2, "line": 3, "message": 1 }
       },
       {
         "id": "apply",
@@ -137,7 +156,8 @@
         "when": {
           "projectFiles": ["*.tf", "*.tf.json", "*.tofu", "*.tofu.json"],
           "settings": { "program": "terraform" }
-        }
+        },
+        "problemPattern": { "regexp": "^\\W*\\s(on (.+?) line (\\d+)\\b.*)$", "file": 2, "line": 3, "message": 1 }
       },
       {
         "id": "apply",
@@ -151,7 +171,8 @@
         "when": {
           "projectFiles": ["*.tf", "*.tf.json", "*.tofu", "*.tofu.json"],
           "settings": { "program": "tofu" }
-        }
+        },
+        "problemPattern": { "regexp": "^\\W*\\s(on (.+?) line (\\d+)\\b.*)$", "file": 2, "line": 3, "message": 1 }
       },
       {
         "id": "fmt",
@@ -174,6 +195,80 @@
         "cwd": "${project:root}",
         "in": "terminal",
         "save": "all",
+        "when": {
+          "projectFiles": ["*.tf", "*.tf.json", "*.tofu", "*.tofu.json"],
+          "settings": { "program": "tofu" }
+        }
+      },
+      {
+        "id": "fmt-file",
+        "title": "%command.fmtFile%",
+        "command": "terraform",
+        "args": ["fmt", "-"],
+        "in": "background",
+        "stdin": "document",
+        "output": "replaceDocument",
+        "when": {
+          "extensions": ["tf", "tfvars", "tofu"],
+          "settings": { "program": "terraform" }
+        }
+      },
+      {
+        "id": "fmt-file",
+        "title": "%command.fmtFile%",
+        "command": "tofu",
+        "args": ["fmt", "-"],
+        "in": "background",
+        "stdin": "document",
+        "output": "replaceDocument",
+        "when": {
+          "extensions": ["tf", "tfvars", "tofu"],
+          "settings": { "program": "tofu" }
+        }
+      },
+      {
+        "id": "workspace-list",
+        "title": "%command.workspaceList%",
+        "command": "terraform",
+        "args": ["workspace", "list"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "when": {
+          "projectFiles": ["*.tf", "*.tf.json", "*.tofu", "*.tofu.json"],
+          "settings": { "program": "terraform" }
+        }
+      },
+      {
+        "id": "workspace-list",
+        "title": "%command.workspaceList%",
+        "command": "tofu",
+        "args": ["workspace", "list"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "when": {
+          "projectFiles": ["*.tf", "*.tf.json", "*.tofu", "*.tofu.json"],
+          "settings": { "program": "tofu" }
+        }
+      },
+      {
+        "id": "workspace-select",
+        "title": "%command.workspaceSelect%",
+        "command": "terraform",
+        "args": ["workspace", "select", "${input:workspace}"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "when": {
+          "projectFiles": ["*.tf", "*.tf.json", "*.tofu", "*.tofu.json"],
+          "settings": { "program": "terraform" }
+        }
+      },
+      {
+        "id": "workspace-select",
+        "title": "%command.workspaceSelect%",
+        "command": "tofu",
+        "args": ["workspace", "select", "${input:workspace}"],
+        "cwd": "${project:root}",
+        "in": "terminal",
         "when": {
           "projectFiles": ["*.tf", "*.tf.json", "*.tofu", "*.tofu.json"],
           "settings": { "program": "tofu" }
@@ -185,7 +280,13 @@
       { "command": "winc.terraform.validate", "where": ["folder"], "title": "%menu.validate%" },
       { "command": "winc.terraform.plan", "where": ["folder"], "title": "%menu.plan%" },
       { "command": "winc.terraform.apply", "where": ["folder"], "title": "%menu.apply%" },
-      { "command": "winc.terraform.fmt", "where": ["folder"], "title": "%menu.fmt%" }
+      { "command": "winc.terraform.fmt", "where": ["folder"], "title": "%menu.fmt%" },
+      {
+        "command": "winc.terraform.fmt-file",
+        "where": ["editor"],
+        "title": "%menu.fmtFile%",
+        "when": { "extensions": ["tf", "tfvars", "tofu"] }
+      }
     ]
   }
 }

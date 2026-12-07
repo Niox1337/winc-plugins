@@ -1,8 +1,9 @@
 # Terraform
 
-Initialize, validate, plan, apply and format Terraform configurations, with Terraform or OpenTofu.
-This is a tool plugin: it adds commands to the command palette and the folder menu of the file
-tree, with no tab bar button and no shortcut.
+Initialize, validate, plan, apply and format Terraform configurations, switch workspaces, and write
+configurations faster with snippets, with Terraform or OpenTofu. This is a tool plugin: it adds
+commands to the command palette, the folder menu of the file tree and the editor menu, with no
+toolbar button and no key binding.
 
 ## Requirements
 
@@ -10,8 +11,8 @@ The plugin starts these programs:
 
 | Program      | Platform        | Used for                                      |
 | ------------ | --------------- | --------------------------------------------- |
-| `terraform`  | all             | Init, Plan, Apply and Format, with Terraform  |
-| `tofu`       | all             | Init, Plan, Apply and Format, with OpenTofu   |
+| `terraform`  | all             | Every command except Validate, with Terraform |
+| `tofu`       | all             | Every command except Validate, with OpenTofu  |
 | `sh`         | macOS and Linux | Validate                                      |
 | `powershell` | Windows         | Validate                                      |
 
@@ -33,15 +34,32 @@ Program setting:
 | Terraform: Plan | Saves all files and runs `terraform plan` in the terminal. |
 | Terraform: Apply | Asks for confirmation, saves all files and runs `terraform apply` in the terminal. Terraform shows the plan and asks you to type `yes` before it changes anything. |
 | Terraform: Format | Saves all files and runs `terraform fmt` in the terminal, which rewrites the configuration files in the project folder in the canonical style. |
+| Terraform: Format Current File | Formats the current `.tf`, `.tfvars` or `.tofu` document in the editor with `terraform fmt -`, without saving it. Also in the editor menu as Format with Terraform. Undo restores the previous text. |
+| Terraform: List Workspaces | Runs `terraform workspace list` in the terminal. The current workspace is marked with `*`. |
+| Terraform: Select Workspace | Asks for a workspace name and runs `terraform workspace select <name>` in the terminal. |
 
 With the Program setting on OpenTofu, the commands run `tofu` instead of `terraform`.
 
 **Where they appear.** The commands are available when the project folder contains a `.tf`,
-`.tf.json`, `.tofu` or `.tofu.json` file. They are also in the folder menu of the file tree.
+`.tf.json`, `.tofu` or `.tofu.json` file. Init, Validate, Plan, Apply and Format are also in the
+folder menu of the file tree. Format Current File is available for `.tf`, `.tfvars` and `.tofu`
+documents.
 
 **Problems.** Validate shows errors and warnings as diagnostics at their file and line. A new run
 replaces the previous results. Run Init first, since Validate needs the providers and modules that
-Init installs.
+Init installs. In the terminal output of Init, Plan and Apply, lines such as `on main.tf line 12`
+become links. Hold ⌘ (Ctrl on Windows and Linux) and click to open the file at that line.
+
+**Workspaces.** Select Workspace asks for the name every time. Plan and Apply use the selected
+workspace.
+
+## Snippets
+
+Type a prefix and pick the snippet from the completion list, or use Insert Snippet in the command
+palette: `terraform` (required providers), `provider`, `provider-alias`, `resource`, `data`,
+`variable`, `variable-validation`, `variable-sensitive`, `output`, `locals`, `module`,
+`module-registry`, `backend-s3`, `backend-remote` (HCP Terraform), `for_each`, `count`, `dynamic`,
+`lifecycle`, `moved`, `import`, `removed`, `check` and `precondition`.
 
 ## Settings
 
@@ -56,16 +74,20 @@ Init installs.
 - Format formats only the files in the project folder, not those in subfolders. Run
   `terraform fmt -recursive` in the terminal for modules in subfolders.
 - Plan and Apply use your credentials and contact the real providers. Variables come from
-  `terraform.tfvars` and `*.auto.tfvars`, or Terraform asks for them in the terminal. Workspaces and
-  other variable files are not chosen by the plugin.
+  `terraform.tfvars` and `*.auto.tfvars`, or Terraform asks for them in the terminal. Other variable
+  files are not chosen by the plugin.
+- Select Workspace selects an existing workspace. Create one with `terraform workspace new <name>`
+  in the terminal.
+- The snippets also appear in other HCL files, such as Packer and Nomad files, since they share the
+  HCL language.
 - Validate on macOS and Linux reports problems by line only, without a column.
 - In a remote project the commands run on the remote host, which needs Terraform or OpenTofu
   installed.
 
 ## 中文
 
-使用 Terraform 或 OpenTofu 初始化、校验、规划、应用与格式化 Terraform 配置。本插件为工具插件，只在命令面板和
-文件树的目录右键菜单中提供命令，不提供标签栏按钮与快捷键。
+使用 Terraform 或 OpenTofu 初始化、校验、规划、应用与格式化 Terraform 配置，切换工作区，并通过代码片段更快地编写
+配置。本插件为工具插件，只在命令面板、文件树的目录右键菜单和编辑区右键菜单中提供命令，不提供插件栏按钮与快捷键。
 
 ### 所需程序
 
@@ -73,8 +95,8 @@ Init installs.
 
 | 程序         | 平台            | 用途                                           |
 | ------------ | --------------- | ---------------------------------------------- |
-| `terraform`  | 全部            | 使用 Terraform 时的初始化、规划、应用与格式化  |
-| `tofu`       | 全部            | 使用 OpenTofu 时的初始化、规划、应用与格式化   |
+| `terraform`  | 全部            | 使用 Terraform 时除校验以外的所有命令          |
+| `tofu`       | 全部            | 使用 OpenTofu 时除校验以外的所有命令           |
 | `sh`         | macOS 与 Linux  | 校验                                           |
 | `powershell` | Windows         | 校验                                           |
 
@@ -95,14 +117,27 @@ Init installs.
 | Terraform：规划 | 保存全部文件，在终端中执行 `terraform plan`。 |
 | Terraform：应用 | 先请求确认，然后保存全部文件，在终端中执行 `terraform apply`。Terraform 会显示执行计划，并请您输入 `yes`，确认后才会做出更改。 |
 | Terraform：格式化 | 保存全部文件，在终端中执行 `terraform fmt`，将项目目录中的配置文件改写为标准格式。 |
+| Terraform：格式化当前文件 | 通过 `terraform fmt -` 在编辑器中格式化当前的 `.tf`、`.tfvars` 或 `.tofu` 文档，不保存文件。编辑区右键菜单中也以「使用 Terraform 格式化」提供此命令。撤销即可恢复原来的文本。 |
+| Terraform：列出工作区 | 在终端中执行 `terraform workspace list`，当前工作区以 `*` 标出。 |
+| Terraform：选择工作区 | 询问工作区名称，然后在终端中执行 `terraform workspace select <名称>`。 |
 
 「程序」设置为 OpenTofu 时，这些命令运行 `tofu`，而不是 `terraform`。
 
-**可用范围。** 项目目录中含有 `.tf`、`.tf.json`、`.tofu` 或 `.tofu.json` 文件时，这些命令可用，并位于文件树的
-目录右键菜单中。
+**可用范围。** 项目目录中含有 `.tf`、`.tf.json`、`.tofu` 或 `.tofu.json` 文件时，这些命令可用。「初始化」「校验」
+「规划」「应用」与「格式化」也位于文件树的目录右键菜单中。「格式化当前文件」适用于 `.tf`、`.tfvars` 与 `.tofu` 文档。
 
 **问题。** 「校验」将错误与警告作为诊断显示在相应文件的相应行，再次运行时替换上一次的结果。「校验」需要
-「初始化」所安装的提供程序与模块，因此请先运行「初始化」。
+「初始化」所安装的提供程序与模块，因此请先运行「初始化」。在「初始化」「规划」与「应用」的终端输出中，
+`on main.tf line 12` 这类行会成为链接。按住 ⌘（Windows 与 Linux 上为 Ctrl）点击即可打开该文件并跳转到该行。
+
+**工作区。** 「选择工作区」每次都会询问名称。「规划」与「应用」使用所选的工作区。
+
+### 代码片段
+
+输入前缀后在补全列表中选择片段，或在命令面板中使用「插入代码片段」：`terraform`（所需的提供程序）、`provider`、
+`provider-alias`、`resource`、`data`、`variable`、`variable-validation`、`variable-sensitive`、`output`、`locals`、
+`module`、`module-registry`、`backend-s3`、`backend-remote`（HCP Terraform）、`for_each`、`count`、`dynamic`、
+`lifecycle`、`moved`、`import`、`removed`、`check` 与 `precondition`。
 
 ### 设置
 
@@ -116,6 +151,8 @@ Init installs.
 - 「格式化」只格式化项目目录中的文件，不处理子目录中的文件。子目录中的模块请在终端中执行
   `terraform fmt -recursive`。
 - 「规划」与「应用」使用您的凭据，并访问真实的提供方。变量取自 `terraform.tfvars` 与 `*.auto.tfvars`，否则
-  由 Terraform 在终端中询问。本插件不选择工作区，也不选择其他变量文件。
+  由 Terraform 在终端中询问。本插件不选择其他变量文件。
+- 「选择工作区」只能选择已有的工作区。新建工作区请在终端中执行 `terraform workspace new <名称>`。
+- 代码片段也会出现在 Packer、Nomad 等其他 HCL 文件中，因为它们使用同一种 HCL 语言。
 - 在 macOS 与 Linux 上，「校验」报告的问题只有行号，没有列号。
 - 在远程项目中，命令在远程主机上运行，远程主机须安装 Terraform 或 OpenTofu。

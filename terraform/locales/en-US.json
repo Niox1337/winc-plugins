@@ -1,22 +1,26 @@
 {
   "plugin.name": "Terraform",
-  "plugin.description": "Initialize, validate, plan, apply and format Terraform or OpenTofu configurations.",
-
+  "plugin.description": "Initialize, validate, plan, apply and format Terraform or OpenTofu configurations, switch workspaces, with snippets for common blocks.",
   "setting.program.title": "Program",
   "setting.program.description": "The command the plugin runs: terraform, or tofu for OpenTofu.",
   "setting.program.terraform": "Terraform (terraform)",
   "setting.program.tofu": "OpenTofu (tofu)",
-
+  "input.workspace.title": "Workspace",
+  "input.workspace.description": "The name of an existing workspace, as listed by Terraform: List Workspaces.",
+  "input.workspace.patternMessage": "Use a workspace name made of letters, digits, dots, hyphens and underscores.",
   "command.init": "Terraform: Init",
   "command.validate": "Terraform: Validate",
   "command.plan": "Terraform: Plan",
   "command.apply": "Terraform: Apply",
   "command.apply.confirm": "Apply this configuration? It can create, change or destroy real infrastructure. The terminal shows the plan and asks you to type yes before any change is made.",
   "command.fmt": "Terraform: Format",
-
+  "command.fmtFile": "Terraform: Format Current File",
+  "command.workspaceList": "Terraform: List Workspaces",
+  "command.workspaceSelect": "Terraform: Select Workspace",
   "menu.init": "Terraform Init",
   "menu.validate": "Terraform Validate",
   "menu.plan": "Terraform Plan",
   "menu.apply": "Terraform Apply",
-  "menu.fmt": "Terraform Format"
+  "menu.fmt": "Terraform Format",
+  "menu.fmtFile": "Format with Terraform"
 }

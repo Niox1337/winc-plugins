@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0
+
+- Format Current File formats the open `.tf`, `.tfvars` or `.tofu` document in the editor, also
+  from the editor menu.
+- List Workspaces and Select Workspace.
+- File and line references in the terminal output of Init, Plan and Apply become links.
+- 23 snippets for common Terraform blocks.
+
 ## 1.0.0
 
 - First release.
