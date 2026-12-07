@@ -1,0 +1,414 @@
+{
+  "$schema": "https://niox1337.github.io/winc-plugin-docs/schema/plugin.schema.json",
+  "id": "winc.javascript",
+  "name": "%plugin.name%",
+  "version": "1.0.0",
+  "winc": ">=0.2.713",
+  "description": "%plugin.description%",
+  "permissions": [
+    { "kind": "process", "command": "node" },
+    { "kind": "process", "command": "npm" },
+    { "kind": "process", "command": "npm.cmd" },
+    { "kind": "process", "command": "pnpm" },
+    { "kind": "process", "command": "pnpm.cmd" },
+    { "kind": "process", "command": "yarn" },
+    { "kind": "process", "command": "yarn.cmd" },
+    { "kind": "process", "command": "bun" },
+    { "kind": "process", "command": "bun.cmd" },
+    { "kind": "process", "command": "sh" },
+    { "kind": "process", "command": "powershell" }
+  ],
+  "contributes": {
+    "inputs": [
+      {
+        "key": "script",
+        "title": "%input.script.title%",
+        "description": "%input.script.description%",
+        "type": "text",
+        "placeholder": "%input.script.placeholder%",
+        "pattern": "[^\\s-]\\S*",
+        "patternMessage": "%input.script.patternMessage%"
+      }
+    ],
+    "commands": [
+      {
+        "id": "run-file",
+        "title": "%command.runFile%",
+        "command": "node",
+        "args": ["${file:path}"],
+        "cwd": "${file:dir}",
+        "in": "terminal",
+        "save": "file",
+        "when": { "extensions": ["js", "mjs", "cjs", "ts", "mts", "cts"] },
+        "problemPattern": [
+          {
+            "regexp": "^\\s+(at (?:.*? \\()?(?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+):(\\d+)\\)?)$",
+            "file": 2,
+            "line": 3,
+            "column": 4,
+            "message": 1
+          },
+          {
+            "regexp": "^((?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+))$",
+            "file": 2,
+            "line": 3,
+            "message": 1
+          }
+        ]
+      },
+      {
+        "id": "install",
+        "title": "%command.install%",
+        "command": "sh",
+        "args": [
+          "-c",
+          "if [ -f pnpm-lock.yaml ]; then pm=pnpm lock=pnpm-lock.yaml\nelif [ -f yarn.lock ]; then pm=yarn lock=yarn.lock\nelif [ -f bun.lock ]; then pm=bun lock=bun.lock\nelif [ -f bun.lockb ]; then pm=bun lock=bun.lockb\nelse pm=npm lock=\nfi\ncase \"$pm $1\" in\n  \"bun test\" | \"bun start\") set -- run \"$@\" ;;\nesac\nif ! command -v \"$pm\" >/dev/null 2>&1; then\n  if [ -n \"$lock\" ]; then echo \"$lock found, but $pm is not on PATH.\" >&2; else echo \"$pm is not on PATH.\" >&2; fi\n  exit 127\nfi\necho \"> $pm $*\"\nexec \"$pm\" \"$@\"",
+          "sh",
+          "install"
+        ],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["macos", "linux"],
+        "when": { "projectFiles": ["package.json"] }
+      },
+      {
+        "id": "install",
+        "title": "%command.install%",
+        "command": "powershell",
+        "args": [
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "$LASTEXITCODE = 1; $pm = 'npm'; $lock = ''; if (Test-Path -LiteralPath 'pnpm-lock.yaml' -PathType Leaf) { $pm = 'pnpm'; $lock = 'pnpm-lock.yaml' } elseif (Test-Path -LiteralPath 'yarn.lock' -PathType Leaf) { $pm = 'yarn'; $lock = 'yarn.lock' } elseif (Test-Path -LiteralPath 'bun.lock' -PathType Leaf) { $pm = 'bun'; $lock = 'bun.lock' } elseif (Test-Path -LiteralPath 'bun.lockb' -PathType Leaf) { $pm = 'bun'; $lock = 'bun.lockb' }; $a = @('install'); if ($pm -eq 'bun' -and ($a[0] -eq 'test' -or $a[0] -eq 'start')) { $a = @('run') + $a }; $exe = Get-Command -Name @(($pm + '.exe'), ($pm + '.cmd')) -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1; if (-not $exe) { if ($lock) { Write-Output ($lock + ' found, but ' + $pm + ' is not on PATH.') } else { Write-Output ($pm + ' is not on PATH.') }; exit 127 }; Write-Output ('> ' + $pm + ' ' + ($a -join ' ')); & $exe.Source @a; exit $LASTEXITCODE"
+        ],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["windows"],
+        "when": { "projectFiles": ["package.json"] }
+      },
+      {
+        "id": "test",
+        "title": "%command.test%",
+        "command": "sh",
+        "args": [
+          "-c",
+          "if [ -f pnpm-lock.yaml ]; then pm=pnpm lock=pnpm-lock.yaml\nelif [ -f yarn.lock ]; then pm=yarn lock=yarn.lock\nelif [ -f bun.lock ]; then pm=bun lock=bun.lock\nelif [ -f bun.lockb ]; then pm=bun lock=bun.lockb\nelse pm=npm lock=\nfi\ncase \"$pm $1\" in\n  \"bun test\" | \"bun start\") set -- run \"$@\" ;;\nesac\nif ! command -v \"$pm\" >/dev/null 2>&1; then\n  if [ -n \"$lock\" ]; then echo \"$lock found, but $pm is not on PATH.\" >&2; else echo \"$pm is not on PATH.\" >&2; fi\n  exit 127\nfi\necho \"> $pm $*\"\nexec \"$pm\" \"$@\"",
+          "sh",
+          "test"
+        ],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["macos", "linux"],
+        "when": { "projectFiles": ["package.json"] },
+        "problemPattern": [
+          {
+            "regexp": "^\\s+(at (?:.*? \\()?(?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+):(\\d+)\\)?)$",
+            "file": 2,
+            "line": 3,
+            "column": 4,
+            "message": 1
+          },
+          {
+            "regexp": "^((?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+))$",
+            "file": 2,
+            "line": 3,
+            "message": 1
+          }
+        ]
+      },
+      {
+        "id": "test",
+        "title": "%command.test%",
+        "command": "powershell",
+        "args": [
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "$LASTEXITCODE = 1; $pm = 'npm'; $lock = ''; if (Test-Path -LiteralPath 'pnpm-lock.yaml' -PathType Leaf) { $pm = 'pnpm'; $lock = 'pnpm-lock.yaml' } elseif (Test-Path -LiteralPath 'yarn.lock' -PathType Leaf) { $pm = 'yarn'; $lock = 'yarn.lock' } elseif (Test-Path -LiteralPath 'bun.lock' -PathType Leaf) { $pm = 'bun'; $lock = 'bun.lock' } elseif (Test-Path -LiteralPath 'bun.lockb' -PathType Leaf) { $pm = 'bun'; $lock = 'bun.lockb' }; $a = @('test'); if ($pm -eq 'bun' -and ($a[0] -eq 'test' -or $a[0] -eq 'start')) { $a = @('run') + $a }; $exe = Get-Command -Name @(($pm + '.exe'), ($pm + '.cmd')) -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1; if (-not $exe) { if ($lock) { Write-Output ($lock + ' found, but ' + $pm + ' is not on PATH.') } else { Write-Output ($pm + ' is not on PATH.') }; exit 127 }; Write-Output ('> ' + $pm + ' ' + ($a -join ' ')); & $exe.Source @a; exit $LASTEXITCODE"
+        ],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["windows"],
+        "when": { "projectFiles": ["package.json"] },
+        "problemPattern": [
+          {
+            "regexp": "^\\s+(at (?:.*? \\()?(?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+):(\\d+)\\)?)$",
+            "file": 2,
+            "line": 3,
+            "column": 4,
+            "message": 1
+          },
+          {
+            "regexp": "^((?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+))$",
+            "file": 2,
+            "line": 3,
+            "message": 1
+          }
+        ]
+      },
+      {
+        "id": "start",
+        "title": "%command.start%",
+        "command": "sh",
+        "args": [
+          "-c",
+          "if [ -f pnpm-lock.yaml ]; then pm=pnpm lock=pnpm-lock.yaml\nelif [ -f yarn.lock ]; then pm=yarn lock=yarn.lock\nelif [ -f bun.lock ]; then pm=bun lock=bun.lock\nelif [ -f bun.lockb ]; then pm=bun lock=bun.lockb\nelse pm=npm lock=\nfi\ncase \"$pm $1\" in\n  \"bun test\" | \"bun start\") set -- run \"$@\" ;;\nesac\nif ! command -v \"$pm\" >/dev/null 2>&1; then\n  if [ -n \"$lock\" ]; then echo \"$lock found, but $pm is not on PATH.\" >&2; else echo \"$pm is not on PATH.\" >&2; fi\n  exit 127\nfi\necho \"> $pm $*\"\nexec \"$pm\" \"$@\"",
+          "sh",
+          "start"
+        ],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["macos", "linux"],
+        "when": { "projectFiles": ["package.json"] },
+        "problemPattern": [
+          {
+            "regexp": "^\\s+(at (?:.*? \\()?(?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+):(\\d+)\\)?)$",
+            "file": 2,
+            "line": 3,
+            "column": 4,
+            "message": 1
+          },
+          {
+            "regexp": "^((?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+))$",
+            "file": 2,
+            "line": 3,
+            "message": 1
+          }
+        ]
+      },
+      {
+        "id": "start",
+        "title": "%command.start%",
+        "command": "powershell",
+        "args": [
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "$LASTEXITCODE = 1; $pm = 'npm'; $lock = ''; if (Test-Path -LiteralPath 'pnpm-lock.yaml' -PathType Leaf) { $pm = 'pnpm'; $lock = 'pnpm-lock.yaml' } elseif (Test-Path -LiteralPath 'yarn.lock' -PathType Leaf) { $pm = 'yarn'; $lock = 'yarn.lock' } elseif (Test-Path -LiteralPath 'bun.lock' -PathType Leaf) { $pm = 'bun'; $lock = 'bun.lock' } elseif (Test-Path -LiteralPath 'bun.lockb' -PathType Leaf) { $pm = 'bun'; $lock = 'bun.lockb' }; $a = @('start'); if ($pm -eq 'bun' -and ($a[0] -eq 'test' -or $a[0] -eq 'start')) { $a = @('run') + $a }; $exe = Get-Command -Name @(($pm + '.exe'), ($pm + '.cmd')) -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1; if (-not $exe) { if ($lock) { Write-Output ($lock + ' found, but ' + $pm + ' is not on PATH.') } else { Write-Output ($pm + ' is not on PATH.') }; exit 127 }; Write-Output ('> ' + $pm + ' ' + ($a -join ' ')); & $exe.Source @a; exit $LASTEXITCODE"
+        ],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["windows"],
+        "when": { "projectFiles": ["package.json"] },
+        "problemPattern": [
+          {
+            "regexp": "^\\s+(at (?:.*? \\()?(?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+):(\\d+)\\)?)$",
+            "file": 2,
+            "line": 3,
+            "column": 4,
+            "message": 1
+          },
+          {
+            "regexp": "^((?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+))$",
+            "file": 2,
+            "line": 3,
+            "message": 1
+          }
+        ]
+      },
+      {
+        "id": "build",
+        "title": "%command.build%",
+        "command": "sh",
+        "args": [
+          "-c",
+          "if [ -f pnpm-lock.yaml ]; then pm=pnpm lock=pnpm-lock.yaml\nelif [ -f yarn.lock ]; then pm=yarn lock=yarn.lock\nelif [ -f bun.lock ]; then pm=bun lock=bun.lock\nelif [ -f bun.lockb ]; then pm=bun lock=bun.lockb\nelse pm=npm lock=\nfi\ncase \"$pm $1\" in\n  \"bun test\" | \"bun start\") set -- run \"$@\" ;;\nesac\nif ! command -v \"$pm\" >/dev/null 2>&1; then\n  if [ -n \"$lock\" ]; then echo \"$lock found, but $pm is not on PATH.\" >&2; else echo \"$pm is not on PATH.\" >&2; fi\n  exit 127\nfi\necho \"> $pm $*\"\nexec \"$pm\" \"$@\"",
+          "sh",
+          "run",
+          "build"
+        ],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["macos", "linux"],
+        "when": { "projectFiles": ["package.json"] },
+        "problemPattern": [
+          {
+            "regexp": "^\\s+(at (?:.*? \\()?(?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+):(\\d+)\\)?)$",
+            "file": 2,
+            "line": 3,
+            "column": 4,
+            "message": 1
+          },
+          {
+            "regexp": "^((?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+))$",
+            "file": 2,
+            "line": 3,
+            "message": 1
+          }
+        ]
+      },
+      {
+        "id": "build",
+        "title": "%command.build%",
+        "command": "powershell",
+        "args": [
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "$LASTEXITCODE = 1; $pm = 'npm'; $lock = ''; if (Test-Path -LiteralPath 'pnpm-lock.yaml' -PathType Leaf) { $pm = 'pnpm'; $lock = 'pnpm-lock.yaml' } elseif (Test-Path -LiteralPath 'yarn.lock' -PathType Leaf) { $pm = 'yarn'; $lock = 'yarn.lock' } elseif (Test-Path -LiteralPath 'bun.lock' -PathType Leaf) { $pm = 'bun'; $lock = 'bun.lock' } elseif (Test-Path -LiteralPath 'bun.lockb' -PathType Leaf) { $pm = 'bun'; $lock = 'bun.lockb' }; $a = @('run', 'build'); if ($pm -eq 'bun' -and ($a[0] -eq 'test' -or $a[0] -eq 'start')) { $a = @('run') + $a }; $exe = Get-Command -Name @(($pm + '.exe'), ($pm + '.cmd')) -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1; if (-not $exe) { if ($lock) { Write-Output ($lock + ' found, but ' + $pm + ' is not on PATH.') } else { Write-Output ($pm + ' is not on PATH.') }; exit 127 }; Write-Output ('> ' + $pm + ' ' + ($a -join ' ')); & $exe.Source @a; exit $LASTEXITCODE"
+        ],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["windows"],
+        "when": { "projectFiles": ["package.json"] },
+        "problemPattern": [
+          {
+            "regexp": "^\\s+(at (?:.*? \\()?(?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+):(\\d+)\\)?)$",
+            "file": 2,
+            "line": 3,
+            "column": 4,
+            "message": 1
+          },
+          {
+            "regexp": "^((?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+))$",
+            "file": 2,
+            "line": 3,
+            "message": 1
+          }
+        ]
+      },
+      {
+        "id": "run-script",
+        "title": "%command.runScript%",
+        "command": "sh",
+        "args": [
+          "-c",
+          "if [ -f pnpm-lock.yaml ]; then pm=pnpm lock=pnpm-lock.yaml\nelif [ -f yarn.lock ]; then pm=yarn lock=yarn.lock\nelif [ -f bun.lock ]; then pm=bun lock=bun.lock\nelif [ -f bun.lockb ]; then pm=bun lock=bun.lockb\nelse pm=npm lock=\nfi\ncase \"$pm $1\" in\n  \"bun test\" | \"bun start\") set -- run \"$@\" ;;\nesac\nif ! command -v \"$pm\" >/dev/null 2>&1; then\n  if [ -n \"$lock\" ]; then echo \"$lock found, but $pm is not on PATH.\" >&2; else echo \"$pm is not on PATH.\" >&2; fi\n  exit 127\nfi\necho \"> $pm $*\"\nexec \"$pm\" \"$@\"",
+          "sh",
+          "run",
+          "${input:script}"
+        ],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["macos", "linux"],
+        "when": { "projectFiles": ["package.json"] },
+        "problemPattern": [
+          {
+            "regexp": "^\\s+(at (?:.*? \\()?(?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+):(\\d+)\\)?)$",
+            "file": 2,
+            "line": 3,
+            "column": 4,
+            "message": 1
+          },
+          {
+            "regexp": "^((?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+))$",
+            "file": 2,
+            "line": 3,
+            "message": 1
+          }
+        ]
+      },
+      {
+        "id": "run-script",
+        "title": "%command.runScript%",
+        "command": "powershell",
+        "args": [
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "$LASTEXITCODE = 1; $pm = 'npm'; $lock = ''; if (Test-Path -LiteralPath 'pnpm-lock.yaml' -PathType Leaf) { $pm = 'pnpm'; $lock = 'pnpm-lock.yaml' } elseif (Test-Path -LiteralPath 'yarn.lock' -PathType Leaf) { $pm = 'yarn'; $lock = 'yarn.lock' } elseif (Test-Path -LiteralPath 'bun.lock' -PathType Leaf) { $pm = 'bun'; $lock = 'bun.lock' } elseif (Test-Path -LiteralPath 'bun.lockb' -PathType Leaf) { $pm = 'bun'; $lock = 'bun.lockb' }; $a = @('run', $env:WINC_SCRIPT); if ($pm -eq 'bun' -and ($a[0] -eq 'test' -or $a[0] -eq 'start')) { $a = @('run') + $a }; $exe = Get-Command -Name @(($pm + '.exe'), ($pm + '.cmd')) -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1; if (-not $exe) { if ($lock) { Write-Output ($lock + ' found, but ' + $pm + ' is not on PATH.') } else { Write-Output ($pm + ' is not on PATH.') }; exit 127 }; Write-Output ('> ' + $pm + ' ' + ($a -join ' ')); & $exe.Source @a; exit $LASTEXITCODE"
+        ],
+        "env": { "WINC_SCRIPT": "${input:script}" },
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["windows"],
+        "when": { "projectFiles": ["package.json"] },
+        "problemPattern": [
+          {
+            "regexp": "^\\s+(at (?:.*? \\()?(?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+):(\\d+)\\)?)$",
+            "file": 2,
+            "line": 3,
+            "column": 4,
+            "message": 1
+          },
+          {
+            "regexp": "^((?:file://)?/?([A-Za-z]:[\\\\/][^:()]*|/[^:()]*):(\\d+))$",
+            "file": 2,
+            "line": 3,
+            "message": 1
+          }
+        ]
+      },
+      {
+        "id": "type-check",
+        "title": "%command.typeCheck%",
+        "command": "npm",
+        "args": ["exec", "--no", "--", "tsc", "--noEmit", "--pretty", "false"],
+        "cwd": "${project:root}",
+        "in": "background",
+        "save": "all",
+        "platforms": ["macos", "linux"],
+        "when": { "projectFiles": ["tsconfig.json"] },
+        "problemPattern": {
+          "regexp": "^(.+?)\\((\\d+),(\\d+)\\): (error|warning|message) (TS\\d+): (.*)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "severity": 4,
+          "code": 5,
+          "message": 6
+        }
+      },
+      {
+        "id": "type-check",
+        "title": "%command.typeCheck%",
+        "command": "npm.cmd",
+        "args": ["exec", "--no", "--call", "tsc --noEmit --pretty false"],
+        "cwd": "${project:root}",
+        "in": "background",
+        "save": "all",
+        "platforms": ["windows"],
+        "when": { "projectFiles": ["tsconfig.json"] },
+        "problemPattern": {
+          "regexp": "^(.+?)\\((\\d+),(\\d+)\\): (error|warning|message) (TS\\d+): (.*)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "severity": 4,
+          "code": 5,
+          "message": 6
+        }
+      }
+    ],
+    "keybindings": [
+      {
+        "key": "ctrl+alt+n",
+        "command": "winc.javascript.run-file",
+        "language": ["javascript", "typescript"]
+      }
+    ],
+    "buttons": [
+      {
+        "command": "winc.javascript.run-file",
+        "where": "tabBar",
+        "title": "%button.runFile%",
+        "icon": "icons/run.svg",
+        "when": { "languages": ["javascript", "typescript"] }
+      }
+    ],
+    "menus": [
+      {
+        "command": "winc.javascript.run-file",
+        "where": ["file", "tab", "editor"],
+        "title": "%menu.runFile%",
+        "when": { "extensions": ["js", "mjs", "cjs", "ts", "mts", "cts"] }
+      },
+      { "command": "winc.javascript.install", "where": ["folder"], "title": "%menu.install%" },
+      { "command": "winc.javascript.test", "where": ["folder"], "title": "%menu.test%" },
+      { "command": "winc.javascript.start", "where": ["folder"], "title": "%menu.start%" },
+      { "command": "winc.javascript.build", "where": ["folder"], "title": "%menu.build%" },
+      { "command": "winc.javascript.run-script", "where": ["folder"], "title": "%menu.runScript%" },
+      { "command": "winc.javascript.type-check", "where": ["folder"], "title": "%menu.typeCheck%" }
+    ]
+  }
+}

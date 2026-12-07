@@ -1,0 +1,27 @@
+{
+  "plugin.name": "JavaScript & TypeScript",
+  "plugin.description": "Run JavaScript and TypeScript files with Node.js, run package scripts with npm, pnpm, Yarn or Bun chosen from the lockfile, and type check TypeScript projects.",
+
+  "input.script.title": "Script",
+  "input.script.description": "The name of a script in package.json.",
+  "input.script.placeholder": "build:prod",
+  "input.script.patternMessage": "Enter one script name without spaces. It cannot start with a hyphen.",
+
+  "command.runFile": "JavaScript: Run File",
+  "command.install": "JavaScript: Install Dependencies",
+  "command.test": "JavaScript: Test",
+  "command.start": "JavaScript: Start",
+  "command.build": "JavaScript: Build",
+  "command.runScript": "JavaScript: Run Script…",
+  "command.typeCheck": "TypeScript: Type Check",
+
+  "button.runFile": "Run File",
+
+  "menu.runFile": "Run File",
+  "menu.install": "Install Dependencies",
+  "menu.test": "Run test Script",
+  "menu.start": "Run start Script",
+  "menu.build": "Run build Script",
+  "menu.runScript": "Run Script…",
+  "menu.typeCheck": "Type Check"
+}
