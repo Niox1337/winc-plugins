@@ -15,6 +15,9 @@
   "command.restore": ".NET：还原依赖",
 
   "button.runFile": "运行文件",
+  "button.runScript": "运行 F# 脚本",
+  "button.build": "构建 .NET 项目",
+  "button.test": "运行 .NET 测试",
 
   "menu.runFile": "运行文件",
   "menu.runScript": "运行 F# 脚本",

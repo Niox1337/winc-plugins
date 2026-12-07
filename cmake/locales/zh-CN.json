@@ -31,12 +31,16 @@
   "input.executable.description": "要运行的已构建程序，通常位于构建目录中。程序在其所在目录中运行。",
 
   "command.configure": "CMake：配置",
-  "command.configurePreset": "CMake：按预设配置…",
+  "command.configurePreset": "CMake：按预设配置",
   "command.build": "CMake：构建",
-  "command.buildTarget": "CMake：构建目标…",
-  "command.buildPreset": "CMake：按预设构建…",
+  "command.buildTarget": "CMake：构建目标",
+  "command.buildPreset": "CMake：按预设构建",
   "command.clean": "CMake：清理",
   "command.runTests": "CMake：运行测试",
   "command.install": "CMake：安装",
-  "command.runExecutable": "CMake：运行可执行文件…"
+  "command.runExecutable": "CMake：运行可执行文件",
+
+  "button.configure": "配置 CMake 项目",
+  "button.build": "构建 CMake 项目",
+  "button.runTests": "使用 CTest 运行测试"
 }

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0
+
+- Plugin toolbar buttons for Build PDF, which opens the PDF when the build succeeds, and Watch and
+  Rebuild in `.tex` files.
+
 ## 1.0.0
 
 - First release.

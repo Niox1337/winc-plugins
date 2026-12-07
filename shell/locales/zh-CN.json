@@ -6,6 +6,7 @@
   "command.shellcheck": "Shell：使用 ShellCheck 检查",
 
   "button.runFile": "运行文件",
+  "button.shellcheck": "使用 ShellCheck 检查",
 
   "menu.runFile": "运行文件",
   "menu.shellcheck": "使用 ShellCheck 检查"

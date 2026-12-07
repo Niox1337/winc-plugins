@@ -2,7 +2,7 @@
   "$schema": "https://niox1337.github.io/winc-plugin-docs/schema/plugin.schema.json",
   "id": "winc.cmake",
   "name": "%plugin.name%",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "winc": ">=0.2.713",
   "description": "%plugin.description%",
   "permissions": [
@@ -414,6 +414,36 @@
             "message": 1
           }
         ]
+      }
+    ],
+    "buttons": [
+      {
+        "command": "winc.cmake.configure",
+        "where": "toolbar",
+        "title": "%button.configure%",
+        "icon": "icons/wrench.svg",
+        "when": { "languages": ["cmake"], "projectFiles": ["CMakeLists.txt"] }
+      },
+      {
+        "command": "winc.cmake.build",
+        "where": "toolbar",
+        "title": "%button.build%",
+        "icon": "icons/build.svg",
+        "when": { "languages": ["cmake"], "projectFiles": ["CMakeLists.txt"] }
+      },
+      {
+        "command": "winc.cmake.run-tests",
+        "where": "toolbar",
+        "title": "%button.runTests%",
+        "icon": "icons/test.svg",
+        "when": { "languages": ["cmake"], "projectFiles": ["CMakeLists.txt"] }
+      },
+      {
+        "command": "winc.cmake.build",
+        "where": "toolbar",
+        "title": "%button.build%",
+        "icon": "icons/build.svg",
+        "when": { "languages": ["c", "cpp"], "projectFiles": ["CMakeLists.txt"] }
       }
     ],
     "menus": [

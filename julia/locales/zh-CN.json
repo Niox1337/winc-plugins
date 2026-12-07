@@ -11,6 +11,7 @@
   "command.test": "Julia：运行测试",
 
   "button.runFile": "运行文件",
+  "button.test": "运行包测试",
 
   "menu.runFile": "运行文件",
   "menu.runProject": "运行项目",

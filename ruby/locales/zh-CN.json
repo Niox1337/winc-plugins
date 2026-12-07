@@ -9,13 +9,14 @@
 
   "command.runFile": "Ruby：运行文件",
   "command.bundleInstall": "Bundler：安装依赖",
-  "command.rakeTask": "Rake：运行任务…",
+  "command.rakeTask": "Rake：运行任务",
   "command.runTests": "Ruby：运行测试",
 
   "button.runFile": "运行文件",
+  "button.runTests": "运行测试",
 
   "menu.runFile": "运行文件",
   "menu.bundleInstall": "bundle install",
-  "menu.rakeTask": "运行 Rake 任务…",
+  "menu.rakeTask": "运行 Rake 任务",
   "menu.runTests": "运行测试"
 }

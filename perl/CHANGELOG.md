@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0
+
+- Plugin toolbar buttons for Syntax Check in Perl files and for Run Tests in projects with a `t`
+  folder, next to Run File.
+
 ## 1.0.0
 
 - First release.

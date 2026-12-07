@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0
+
+- Plugin toolbar buttons for Setup, Compile and Run Tests in `meson.build` and Meson option files,
+  and for Compile in C and C++ files of Meson projects.
+
 ## 1.0.0
 
 - Setup, Compile, Run Tests and List Targets for projects with `meson.build`.

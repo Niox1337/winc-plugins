@@ -27,14 +27,15 @@ are found after Winc restarts.
 | ------- | ------------ |
 | Bazel: Build All | Saves all files and runs `bazel build //...` in the background. |
 | Bazel: Test All | Saves all files and runs `bazel test --test_output=errors //...` in the terminal, which prints the log of each failing test. |
-| Bazel: Build Target… | Asks for a label or target pattern, saves all files and builds it in the background. |
-| Bazel: Run Target… | Asks for an executable target, saves all files and runs `bazel run <target>` in the terminal, where the program can read input. |
+| Bazel: Build Target | Asks for a label or target pattern, saves all files and builds it in the background. |
+| Bazel: Run Target | Asks for an executable target, saves all files and runs `bazel run <target>` in the terminal, where the program can read input. |
 
 All commands run in the project folder, which must be the Bazel workspace root.
 
 **Where they appear.** The commands are available when the project folder contains `MODULE.bazel`,
-`WORKSPACE` or `WORKSPACE.bazel`. All four are in the folder menu of the file tree. The plugin adds
-no tab bar button and no shortcut.
+`WORKSPACE` or `WORKSPACE.bazel`. All four are in the folder menu of the file tree. Build All and
+Test All also have buttons on the plugin toolbar in `BUILD`, `BUILD.bazel`, `WORKSPACE`,
+`MODULE.bazel` and `.bzl` files of the workspace.
 
 **Targets.** Build Target and Run Target ask for a label such as `//src:app` the first time and
 remember it for the project, each separately. Hold ⌥ (Alt on Windows and Linux) while choosing the
@@ -87,13 +88,14 @@ Hold ⌘ (Ctrl on Windows and Linux) and click to open the file at that line.
 | ---- | ---- |
 | Bazel：构建全部 | 保存全部文件，在后台执行 `bazel build //...`。 |
 | Bazel：测试全部 | 保存全部文件，在终端中执行 `bazel test --test_output=errors //...`，输出每个失败测试的日志。 |
-| Bazel：构建目标… | 询问标签或目标模式，保存全部文件，在后台构建。 |
-| Bazel：运行目标… | 询问可执行目标，保存全部文件，在终端中执行 `bazel run <目标>`，程序可以读取输入。 |
+| Bazel：构建目标 | 询问标签或目标模式，保存全部文件，在后台构建。 |
+| Bazel：运行目标 | 询问可执行目标，保存全部文件，在终端中执行 `bazel run <目标>`，程序可以读取输入。 |
 
 全部命令均在项目目录中运行，项目目录须为 Bazel 工作区的根目录。
 
 **可用范围。** 项目目录中含有 `MODULE.bazel`、`WORKSPACE` 或 `WORKSPACE.bazel` 时，这些命令可用。四个命令均
-位于文件树的目录右键菜单中。本插件不添加标签栏按钮和快捷键。
+位于文件树的目录右键菜单中。在工作区的 `BUILD`、`BUILD.bazel`、`WORKSPACE`、`MODULE.bazel` 与 `.bzl` 文件中，
+插件栏上还有「构建全部」与「测试全部」按钮。
 
 **目标。** 「构建目标」与「运行目标」在首次运行时询问 `//src:app` 这样的标签，并按项目分别记住。选择命令时
 按住 ⌥（Windows 与 Linux 上为 Alt）即可修改。

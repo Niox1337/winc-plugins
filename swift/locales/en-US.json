@@ -9,6 +9,8 @@
   "command.resolve": "Swift: Resolve Dependencies",
 
   "button.runFile": "Run File",
+  "button.build": "Build Swift Package",
+  "button.test": "Run Swift Tests",
 
   "menu.runFile": "Run File",
   "menu.build": "Build",

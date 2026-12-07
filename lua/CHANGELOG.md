@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0
+
+- Plugin toolbar button for LuaRocks: Make in Lua files of projects with a `.rockspec` file, next to
+  Run File.
+
 ## 1.0.0
 
 - First release.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0
+
+- Plugin toolbar button for Run Tests in Julia files of projects with `Project.toml`, next to Run
+  File.
+
 ## 1.0.0
 
 - First release.

@@ -18,16 +18,20 @@
   "command.test": "Gradle: Test",
   "command.clean": "Gradle: Clean",
   "command.run": "Gradle: Run",
-  "command.runTask": "Gradle: Run Task…",
+  "command.runTask": "Gradle: Run Task",
   "command.testClass": "Gradle: Test Current Class",
   "command.tasks": "Gradle: Tasks",
   "command.dependencies": "Gradle: Dependencies",
+
+  "button.build": "Build with Gradle",
+  "button.test": "Run Gradle Tests",
+  "button.run": "Run with Gradle",
 
   "menu.build": "gradle build",
   "menu.test": "gradle test",
   "menu.run": "gradle run",
   "menu.clean": "gradle clean",
-  "menu.runTask": "Run Gradle Task…",
+  "menu.runTask": "Run Gradle Task",
   "menu.tasks": "Gradle Tasks",
   "menu.dependencies": "Gradle Dependencies",
   "menu.testClass": "Gradle: Test Current Class"

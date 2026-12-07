@@ -8,7 +8,10 @@
   "input.target.patternMessage": "请输入一个不含空格的目标，且不能以连字符开头。",
 
   "command.build": "Make：构建",
-  "command.buildTarget": "Make：构建目标…",
+  "command.buildTarget": "Make：构建目标",
   "command.clean": "Make：清理",
-  "command.test": "Make：运行测试"
+  "command.test": "Make：运行测试",
+
+  "button.build": "构建默认目标",
+  "button.buildTarget": "构建目标"
 }

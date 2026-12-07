@@ -2,8 +2,8 @@
 
 Apply, diff and delete Kubernetes manifests, list pods, follow logs, watch rollouts, forward ports
 and switch contexts and namespaces with `kubectl`, and write manifests faster with snippets. This is
-a tool plugin: it adds commands to the command palette and the file, tab and editor menus, with no
-toolbar button and no key binding.
+a tool plugin: it adds commands to the command palette and the file, tab and editor menus, and Diff
+and Apply buttons on the plugin toolbar of YAML files. It has no key binding.
 
 ## Requirements
 
@@ -45,8 +45,11 @@ on `PATH`, for example the one in Git for Windows (`C:\Program Files\Git\usr\bin
 | Kubernetes: Set Namespace | Asks for a namespace and runs `kubectl config set-context --current --namespace=<namespace>`. |
 
 **Where they appear.** Apply Current File, Diff Current File and Delete Current File are available
-for `.yaml` and `.yml` files and are in the file, tab and editor menus. The other commands are
-always in the command palette.
+for `.yaml` and `.yml` files and are in the file, tab and editor menus. Every `.yaml` and `.yml`
+file also shows two plugin toolbar buttons: Diff Against Cluster for Diff Current File and Apply to
+Cluster for Apply Current File. Winc cannot tell a manifest from other YAML files, so the buttons
+also appear in files such as CI workflows. Apply still asks for confirmation as described below.
+The other commands are always in the command palette.
 
 **Applying.** Applying changes a real cluster, so it is checked twice. Winc asks for confirmation
 first. The terminal then shows which context and namespace are used and the result of a
@@ -89,8 +92,8 @@ palette. All prefixes start with `k8s-`: `k8s-deployment`, `k8s-service`, `k8s-i
 ## 中文
 
 使用 `kubectl` 应用、比较与删除 Kubernetes 清单，列出 Pod，持续查看日志，跟踪发布进度，转发端口，以及切换上下文与
-命名空间，并通过代码片段更快地编写清单。本插件为工具插件，只在命令面板以及文件、标签与编辑区的右键菜单中提供命令，
-不提供插件栏按钮与快捷键。
+命名空间，并通过代码片段更快地编写清单。本插件为工具插件，在命令面板以及文件、标签与编辑区的右键菜单中提供命令，
+并在 YAML 文件的插件栏上提供比较与应用按钮。本插件不提供快捷键。
 
 ### 所需程序
 
@@ -131,7 +134,9 @@ Docker Desktop 等本机工具创建。
 | Kubernetes：设置命名空间 | 询问命名空间，然后执行 `kubectl config set-context --current --namespace=<命名空间>`。 |
 
 **可用范围。** 「应用当前文件」「比较当前文件」与「删除当前文件中的对象」适用于 `.yaml` 与 `.yml` 文件，并位于
-文件、标签与编辑区的右键菜单中。其他命令始终位于命令面板中。
+文件、标签与编辑区的右键菜单中。每个 `.yaml` 与 `.yml` 文件的插件栏上还显示两个按钮：「与集群比较」对应
+「比较当前文件」，「应用到集群」对应「应用当前文件」。Winc 无法区分清单与其他 YAML 文件，因此 CI 工作流等文件中
+也会显示这两个按钮。「应用」仍按下文所述请求确认。其他命令始终位于命令面板中。
 
 **应用。** 应用会更改真实的集群，因此需要两次确认。Winc 先请求确认。随后终端显示所用的上下文与命名空间，以及
 不做任何更改的服务器端试运行结果。只有输入 `yes` 才会应用该文件，输入其他内容时显示「Not applied.」并停止。

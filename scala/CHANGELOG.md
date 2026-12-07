@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0
+
+- Plugin toolbar buttons for sbt Compile and sbt Test in Scala files of sbt projects, next to Run
+  File.
+
 ## 1.0.0
 
 - First release.

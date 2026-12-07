@@ -2,7 +2,7 @@
   "$schema": "https://niox1337.github.io/winc-plugin-docs/schema/plugin.schema.json",
   "id": "winc.terraform",
   "name": "%plugin.name%",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "winc": ">=0.2.713",
   "description": "%plugin.description%",
   "permissions": [
@@ -272,6 +272,28 @@
         "when": {
           "projectFiles": ["*.tf", "*.tf.json", "*.tofu", "*.tofu.json"],
           "settings": { "program": "tofu" }
+        }
+      }
+    ],
+    "buttons": [
+      {
+        "command": "winc.terraform.validate",
+        "where": "toolbar",
+        "title": "%button.validate%",
+        "icon": "icons/check.svg",
+        "when": {
+          "extensions": ["tf", "tfvars", "tofu"],
+          "projectFiles": ["*.tf", "*.tf.json", "*.tofu", "*.tofu.json"]
+        }
+      },
+      {
+        "command": "winc.terraform.plan",
+        "where": "toolbar",
+        "title": "%button.plan%",
+        "icon": "icons/diff.svg",
+        "when": {
+          "extensions": ["tf", "tfvars", "tofu"],
+          "projectFiles": ["*.tf", "*.tf.json", "*.tofu", "*.tofu.json"]
         }
       }
     ],

@@ -20,9 +20,13 @@
   "command.install": "Maven：安装",
   "command.clean": "Maven：清理",
   "command.verify": "Maven：验证",
-  "command.runGoal": "Maven：运行目标…",
+  "command.runGoal": "Maven：运行目标",
   "command.testClass": "Maven：测试当前类",
   "command.dependencyTree": "Maven：依赖树",
+
+  "button.compile": "使用 Maven 编译",
+  "button.test": "运行 Maven 测试",
+  "button.runGoal": "运行 Maven 目标",
 
   "menu.compile": "mvn compile",
   "menu.test": "mvn test",
@@ -30,7 +34,7 @@
   "menu.install": "mvn install",
   "menu.verify": "mvn verify",
   "menu.clean": "mvn clean",
-  "menu.runGoal": "运行 Maven 目标…",
+  "menu.runGoal": "运行 Maven 目标",
   "menu.dependencyTree": "Maven 依赖树",
   "menu.testClass": "Maven：测试当前类"
 }

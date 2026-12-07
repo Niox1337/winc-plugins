@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+- Plugin toolbar buttons for Start Built-in Server and, with PHPUnit installed, Run Tests in PHP
+  files, next to Run File.
+- Command and menu titles no longer end with an ellipsis.
+
 ## 1.0.0
 
 - First release.

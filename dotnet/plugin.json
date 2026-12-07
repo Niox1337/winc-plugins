@@ -2,7 +2,7 @@
   "$schema": "https://niox1337.github.io/winc-plugin-docs/schema/plugin.schema.json",
   "id": "winc.dotnet",
   "name": "%plugin.name%",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "winc": ">=0.2.713",
   "description": "%plugin.description%",
   "permissions": [{ "kind": "process", "command": "dotnet" }],
@@ -225,6 +225,33 @@
         "title": "%button.runFile%",
         "icon": "icons/run.svg",
         "when": { "languages": ["csharp"] }
+      },
+      {
+        "command": "winc.dotnet.run-script",
+        "where": "toolbar",
+        "title": "%button.runScript%",
+        "icon": "icons/run.svg",
+        "when": { "extensions": ["fsx"] }
+      },
+      {
+        "command": "winc.dotnet.build",
+        "where": "toolbar",
+        "title": "%button.build%",
+        "icon": "icons/build.svg",
+        "when": {
+          "extensions": ["cs", "fs", "fsi", "vb", "razor", "csproj", "fsproj", "vbproj", "sln", "slnx"],
+          "projectFiles": ["*.csproj", "*.fsproj", "*.vbproj", "*.sln", "*.slnx"]
+        }
+      },
+      {
+        "command": "winc.dotnet.test",
+        "where": "toolbar",
+        "title": "%button.test%",
+        "icon": "icons/test.svg",
+        "when": {
+          "extensions": ["cs", "fs", "fsi", "vb", "razor", "csproj", "fsproj", "vbproj", "sln", "slnx"],
+          "projectFiles": ["*.csproj", "*.fsproj", "*.vbproj", "*.sln", "*.slnx"]
+        }
       }
     ],
     "menus": [

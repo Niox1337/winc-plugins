@@ -9,6 +9,8 @@
   "command.resolve": "Swift：解析依赖",
 
   "button.runFile": "运行文件",
+  "button.build": "构建 Swift 包",
+  "button.test": "运行 Swift 测试",
 
   "menu.runFile": "运行文件",
   "menu.build": "构建",

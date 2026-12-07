@@ -11,6 +11,8 @@
   "command.stackTest": "Haskell：Stack 测试",
 
   "button.runFile": "运行文件",
+  "button.cabalBuild": "使用 Cabal 构建",
+  "button.cabalTest": "运行 Cabal 测试",
 
   "menu.runFile": "运行文件",
   "menu.cabalBuild": "Cabal 构建",

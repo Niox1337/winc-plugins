@@ -16,5 +16,9 @@
   "command.setup": "Meson：配置",
   "command.compile": "Meson：编译",
   "command.test": "Meson：运行测试",
-  "command.introspectTargets": "Meson：列出目标"
+  "command.introspectTargets": "Meson：列出目标",
+
+  "button.setup": "配置构建目录",
+  "button.compile": "使用 Meson 编译",
+  "button.test": "运行 Meson 测试"
 }

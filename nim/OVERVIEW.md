@@ -22,14 +22,15 @@ after Winc started are found after Winc restarts.
 
 | Command           | Where                    | Shown when                 | What it does |
 | ----------------- | ------------------------ | -------------------------- | ------------ |
-| Nim: Run File     | Tab bar button, file, tab and editor menus | `.nim` files | Saves the file and runs `nim r --hints:off <file>` in the terminal, from the file's folder, where you can type input. Nim compiles into its cache folder, not next to the file |
-| Nim: Nimble Build | Folder menu              | Project has a `.nimble` file | `nimble build` in the background. Errors and warnings appear in the editor |
-| Nim: Nimble Test  | Folder menu              | Project has a `.nimble` file | `nimble test` in the terminal |
+| Nim: Run File     | Plugin toolbar button, file, tab and editor menus | `.nim` files | Saves the file and runs `nim r --hints:off <file>` in the terminal, from the file's folder, where you can type input. Nim compiles into its cache folder, not next to the file |
+| Nim: Nimble Build | Plugin toolbar button in `.nim` files, folder menu | Project has a `.nimble` file | `nimble build` in the background. Errors and warnings appear in the editor |
+| Nim: Nimble Test  | Plugin toolbar button in `.nim` files, folder menu | Project has a `.nimble` file | `nimble test` in the terminal |
 
 The nimble commands run in the project folder and save all files first.
 
 Winc has no built-in Nim language, so the plugin recognizes Nim files by extension and adds no
-keyboard shortcut. Use the tab bar button or the menus.
+key binding. Use the plugin toolbar buttons or the menus. In a Nimble project, `.nim` files show
+Run File, Build with Nimble and Run Nimble Tests on the plugin toolbar.
 
 **Problems.** Nimble Build shows compiler messages such as `src/demo.nim(4, 10) Error: undeclared
 identifier: 'x'` as diagnostics with their severity: errors, warnings and hints. A new run replaces
@@ -69,13 +70,14 @@ GCC 或 Clang，Windows 上为 MinGW-w64。`nim` 与 `nimble` 须位于 Winc 所
 
 | 命令 | 位置 | 显示条件 | 作用 |
 | ---- | ---- | -------- | ---- |
-| Nim：运行文件 | 标签栏按钮、文件、标签与编辑区菜单 | `.nim` 文件 | 保存文件，在终端中从文件所在目录执行 `nim r --hints:off <文件>`，可以在终端中输入。Nim 编译到其缓存目录，而非文件旁 |
-| Nim：Nimble 构建 | 目录菜单 | 项目含有 `.nimble` 文件 | 在后台执行 `nimble build`，错误与警告显示在编辑器中 |
-| Nim：Nimble 测试 | 目录菜单 | 项目含有 `.nimble` 文件 | 在终端中执行 `nimble test` |
+| Nim：运行文件 | 插件栏按钮、文件、标签与编辑区菜单 | `.nim` 文件 | 保存文件，在终端中从文件所在目录执行 `nim r --hints:off <文件>`，可以在终端中输入。Nim 编译到其缓存目录，而非文件旁 |
+| Nim：Nimble 构建 | `.nim` 文件的插件栏按钮、目录菜单 | 项目含有 `.nimble` 文件 | 在后台执行 `nimble build`，错误与警告显示在编辑器中 |
+| Nim：Nimble 测试 | `.nim` 文件的插件栏按钮、目录菜单 | 项目含有 `.nimble` 文件 | 在终端中执行 `nimble test` |
 
 nimble 命令均在项目目录中运行，并先保存全部文件。
 
-Winc 没有内置的 Nim 语言，因此本插件按扩展名识别 Nim 文件，不提供快捷键。请使用标签栏按钮或菜单。
+Winc 没有内置的 Nim 语言，因此本插件按扩展名识别 Nim 文件，不提供快捷键。请使用插件栏按钮或菜单。在 Nimble
+项目中，`.nim` 文件的插件栏上显示「运行文件」「使用 Nimble 构建」与「运行 Nimble 测试」。
 
 **问题。** 「Nimble 构建」将形如 `src/demo.nim(4, 10) Error: undeclared identifier: 'x'` 的编译器信息连同级别
 （错误、警告与提示）作为诊断显示，再次运行时替换上一次的结果。在其他命令的终端输出中，这类信息、`unittest`

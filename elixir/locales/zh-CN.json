@@ -13,6 +13,8 @@
   "command.phxServer": "Elixir：启动 Phoenix 服务器",
 
   "button.runFile": "运行文件",
+  "button.mixCompile": "编译 Mix 项目",
+  "button.mixTest": "运行 Mix 测试",
 
   "menu.runFile": "运行文件",
   "menu.mixCompile": "Mix 编译",

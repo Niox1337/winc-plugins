@@ -10,10 +10,13 @@
   "command.runFile": "Bun：运行文件",
   "command.test": "Bun：测试",
   "command.install": "Bun：安装依赖",
-  "command.runScript": "Bun：运行脚本…",
+  "command.runScript": "Bun：运行脚本",
+
+  "button.runFile": "使用 Bun 运行文件",
+  "button.test": "运行 Bun 测试",
 
   "menu.runFile": "以 Bun 运行文件",
   "menu.test": "bun test",
   "menu.install": "bun install",
-  "menu.runScript": "运行 Bun 脚本…"
+  "menu.runScript": "运行 Bun 脚本"
 }

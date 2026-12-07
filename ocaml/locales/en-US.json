@@ -12,6 +12,8 @@
   "command.duneFmt": "OCaml: Dune Format",
 
   "button.runFile": "Run File",
+  "button.duneBuild": "Build with Dune",
+  "button.duneTest": "Run Dune Tests",
 
   "menu.runFile": "Run File",
   "menu.duneBuild": "Dune Build",

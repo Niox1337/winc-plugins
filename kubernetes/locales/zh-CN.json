@@ -30,6 +30,9 @@
   "command.logs": "Kubernetes：查看日志",
   "command.rolloutStatus": "Kubernetes：查看发布状态",
   "command.portForward": "Kubernetes：端口转发",
+  "button.diffFile": "与集群比较",
+  "button.applyFile": "应用到集群",
+
   "menu.diffFile": "与集群比较",
   "menu.applyFile": "应用到集群",
   "menu.deleteFile": "从集群中删除"

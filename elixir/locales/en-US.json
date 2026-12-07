@@ -13,6 +13,8 @@
   "command.phxServer": "Elixir: Start Phoenix Server",
 
   "button.runFile": "Run File",
+  "button.mixCompile": "Compile Mix Project",
+  "button.mixTest": "Run Mix Tests",
 
   "menu.runFile": "Run File",
   "menu.mixCompile": "Mix Compile",

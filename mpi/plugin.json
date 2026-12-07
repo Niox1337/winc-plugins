@@ -2,7 +2,7 @@
   "$schema": "https://niox1337.github.io/winc-plugin-docs/schema/plugin.schema.json",
   "id": "winc.mpi",
   "name": "%plugin.name%",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "winc": ">=0.2.713",
   "description": "%plugin.description%",
   "permissions": [
@@ -115,6 +115,15 @@
         "in": "terminal",
         "platforms": ["macos", "linux"],
         "when": { "settings": { "oversubscribe": true } }
+      }
+    ],
+    "buttons": [
+      {
+        "command": "winc.mpi.compile-run",
+        "where": "toolbar",
+        "title": "%button.compileRun%",
+        "icon": "icons/network.svg",
+        "when": { "extensions": ["c", "cpp", "cc", "cxx", "c++"] }
       }
     ],
     "menus": [

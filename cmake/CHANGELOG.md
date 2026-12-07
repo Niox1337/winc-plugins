@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+- Plugin toolbar buttons for Configure, Build and Run Tests in `CMakeLists.txt` and `.cmake` files,
+  and for Build in C and C++ files of CMake projects.
+- Command and menu titles no longer end with an ellipsis.
+
 ## 1.0.0
 
 - Configure, Build, Build Target, Clean, Run Tests (ctest), Install and Run Executable for projects with `CMakeLists.txt`.

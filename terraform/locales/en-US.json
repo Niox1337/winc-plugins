@@ -17,6 +17,9 @@
   "command.fmtFile": "Terraform: Format Current File",
   "command.workspaceList": "Terraform: List Workspaces",
   "command.workspaceSelect": "Terraform: Select Workspace",
+  "button.validate": "Validate Configuration",
+  "button.plan": "Plan Changes",
+
   "menu.init": "Terraform Init",
   "menu.validate": "Terraform Validate",
   "menu.plan": "Terraform Plan",

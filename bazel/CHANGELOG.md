@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+- Plugin toolbar buttons for Build All and Test All in `BUILD`, `BUILD.bazel`, `WORKSPACE`,
+  `MODULE.bazel` and `.bzl` files of Bazel projects.
+- Command and menu titles no longer end with an ellipsis.
+
 ## 1.0.0
 
 - Build All, Test All, Build Target and Run Target for projects with `MODULE.bazel`, `WORKSPACE` or `WORKSPACE.bazel`.

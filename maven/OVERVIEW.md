@@ -34,7 +34,7 @@ Maven on its first run. Install Maven for projects without a wrapper:
 | Maven: Install | `mvn install` | Terminal |
 | Maven: Clean | `mvn clean` | Terminal |
 | Maven: Verify | `mvn verify` | Background |
-| Maven: Run Goal… | `mvn <goals>`, with goals you type | Terminal |
+| Maven: Run Goal | `mvn <goals>`, with goals you type | Terminal |
 | Maven: Test Current Class | `mvn test -Dtest=<class> -Dsurefire.failIfNoSpecifiedTests=false` | Terminal |
 | Maven: Dependency Tree | `mvn dependency:tree` | Terminal |
 
@@ -44,9 +44,11 @@ come before the goals, for example `./mvnw -B -ntp compile`.
 **Where they appear.** The commands are available when the project folder contains `pom.xml`. All
 except Test Current Class are in the folder menu of the file tree. Test Current Class is in the
 file, tab and editor menus of `.java` files. It accepts only files under a `src/test` folder and
-names the class by the file name.
+names the class by the file name. In a Maven project, `pom.xml` and the other XML, Java, Kotlin,
+Scala and Groovy files show three plugin toolbar buttons: Compile with Maven, Run Maven Tests and
+Run Maven Goal.
 
-**Run Goal….** Type goals, phases and options separated by spaces, for example
+**Run Goal.** Type goals, phases and options separated by spaces, for example
 `clean install -DskipTests`. Quotes are not interpreted, so a single option cannot contain spaces.
 The goals are remembered for the project. Hold ⌥ (Alt on Windows and Linux) while choosing the
 command to type other goals.
@@ -110,7 +112,7 @@ Java 文件请同时安装 Java 插件。
 | Maven：安装 | `mvn install` | 终端 |
 | Maven：清理 | `mvn clean` | 终端 |
 | Maven：验证 | `mvn verify` | 后台 |
-| Maven：运行目标… | `mvn <目标>`，目标由用户输入 | 终端 |
+| Maven：运行目标 | `mvn <目标>`，目标由用户输入 | 终端 |
 | Maven：测试当前类 | `mvn test -Dtest=<类> -Dsurefire.failIfNoSpecifiedTests=false` | 终端 |
 | Maven：依赖树 | `mvn dependency:tree` | 终端 |
 
@@ -118,9 +120,10 @@ Java 文件请同时安装 Java 插件。
 
 **可用范围。** 项目目录中含有 `pom.xml` 时命令可用。除「测试当前类」外，命令均位于文件树的目录右键菜单中。
 「测试当前类」位于 `.java` 文件的文件、标签与编辑区右键菜单中，只接受 `src/test` 目录下的文件，并以文件名作为
-类名。
+类名。在 Maven 项目中，`pom.xml` 以及其他 XML、Java、Kotlin、Scala 与 Groovy 文件的插件栏上显示三个按钮：
+「使用 Maven 编译」「运行 Maven 测试」与「运行 Maven 目标」。
 
-**运行目标…。** 输入以空格分隔的目标、阶段与选项，例如 `clean install -DskipTests`。引号不会被解析，因此单个
+**运行目标。** 输入以空格分隔的目标、阶段与选项，例如 `clean install -DskipTests`。引号不会被解析，因此单个
 选项中不能含有空格。目标按项目记住。选择命令时按住 ⌥（Windows 与 Linux 上为 Alt）即可输入其他目标。
 
 **问题。** 「编译」「打包」与「验证」将形如 `[ERROR] /home/me/app/src/main/java/App.java:[12,5] cannot find symbol`

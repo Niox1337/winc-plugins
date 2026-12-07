@@ -2,7 +2,7 @@
   "$schema": "https://niox1337.github.io/winc-plugin-docs/schema/plugin.schema.json",
   "id": "winc.php",
   "name": "%plugin.name%",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "winc": ">=0.2.713",
   "description": "%plugin.description%",
   "permissions": [
@@ -212,6 +212,23 @@
         "title": "%button.runFile%",
         "icon": "icons/run.svg",
         "when": { "languages": ["php"] }
+      },
+      {
+        "command": "winc.php.serve",
+        "where": "toolbar",
+        "title": "%button.serve%",
+        "icon": "icons/server.svg",
+        "when": {
+          "languages": ["php"],
+          "projectFiles": ["composer.json", "*.php", "public/*.php", "web/*.php", "htdocs/*.php"]
+        }
+      },
+      {
+        "command": "winc.php.run-tests",
+        "where": "toolbar",
+        "title": "%button.runTests%",
+        "icon": "icons/test.svg",
+        "when": { "languages": ["php"], "projectFiles": ["vendor/bin/phpunit"] }
       }
     ],
     "menus": [

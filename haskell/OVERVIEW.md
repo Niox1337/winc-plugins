@@ -30,11 +30,12 @@ Install only what you use. GHCup installs GHC, cabal and Stack on all three syst
 | Haskell: Stack Run | Saves all files and runs `stack run` in the terminal, in the project folder. |
 | Haskell: Stack Test | Saves all files and runs `stack test` in the terminal, in the project folder. |
 
-**Where they appear.** Run File is available for `.hs` and `.lhs` files. It has the tab bar button,
-the shortcut `ctrl+alt+n` in Haskell documents, and an entry in the file, tab and editor menus. The
-Cabal commands need a `.cabal` file or `cabal.project` in the project folder, and the Stack commands
-need `stack.yaml`. A Stack project that also has a `.cabal` file shows both. These commands are in
-the folder menu of the file tree.
+**Where they appear.** Run File is available for `.hs` and `.lhs` files. It has a button on the
+plugin toolbar, the key binding `ctrl+alt+n` in Haskell documents, and an entry in the file, tab and
+editor menus. The Cabal commands need a `.cabal` file or `cabal.project` in the project folder, and
+the Stack commands need `stack.yaml`. A Stack project that also has a `.cabal` file shows both.
+These commands are in the folder menu of the file tree. In Haskell files of a Cabal project, the
+plugin toolbar also shows Cabal Build and Cabal Test. The Stack commands have no toolbar buttons.
 
 **Problems.** Cabal Build and Stack Build show GHC messages such as
 `src/Lib.hs:12:5: error: [GHC-88464]` as diagnostics in the files, with errors and warnings told
@@ -91,10 +92,11 @@ the file at that line.
 | Haskell：Stack 运行 | 保存全部文件，在终端中于项目目录执行 `stack run`。 |
 | Haskell：Stack 测试 | 保存全部文件，在终端中于项目目录执行 `stack test`。 |
 
-**可用范围。** 「运行文件」适用于 `.hs` 与 `.lhs` 文件，提供标签栏按钮、Haskell 文档中的快捷键
+**可用范围。** 「运行文件」适用于 `.hs` 与 `.lhs` 文件，提供插件栏按钮、Haskell 文档中的快捷键
 `ctrl+alt+n`，以及文件、标签与编辑区右键菜单中的菜单项。Cabal 相关命令要求项目目录中存在 `.cabal` 文件或
 `cabal.project`，Stack 相关命令要求项目目录中存在 `stack.yaml`。同时含有 `.cabal` 文件的 Stack 项目会同时
-显示两组命令。这些命令位于文件树的目录右键菜单中。
+显示两组命令。这些命令位于文件树的目录右键菜单中。在 Cabal 项目的 Haskell 文件中，插件栏上还有「Cabal 构建」与
+「Cabal 测试」按钮。Stack 相关命令没有插件栏按钮。
 
 **问题。** 「Cabal 构建」与「Stack 构建」将形如 `src/Lib.hs:12:5: error: [GHC-88464]` 的 GHC 信息作为诊断
 显示在相应文件中，区分错误与警告，并附带 GHC 错误代码，再次运行时替换上一次的结果。在其他命令的终端输出中，

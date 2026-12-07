@@ -11,6 +11,8 @@
   "command.stackTest": "Haskell: Stack Test",
 
   "button.runFile": "Run File",
+  "button.cabalBuild": "Build with Cabal",
+  "button.cabalTest": "Run Cabal Tests",
 
   "menu.runFile": "Run File",
   "menu.cabalBuild": "Cabal Build",

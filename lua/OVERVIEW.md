@@ -35,9 +35,11 @@ LuaRocks is needed only for LuaRocks: Make.
 | Lua: Run File | Saves the current file and runs it with `lua` or `luajit` in the terminal, from the file's folder. |
 | LuaRocks: Make | Saves all files and runs `luarocks make` in the terminal, in the project folder. |
 
-**Where they appear.** Run File is available for `.lua` files. It has the tab bar button, the
-shortcut `ctrl+alt+n` in Lua documents, and an entry in the file, tab and editor menus. LuaRocks:
-Make needs a `.rockspec` file in the project folder and is in the folder menu of the file tree.
+**Where they appear.** Run File is available for `.lua` files. It has a button on the plugin
+toolbar, the key binding `ctrl+alt+n` in Lua documents, and an entry in the file, tab and editor
+menus. LuaRocks: Make needs a `.rockspec` file in the project folder and is in the folder menu of
+the file tree. In such a project, Lua files also show a Build and Install with LuaRocks button for
+it on the plugin toolbar.
 
 **LuaRocks: Make** builds the rock described by the rockspec in the project folder and installs it
 into the default LuaRocks tree.
@@ -103,9 +105,9 @@ with it.
 | Lua：运行文件 | 保存当前文件，在终端中从文件所在目录以 `lua` 或 `luajit` 运行该文件。 |
 | LuaRocks：构建并安装 | 保存全部文件，在终端中于项目目录执行 `luarocks make`。 |
 
-**可用范围。** 「运行文件」适用于 `.lua` 文件，提供标签栏按钮、Lua 文档中的快捷键 `ctrl+alt+n`，以及文件、
+**可用范围。** 「运行文件」适用于 `.lua` 文件，提供插件栏按钮、Lua 文档中的快捷键 `ctrl+alt+n`，以及文件、
 标签与编辑区右键菜单中的菜单项。「LuaRocks：构建并安装」要求项目目录中存在 `.rockspec` 文件，位于文件树的
-目录右键菜单中。
+目录右键菜单中。在这样的项目中，Lua 文件的插件栏上还显示「使用 LuaRocks 构建并安装」按钮。
 
 **LuaRocks：构建并安装** 按项目目录中的 rockspec 构建 rock，并将其安装到 LuaRocks 的默认目录树中。
 

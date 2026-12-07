@@ -25,9 +25,10 @@ Zig changes between releases, so a project may need the exact Zig version it was
 | Zig: Run Tests | Saves all files and runs `zig build test` in the terminal, in the project folder. |
 | Zig: Format Project | Saves all files and runs `zig fmt .` in the terminal, in the project folder. It rewrites the Zig files in place and lists the files it changed. |
 
-**Where they appear.** Run File is available for `.zig` files. It has the tab bar button, the
-shortcut `ctrl+alt+n` in Zig documents, and an entry in the file, tab and editor menus. The other
-commands need `build.zig` in the project folder and are in the folder menu of the file tree.
+**Where they appear.** Run File is available for `.zig` files. It has a plugin toolbar button, the
+key binding `ctrl+alt+n` in Zig documents, and an entry in the file, tab and editor menus. The other
+commands need `build.zig` in the project folder and are in the folder menu of the file tree. Build
+and Run Tests also have plugin toolbar buttons in Zig documents.
 
 **Problems.** Build shows compiler messages such as
 `src/main.zig:3:5: error: use of undeclared identifier 'foo'` as diagnostics in the files, with
@@ -68,8 +69,9 @@ Zig 在各版本之间变化较大，项目可能需要编写时所用的特定 
 | Zig：运行测试 | 保存全部文件，在终端中于项目目录执行 `zig build test`。 |
 | Zig：格式化项目 | 保存全部文件，在终端中于项目目录执行 `zig fmt .`。该命令直接改写 Zig 文件，并列出被修改的文件。 |
 
-**可用范围。** 「运行文件」适用于 `.zig` 文件，提供标签栏按钮、Zig 文档中的快捷键 `ctrl+alt+n`，以及文件、
-标签与编辑区右键菜单中的菜单项。其他命令要求项目目录中存在 `build.zig`，位于文件树的目录右键菜单中。
+**可用范围。** 「运行文件」适用于 `.zig` 文件，提供插件栏按钮、Zig 文档中的快捷键 `ctrl+alt+n`，以及文件、
+标签与编辑区右键菜单中的菜单项。其他命令要求项目目录中存在 `build.zig`，位于文件树的目录右键菜单中。「构建」
+与「运行测试」在 Zig 文档中还提供插件栏按钮。
 
 **问题。** 「构建」将形如 `src/main.zig:3:5: error: use of undeclared identifier 'foo'` 的编译器信息作为诊断
 显示在相应文件中，并区分错误、警告与注释，再次运行时替换上一次的结果。在其他命令的终端输出中，这类信息以及

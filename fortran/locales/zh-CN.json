@@ -9,6 +9,8 @@
   "command.fpmTest": "Fortran：fpm 测试",
 
   "button.runFile": "运行文件",
+  "button.fpmBuild": "构建 fpm 包",
+  "button.fpmTest": "运行 fpm 测试",
 
   "menu.runFile": "运行文件",
   "menu.compileFile": "仅编译",

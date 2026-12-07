@@ -2,7 +2,7 @@
   "$schema": "https://niox1337.github.io/winc-plugin-docs/schema/plugin.schema.json",
   "id": "winc.markdown-export",
   "name": "%plugin.name%",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "winc": ">=0.2.713",
   "description": "%plugin.description%",
   "permissions": [{ "kind": "process", "command": "pandoc" }],
@@ -70,6 +70,22 @@
         "in": "background",
         "save": "file",
         "output": { "to": "open", "path": "${file:dir}/${file:stem}.docx" },
+        "when": { "languages": ["markdown"] }
+      }
+    ],
+    "buttons": [
+      {
+        "command": "winc.markdown-export.export-pdf",
+        "where": "toolbar",
+        "title": "%button.exportPdf%",
+        "icon": "icons/pdf.svg",
+        "when": { "languages": ["markdown"] }
+      },
+      {
+        "command": "winc.markdown-export.export-html",
+        "where": "toolbar",
+        "title": "%button.exportHtml%",
+        "icon": "icons/html.svg",
         "when": { "languages": ["markdown"] }
       }
     ],

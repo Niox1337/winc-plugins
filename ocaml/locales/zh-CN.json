@@ -12,6 +12,8 @@
   "command.duneFmt": "OCaml：Dune 格式化",
 
   "button.runFile": "运行文件",
+  "button.duneBuild": "使用 Dune 构建",
+  "button.duneTest": "运行 Dune 测试",
 
   "menu.runFile": "运行文件",
   "menu.duneBuild": "Dune 构建",

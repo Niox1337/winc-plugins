@@ -1,8 +1,8 @@
 # LaTeX
 
 Build LaTeX documents to PDF with `latexmk`, rebuild them whenever they change, and clean the
-auxiliary files. This is a tool plugin: it adds commands to the command palette and the file, tab
-and editor menus, with no tab bar button and no shortcut.
+auxiliary files. This is a tool plugin: it adds commands to the command palette, the file, tab and
+editor menus, and the plugin toolbar of `.tex` files. It has no key binding.
 
 ## Requirements
 
@@ -25,7 +25,8 @@ a TeX distribution that includes latexmk:
 | LaTeX: Clean Auxiliary Files | Runs `latexmk -c <file>` in the background, which removes the auxiliary files latexmk generated, such as `.aux` and `.log`, and keeps the PDF. |
 
 **Where they appear.** The commands are available for `.tex` files and are in the file, tab and
-editor menus.
+editor menus. A `.tex` file also shows two plugin toolbar buttons: Build PDF, which opens the PDF in
+Winc when the build succeeds, and Watch and Rebuild.
 
 **Watching.** Watch and Rebuild does not start a separate PDF viewer. Open the PDF in Winc, for
 example with Build PDF. Winc reloads an open PDF when the file changes, so the preview follows each
@@ -60,8 +61,8 @@ Korean documents, for example with the `ctex` package.
 
 ## 中文
 
-使用 `latexmk` 将 LaTeX 文档编译为 PDF，在文档改变时重新编译，以及清理辅助文件。本插件为工具插件，只在命令
-面板以及文件、标签与编辑区的右键菜单中提供命令，不提供标签栏按钮与快捷键。
+使用 `latexmk` 将 LaTeX 文档编译为 PDF，在文档改变时重新编译，以及清理辅助文件。本插件为工具插件，在命令
+面板、文件、标签与编辑区的右键菜单以及 `.tex` 文件的插件栏中提供命令，不提供快捷键。
 
 ### 所需程序
 
@@ -82,7 +83,8 @@ Korean documents, for example with the `ctex` package.
 | LaTeX：监视并重新编译 | 在终端中以 `-pvc -view=none` 执行同样的编译。文档或其使用的文件改变时，例如保存后，latexmk 会重新编译 PDF。按 Ctrl+C 停止。 |
 | LaTeX：清理辅助文件 | 在后台执行 `latexmk -c <文件>`，删除 latexmk 生成的 `.aux`、`.log` 等辅助文件，保留 PDF。 |
 
-**可用范围。** 这些命令适用于 `.tex` 文件，并位于文件、标签与编辑区的右键菜单中。
+**可用范围。** 这些命令适用于 `.tex` 文件，并位于文件、标签与编辑区的右键菜单中。`.tex` 文件的插件栏上还显示
+两个按钮：「编译 PDF」在编译成功后于 Winc 中打开 PDF，以及「监视并重新编译」。
 
 **监视。** 「监视并重新编译」不会另外启动 PDF 阅读器。请在 Winc 中打开 PDF，例如使用「编译 PDF」。Winc 会在
 文件改变后重新载入已打开的 PDF，因此预览会随每次编译更新。

@@ -7,6 +7,8 @@
   "command.nimbleTest": "Nim: Nimble Test",
 
   "button.runFile": "Run File",
+  "button.nimbleBuild": "Build with Nimble",
+  "button.nimbleTest": "Run Nimble Tests",
 
   "menu.runFile": "Run File",
   "menu.nimbleBuild": "Nimble Build",

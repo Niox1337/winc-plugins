@@ -12,6 +12,9 @@
   "command.watch": "LaTeX：监视并重新编译",
   "command.clean": "LaTeX：清理辅助文件",
 
+  "button.buildPdf": "编译 PDF",
+  "button.watch": "监视并重新编译",
+
   "menu.buildPdf": "编译 PDF",
   "menu.watch": "监视并重新编译",
   "menu.clean": "清理辅助文件"

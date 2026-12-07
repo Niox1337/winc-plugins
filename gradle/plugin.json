@@ -2,7 +2,7 @@
   "$schema": "https://niox1337.github.io/winc-plugin-docs/schema/plugin.schema.json",
   "id": "winc.gradle",
   "name": "%plugin.name%",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "winc": ">=0.2.713",
   "description": "%plugin.description%",
   "permissions": [
@@ -727,6 +727,38 @@
             "settings.gradle",
             "settings.gradle.kts"
           ]
+        }
+      }
+    ],
+    "buttons": [
+      {
+        "command": "winc.gradle.build",
+        "where": "toolbar",
+        "title": "%button.build%",
+        "icon": "icons/build.svg",
+        "when": {
+          "extensions": ["gradle", "kts", "java", "kt", "groovy", "scala"],
+          "projectFiles": ["build.gradle", "build.gradle.kts", "settings.gradle", "settings.gradle.kts"]
+        }
+      },
+      {
+        "command": "winc.gradle.test",
+        "where": "toolbar",
+        "title": "%button.test%",
+        "icon": "icons/test.svg",
+        "when": {
+          "extensions": ["gradle", "kts", "java", "kt", "groovy", "scala"],
+          "projectFiles": ["build.gradle", "build.gradle.kts", "settings.gradle", "settings.gradle.kts"]
+        }
+      },
+      {
+        "command": "winc.gradle.run",
+        "where": "toolbar",
+        "title": "%button.run%",
+        "icon": "icons/play-circle.svg",
+        "when": {
+          "extensions": ["gradle", "kts", "java", "kt", "groovy", "scala"],
+          "projectFiles": ["build.gradle", "build.gradle.kts", "settings.gradle", "settings.gradle.kts"]
         }
       }
     ],

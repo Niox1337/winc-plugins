@@ -2,7 +2,7 @@
   "$schema": "https://niox1337.github.io/winc-plugin-docs/schema/plugin.schema.json",
   "id": "winc.r",
   "name": "%plugin.name%",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "winc": ">=0.2.713",
   "description": "%plugin.description%",
   "permissions": [
@@ -96,6 +96,13 @@
         "title": "%button.runFile%",
         "icon": "icons/run.svg",
         "when": { "languages": ["r"] }
+      },
+      {
+        "command": "winc.r.render",
+        "where": "toolbar",
+        "title": "%button.render%",
+        "icon": "icons/export.svg",
+        "when": { "extensions": ["rmd"] }
       }
     ],
     "menus": [

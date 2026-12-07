@@ -22,6 +22,8 @@
   "command.flutterPubGet": "Flutter: Get Packages",
 
   "button.runFile": "Run File",
+  "button.test": "Run Dart Tests",
+  "button.flutterRun": "Run Flutter App",
 
   "menu.runFile": "Run File",
   "menu.test": "Dart: Run Tests",

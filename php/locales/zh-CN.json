@@ -18,16 +18,18 @@
   "command.composerInstall": "Composer：安装依赖",
   "command.composerUpdate": "Composer：更新依赖",
   "command.composerDumpAutoload": "Composer：重新生成自动加载文件",
-  "command.composerRunScript": "Composer：运行脚本…",
+  "command.composerRunScript": "Composer：运行脚本",
   "command.runTests": "PHP：运行测试",
 
   "button.runFile": "运行文件",
+  "button.serve": "启动内置服务器",
+  "button.runTests": "运行 PHPUnit 测试",
 
   "menu.runFile": "运行文件",
   "menu.serve": "启动 PHP 内置服务器",
   "menu.composerInstall": "composer install",
   "menu.composerUpdate": "composer update",
   "menu.composerDumpAutoload": "composer dump-autoload",
-  "menu.composerRunScript": "运行 Composer 脚本…",
+  "menu.composerRunScript": "运行 Composer 脚本",
   "menu.runTests": "运行 PHPUnit 测试"
 }

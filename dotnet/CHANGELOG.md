@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0
+
+- Plugin toolbar buttons for Run F# Script in `.fsx` files, and for Build and Test in source and
+  project files of .NET projects.
+
 ## 1.0.0
 
 - First release.

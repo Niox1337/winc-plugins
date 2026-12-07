@@ -10,10 +10,13 @@
   "command.runFile": "Bun: Run File",
   "command.test": "Bun: Test",
   "command.install": "Bun: Install",
-  "command.runScript": "Bun: Run Script…",
+  "command.runScript": "Bun: Run Script",
+
+  "button.runFile": "Run File with Bun",
+  "button.test": "Run Bun Tests",
 
   "menu.runFile": "Run File with Bun",
   "menu.test": "bun test",
   "menu.install": "bun install",
-  "menu.runScript": "Run Bun Script…"
+  "menu.runScript": "Run Bun Script"
 }

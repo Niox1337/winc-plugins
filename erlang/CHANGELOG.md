@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0
+
+- Plugin toolbar buttons for rebar3 Compile and rebar3 EUnit in Erlang files of rebar3 projects,
+  next to Run File.
+
 ## 1.0.0
 
 - First release.

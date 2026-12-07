@@ -7,6 +7,8 @@
   "command.nimbleTest": "Nim：Nimble 测试",
 
   "button.runFile": "运行文件",
+  "button.nimbleBuild": "使用 Nimble 构建",
+  "button.nimbleTest": "运行 Nimble 测试",
 
   "menu.runFile": "运行文件",
   "menu.nimbleBuild": "Nimble 构建",

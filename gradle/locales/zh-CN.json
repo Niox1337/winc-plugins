@@ -18,16 +18,20 @@
   "command.test": "Gradle：测试",
   "command.clean": "Gradle：清理",
   "command.run": "Gradle：运行",
-  "command.runTask": "Gradle：运行任务…",
+  "command.runTask": "Gradle：运行任务",
   "command.testClass": "Gradle：测试当前类",
   "command.tasks": "Gradle：列出任务",
   "command.dependencies": "Gradle：依赖",
+
+  "button.build": "使用 Gradle 构建",
+  "button.test": "运行 Gradle 测试",
+  "button.run": "使用 Gradle 运行",
 
   "menu.build": "gradle build",
   "menu.test": "gradle test",
   "menu.run": "gradle run",
   "menu.clean": "gradle clean",
-  "menu.runTask": "运行 Gradle 任务…",
+  "menu.runTask": "运行 Gradle 任务",
   "menu.tasks": "列出 Gradle 任务",
   "menu.dependencies": "Gradle 依赖",
   "menu.testClass": "Gradle：测试当前类"

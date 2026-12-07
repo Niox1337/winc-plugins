@@ -10,5 +10,7 @@
   "input.executable.title": "可执行文件",
   "input.executable.description": "要运行的已编译 MPI 程序。",
   "command.compileRun": "MPI 编译并运行",
-  "command.runExecutable": "MPI 运行可执行文件…"
+  "command.runExecutable": "MPI 运行可执行文件",
+
+  "button.compileRun": "使用 MPI 编译并运行"
 }

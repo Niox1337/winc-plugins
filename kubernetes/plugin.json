@@ -2,7 +2,7 @@
   "$schema": "https://niox1337.github.io/winc-plugin-docs/schema/plugin.schema.json",
   "id": "winc.kubernetes",
   "name": "%plugin.name%",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "winc": ">=0.2.713",
   "description": "%plugin.description%",
   "permissions": [
@@ -228,6 +228,22 @@
         "command": "kubectl",
         "args": ["config", "set-context", "--current", "--namespace=${input:namespace}"],
         "in": "terminal"
+      }
+    ],
+    "buttons": [
+      {
+        "command": "winc.kubernetes.diff-file",
+        "where": "toolbar",
+        "title": "%button.diffFile%",
+        "icon": "icons/diff.svg",
+        "when": { "extensions": ["yaml", "yml"] }
+      },
+      {
+        "command": "winc.kubernetes.apply-file",
+        "where": "toolbar",
+        "title": "%button.applyFile%",
+        "icon": "icons/upload.svg",
+        "when": { "extensions": ["yaml", "yml"] }
       }
     ],
     "menus": [

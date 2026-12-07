@@ -2,7 +2,7 @@
   "$schema": "https://niox1337.github.io/winc-plugin-docs/schema/plugin.schema.json",
   "id": "winc.scala",
   "name": "%plugin.name%",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "winc": ">=0.2.713",
   "description": "%plugin.description%",
   "permissions": [
@@ -256,6 +256,20 @@
         "title": "%button.runFile%",
         "icon": "icons/run.svg",
         "when": { "languages": ["scala"] }
+      },
+      {
+        "command": "winc.scala.sbt-compile",
+        "where": "toolbar",
+        "title": "%button.sbtCompile%",
+        "icon": "icons/build.svg",
+        "when": { "languages": ["scala"], "projectFiles": ["build.sbt"] }
+      },
+      {
+        "command": "winc.scala.sbt-test",
+        "where": "toolbar",
+        "title": "%button.sbtTest%",
+        "icon": "icons/test.svg",
+        "when": { "languages": ["scala"], "projectFiles": ["build.sbt"] }
       }
     ],
     "menus": [

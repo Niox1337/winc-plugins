@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0
+
+- Plugin toolbar buttons for Diff Current File and Apply Current File in YAML files. Apply still
+  asks for confirmation.
+
 ## 1.1.0
 
 - Delete Current File, with the context and a server-side dry run shown before deleting.

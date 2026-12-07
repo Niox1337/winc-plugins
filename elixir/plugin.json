@@ -2,7 +2,7 @@
   "$schema": "https://niox1337.github.io/winc-plugin-docs/schema/plugin.schema.json",
   "id": "winc.elixir",
   "name": "%plugin.name%",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "winc": ">=0.2.713",
   "description": "%plugin.description%",
   "permissions": [
@@ -514,6 +514,20 @@
         "title": "%button.runFile%",
         "icon": "icons/run.svg",
         "when": { "languages": ["elixir"] }
+      },
+      {
+        "command": "winc.elixir.mix-compile",
+        "where": "toolbar",
+        "title": "%button.mixCompile%",
+        "icon": "icons/build.svg",
+        "when": { "languages": ["elixir"], "projectFiles": ["mix.exs"] }
+      },
+      {
+        "command": "winc.elixir.mix-test",
+        "where": "toolbar",
+        "title": "%button.mixTest%",
+        "icon": "icons/test.svg",
+        "when": { "languages": ["elixir"], "projectFiles": ["mix.exs"] }
       }
     ],
     "menus": [

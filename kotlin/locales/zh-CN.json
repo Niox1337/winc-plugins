@@ -6,6 +6,7 @@
   "command.runScript": "Kotlin：运行脚本",
 
   "button.runFile": "运行文件",
+  "button.runScript": "运行脚本",
 
   "menu.runFile": "运行文件",
   "menu.runScript": "运行脚本"

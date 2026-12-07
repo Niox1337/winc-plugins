@@ -2,7 +2,7 @@
   "$schema": "https://niox1337.github.io/winc-plugin-docs/schema/plugin.schema.json",
   "id": "winc.maven",
   "name": "%plugin.name%",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "winc": ">=0.2.713",
   "description": "%plugin.description%",
   "permissions": [
@@ -533,6 +533,38 @@
         "save": "all",
         "platforms": ["windows"],
         "when": { "projectFiles": ["pom.xml"] }
+      }
+    ],
+    "buttons": [
+      {
+        "command": "winc.maven.compile",
+        "where": "toolbar",
+        "title": "%button.compile%",
+        "icon": "icons/build.svg",
+        "when": {
+          "extensions": ["xml", "java", "kt", "scala", "groovy"],
+          "projectFiles": ["pom.xml"]
+        }
+      },
+      {
+        "command": "winc.maven.test",
+        "where": "toolbar",
+        "title": "%button.test%",
+        "icon": "icons/test.svg",
+        "when": {
+          "extensions": ["xml", "java", "kt", "scala", "groovy"],
+          "projectFiles": ["pom.xml"]
+        }
+      },
+      {
+        "command": "winc.maven.run-goal",
+        "where": "toolbar",
+        "title": "%button.runGoal%",
+        "icon": "icons/play-circle.svg",
+        "when": {
+          "extensions": ["xml", "java", "kt", "scala", "groovy"],
+          "projectFiles": ["pom.xml"]
+        }
       }
     ],
     "menus": [

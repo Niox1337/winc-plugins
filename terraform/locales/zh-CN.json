@@ -17,6 +17,9 @@
   "command.fmtFile": "Terraform：格式化当前文件",
   "command.workspaceList": "Terraform：列出工作区",
   "command.workspaceSelect": "Terraform：选择工作区",
+  "button.validate": "校验配置",
+  "button.plan": "规划变更",
+
   "menu.init": "Terraform 初始化",
   "menu.validate": "Terraform 校验",
   "menu.plan": "Terraform 规划",

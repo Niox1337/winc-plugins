@@ -30,6 +30,9 @@
   "command.logs": "Kubernetes: Logs",
   "command.rolloutStatus": "Kubernetes: Rollout Status",
   "command.portForward": "Kubernetes: Port Forward",
+  "button.diffFile": "Diff Against Cluster",
+  "button.applyFile": "Apply to Cluster",
+
   "menu.diffFile": "Diff with Cluster",
   "menu.applyFile": "Apply to Cluster",
   "menu.deleteFile": "Delete from Cluster"

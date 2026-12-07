@@ -10,5 +10,7 @@
   "input.executable.title": "Executable",
   "input.executable.description": "A compiled MPI program to run.",
   "command.compileRun": "MPI Compile and Run",
-  "command.runExecutable": "MPI Run Executable…"
+  "command.runExecutable": "MPI Run Executable",
+
+  "button.compileRun": "Compile and Run with MPI"
 }

@@ -24,10 +24,10 @@ The plugin starts only `swift`. Install a Swift toolchain:
 | Swift: Run Tests | Saves all files and runs `swift test` in the terminal, in the project folder. |
 | Swift: Resolve Dependencies | Saves all files and runs `swift package resolve` in the terminal, in the project folder. |
 
-**Where they appear.** Run File is available for `.swift` files. It has the tab bar button, the
-shortcut `ctrl+alt+n` in Swift documents, and an entry in the file, tab and editor menus. The other
-commands need `Package.swift` in the project folder, and they are in the folder menu of the file
-tree.
+**Where they appear.** Run File is available for `.swift` files. It has a plugin toolbar button,
+the key binding `ctrl+alt+n` in Swift documents, and an entry in the file, tab and editor menus. The
+other commands need `Package.swift` in the project folder, and they are in the folder menu of the
+file tree. Build and Run Tests also have plugin toolbar buttons in Swift documents.
 
 **Problems.** Build shows compiler errors and warnings such as
 `Sources/App/Math.swift:4:12: error: cannot find 'missing' in scope` as diagnostics in the files. A
@@ -74,9 +74,9 @@ Hold ⌘ (Ctrl on Windows and Linux) and click to open the file at that line.
 | Swift：运行测试 | 保存全部文件，在终端中于项目目录执行 `swift test`。 |
 | Swift：解析依赖 | 保存全部文件，在终端中于项目目录执行 `swift package resolve`。 |
 
-**可用范围。** 「运行文件」适用于 `.swift` 文件，提供标签栏按钮、Swift 文档中的快捷键 `ctrl+alt+n`，以及
+**可用范围。** 「运行文件」适用于 `.swift` 文件，提供插件栏按钮、Swift 文档中的快捷键 `ctrl+alt+n`，以及
 文件、标签与编辑区右键菜单中的菜单项。其他命令要求项目目录中存在 `Package.swift`，并位于文件树的目录右键
-菜单中。
+菜单中。「构建」与「运行测试」在 Swift 文档中还提供插件栏按钮。
 
 **问题。** 「构建」将形如 `Sources/App/Math.swift:4:12: error: cannot find 'missing' in scope` 的编译器错误与
 警告作为诊断显示在相应文件中，再次运行时替换上一次的结果。在其他命令的终端输出中，这类信息以及形如

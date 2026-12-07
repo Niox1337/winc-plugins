@@ -33,10 +33,10 @@ distributions. Install the others only if you use them:
 | Shell: Run File | Saves the current file and runs it in the terminal, from the file's folder. |
 | Shell: Check with ShellCheck | Saves the current file and runs `shellcheck -f gcc <file>` in the background. |
 
-**Where they appear.** Run File is available for shell scripts and PowerShell scripts. It has the
-tab bar button, the shortcut `ctrl+alt+n` in these documents, and an entry in the file, tab and
-editor menus. Check with ShellCheck is available for shell scripts and has an entry in the same
-menus. Winc recognizes shell scripts by the extensions `.sh`, `.bash`, `.zsh`, `.ksh` and `.ash`,
+**Where they appear.** Run File is available for shell scripts and PowerShell scripts. It has a
+plugin toolbar button, the key binding `ctrl+alt+n` in these documents, and an entry in the file,
+tab and editor menus. Check with ShellCheck is available for shell scripts and has a plugin toolbar
+button and an entry in the same menus. Winc recognizes shell scripts by the extensions `.sh`, `.bash`, `.zsh`, `.ksh` and `.ash`,
 by names such as `.bashrc` and `.zshrc`, and by the interpreter in the first line of an open file.
 
 **Choosing the interpreter.** On macOS and Linux, Run File reads the first line of the script. When
@@ -108,9 +108,9 @@ open the file at that line.
 | Shell：运行文件 | 保存当前文件，在终端中从文件所在目录运行该文件。 |
 | Shell：使用 ShellCheck 检查 | 保存当前文件，在后台执行 `shellcheck -f gcc <文件>`。 |
 
-**可用范围。** 「运行文件」适用于 shell 脚本与 PowerShell 脚本，提供标签栏按钮、这些文档中的快捷键
-`ctrl+alt+n`，以及文件、标签与编辑区右键菜单中的菜单项。「使用 ShellCheck 检查」适用于 shell 脚本，并在同样的
-菜单中提供菜单项。Winc 依据扩展名 `.sh`、`.bash`、`.zsh`、`.ksh` 与 `.ash`，`.bashrc`、`.zshrc` 等文件名，以及
+**可用范围。** 「运行文件」适用于 shell 脚本与 PowerShell 脚本，提供插件栏按钮、这些文档中的快捷键
+`ctrl+alt+n`，以及文件、标签与编辑区右键菜单中的菜单项。「使用 ShellCheck 检查」适用于 shell 脚本，提供插件栏
+按钮，并在同样的菜单中提供菜单项。Winc 依据扩展名 `.sh`、`.bash`、`.zsh`、`.ksh` 与 `.ash`，`.bashrc`、`.zshrc` 等文件名，以及
 已打开文件首行中的解释器识别 shell 脚本。
 
 **选择解释器。** 在 macOS 与 Linux 上，「运行文件」读取脚本的第一行。第一行为 `#!/usr/bin/env bash` 或

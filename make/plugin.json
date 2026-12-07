@@ -2,7 +2,7 @@
   "$schema": "https://niox1337.github.io/winc-plugin-docs/schema/plugin.schema.json",
   "id": "winc.make",
   "name": "%plugin.name%",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "winc": ">=0.2.713",
   "description": "%plugin.description%",
   "permissions": [{ "kind": "process", "command": "make" }],
@@ -148,6 +148,28 @@
             "message": 1
           }
         ]
+      }
+    ],
+    "buttons": [
+      {
+        "command": "winc.make.build",
+        "where": "toolbar",
+        "title": "%button.build%",
+        "icon": "icons/build.svg",
+        "when": {
+          "languages": ["makefile"],
+          "projectFiles": ["GNUmakefile", "makefile", "Makefile"]
+        }
+      },
+      {
+        "command": "winc.make.build-target",
+        "where": "toolbar",
+        "title": "%button.buildTarget%",
+        "icon": "icons/play-circle.svg",
+        "when": {
+          "languages": ["makefile"],
+          "projectFiles": ["GNUmakefile", "makefile", "Makefile"]
+        }
       }
     ],
     "menus": [

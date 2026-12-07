@@ -22,10 +22,10 @@ started are found after Winc restarts.
 
 | Command                    | Where                    | Shown when                    | What it does |
 | -------------------------- | ------------------------ | ----------------------------- | ------------ |
-| Erlang: Run File           | Tab bar button, `ctrl+alt+n`, file, tab and editor menus | `.escript` and `.erl` files | Saves the file and runs `escript <file>` in the terminal, from the file's folder, where you can type input |
-| Erlang: rebar3 Compile     | Folder menu              | Project has `rebar.config`    | `rebar3 compile` in the background. Errors and warnings appear in the editor |
+| Erlang: Run File           | Plugin toolbar button, `ctrl+alt+n` key binding, file, tab and editor menus | `.escript` and `.erl` files | Saves the file and runs `escript <file>` in the terminal, from the file's folder, where you can type input |
+| Erlang: rebar3 Compile     | Plugin toolbar button in Erlang files, folder menu | Project has `rebar.config`    | `rebar3 compile` in the background. Errors and warnings appear in the editor |
 | Erlang: rebar3 Shell       | Folder menu              | Project has `rebar.config`    | `rebar3 shell` in the terminal, an Erlang shell with the project loaded |
-| Erlang: rebar3 EUnit       | Folder menu              | Project has `rebar.config`    | `rebar3 eunit` in the terminal |
+| Erlang: rebar3 EUnit       | Plugin toolbar button in Erlang files, folder menu | Project has `rebar.config`    | `rebar3 eunit` in the terminal |
 | Erlang: rebar3 Common Test | Folder menu              | Project has `rebar.config`    | `rebar3 ct` in the terminal |
 
 The rebar3 commands run in the project folder and save all files first.
@@ -74,10 +74,10 @@ Winc 已经为 Erlang 自动选择语言服务器与格式化工具，因此本�
 
 | 命令 | 位置 | 显示条件 | 作用 |
 | ---- | ---- | -------- | ---- |
-| Erlang：运行文件 | 标签栏按钮、`ctrl+alt+n`、文件、标签与编辑区菜单 | `.escript` 与 `.erl` 文件 | 保存文件，在终端中从文件所在目录执行 `escript <文件>`，可以在终端中输入 |
-| Erlang：rebar3 编译 | 目录菜单 | 项目含有 `rebar.config` | 在后台执行 `rebar3 compile`，错误与警告显示在编辑器中 |
+| Erlang：运行文件 | 插件栏按钮、快捷键 `ctrl+alt+n`、文件、标签与编辑区菜单 | `.escript` 与 `.erl` 文件 | 保存文件，在终端中从文件所在目录执行 `escript <文件>`，可以在终端中输入 |
+| Erlang：rebar3 编译 | Erlang 文件的插件栏按钮、目录菜单 | 项目含有 `rebar.config` | 在后台执行 `rebar3 compile`，错误与警告显示在编辑器中 |
 | Erlang：rebar3 交互式环境 | 目录菜单 | 项目含有 `rebar.config` | 在终端中执行 `rebar3 shell`，打开已加载项目的 Erlang 交互式环境 |
-| Erlang：rebar3 EUnit 测试 | 目录菜单 | 项目含有 `rebar.config` | 在终端中执行 `rebar3 eunit` |
+| Erlang：rebar3 EUnit 测试 | Erlang 文件的插件栏按钮、目录菜单 | 项目含有 `rebar.config` | 在终端中执行 `rebar3 eunit` |
 | Erlang：rebar3 Common Test 测试 | 目录菜单 | 项目含有 `rebar.config` | 在终端中执行 `rebar3 ct` |
 
 rebar3 命令均在项目目录中运行，并先保存全部文件。

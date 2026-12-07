@@ -2,8 +2,8 @@
 
 Initialize, validate, plan, apply and format Terraform configurations, switch workspaces, and write
 configurations faster with snippets, with Terraform or OpenTofu. This is a tool plugin: it adds
-commands to the command palette, the folder menu of the file tree and the editor menu, with no
-toolbar button and no key binding.
+commands to the command palette, the folder menu of the file tree and the editor menu. Terraform
+files show Validate and Plan on the plugin toolbar. The plugin has no key binding.
 
 ## Requirements
 
@@ -43,7 +43,7 @@ With the Program setting on OpenTofu, the commands run `tofu` instead of `terraf
 **Where they appear.** The commands are available when the project folder contains a `.tf`,
 `.tf.json`, `.tofu` or `.tofu.json` file. Init, Validate, Plan, Apply and Format are also in the
 folder menu of the file tree. Format Current File is available for `.tf`, `.tfvars` and `.tofu`
-documents.
+documents. These documents also show plugin toolbar buttons for Validate and Plan.
 
 **Problems.** Validate shows errors and warnings as diagnostics at their file and line. A new run
 replaces the previous results. Run Init first, since Validate needs the providers and modules that
@@ -87,7 +87,8 @@ palette: `terraform` (required providers), `provider`, `provider-alias`, `resour
 ## 中文
 
 使用 Terraform 或 OpenTofu 初始化、校验、规划、应用与格式化 Terraform 配置，切换工作区，并通过代码片段更快地编写
-配置。本插件为工具插件，只在命令面板、文件树的目录右键菜单和编辑区右键菜单中提供命令，不提供插件栏按钮与快捷键。
+配置。本插件在命令面板、文件树的目录右键菜单和编辑区右键菜单中提供命令，Terraform 文件的插件栏上显示「校验」与「规划」
+按钮。本插件不提供快捷键。
 
 ### 所需程序
 
@@ -124,7 +125,7 @@ palette: `terraform` (required providers), `provider`, `provider-alias`, `resour
 「程序」设置为 OpenTofu 时，这些命令运行 `tofu`，而不是 `terraform`。
 
 **可用范围。** 项目目录中含有 `.tf`、`.tf.json`、`.tofu` 或 `.tofu.json` 文件时，这些命令可用。「初始化」「校验」
-「规划」「应用」与「格式化」也位于文件树的目录右键菜单中。「格式化当前文件」适用于 `.tf`、`.tfvars` 与 `.tofu` 文档。
+「规划」「应用」与「格式化」也位于文件树的目录右键菜单中。「格式化当前文件」适用于 `.tf`、`.tfvars` 与 `.tofu` 文档。这些文档的插件栏上还显示「校验」与「规划」按钮。
 
 **问题。** 「校验」将错误与警告作为诊断显示在相应文件的相应行，再次运行时替换上一次的结果。「校验」需要
 「初始化」所安装的提供程序与模块，因此请先运行「初始化」。在「初始化」「规划」与「应用」的终端输出中，

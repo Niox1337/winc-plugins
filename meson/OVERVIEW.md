@@ -30,8 +30,11 @@ are found after Winc restarts.
 | Meson: List Targets | Runs `meson introspect --targets --indent` in the build folder and opens the result as a new JSON document. |
 
 **Where they appear.** The commands are available when the project folder contains `meson.build`.
-All four are in the folder menu of the file tree. The plugin adds no tab bar button and no
-shortcut. Run Setup once before the other commands, because they run inside the build folder.
+All four are in the folder menu of the file tree. In such a project, `meson.build`,
+`meson.options` and `meson_options.txt` show three plugin toolbar buttons: Set Up Build Folder for
+Setup, Compile with Meson and Run Meson Tests. C and C++ files show the Compile with Meson button.
+The plugin has no key binding. Run Setup once before the other commands, because they run inside
+the build folder.
 
 **Problems.** Compile shows compiler messages such as `../src/main.c:4:18: error: message` and
 MSVC messages such as `..\src\main.c(4): error C2065: message` as diagnostics in the files. Meson
@@ -93,8 +96,10 @@ Meson 自身的错误，会作为诊断显示在编辑器中。
 | Meson：运行测试 | 保存全部文件，在终端中于构建目录执行 `meson test --print-errorlogs`。Meson 会先编译有改动的部分，再运行测试。 |
 | Meson：列出目标 | 在构建目录中执行 `meson introspect --targets --indent`，并将结果作为新的 JSON 文档打开。 |
 
-**可用范围。** 项目目录中含有 `meson.build` 时，这些命令可用。四个命令均位于文件树的目录右键菜单中。本插件
-不添加标签栏按钮和快捷键。其他命令在构建目录中运行，因此请先运行一次「配置」。
+**可用范围。** 项目目录中含有 `meson.build` 时，这些命令可用。四个命令均位于文件树的目录右键菜单中。在这样的
+项目中，`meson.build`、`meson.options` 与 `meson_options.txt` 的插件栏上显示三个按钮：「配置构建目录」对应
+「配置」，以及「使用 Meson 编译」与「运行 Meson 测试」。C 与 C++ 文件的插件栏上显示「使用 Meson 编译」按钮。
+本插件不提供快捷键。其他命令在构建目录中运行，因此请先运行一次「配置」。
 
 **问题。** 「编译」将形如 `../src/main.c:4:18: error: message` 的编译器信息与形如
 `..\src\main.c(4): error C2065: message` 的 MSVC 信息作为诊断显示在相应文件中。形如

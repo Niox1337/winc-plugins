@@ -2,7 +2,7 @@
   "$schema": "https://niox1337.github.io/winc-plugin-docs/schema/plugin.schema.json",
   "id": "winc.fortran",
   "name": "%plugin.name%",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "winc": ">=0.2.713",
   "description": "%plugin.description%",
   "permissions": [
@@ -238,6 +238,26 @@
         "title": "%button.runFile%",
         "icon": "icons/run.svg",
         "when": { "extensions": ["f90", "f95", "f03", "f08", "f", "for", "ftn", "fpp"] }
+      },
+      {
+        "command": "winc.fortran.fpm-build",
+        "where": "toolbar",
+        "title": "%button.fpmBuild%",
+        "icon": "icons/build.svg",
+        "when": {
+          "extensions": ["f90", "f95", "f03", "f08", "f", "for", "ftn", "fpp"],
+          "projectFiles": ["fpm.toml"]
+        }
+      },
+      {
+        "command": "winc.fortran.fpm-test",
+        "where": "toolbar",
+        "title": "%button.fpmTest%",
+        "icon": "icons/test.svg",
+        "when": {
+          "extensions": ["f90", "f95", "f03", "f08", "f", "for", "ftn", "fpp"],
+          "projectFiles": ["fpm.toml"]
+        }
       }
     ],
     "menus": [

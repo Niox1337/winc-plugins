@@ -18,16 +18,18 @@
   "command.composerInstall": "Composer: Install",
   "command.composerUpdate": "Composer: Update",
   "command.composerDumpAutoload": "Composer: Dump Autoload",
-  "command.composerRunScript": "Composer: Run Script…",
+  "command.composerRunScript": "Composer: Run Script",
   "command.runTests": "PHP: Run Tests",
 
   "button.runFile": "Run File",
+  "button.serve": "Start Built-in Server",
+  "button.runTests": "Run PHPUnit Tests",
 
   "menu.runFile": "Run File",
   "menu.serve": "Start PHP Built-in Server",
   "menu.composerInstall": "composer install",
   "menu.composerUpdate": "composer update",
   "menu.composerDumpAutoload": "composer dump-autoload",
-  "menu.composerRunScript": "Run Composer Script…",
+  "menu.composerRunScript": "Run Composer Script",
   "menu.runTests": "Run PHPUnit Tests"
 }

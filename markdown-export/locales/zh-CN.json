@@ -11,5 +11,8 @@
   "setting.pdfEngine.wkhtmltopdf": "wkhtmltopdf（经由 HTML）",
   "command.exportHtml": "导出为 HTML",
   "command.exportPdf": "导出为 PDF",
-  "command.exportDocx": "导出为 Word 文档"
+  "command.exportDocx": "导出为 Word 文档",
+
+  "button.exportPdf": "导出为 PDF",
+  "button.exportHtml": "导出为 HTML"
 }

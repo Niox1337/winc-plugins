@@ -23,14 +23,14 @@ are found after Winc restarts.
 | Command | What it does |
 | ------- | ------------ |
 | CMake: Configure | Saves all files and runs `cmake -S . -B <build folder>` in the terminal, with the generator and build type from the settings. |
-| CMake: Configure Preset… | Asks for a configure preset, saves all files and runs `cmake --preset=<name>` in the terminal. |
+| CMake: Configure Preset | Asks for a configure preset, saves all files and runs `cmake --preset=<name>` in the terminal. |
 | CMake: Build | Saves all files and runs `cmake --build <build folder> --config <build type>` in the background. |
-| CMake: Build Target… | Asks for a target and builds only that target in the background. |
-| CMake: Build Preset… | Asks for a build preset, saves all files and runs `cmake --build --preset=<name>` in the background. |
+| CMake: Build Target | Asks for a target and builds only that target in the background. |
+| CMake: Build Preset | Asks for a build preset, saves all files and runs `cmake --build --preset=<name>` in the background. |
 | CMake: Clean | Builds the `clean` target in the background, which deletes the build outputs. |
 | CMake: Run Tests | Runs `ctest --test-dir <build folder> -C <build type> --output-on-failure` in the terminal. |
 | CMake: Install | Runs `cmake --install <build folder> --config <build type>` in the terminal. |
-| CMake: Run Executable… | Asks for a built program and runs it in the terminal, in the program's own folder, where it can read input. |
+| CMake: Run Executable | Asks for a built program and runs it in the terminal, in the program's own folder, where it can read input. |
 
 Configure and Configure Preset also pass `-DCMAKE_EXPORT_COMPILE_COMMANDS=ON`, so CMake writes
 `compile_commands.json` into the build folder. Language servers such as clangd read it to know the
@@ -39,7 +39,8 @@ include paths and flags of each file. clangd finds it on its own when the build 
 **Where they appear.** The commands are available when the project folder contains
 `CMakeLists.txt`. Configure Preset and Build Preset need `CMakePresets.json` or
 `CMakeUserPresets.json` instead. Configure, Build, Clean, Run Tests and Run Executable are in the
-folder menu of the file tree. The plugin adds no tab bar button and no shortcut.
+folder menu of the file tree. In `CMakeLists.txt` and `.cmake` files, the plugin toolbar shows
+Configure, Build and Run Tests. In C and C++ files of a CMake project it shows Build.
 
 **Remembered values.** The target, the preset names and the executable are asked for the first
 time and remembered for the project. Hold ⌥ (Alt on Windows and Linux) while choosing the command
@@ -119,14 +120,14 @@ user environment variable.
 | 命令 | 作用 |
 | ---- | ---- |
 | CMake：配置 | 保存全部文件，在终端中按设置中的生成器与构建类型执行 `cmake -S . -B <构建目录>`。 |
-| CMake：按预设配置… | 询问配置预设，保存全部文件，在终端中执行 `cmake --preset=<名称>`。 |
+| CMake：按预设配置 | 询问配置预设，保存全部文件，在终端中执行 `cmake --preset=<名称>`。 |
 | CMake：构建 | 保存全部文件，在后台执行 `cmake --build <构建目录> --config <构建类型>`。 |
-| CMake：构建目标… | 询问目标，在后台只构建该目标。 |
-| CMake：按预设构建… | 询问构建预设，保存全部文件，在后台执行 `cmake --build --preset=<名称>`。 |
+| CMake：构建目标 | 询问目标，在后台只构建该目标。 |
+| CMake：按预设构建 | 询问构建预设，保存全部文件，在后台执行 `cmake --build --preset=<名称>`。 |
 | CMake：清理 | 在后台构建 `clean` 目标，删除构建产物。 |
 | CMake：运行测试 | 在终端中执行 `ctest --test-dir <构建目录> -C <构建类型> --output-on-failure`。 |
 | CMake：安装 | 在终端中执行 `cmake --install <构建目录> --config <构建类型>`。 |
-| CMake：运行可执行文件… | 询问已构建的程序，在终端中于程序所在目录运行该程序，程序可以读取输入。 |
+| CMake：运行可执行文件 | 询问已构建的程序，在终端中于程序所在目录运行该程序，程序可以读取输入。 |
 
 「配置」与「按预设配置」还会传入 `-DCMAKE_EXPORT_COMPILE_COMMANDS=ON`，使 CMake 在构建目录中写入
 `compile_commands.json`。clangd 等语言服务器读取该文件，以获知每个文件的包含路径与编译选项。构建目录为
@@ -134,7 +135,8 @@ user environment variable.
 
 **可用范围。** 项目目录中含有 `CMakeLists.txt` 时，这些命令可用。「按预设配置」与「按预设构建」则要求存在
 `CMakePresets.json` 或 `CMakeUserPresets.json`。「配置」「构建」「清理」「运行测试」与「运行可执行文件」位于
-文件树的目录右键菜单中。本插件不添加标签栏按钮和快捷键。
+文件树的目录右键菜单中。在 `CMakeLists.txt` 与 `.cmake` 文件中，插件栏上有「配置」「构建」与「运行测试」按钮。
+在 CMake 项目的 C 与 C++ 文件中，插件栏上有「构建」按钮。
 
 **记住的值。** 目标、预设名称与可执行文件在首次运行时询问，并按项目记住。选择命令时按住 ⌥（Windows 与
 Linux 上为 Alt）即可修改。预设名称有误时，CMake 会列出已有的预设。

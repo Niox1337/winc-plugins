@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+- Plugin toolbar buttons for Build, Test and Run in build scripts and Java, Kotlin, Groovy and Scala
+  files of Gradle projects.
+- Command and menu titles no longer end with an ellipsis.
+
 ## 1.0.0
 
 - First release.

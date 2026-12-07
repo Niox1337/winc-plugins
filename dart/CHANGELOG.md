@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0
+
+- Plugin toolbar buttons for Run Tests in Dart packages and for Flutter: Run in Flutter apps, next
+  to Run File.
+
 ## 1.0.0
 
 - First release.

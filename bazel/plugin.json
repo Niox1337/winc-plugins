@@ -2,7 +2,7 @@
   "$schema": "https://niox1337.github.io/winc-plugin-docs/schema/plugin.schema.json",
   "id": "winc.bazel",
   "name": "%plugin.name%",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "winc": ">=0.2.713",
   "description": "%plugin.description%",
   "permissions": [
@@ -447,6 +447,48 @@
             "message": 6
           }
         ]
+      }
+    ],
+    "buttons": [
+      {
+        "command": "winc.bazel.build-all",
+        "where": "toolbar",
+        "title": "%button.buildAll%",
+        "icon": "icons/build.svg",
+        "when": {
+          "extensions": ["bazel", "bzl"],
+          "projectFiles": ["MODULE.bazel", "WORKSPACE", "WORKSPACE.bazel"]
+        }
+      },
+      {
+        "command": "winc.bazel.test-all",
+        "where": "toolbar",
+        "title": "%button.testAll%",
+        "icon": "icons/test.svg",
+        "when": {
+          "extensions": ["bazel", "bzl"],
+          "projectFiles": ["MODULE.bazel", "WORKSPACE", "WORKSPACE.bazel"]
+        }
+      },
+      {
+        "command": "winc.bazel.build-all",
+        "where": "toolbar",
+        "title": "%button.buildAll%",
+        "icon": "icons/build.svg",
+        "when": {
+          "fileNames": ["BUILD", "WORKSPACE"],
+          "projectFiles": ["MODULE.bazel", "WORKSPACE", "WORKSPACE.bazel"]
+        }
+      },
+      {
+        "command": "winc.bazel.test-all",
+        "where": "toolbar",
+        "title": "%button.testAll%",
+        "icon": "icons/test.svg",
+        "when": {
+          "fileNames": ["BUILD", "WORKSPACE"],
+          "projectFiles": ["MODULE.bazel", "WORKSPACE", "WORKSPACE.bazel"]
+        }
       }
     ],
     "menus": [

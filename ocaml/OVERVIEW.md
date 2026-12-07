@@ -25,10 +25,10 @@ installed after Winc started are found after Winc restarts.
 
 | Command            | Where                    | Shown when                         | What it does |
 | ------------------ | ------------------------ | ---------------------------------- | ------------ |
-| OCaml: Run File    | Tab bar button, `ctrl+alt+n`, file, tab and editor menus | `.ml` files | Saves the file and runs `ocaml <file>` in the terminal, from the file's folder, where you can type input |
-| OCaml: Dune Build  | Folder menu              | Project has `dune-project`         | `dune build` in the background. Compiler errors appear in the editor |
+| OCaml: Run File    | Plugin toolbar button, `ctrl+alt+n` key binding, file, tab and editor menus | `.ml` files | Saves the file and runs `ocaml <file>` in the terminal, from the file's folder, where you can type input |
+| OCaml: Dune Build  | Plugin toolbar button in OCaml files, folder menu | Project has `dune-project`         | `dune build` in the background. Compiler errors appear in the editor |
 | OCaml: Dune Exec   | Folder menu              | Project has `dune-project`         | Asks for an executable, then runs `dune exec <executable>` in the terminal |
-| OCaml: Dune Test   | Folder menu              | Project has `dune-project`         | `dune test` in the terminal |
+| OCaml: Dune Test   | Plugin toolbar button in OCaml files, folder menu | Project has `dune-project`         | `dune test` in the terminal |
 | OCaml: Dune Format | Folder menu              | Project has `dune-project`         | `dune fmt` in the terminal, which formats the project with ocamlformat |
 
 The dune commands run in the project folder and save all files first.
@@ -81,10 +81,10 @@ Hold ⌘ (Ctrl on Windows and Linux) and click to open the file at that line.
 
 | 命令 | 位置 | 显示条件 | 作用 |
 | ---- | ---- | -------- | ---- |
-| OCaml：运行文件 | 标签栏按钮、`ctrl+alt+n`、文件、标签与编辑区菜单 | `.ml` 文件 | 保存文件，在终端中从文件所在目录执行 `ocaml <文件>`，可以在终端中输入 |
-| OCaml：Dune 构建 | 目录菜单 | 项目含有 `dune-project` | 在后台执行 `dune build`，编译错误显示在编辑器中 |
+| OCaml：运行文件 | 插件栏按钮、快捷键 `ctrl+alt+n`、文件、标签与编辑区菜单 | `.ml` 文件 | 保存文件，在终端中从文件所在目录执行 `ocaml <文件>`，可以在终端中输入 |
+| OCaml：Dune 构建 | OCaml 文件的插件栏按钮、目录菜单 | 项目含有 `dune-project` | 在后台执行 `dune build`，编译错误显示在编辑器中 |
 | OCaml：Dune 运行 | 目录菜单 | 项目含有 `dune-project` | 询问可执行文件，然后在终端中执行 `dune exec <可执行文件>` |
-| OCaml：Dune 测试 | 目录菜单 | 项目含有 `dune-project` | 在终端中执行 `dune test` |
+| OCaml：Dune 测试 | OCaml 文件的插件栏按钮、目录菜单 | 项目含有 `dune-project` | 在终端中执行 `dune test` |
 | OCaml：Dune 格式化 | 目录菜单 | 项目含有 `dune-project` | 在终端中执行 `dune fmt`，使用 ocamlformat 格式化项目 |
 
 dune 命令均在项目目录中运行，并先保存全部文件。

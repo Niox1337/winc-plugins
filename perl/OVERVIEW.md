@@ -31,10 +31,11 @@ The plugin starts these programs:
 | Perl: Syntax Check | Saves the current file and runs `perl -c <file>` in the background. Errors appear in the editor. |
 | Perl: Run Tests | Saves all files and runs `prove -lr t` in the terminal, in the project folder. |
 
-**Where they appear.** Run File is available for `.pl` and `.t` files. It has the tab bar button,
-the shortcut `ctrl+alt+n` in Perl documents, and an entry in the file, tab and editor menus. Syntax
-Check is available for `.pl`, `.pm` and `.t` files. Run Tests needs a `t` folder in the project
-folder and is in the folder menu of the file tree.
+**Where they appear.** Run File is available for `.pl` and `.t` files. It has a plugin toolbar
+button, the key binding `ctrl+alt+n` in Perl documents, and an entry in the file, tab and editor
+menus. Syntax Check is available for `.pl`, `.pm` and `.t` files and has a plugin toolbar button in
+Perl documents. Run Tests needs a `t` folder in the project folder. It has a plugin toolbar button in
+Perl documents and is in the folder menu of the file tree.
 
 **Tests.** `prove -lr t` adds the project's `lib` folder to `@INC` and runs every `.t` file in `t`
 and its subfolders.
@@ -89,9 +90,10 @@ on Windows and Linux) and click to open the file at that line.
 | Perl：语法检查 | 保存当前文件，在后台执行 `perl -c <文件>`，错误显示在编辑器中。 |
 | Perl：运行测试 | 保存全部文件，在终端中于项目目录执行 `prove -lr t`。 |
 
-**可用范围。** 「运行文件」适用于 `.pl` 与 `.t` 文件，提供标签栏按钮、Perl 文档中的快捷键 `ctrl+alt+n`，
-以及文件、标签与编辑区右键菜单中的菜单项。「语法检查」适用于 `.pl`、`.pm` 与 `.t` 文件。「运行测试」要求
-项目目录中存在 `t` 目录，位于文件树的目录右键菜单中。
+**可用范围。** 「运行文件」适用于 `.pl` 与 `.t` 文件，提供插件栏按钮、Perl 文档中的快捷键 `ctrl+alt+n`，
+以及文件、标签与编辑区右键菜单中的菜单项。「语法检查」适用于 `.pl`、`.pm` 与 `.t` 文件，在 Perl 文档中提供
+插件栏按钮。「运行测试」要求项目目录中存在 `t` 目录，在 Perl 文档中提供插件栏按钮，并位于文件树的目录右键
+菜单中。
 
 **测试。** `prove -lr t` 将项目的 `lib` 目录加入 `@INC`，并运行 `t` 目录及其子目录中的全部 `.t` 文件。
 

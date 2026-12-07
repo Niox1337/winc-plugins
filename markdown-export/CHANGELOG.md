@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0
+
+- Plugin toolbar buttons for Export to PDF and Export to HTML in Markdown files.
+
 ## 1.0.0
 
 - Export to HTML, Export to PDF and Export to Word for Markdown files, using pandoc.

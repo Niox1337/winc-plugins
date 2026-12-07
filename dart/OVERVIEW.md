@@ -43,11 +43,13 @@ Studio for Android and Xcode for iOS and macOS.
 | Flutter: Build | Saves all files and runs `flutter build <target>` in the terminal, in the project folder. |
 | Flutter: Get Packages | Saves all files and runs `flutter pub get` in the terminal, in the project folder. |
 
-**Where they appear.** Run File is available for `.dart` files. It has the tab bar button, the
-shortcut `ctrl+alt+n` in Dart documents, and an entry in the file, tab and editor menus. The Dart
-project commands need `pubspec.yaml` in the project folder. The Flutter commands need a file that
-`flutter create` writes: `.metadata`, `ios/Runner.xcodeproj`, `macos/Runner.xcodeproj`,
-`windows/runner` or `linux/runner`. The project commands are in the folder menu of the file tree.
+**Where they appear.** Run File is available for `.dart` files. It has a button on the plugin
+toolbar, the key binding `ctrl+alt+n` in Dart documents, and an entry in the file, tab and editor
+menus. The Dart project commands need `pubspec.yaml` in the project folder. The Flutter commands
+need a file that `flutter create` writes: `.metadata`, `ios/Runner.xcodeproj`,
+`macos/Runner.xcodeproj`, `windows/runner` or `linux/runner`. The project commands are in the
+folder menu of the file tree. In Dart files the plugin toolbar also shows Dart: Run Tests when the
+project has `pubspec.yaml`, and Flutter: Run in Flutter apps.
 
 **Build target.** Flutter: Build asks for the target the first time: Android APK, iOS, Web, macOS,
 Windows or Linux. The choice is remembered for the project. Hold ⌥ (Alt on Windows and Linux) while
@@ -120,10 +122,11 @@ macOS 的 Xcode。
 | Flutter：构建 | 保存全部文件，在终端中于项目目录执行 `flutter build <目标>`。 |
 | Flutter：获取依赖包 | 保存全部文件，在终端中于项目目录执行 `flutter pub get`。 |
 
-**可用范围。** 「运行文件」适用于 `.dart` 文件，提供标签栏按钮、Dart 文档中的快捷键 `ctrl+alt+n`，以及文件、
+**可用范围。** 「运行文件」适用于 `.dart` 文件，提供插件栏按钮、Dart 文档中的快捷键 `ctrl+alt+n`，以及文件、
 标签与编辑区右键菜单中的菜单项。Dart 项目命令要求项目目录中存在 `pubspec.yaml`。Flutter 命令要求存在
 `flutter create` 生成的以下文件之一：`.metadata`、`ios/Runner.xcodeproj`、`macos/Runner.xcodeproj`、
-`windows/runner` 或 `linux/runner`。项目命令位于文件树的目录右键菜单中。
+`windows/runner` 或 `linux/runner`。项目命令位于文件树的目录右键菜单中。项目含有 `pubspec.yaml` 时，Dart 文件的
+插件栏上还有「Dart：运行测试」按钮，在 Flutter 应用中还有「Flutter：运行」按钮。
 
 **构建目标。** 首次运行「Flutter：构建」时询问构建目标：Android APK、iOS、Web、macOS、Windows 或 Linux。
 所选的值按项目记住。选择命令时按住 ⌥（Windows 与 Linux 上为 Alt）即可修改。iOS 与 macOS 只能在 Mac 上构建，

@@ -8,6 +8,7 @@
   "command.render": "R：渲染 R Markdown",
 
   "button.runFile": "运行文件",
+  "button.render": "渲染 R Markdown",
 
   "menu.runFile": "运行文件",
   "menu.render": "渲染 R Markdown",

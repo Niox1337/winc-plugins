@@ -22,11 +22,11 @@ restarts.
 
 | Command                       | Where                      | Shown when                | What it does |
 | ----------------------------- | -------------------------- | ------------------------- | ------------ |
-| Fortran: Compile and Run File | Tab bar button, file, tab and editor menus | Fortran files | Saves the file, compiles it with `gfortran -Wall -g` into the system temporary folder (`$TMPDIR/winc-fortran/<name>` or `%TEMP%\winc-fortran\<name>.exe`) and runs it in the terminal, where you can type input. The program runs in the folder of the source file. Module files (`.mod`) are written to the same temporary folder |
+| Fortran: Compile and Run File | Plugin toolbar button, file, tab and editor menus | Fortran files | Saves the file, compiles it with `gfortran -Wall -g` into the system temporary folder (`$TMPDIR/winc-fortran/<name>` or `%TEMP%\winc-fortran\<name>.exe`) and runs it in the terminal, where you can type input. The program runs in the folder of the source file. Module files (`.mod`) are written to the same temporary folder |
 | Fortran: Compile Only         | File, tab and editor menus | Fortran files             | Saves the file and runs `gfortran -fdiagnostics-plain-output -Wall -c` in the background. It writes `<name>.o` and any `.mod` files next to the source. Errors and warnings appear in the editor |
-| Fortran: fpm Build            | Folder menu                | Project has `fpm.toml`    | `fpm build` in the background. Compiler errors appear in the editor |
+| Fortran: fpm Build            | Plugin toolbar button in Fortran files, folder menu | Project has `fpm.toml`    | `fpm build` in the background. Compiler errors appear in the editor |
 | Fortran: fpm Run              | Folder menu                | Project has `fpm.toml`    | `fpm run` in the terminal |
-| Fortran: fpm Test             | Folder menu                | Project has `fpm.toml`    | `fpm test` in the terminal |
+| Fortran: fpm Test             | Plugin toolbar button in Fortran files, folder menu | Project has `fpm.toml`    | `fpm test` in the terminal |
 
 Fortran files are those ending in `.f90`, `.f95`, `.f03`, `.f08` (free form) and `.f`, `.for`,
 `.ftn`, `.fpp` (fixed form), in either case. gfortran picks the source form from the extension and
@@ -34,7 +34,7 @@ runs the preprocessor for upper-case extensions such as `.F90`. The fpm commands
 folder and save all files first.
 
 Winc has no built-in Fortran language, so the plugin recognizes Fortran files by extension and adds
-no keyboard shortcut. Use the tab bar button or the menus.
+no key binding. Use the plugin toolbar buttons or the menus.
 
 **Problems.** Compile Only shows messages such as `main.f90:5:7: Error: Symbol 'y' at (1) has no
 IMPLICIT type` as diagnostics with their severity. fpm Build shows the location lines that gfortran
@@ -80,17 +80,17 @@ that line.
 
 | 命令 | 位置 | 显示条件 | 作用 |
 | ---- | ---- | -------- | ---- |
-| Fortran：编译并运行文件 | 标签栏按钮、文件、标签与编辑区菜单 | Fortran 文件 | 保存文件，使用 `gfortran -Wall -g` 编译到系统临时目录（`$TMPDIR/winc-fortran/<名称>` 或 `%TEMP%\winc-fortran\<名称>.exe`），然后在终端中运行，可以在终端中输入。程序的工作目录为源文件所在目录。模块文件（`.mod`）写入同一临时目录 |
+| Fortran：编译并运行文件 | 插件栏按钮、文件、标签与编辑区菜单 | Fortran 文件 | 保存文件，使用 `gfortran -Wall -g` 编译到系统临时目录（`$TMPDIR/winc-fortran/<名称>` 或 `%TEMP%\winc-fortran\<名称>.exe`），然后在终端中运行，可以在终端中输入。程序的工作目录为源文件所在目录。模块文件（`.mod`）写入同一临时目录 |
 | Fortran：仅编译 | 文件、标签与编辑区菜单 | Fortran 文件 | 保存文件，在后台执行 `gfortran -fdiagnostics-plain-output -Wall -c`，在源文件旁生成 `<名称>.o` 及可能的 `.mod` 文件。错误与警告显示在编辑器中 |
-| Fortran：fpm 构建 | 目录菜单 | 项目含有 `fpm.toml` | 在后台执行 `fpm build`，编译错误显示在编辑器中 |
+| Fortran：fpm 构建 | Fortran 文件的插件栏按钮、目录菜单 | 项目含有 `fpm.toml` | 在后台执行 `fpm build`，编译错误显示在编辑器中 |
 | Fortran：fpm 运行 | 目录菜单 | 项目含有 `fpm.toml` | 在终端中执行 `fpm run` |
-| Fortran：fpm 测试 | 目录菜单 | 项目含有 `fpm.toml` | 在终端中执行 `fpm test` |
+| Fortran：fpm 测试 | Fortran 文件的插件栏按钮、目录菜单 | 项目含有 `fpm.toml` | 在终端中执行 `fpm test` |
 
 Fortran 文件指以 `.f90`、`.f95`、`.f03`、`.f08`（自由格式）以及 `.f`、`.for`、`.ftn`、`.fpp`（固定格式）结尾
 的文件，不区分大小写。gfortran 根据扩展名选择源码格式，并对 `.F90` 等大写扩展名先运行预处理器。fpm 命令均在
 项目目录中运行，并先保存全部文件。
 
-Winc 没有内置的 Fortran 语言，因此本插件按扩展名识别 Fortran 文件，不提供快捷键。请使用标签栏按钮或菜单。
+Winc 没有内置的 Fortran 语言，因此本插件按扩展名识别 Fortran 文件，不提供快捷键。请使用插件栏按钮或菜单。
 
 **问题。** 「仅编译」将形如 `main.f90:5:7: Error: Symbol 'y' at (1) has no IMPLICIT type` 的信息连同级别作为
 诊断显示。「fpm 构建」将 gfortran 输出的位置行（例如 `src/demo.f90:7:12:`）作为错误显示在相应行上，说明位于

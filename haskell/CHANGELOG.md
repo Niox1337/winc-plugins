@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0
+
+- Plugin toolbar buttons for Cabal Build and Cabal Test in Haskell files of Cabal projects, next to
+  Run File.
+
 ## 1.0.0
 
 - First release.

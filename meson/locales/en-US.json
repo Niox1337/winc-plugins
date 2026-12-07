@@ -16,5 +16,9 @@
   "command.setup": "Meson: Setup",
   "command.compile": "Meson: Compile",
   "command.test": "Meson: Run Tests",
-  "command.introspectTargets": "Meson: List Targets"
+  "command.introspectTargets": "Meson: List Targets",
+
+  "button.setup": "Set Up Build Folder",
+  "button.compile": "Compile with Meson",
+  "button.test": "Run Meson Tests"
 }

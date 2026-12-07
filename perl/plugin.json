@@ -2,7 +2,7 @@
   "$schema": "https://niox1337.github.io/winc-plugin-docs/schema/plugin.schema.json",
   "id": "winc.perl",
   "name": "%plugin.name%",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "winc": ">=0.2.713",
   "description": "%plugin.description%",
   "permissions": [
@@ -75,6 +75,20 @@
         "title": "%button.runFile%",
         "icon": "icons/run.svg",
         "when": { "languages": ["perl"] }
+      },
+      {
+        "command": "winc.perl.syntax-check",
+        "where": "toolbar",
+        "title": "%button.syntaxCheck%",
+        "icon": "icons/check.svg",
+        "when": { "languages": ["perl"] }
+      },
+      {
+        "command": "winc.perl.prove",
+        "where": "toolbar",
+        "title": "%button.prove%",
+        "icon": "icons/test.svg",
+        "when": { "languages": ["perl"], "projectFiles": ["t"] }
       }
     ],
     "menus": [

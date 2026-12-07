@@ -12,6 +12,9 @@
 
   "command.buildAll": "Bazel: Build All",
   "command.testAll": "Bazel: Test All",
-  "command.buildTarget": "Bazel: Build Target…",
-  "command.runTarget": "Bazel: Run Target…"
+  "command.buildTarget": "Bazel: Build Target",
+  "command.runTarget": "Bazel: Run Target",
+
+  "button.buildAll": "Build All Targets",
+  "button.testAll": "Test All Targets"
 }

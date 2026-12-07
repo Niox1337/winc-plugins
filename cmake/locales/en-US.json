@@ -31,12 +31,16 @@
   "input.executable.description": "The built program to run, usually inside the build folder. It runs in its own folder.",
 
   "command.configure": "CMake: Configure",
-  "command.configurePreset": "CMake: Configure Preset…",
+  "command.configurePreset": "CMake: Configure Preset",
   "command.build": "CMake: Build",
-  "command.buildTarget": "CMake: Build Target…",
-  "command.buildPreset": "CMake: Build Preset…",
+  "command.buildTarget": "CMake: Build Target",
+  "command.buildPreset": "CMake: Build Preset",
   "command.clean": "CMake: Clean",
   "command.runTests": "CMake: Run Tests",
   "command.install": "CMake: Install",
-  "command.runExecutable": "CMake: Run Executable…"
+  "command.runExecutable": "CMake: Run Executable",
+
+  "button.configure": "Configure CMake Project",
+  "button.build": "Build CMake Project",
+  "button.runTests": "Run Tests with CTest"
 }

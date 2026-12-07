@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0
+
+- Plugin toolbar button for Run Tests in Ruby files of projects with tests, next to Run File.
+- Command and menu titles no longer end with an ellipsis.
+
 ## 1.0.0
 
 - First release.

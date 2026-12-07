@@ -20,9 +20,13 @@
   "command.install": "Maven: Install",
   "command.clean": "Maven: Clean",
   "command.verify": "Maven: Verify",
-  "command.runGoal": "Maven: Run Goal…",
+  "command.runGoal": "Maven: Run Goal",
   "command.testClass": "Maven: Test Current Class",
   "command.dependencyTree": "Maven: Dependency Tree",
+
+  "button.compile": "Compile with Maven",
+  "button.test": "Run Maven Tests",
+  "button.runGoal": "Run Maven Goal",
 
   "menu.compile": "mvn compile",
   "menu.test": "mvn test",
@@ -30,7 +34,7 @@
   "menu.install": "mvn install",
   "menu.verify": "mvn verify",
   "menu.clean": "mvn clean",
-  "menu.runGoal": "Run Maven Goal…",
+  "menu.runGoal": "Run Maven Goal",
   "menu.dependencyTree": "Maven Dependency Tree",
   "menu.testClass": "Maven: Test Current Class"
 }

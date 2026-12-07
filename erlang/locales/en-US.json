@@ -9,6 +9,8 @@
   "command.ct": "Erlang: rebar3 Common Test",
 
   "button.runFile": "Run File",
+  "button.compile": "Compile with rebar3",
+  "button.eunit": "Run EUnit Tests",
 
   "menu.runFile": "Run File",
   "menu.compile": "rebar3 Compile",

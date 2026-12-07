@@ -8,7 +8,10 @@
   "input.target.patternMessage": "Enter one target without spaces. It cannot start with a hyphen.",
 
   "command.build": "Make: Build",
-  "command.buildTarget": "Make: Build Target…",
+  "command.buildTarget": "Make: Build Target",
   "command.clean": "Make: Clean",
-  "command.test": "Make: Test"
+  "command.test": "Make: Test",
+
+  "button.build": "Build Default Target",
+  "button.buildTarget": "Build Target"
 }

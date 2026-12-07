@@ -9,6 +9,8 @@
   "command.fpmTest": "Fortran: fpm Test",
 
   "button.runFile": "Run File",
+  "button.fpmBuild": "Build fpm Package",
+  "button.fpmTest": "Run fpm Tests",
 
   "menu.runFile": "Run File",
   "menu.compileFile": "Compile Only",

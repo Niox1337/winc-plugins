@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0
+
+- Plugin toolbar buttons for Validate and Plan in `.tf`, `.tfvars` and `.tofu` files.
+
 ## 1.1.0
 
 - Format Current File formats the open `.tf`, `.tfvars` or `.tofu` document in the editor, also

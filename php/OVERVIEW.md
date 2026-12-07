@@ -37,7 +37,7 @@ Run Tests uses the PHPUnit that Composer installs into the project, for example 
 | Composer: Install | Runs `composer install`. |
 | Composer: Update | Runs `composer update`. |
 | Composer: Dump Autoload | Runs `composer dump-autoload`. |
-| Composer: Run Script… | Asks for a script name and runs `composer run-script <script>`. |
+| Composer: Run Script | Asks for a script name and runs `composer run-script <script>`. |
 | PHP: Run Tests | Runs `php vendor/bin/phpunit` in the project folder. |
 
 All commands run in the terminal and save all files first, except Run File, which saves the current
@@ -45,15 +45,16 @@ file. The servers run until you stop them with Ctrl+C or close the terminal tab.
 commands and Run Tests run from the project folder.
 
 **Where they appear.** Run File and Start Built-in Server in File Folder are available for `.php`
-files. Run File has the tab bar button, the shortcut `ctrl+alt+n` in PHP documents, and an entry in
-the file, tab and editor menus. Start Built-in Server needs `composer.json` or a `.php` file at the
+files. Run File has a plugin toolbar button, the key binding `ctrl+alt+n` in PHP documents, and an
+entry in the file, tab and editor menus. PHP documents also show plugin toolbar buttons for Start
+Built-in Server and Run Tests when these commands are available. Start Built-in Server needs `composer.json` or a `.php` file at the
 top of the project or in `public`, `web` or `htdocs`. The Composer commands need `composer.json`.
 Run Tests needs `vendor/bin/phpunit`. These project commands are in the folder menu of the file
 tree.
 
 **Document root.** Start Built-in Server asks for the folder to serve the first time. The default is
 the first of `public`, `web` and `htdocs` that exists. The choice is remembered for the project.
-Hold ⌥ (Alt on Windows and Linux) while choosing the command to change it. Composer: Run Script…
+Hold ⌥ (Alt on Windows and Linux) while choosing the command to change it. Composer: Run Script
 remembers the script name the same way.
 
 **Problem locations.** In the terminal output, PHP messages such as
@@ -116,20 +117,21 @@ The port both server commands listen on, at `localhost`.
 | Composer：安装依赖 | 执行 `composer install`。 |
 | Composer：更新依赖 | 执行 `composer update`。 |
 | Composer：重新生成自动加载文件 | 执行 `composer dump-autoload`。 |
-| Composer：运行脚本… | 询问脚本名称，执行 `composer run-script <脚本>`。 |
+| Composer：运行脚本 | 询问脚本名称，执行 `composer run-script <脚本>`。 |
 | PHP：运行测试 | 在项目目录中执行 `php vendor/bin/phpunit`。 |
 
 全部命令均在终端中运行。「运行文件」先保存当前文件，其他命令先保存全部文件。服务器持续运行，直到按 Ctrl+C
 停止或关闭终端标签页。Composer 命令与「运行测试」从项目目录运行。
 
-**可用范围。** 「运行文件」与「在文件所在目录启动内置服务器」适用于 `.php` 文件。「运行文件」提供标签栏
-按钮、PHP 文档中的快捷键 `ctrl+alt+n`，以及文件、标签与编辑区右键菜单中的菜单项。「启动内置服务器」要求
+**可用范围。** 「运行文件」与「在文件所在目录启动内置服务器」适用于 `.php` 文件。「运行文件」提供插件栏
+按钮、PHP 文档中的快捷键 `ctrl+alt+n`，以及文件、标签与编辑区右键菜单中的菜单项。「启动内置服务器」与
+「运行测试」可用时，PHP 文档的插件栏上也显示这两个命令的按钮。「启动内置服务器」要求
 项目顶层或 `public`、`web`、`htdocs` 目录中存在 `composer.json` 或 `.php` 文件。Composer 命令要求存在
 `composer.json`。「运行测试」要求存在 `vendor/bin/phpunit`。这些项目命令位于文件树的目录右键菜单中。
 
 **文档根目录。** 首次运行「启动内置服务器」时询问要提供的目录。默认值为 `public`、`web` 与 `htdocs` 中第一个
 存在的目录。所选的值按项目记住。选择命令时按住 ⌥（Windows 与 Linux 上为 Alt）即可修改。「Composer：运行
-脚本…」以同样的方式记住脚本名称。
+脚本」以同样的方式记住脚本名称。
 
 **问题位置。** 在终端输出中，形如
 `PHP Parse error:  syntax error, unexpected token "}" in /app/index.php on line 7` 的 PHP 信息、未捕获的异常、

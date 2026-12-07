@@ -20,15 +20,15 @@ are found after Winc restarts.
 
 | Command             | Where                        | What it does |
 | ------------------- | ---------------------------- | ------------ |
-| MPI Compile and Run | File, tab and editor menus for `.c`, `.cpp`, `.cc`, `.cxx` and `.c++` files | Asks for the number of processes, saves the file, compiles it with `mpicc` (`.c`) or `mpicxx` (other extensions) into the system temporary folder (`$TMPDIR/winc-mpi/<name>` or `%TEMP%\winc-mpi\<name>.exe`), then runs `mpirun -np <N>` (`mpiexec -n <N>` on Windows) in the terminal. The program runs in the folder of the source file |
-| MPI Run Executable… | Folder menu                  | Asks for the number of processes and an existing executable, then runs it with `mpirun -np <N>` (`mpiexec -n <N>` on Windows) in the terminal, in the project folder |
+| MPI Compile and Run | Plugin toolbar button, file, tab and editor menus for `.c`, `.cpp`, `.cc`, `.cxx` and `.c++` files | Asks for the number of processes, saves the file, compiles it with `mpicc` (`.c`) or `mpicxx` (other extensions) into the system temporary folder (`$TMPDIR/winc-mpi/<name>` or `%TEMP%\winc-mpi\<name>.exe`), then runs `mpirun -np <N>` (`mpiexec -n <N>` on Windows) in the terminal. The program runs in the folder of the source file |
+| MPI Run Executable | Folder menu                  | Asks for the number of processes and an existing executable, then runs it with `mpirun -np <N>` (`mpiexec -n <N>` on Windows) in the terminal, in the project folder |
 
 The number of processes starts at the Number of processes setting. Check "Remember these values
 for this project" in the dialog to stop asking. Hold Alt (⌥ on macOS) while choosing the command to
 change remembered values.
 
-The plugin adds no tab bar button and no shortcut, because the C & C++ plugin owns them for C and
-C++ files.
+C and C++ files show a Compile and Run with MPI button on the plugin toolbar, after the buttons of
+the C & C++ plugin. The plugin has no key binding.
 
 ## Settings
 
@@ -71,12 +71,12 @@ The setting is not used on Windows.
 
 | 命令               | 位置                         | 作用 |
 | ------------------ | ---------------------------- | ---- |
-| MPI 编译并运行     | `.c`、`.cpp`、`.cc`、`.cxx` 与 `.c++` 文件的文件、标签与编辑区菜单 | 询问进程数，保存文件，以 `mpicc`（`.c`）或 `mpicxx`（其他扩展名）编译到系统临时目录（`$TMPDIR/winc-mpi/<名称>` 或 `%TEMP%\winc-mpi\<名称>.exe`），然后在终端中运行 `mpirun -np <N>`（Windows 上为 `mpiexec -n <N>`）。程序的工作目录为源文件所在目录 |
-| MPI 运行可执行文件… | 目录菜单                    | 询问进程数和一个已有的可执行文件，然后在终端中以 `mpirun -np <N>`（Windows 上为 `mpiexec -n <N>`）运行，工作目录为项目目录 |
+| MPI 编译并运行     | 插件栏按钮，以及 `.c`、`.cpp`、`.cc`、`.cxx` 与 `.c++` 文件的文件、标签与编辑区菜单 | 询问进程数，保存文件，以 `mpicc`（`.c`）或 `mpicxx`（其他扩展名）编译到系统临时目录（`$TMPDIR/winc-mpi/<名称>` 或 `%TEMP%\winc-mpi\<名称>.exe`），然后在终端中运行 `mpirun -np <N>`（Windows 上为 `mpiexec -n <N>`）。程序的工作目录为源文件所在目录 |
+| MPI 运行可执行文件 | 目录菜单                    | 询问进程数和一个已有的可执行文件，然后在终端中以 `mpirun -np <N>`（Windows 上为 `mpiexec -n <N>`）运行，工作目录为项目目录 |
 
 进程数默认取设置「进程数」的值。在对话框中勾选「为此项目记住这些值」后不再询问。选择命令时按住 Alt（macOS 上为 ⌥）可以修改记住的值。
 
-C 与 C++ 插件已为 C 与 C++ 文件提供标签栏按钮和快捷键，因此本插件不添加按钮和快捷键。
+C 与 C++ 文件的插件栏上显示「使用 MPI 编译并运行」按钮，位于 C 与 C++ 插件的按钮之后。本插件不提供快捷键。
 
 ### 设置
 

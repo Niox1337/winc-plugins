@@ -28,11 +28,12 @@ which are part of the system.
 | Elixir: Get Dependencies | Saves all files and runs `mix deps.get` in the terminal, in the project folder. |
 | Elixir: Start Phoenix Server | Saves all files and runs `mix phx.server` in the terminal, in the project folder. |
 
-**Where they appear.** Run File is available for `.exs` and `.ex` files. It has the tab bar button,
-the shortcut `ctrl+alt+n` in Elixir documents, and an entry in the file, tab and editor menus. The
-Mix commands need `mix.exs` in the project folder. Start Phoenix Server needs a Phoenix endpoint,
-`lib/<app>_web/endpoint.ex`, or `apps/<app>_web/lib/<app>_web/endpoint.ex` in an umbrella project.
-These commands are in the folder menu of the file tree.
+**Where they appear.** Run File is available for `.exs` and `.ex` files. It has a button on the
+plugin toolbar, the key binding `ctrl+alt+n` in Elixir documents, and an entry in the file, tab and
+editor menus. The Mix commands need `mix.exs` in the project folder. Start Phoenix Server needs a
+Phoenix endpoint, `lib/<app>_web/endpoint.ex`, or `apps/<app>_web/lib/<app>_web/endpoint.ex` in an
+umbrella project. These commands are in the folder menu of the file tree. In Elixir files of a Mix
+project, the plugin toolbar also shows Mix Compile and Mix Test.
 
 **Problems.** Mix Compile shows compiler errors and warnings as diagnostics in the files, with the
 message and the position. Elixir prints the message and the position on different lines, so the
@@ -89,10 +90,11 @@ become links. Hold ⌘ (Ctrl on Windows and Linux) and click to open the file at
 | Elixir：获取依赖 | 保存全部文件，在终端中于项目目录执行 `mix deps.get`。 |
 | Elixir：启动 Phoenix 服务器 | 保存全部文件，在终端中于项目目录执行 `mix phx.server`。 |
 
-**可用范围。** 「运行文件」适用于 `.exs` 与 `.ex` 文件，提供标签栏按钮、Elixir 文档中的快捷键
+**可用范围。** 「运行文件」适用于 `.exs` 与 `.ex` 文件，提供插件栏按钮、Elixir 文档中的快捷键
 `ctrl+alt+n`，以及文件、标签与编辑区右键菜单中的菜单项。Mix 相关命令要求项目目录中存在 `mix.exs`。「启动
 Phoenix 服务器」要求存在 Phoenix 端点 `lib/<应用>_web/endpoint.ex`，伞形项目中为
-`apps/<应用>_web/lib/<应用>_web/endpoint.ex`。这些命令位于文件树的目录右键菜单中。
+`apps/<应用>_web/lib/<应用>_web/endpoint.ex`。这些命令位于文件树的目录右键菜单中。在 Mix 项目的 Elixir 文件中，
+插件栏上还有「Mix 编译」与「Mix 测试」按钮。
 
 **问题。** 「Mix 编译」将编译器的错误与警告连同说明和位置作为诊断显示在相应文件中。Elixir 将说明与位置输出在
 不同的行中，因此该命令将两者合并为形如 `lib/foo.ex:4:5: error: undefined variable "x"` 的行，附在输出中原有的

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+- Plugin toolbar buttons for Compile, Test and Run Goal in `pom.xml` and the XML, Java, Kotlin,
+  Scala and Groovy files of Maven projects.
+- Command and menu titles no longer end with an ellipsis.
+
 ## 1.0.0
 
 - First release.

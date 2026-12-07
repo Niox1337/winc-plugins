@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0
+
+- Plugin toolbar button for Run Script in `.kts` files.
+
 ## 1.0.0
 
 - First release.

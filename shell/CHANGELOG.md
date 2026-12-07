@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0
+
+- Plugin toolbar button for Check with ShellCheck in shell scripts, next to Run File.
+
 ## 1.0.0
 
 - First release.

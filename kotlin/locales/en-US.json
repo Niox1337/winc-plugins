@@ -6,6 +6,7 @@
   "command.runScript": "Kotlin: Run Script",
 
   "button.runFile": "Run File",
+  "button.runScript": "Run Script",
 
   "menu.runFile": "Run File",
   "menu.runScript": "Run Script"

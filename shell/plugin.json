@@ -2,7 +2,7 @@
   "$schema": "https://niox1337.github.io/winc-plugin-docs/schema/plugin.schema.json",
   "id": "winc.shell",
   "name": "%plugin.name%",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "winc": ">=0.2.713",
   "description": "%plugin.description%",
   "permissions": [
@@ -112,6 +112,13 @@
         "title": "%button.runFile%",
         "icon": "icons/run.svg",
         "when": { "languages": ["shell", "powershell"] }
+      },
+      {
+        "command": "winc.shell.shellcheck",
+        "where": "toolbar",
+        "title": "%button.shellcheck%",
+        "icon": "icons/lint.svg",
+        "when": { "languages": ["shell"] }
       }
     ],
     "menus": [

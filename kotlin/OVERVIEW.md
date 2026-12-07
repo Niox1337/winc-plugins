@@ -31,9 +31,11 @@ The plugin starts these programs:
 | Kotlin: Run File | Saves the current file, compiles it with `kotlinc <file> -include-runtime -d <jar>` into a jar in the system temporary folder, and runs `java -jar <jar>` in the terminal, from the file's folder. |
 | Kotlin: Run Script | Saves the current file and runs `kotlinc -script <file>` in the terminal, from the file's folder. |
 
-**Where they appear.** Run File is available for `.kt` files. It has the tab bar button, the
-shortcut `ctrl+alt+n` in `.kt` documents, and an entry in the file, tab and editor menus. Run
-Script is available for `.kts` files, with `ctrl+alt+n` in `.kts` documents and the same menus.
+**Where they appear.** Run File is available for `.kt` files. It has a button on the plugin
+toolbar, the key binding `ctrl+alt+n` in `.kt` documents, and an entry in the file, tab and editor
+menus. Run Script is available for `.kts` files, with its own plugin toolbar button, `ctrl+alt+n`
+in `.kts` documents and the same menus. The Run Script button also appears in Gradle build scripts
+such as `build.gradle.kts`, which are not meant to run as scripts.
 
 **Temporary jar.** The jar is named after the file, for example `Main.jar` for `Main.kt`, in the
 `winc-kotlin` folder of the system temporary folder (`$TMPDIR` or `/tmp`, `%TEMP%` on Windows). It
@@ -87,9 +89,10 @@ file at that line.
 | Kotlin：运行文件 | 保存当前文件，以 `kotlinc <文件> -include-runtime -d <jar>` 将其编译为系统临时目录中的 jar，再在终端中从文件所在目录执行 `java -jar <jar>`。 |
 | Kotlin：运行脚本 | 保存当前文件，在终端中从文件所在目录执行 `kotlinc -script <文件>`。 |
 
-**可用范围。** 「运行文件」适用于 `.kt` 文件，提供标签栏按钮、`.kt` 文档中的快捷键 `ctrl+alt+n`，以及文件、
-标签与编辑区右键菜单中的菜单项。「运行脚本」适用于 `.kts` 文件，提供 `.kts` 文档中的快捷键 `ctrl+alt+n` 与
-相同的菜单项。
+**可用范围。** 「运行文件」适用于 `.kt` 文件，提供插件栏按钮、`.kt` 文档中的快捷键 `ctrl+alt+n`，以及文件、
+标签与编辑区右键菜单中的菜单项。「运行脚本」适用于 `.kts` 文件，提供单独的插件栏按钮、`.kts` 文档中的快捷键
+`ctrl+alt+n` 与相同的菜单项。「运行脚本」按钮也会出现在 `build.gradle.kts` 等 Gradle 构建脚本中，这类文件并不
+用于作为脚本运行。
 
 **临时 jar。** jar 以文件名命名，例如 `Main.kt` 对应 `Main.jar`，位于系统临时目录（`$TMPDIR` 或 `/tmp`，
 Windows 上为 `%TEMP%`）下的 `winc-kotlin` 目录中，每次运行时替换。

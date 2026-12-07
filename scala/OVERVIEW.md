@@ -29,9 +29,10 @@ Install only what you use. sbt needs a JDK, and Scala CLI downloads one when non
 | Scala: sbt Run | Saves all files and runs `sbt run` in the terminal, in the project folder. |
 | Scala: sbt Test | Saves all files and runs `sbt test` in the terminal, in the project folder. |
 
-**Where they appear.** Run File is available for `.scala` and `.sc` files. It has the tab bar
-button, the shortcut `ctrl+alt+n` in Scala documents, and an entry in the file, tab and editor menus.
-The sbt commands need `build.sbt` in the project folder and are in the folder menu of the file tree.
+**Where they appear.** Run File is available for `.scala` and `.sc` files. It has a plugin toolbar
+button, the key binding `ctrl+alt+n` in Scala documents, and an entry in the file, tab and editor
+menus. The sbt commands need `build.sbt` in the project folder and are in the folder menu of the
+file tree. sbt Compile and sbt Test also have plugin toolbar buttons in Scala documents.
 
 **Problems.** sbt Compile shows compiler messages as diagnostics in the files, with errors and
 warnings told apart. Both forms are understood: Scala 2 and Java messages such as
@@ -86,9 +87,9 @@ line.
 | Scala：sbt 运行 | 保存全部文件，在终端中于项目目录执行 `sbt run`。 |
 | Scala：sbt 测试 | 保存全部文件，在终端中于项目目录执行 `sbt test`。 |
 
-**可用范围。** 「运行文件」适用于 `.scala` 与 `.sc` 文件，提供标签栏按钮、Scala 文档中的快捷键
+**可用范围。** 「运行文件」适用于 `.scala` 与 `.sc` 文件，提供插件栏按钮、Scala 文档中的快捷键
 `ctrl+alt+n`，以及文件、标签与编辑区右键菜单中的菜单项。sbt 相关命令要求项目目录中存在 `build.sbt`，位于文件树
-的目录右键菜单中。
+的目录右键菜单中。「sbt 编译」与「sbt 测试」在 Scala 文档中还提供插件栏按钮。
 
 **问题。** 「sbt 编译」将编译器信息作为诊断显示在相应文件中，并区分错误与警告。本插件识别两种形式：形如
 `[error] /path/Main.scala:3:5: not found: value foo` 的 Scala 2 与 Java 信息，以及形如

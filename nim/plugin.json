@@ -2,7 +2,7 @@
   "$schema": "https://niox1337.github.io/winc-plugin-docs/schema/plugin.schema.json",
   "id": "winc.nim",
   "name": "%plugin.name%",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "winc": ">=0.2.713",
   "description": "%plugin.description%",
   "permissions": [{ "kind": "process", "command": "nim" }, { "kind": "process", "command": "nimble" }],
@@ -89,6 +89,20 @@
         "title": "%button.runFile%",
         "icon": "icons/run.svg",
         "when": { "extensions": ["nim"] }
+      },
+      {
+        "command": "winc.nim.nimble-build",
+        "where": "toolbar",
+        "title": "%button.nimbleBuild%",
+        "icon": "icons/build.svg",
+        "when": { "extensions": ["nim"], "projectFiles": ["*.nimble"] }
+      },
+      {
+        "command": "winc.nim.nimble-test",
+        "where": "toolbar",
+        "title": "%button.nimbleTest%",
+        "icon": "icons/test.svg",
+        "when": { "extensions": ["nim"], "projectFiles": ["*.nimble"] }
       }
     ],
     "menus": [

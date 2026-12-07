@@ -11,6 +11,7 @@
   "command.luarocksMake": "LuaRocks：构建并安装",
 
   "button.runFile": "运行文件",
+  "button.luarocksMake": "使用 LuaRocks 构建并安装",
 
   "menu.runFile": "运行文件",
   "menu.luarocksMake": "luarocks make"

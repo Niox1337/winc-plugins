@@ -24,9 +24,11 @@ juliaup puts `julia` on `PATH` and keeps it up to date.
 | Julia: Instantiate Project | Saves all files and runs `julia --project -e "using Pkg; Pkg.instantiate()"` in the terminal, in the project folder. |
 | Julia: Run Tests | Saves all files and runs `julia --project -e "using Pkg; Pkg.test()"` in the terminal, in the project folder. |
 
-**Where they appear.** Run File is available for `.jl` files. It has the tab bar button, the
-shortcut `ctrl+alt+n` in Julia documents, and an entry in the file, tab and editor menus. The other
-commands need `Project.toml` in the project folder and are in the folder menu of the file tree.
+**Where they appear.** Run File is available for `.jl` files. It has a button on the plugin
+toolbar, the key binding `ctrl+alt+n` in Julia documents, and an entry in the file, tab and editor
+menus. The other commands need `Project.toml` in the project folder and are in the folder menu of
+the file tree. In such a project, Julia files also show a Run Package Tests button for Run Tests on
+the plugin toolbar.
 
 **Environments.** Run File uses the default environment, so it suits scripts that need only the
 standard library and packages installed globally. Run Project, Instantiate Project and Run Tests use
@@ -77,8 +79,9 @@ juliaup 会将 `julia` 加入 `PATH` 并保持其为最新版本。
 | Julia：实例化项目 | 保存全部文件，在终端中于项目目录执行 `julia --project -e "using Pkg; Pkg.instantiate()"`。 |
 | Julia：运行测试 | 保存全部文件，在终端中于项目目录执行 `julia --project -e "using Pkg; Pkg.test()"`。 |
 
-**可用范围。** 「运行文件」适用于 `.jl` 文件，提供标签栏按钮、Julia 文档中的快捷键 `ctrl+alt+n`，以及文件、标签
-与编辑区右键菜单中的菜单项。其他命令要求项目目录中存在 `Project.toml`，位于文件树的目录右键菜单中。
+**可用范围。** 「运行文件」适用于 `.jl` 文件，提供插件栏按钮、Julia 文档中的快捷键 `ctrl+alt+n`，以及文件、标签
+与编辑区右键菜单中的菜单项。其他命令要求项目目录中存在 `Project.toml`，位于文件树的目录右键菜单中。在这样的项目
+中，Julia 文件的插件栏上还显示「运行包测试」按钮，用于「运行测试」。
 
 **环境。** 「运行文件」使用默认环境，适合只需要标准库和全局安装的包的脚本。「运行项目」「实例化项目」与「运行
 测试」使用项目的 `Project.toml` 所描述的环境。「实例化项目」下载并安装 `Manifest.toml` 中列出的包，没有清单文件

@@ -9,6 +9,8 @@
   "command.fmt": "Zig: Format Project",
 
   "button.runFile": "Run File",
+  "button.build": "Build with Zig",
+  "button.buildTest": "Run Zig Tests",
 
   "menu.runFile": "Run File",
   "menu.build": "Build",

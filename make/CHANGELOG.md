@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+- Plugin toolbar buttons for Build and Build Target in makefiles of projects with a `Makefile`,
+  `makefile` or `GNUmakefile`.
+- Command and menu titles no longer end with an ellipsis.
+
 ## 1.0.0
 
 - Build, Build Target, Clean and Test for projects with `GNUmakefile`, `makefile` or `Makefile`.

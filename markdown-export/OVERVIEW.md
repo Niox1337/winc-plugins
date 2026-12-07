@@ -45,7 +45,8 @@ and the HTML based engines (weasyprint, wkhtmltopdf) pick installed system fonts
 ## Commands
 
 All commands are available for Markdown files from the command palette and from the context menus
-of the file tree, the tab and the editor. Each command saves the file first.
+of the file tree, the tab and the editor. Export to PDF and Export to HTML also have buttons on the
+plugin toolbar of Markdown files. Each command saves the file first.
 
 | Command        | Output                | Notes                                                                 |
 | -------------- | --------------------- | --------------------------------------------------------------------- |
@@ -117,7 +118,8 @@ typst 以及基于 HTML 的引擎（weasyprint、wkhtmltopdf）会自动选用�
 
 ## 命令
 
-以下命令均可从命令面板，以及文件树、标签和编辑区的右键菜单中对 Markdown 文件运行。每个命令运行前先保存文件。
+以下命令均可从命令面板，以及文件树、标签和编辑区的右键菜单中对 Markdown 文件运行。「导出为 PDF」与「导出为
+HTML」还在 Markdown 文件的插件栏上提供按钮。每个命令运行前先保存文件。
 
 | 命令            | 输出          | 说明                                                                    |
 | --------------- | ------------- | ----------------------------------------------------------------------- |

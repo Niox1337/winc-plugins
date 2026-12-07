@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0
+
+- Plugin toolbar buttons for Build and Run Tests in Zig files of projects with `build.zig`, next to
+  Run File.
+
 ## 1.0.0
 
 - First release.

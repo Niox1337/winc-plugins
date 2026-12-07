@@ -22,7 +22,7 @@ are found after Winc restarts.
 | Command | What it does |
 | ------- | ------------ |
 | Make: Build | Saves all files and runs `make` in the background, in the project folder. |
-| Make: Build Target… | Asks for a target, saves all files and runs `make <target>` in the terminal. |
+| Make: Build Target | Asks for a target, saves all files and runs `make <target>` in the terminal. |
 | Make: Clean | Runs `make clean` in the background. |
 | Make: Test | Saves all files and runs `make test` in the terminal. |
 
@@ -30,8 +30,9 @@ Build Target and Test run in the terminal because targets such as `run` and test
 output or read input.
 
 **Where they appear.** The commands are available when the project folder contains `GNUmakefile`,
-`makefile` or `Makefile`. All four are in the folder menu of the file tree. The plugin adds no tab
-bar button and no shortcut.
+`makefile` or `Makefile`. All four are in the folder menu of the file tree. In such a project,
+makefiles show two plugin toolbar buttons: Build Default Target for Build and Build Target. The
+plugin has no key binding.
 
 **Target.** Build Target asks for the target the first time and remembers it for the project. Hold
 ⌥ (Alt on Windows and Linux) while choosing the command to change it. A variable assignment such
@@ -84,14 +85,15 @@ variable.
 | 命令 | 作用 |
 | ---- | ---- |
 | Make：构建 | 保存全部文件，在后台于项目目录执行 `make`。 |
-| Make：构建目标… | 询问目标，保存全部文件，在终端中执行 `make <目标>`。 |
+| Make：构建目标 | 询问目标，保存全部文件，在终端中执行 `make <目标>`。 |
 | Make：清理 | 在后台执行 `make clean`。 |
 | Make：运行测试 | 保存全部文件，在终端中执行 `make test`。 |
 
 `run` 这类目标与测试程序可能会输出内容或读取输入，因此「构建目标」与「运行测试」在终端中运行。
 
 **可用范围。** 项目目录中含有 `GNUmakefile`、`makefile` 或 `Makefile` 时，这些命令可用。四个命令均位于文件树
-的目录右键菜单中。本插件不添加标签栏按钮和快捷键。
+的目录右键菜单中。在这样的项目中，makefile 的插件栏上显示两个按钮：「构建默认目标」对应「构建」，以及「构建
+目标」。本插件不提供快捷键。
 
 **目标。** 「构建目标」在首次运行时询问目标，并按项目记住。选择命令时按住 ⌥（Windows 与 Linux 上为 Alt）
 即可修改。也可以填写 `DEBUG=1` 这样的变量赋值代替目标。

@@ -8,6 +8,7 @@
   "command.render": "R: Render R Markdown",
 
   "button.runFile": "Run File",
+  "button.render": "Render R Markdown",
 
   "menu.runFile": "Run File",
   "menu.render": "Render R Markdown",

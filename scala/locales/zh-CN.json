@@ -8,6 +8,8 @@
   "command.sbtTest": "Scala：sbt 测试",
 
   "button.runFile": "运行文件",
+  "button.sbtCompile": "使用 sbt 编译",
+  "button.sbtTest": "运行 sbt 测试",
 
   "menu.runFile": "运行文件",
   "menu.sbtCompile": "sbt 编译",

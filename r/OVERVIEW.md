@@ -39,9 +39,10 @@ install.packages(c("renv", "rmarkdown"))
 | R: Install Dependencies | Saves all files and runs `Rscript -e "renv::restore()"` in the terminal, in the project folder. |
 | R: Render R Markdown | Saves the current file and renders it with `rmarkdown::render` in the terminal, from the file's folder. |
 
-**Where they appear.** Run File is available for `.R` files. It has the tab bar button, the shortcut
-`ctrl+alt+n` in R documents, and an entry in the file, tab and editor menus. Render R Markdown is
-available for `.Rmd` files and has an entry in the file, tab and editor menus. Install Dependencies
+**Where they appear.** Run File is available for `.R` files. It has a plugin toolbar button, the
+key binding `ctrl+alt+n` in R documents, and an entry in the file, tab and editor menus. Render R
+Markdown is available for `.Rmd` files. It has a plugin toolbar button and an entry in the file, tab
+and editor menus. Install Dependencies
 needs `renv.lock` in the project folder and is in the folder menu of the file tree. Open Console is
 always available in the command palette. Without an open project it starts in the current file's
 folder, or in the home folder when there is no current file.
@@ -104,8 +105,9 @@ install.packages(c("renv", "rmarkdown"))
 | R：安装依赖 | 保存全部文件，在终端中于项目目录执行 `Rscript -e "renv::restore()"`。 |
 | R：渲染 R Markdown | 保存当前文件，在终端中从文件所在目录使用 `rmarkdown::render` 渲染该文件。 |
 
-**可用范围。** 「运行文件」适用于 `.R` 文件，提供标签栏按钮、R 文档中的快捷键 `ctrl+alt+n`，以及文件、标签与
-编辑区右键菜单中的菜单项。「渲染 R Markdown」适用于 `.Rmd` 文件，并提供文件、标签与编辑区右键菜单中的菜单项。
+**可用范围。** 「运行文件」适用于 `.R` 文件，提供插件栏按钮、R 文档中的快捷键 `ctrl+alt+n`，以及文件、标签与
+编辑区右键菜单中的菜单项。「渲染 R Markdown」适用于 `.Rmd` 文件，提供插件栏按钮以及文件、标签与编辑区右键菜单
+中的菜单项。
 「安装依赖」要求项目目录中存在 `renv.lock`，位于文件树的目录右键菜单中。「打开控制台」在命令面板中始终可用。
 未打开项目时，控制台在当前文件所在目录启动，没有当前文件时在用户主目录启动。
 

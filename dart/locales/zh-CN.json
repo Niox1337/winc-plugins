@@ -22,6 +22,8 @@
   "command.flutterPubGet": "Flutter：获取依赖包",
 
   "button.runFile": "运行文件",
+  "button.test": "运行 Dart 测试",
+  "button.flutterRun": "运行 Flutter 应用",
 
   "menu.runFile": "运行文件",
   "menu.test": "Dart：运行测试",

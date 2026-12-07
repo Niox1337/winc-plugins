@@ -14,14 +14,17 @@
 
   "command.runFile": "Deno：运行文件",
   "command.test": "Deno：测试",
-  "command.task": "Deno：运行任务…",
+  "command.task": "Deno：运行任务",
   "command.check": "Deno：类型检查",
   "command.lint": "Deno：代码检查",
   "command.fmt": "Deno：格式化",
 
+  "button.runFile": "使用 Deno 运行文件",
+  "button.test": "运行 Deno 测试",
+
   "menu.runFile": "以 Deno 运行文件",
   "menu.test": "deno test",
-  "menu.task": "运行 Deno 任务…",
+  "menu.task": "运行 Deno 任务",
   "menu.check": "deno check",
   "menu.lint": "deno lint",
   "menu.fmt": "deno fmt"

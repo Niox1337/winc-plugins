@@ -14,14 +14,17 @@
 
   "command.runFile": "Deno: Run File",
   "command.test": "Deno: Test",
-  "command.task": "Deno: Run Task…",
+  "command.task": "Deno: Run Task",
   "command.check": "Deno: Type Check",
   "command.lint": "Deno: Lint",
   "command.fmt": "Deno: Format",
 
+  "button.runFile": "Run File with Deno",
+  "button.test": "Run Deno Tests",
+
   "menu.runFile": "Run File with Deno",
   "menu.test": "deno test",
-  "menu.task": "Run Deno Task…",
+  "menu.task": "Run Deno Task",
   "menu.check": "deno check",
   "menu.lint": "deno lint",
   "menu.fmt": "deno fmt"

@@ -15,6 +15,9 @@
   "command.restore": ".NET: Restore",
 
   "button.runFile": "Run File",
+  "button.runScript": "Run F# Script",
+  "button.build": "Build .NET Project",
+  "button.test": "Run .NET Tests",
 
   "menu.runFile": "Run File",
   "menu.runScript": "Run F# Script",

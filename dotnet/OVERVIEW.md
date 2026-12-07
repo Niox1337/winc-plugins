@@ -28,11 +28,13 @@ Run C# File needs .NET 10 or later. The other commands work with any supported S
 | .NET: Clean | Runs `dotnet clean` in the background, in the project folder. |
 | .NET: Restore | Saves all files and runs `dotnet restore` in the terminal, in the project folder. |
 
-**Where they appear.** Run C# File is available for `.cs` files. It has the tab bar button, the
-shortcut `ctrl+alt+n` in C# documents, and an entry in the file, tab and editor menus. Run F# Script
-is available for `.fsx` files, with `ctrl+alt+n` in F# documents and the same menus. The project
-commands need a `.csproj`, `.fsproj`, `.vbproj`, `.sln` or `.slnx` file in the project folder, and
-they are in the folder menu of the file tree.
+**Where they appear.** Run C# File is available for `.cs` files. It has a button on the plugin
+toolbar, the key binding `ctrl+alt+n` in C# documents, and an entry in the file, tab and editor
+menus. Run F# Script is available for `.fsx` files, with a plugin toolbar button, `ctrl+alt+n` in
+F# documents and the same menus. The project commands need a `.csproj`, `.fsproj`, `.vbproj`,
+`.sln` or `.slnx` file in the project folder, and they are in the folder menu of the file tree.
+In such a project, source files (`.cs`, `.fs`, `.fsi`, `.vb`, `.razor`) and project and solution
+files also show Build and Test buttons on the plugin toolbar.
 
 **Project file.** Run and Watch Run ask for the project file the first time. The default is the
 first `.csproj`, `.fsproj` or `.vbproj` file in the project folder, then in `src/*/`, then in the
@@ -87,10 +89,11 @@ Linux) and click to open the file at that line.
 | .NET：清理 | 在后台于项目目录执行 `dotnet clean`。 |
 | .NET：还原依赖 | 保存全部文件，在终端中于项目目录执行 `dotnet restore`。 |
 
-**可用范围。** 「运行 C# 文件」适用于 `.cs` 文件，提供标签栏按钮、C# 文档中的快捷键 `ctrl+alt+n`，以及文件、
-标签与编辑区右键菜单中的菜单项。「运行 F# 脚本」适用于 `.fsx` 文件，提供 F# 文档中的快捷键 `ctrl+alt+n` 与
-相同的菜单项。项目命令要求项目目录中存在 `.csproj`、`.fsproj`、`.vbproj`、`.sln` 或 `.slnx` 文件，并位于文件树
-的目录右键菜单中。
+**可用范围。** 「运行 C# 文件」适用于 `.cs` 文件，提供插件栏按钮、C# 文档中的快捷键 `ctrl+alt+n`，以及文件、
+标签与编辑区右键菜单中的菜单项。「运行 F# 脚本」适用于 `.fsx` 文件，提供插件栏按钮、F# 文档中的快捷键
+`ctrl+alt+n` 与相同的菜单项。项目命令要求项目目录中存在 `.csproj`、`.fsproj`、`.vbproj`、`.sln` 或 `.slnx`
+文件，并位于文件树的目录右键菜单中。在这样的项目中，源文件（`.cs`、`.fs`、`.fsi`、`.vb`、`.razor`）以及项目与
+解决方案文件的插件栏上还有「构建」与「测试」按钮。
 
 **项目文件。** 首次运行「运行」与「监视运行」时询问项目文件。默认值依次在项目目录、`src/*/` 以及其他子目录中
 查找，取第一个 `.csproj`、`.fsproj` 或 `.vbproj` 文件。所选的值按项目记住。选择命令时按住 ⌥（Windows 与

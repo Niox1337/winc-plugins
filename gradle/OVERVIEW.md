@@ -31,7 +31,7 @@ downloads Gradle on its first run. Install Gradle for projects without a wrapper
 | Gradle: Test | `gradle test` | Terminal |
 | Gradle: Clean | `gradle clean` | Terminal |
 | Gradle: Run | `gradle run` | Terminal |
-| Gradle: Run Task… | `gradle <tasks>`, with tasks you type | Terminal |
+| Gradle: Run Task | `gradle <tasks>`, with tasks you type | Terminal |
 | Gradle: Test Current Class | `gradle <project>:test --tests <class>` | Terminal |
 | Gradle: Tasks | `gradle tasks` | Terminal |
 | Gradle: Dependencies | `gradle dependencies` | Terminal |
@@ -42,12 +42,14 @@ come before the tasks, for example `./gradlew --console=plain build`.
 **Where they appear.** The commands are available when the project folder contains `build.gradle`,
 `build.gradle.kts`, `settings.gradle` or `settings.gradle.kts`. All except Test Current Class are in
 the folder menu of the file tree. Test Current Class is in the file, tab and editor menus of
-`.java`, `.kt`, `.groovy` and `.scala` files.
+`.java`, `.kt`, `.groovy` and `.scala` files. Build, Test and Run also have buttons on the plugin
+toolbar in build scripts (`.gradle`, `.gradle.kts`) and in `.java`, `.kt`, `.groovy` and `.scala`
+files of the project.
 
 **Run.** The `run` task exists in projects that apply the `application` plugin. Gradle does not pass
 terminal input to the program unless the build sets `standardInput = System.in` for the task.
 
-**Run Task….** Type tasks and options separated by spaces, for example `:app:assemble -x test`.
+**Run Task.** Type tasks and options separated by spaces, for example `:app:assemble -x test`.
 Quotes are not interpreted, so a single option cannot contain spaces. The tasks are remembered for
 the project. Hold ⌥ (Alt on Windows and Linux) while choosing the command to type other tasks.
 
@@ -80,8 +82,8 @@ at that line.
   not open.
 - Test Current Class assumes that project paths follow the folders, as with
   `include("libs:core")` for `libs/core`. Android projects use other test task names. Run those
-  with Run Task….
-- Dependencies lists the dependencies of the root project only. Use Run Task… with
+  with Run Task.
+- Dependencies lists the dependencies of the root project only. Use Run Task with
   `:app:dependencies` for a subproject.
 - Only the project folder is checked for the build files and `gradlew`. A Gradle project in a
   subfolder is not detected.
@@ -120,7 +122,7 @@ Java 文件请同时安装 Java 插件。
 | Gradle：测试 | `gradle test` | 终端 |
 | Gradle：清理 | `gradle clean` | 终端 |
 | Gradle：运行 | `gradle run` | 终端 |
-| Gradle：运行任务… | `gradle <任务>`，任务由用户输入 | 终端 |
+| Gradle：运行任务 | `gradle <任务>`，任务由用户输入 | 终端 |
 | Gradle：测试当前类 | `gradle <项目>:test --tests <类>` | 终端 |
 | Gradle：列出任务 | `gradle tasks` | 终端 |
 | Gradle：依赖 | `gradle dependencies` | 终端 |
@@ -129,12 +131,13 @@ Java 文件请同时安装 Java 插件。
 
 **可用范围。** 项目目录中含有 `build.gradle`、`build.gradle.kts`、`settings.gradle` 或 `settings.gradle.kts`
 时命令可用。除「测试当前类」外，命令均位于文件树的目录右键菜单中。「测试当前类」位于 `.java`、`.kt`、`.groovy`
-与 `.scala` 文件的文件、标签与编辑区右键菜单中。
+与 `.scala` 文件的文件、标签与编辑区右键菜单中。在项目的构建脚本（`.gradle`、`.gradle.kts`）以及 `.java`、`.kt`、
+`.groovy` 与 `.scala` 文件中，插件栏上还有「构建」「测试」与「运行」按钮。
 
 **运行。** 应用了 `application` 插件的项目才有 `run` 任务。除非构建脚本为该任务设置了
 `standardInput = System.in`，Gradle 不会将终端中的输入传给程序。
 
-**运行任务…。** 输入以空格分隔的任务与选项，例如 `:app:assemble -x test`。引号不会被解析，因此单个选项中不能
+**运行任务。** 输入以空格分隔的任务与选项，例如 `:app:assemble -x test`。引号不会被解析，因此单个选项中不能
 含有空格。任务按项目记住。选择命令时按住 ⌥（Windows 与 Linux 上为 Alt）即可输入其他任务。
 
 **测试当前类。** 文件须位于 `src/test` 目录下。该命令运行文件所属项目的 `test` 任务，例如
@@ -161,7 +164,7 @@ Linux 上为 Ctrl）点击即可打开文件并跳转到该行。
   错误按错误显示。Kotlin 警告在终端中仍会成为链接。
 - Kotlin 以 `file://` 地址报告路径。含有空格或其他转义字符的路径无法打开。
 - 「测试当前类」假定项目路径与目录一致，例如 `include("libs:core")` 对应 `libs/core`。Android 项目的测试任务
-  名称不同，请使用「运行任务…」运行。
-- 「依赖」只列出根项目的依赖。子项目请使用「运行任务…」并输入 `:app:dependencies`。
+  名称不同，请使用「运行任务」运行。
+- 「依赖」只列出根项目的依赖。子项目请使用「运行任务」并输入 `:app:dependencies`。
 - 只在项目目录中查找构建文件与 `gradlew`。不识别子目录中的 Gradle 项目。
 - 在远程项目中，命令在远程主机上运行，远程主机须安装 JDK，以及 Gradle 或 Wrapper。

@@ -2,7 +2,7 @@
   "$schema": "https://niox1337.github.io/winc-plugin-docs/schema/plugin.schema.json",
   "id": "winc.erlang",
   "name": "%plugin.name%",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "winc": ">=0.2.713",
   "description": "%plugin.description%",
   "permissions": [
@@ -313,6 +313,20 @@
         "title": "%button.runFile%",
         "icon": "icons/run.svg",
         "when": { "languages": ["erlang"] }
+      },
+      {
+        "command": "winc.erlang.compile",
+        "where": "toolbar",
+        "title": "%button.compile%",
+        "icon": "icons/build.svg",
+        "when": { "languages": ["erlang"], "projectFiles": ["rebar.config"] }
+      },
+      {
+        "command": "winc.erlang.eunit",
+        "where": "toolbar",
+        "title": "%button.eunit%",
+        "icon": "icons/test.svg",
+        "when": { "languages": ["erlang"], "projectFiles": ["rebar.config"] }
       }
     ],
     "menus": [

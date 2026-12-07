@@ -2,7 +2,7 @@
   "$schema": "https://niox1337.github.io/winc-plugin-docs/schema/plugin.schema.json",
   "id": "winc.latex",
   "name": "%plugin.name%",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "winc": ">=0.2.713",
   "description": "%plugin.description%",
   "permissions": [{ "kind": "process", "command": "latexmk" }],
@@ -73,6 +73,22 @@
         "args": ["-c", "-${setting:engine}", "./${file:name}"],
         "cwd": "${file:dir}",
         "in": "background",
+        "when": { "extensions": ["tex"] }
+      }
+    ],
+    "buttons": [
+      {
+        "command": "winc.latex.build-pdf",
+        "where": "toolbar",
+        "title": "%button.buildPdf%",
+        "icon": "icons/build.svg",
+        "when": { "extensions": ["tex"] }
+      },
+      {
+        "command": "winc.latex.watch",
+        "where": "toolbar",
+        "title": "%button.watch%",
+        "icon": "icons/refresh.svg",
         "when": { "extensions": ["tex"] }
       }
     ],

@@ -12,6 +12,9 @@
 
   "command.buildAll": "Bazel：构建全部",
   "command.testAll": "Bazel：测试全部",
-  "command.buildTarget": "Bazel：构建目标…",
-  "command.runTarget": "Bazel：运行目标…"
+  "command.buildTarget": "Bazel：构建目标",
+  "command.runTarget": "Bazel：运行目标",
+
+  "button.buildAll": "构建全部目标",
+  "button.testAll": "测试全部目标"
 }

@@ -6,6 +6,7 @@
   "command.shellcheck": "Shell: Check with ShellCheck",
 
   "button.runFile": "Run File",
+  "button.shellcheck": "Check with ShellCheck",
 
   "menu.runFile": "Run File",
   "menu.shellcheck": "Check with ShellCheck"

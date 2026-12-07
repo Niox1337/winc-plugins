@@ -7,6 +7,8 @@
   "command.prove": "Perl: Run Tests",
 
   "button.runFile": "Run File",
+  "button.syntaxCheck": "Check Syntax",
+  "button.prove": "Run Tests with prove",
 
   "menu.runFile": "Run File",
   "menu.prove": "Run Tests"

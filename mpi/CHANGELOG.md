@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0
+
+- Plugin toolbar button for MPI Compile and Run in C and C++ files.
+- Command and menu titles no longer end with an ellipsis.
+
 ## 1.0.0
 
 - MPI Compile and Run compiles the current C or C++ file with `mpicc` or `mpicxx` and runs it with `mpirun` or `mpiexec`.

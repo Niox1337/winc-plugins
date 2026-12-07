@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0
+
+- Plugin toolbar buttons for fpm Build and fpm Test in Fortran files of fpm projects, next to
+  Compile and Run File.
+
 ## 1.0.0
 
 - First release.
