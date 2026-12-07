@@ -1,0 +1,100 @@
+{
+  "$schema": "https://niox1337.github.io/winc-plugin-docs/schema/plugin.schema.json",
+  "id": "winc.latex",
+  "name": "%plugin.name%",
+  "version": "1.0.0",
+  "winc": ">=0.2.713",
+  "description": "%plugin.description%",
+  "permissions": [{ "kind": "process", "command": "latexmk" }],
+  "contributes": {
+    "settings": [
+      {
+        "key": "engine",
+        "title": "%setting.engine.title%",
+        "description": "%setting.engine.description%",
+        "type": "choice",
+        "options": ["pdf", "xelatex", "lualatex"],
+        "optionLabels": ["%setting.engine.pdf%", "%setting.engine.xelatex%", "%setting.engine.lualatex%"],
+        "default": "pdf"
+      }
+    ],
+    "commands": [
+      {
+        "id": "build-pdf",
+        "title": "%command.buildPdf%",
+        "command": "latexmk",
+        "args": [
+          "-${setting:engine}",
+          "-interaction=nonstopmode",
+          "-file-line-error",
+          "-synctex=1",
+          "./${file:name}"
+        ],
+        "cwd": "${file:dir}",
+        "in": "background",
+        "save": "all",
+        "output": { "to": "open", "path": "${file:dir}/${file:stem}.pdf" },
+        "when": { "extensions": ["tex"] },
+        "problemPattern": {
+          "regexp": "^((?:[A-Za-z]:)?[^(:\\s][^:]*?\\.(?:tex|sty|cls|ltx|dtx|bib|bbl)):(\\d+): (.+)$",
+          "file": 1,
+          "line": 2,
+          "message": 3
+        }
+      },
+      {
+        "id": "watch",
+        "title": "%command.watch%",
+        "command": "latexmk",
+        "args": [
+          "-pvc",
+          "-view=none",
+          "-${setting:engine}",
+          "-interaction=nonstopmode",
+          "-file-line-error",
+          "-synctex=1",
+          "./${file:name}"
+        ],
+        "cwd": "${file:dir}",
+        "in": "terminal",
+        "save": "all",
+        "when": { "extensions": ["tex"] },
+        "problemPattern": {
+          "regexp": "^((?:[A-Za-z]:)?[^(:\\s][^:]*?\\.(?:tex|sty|cls|ltx|dtx|bib|bbl)):(\\d+): (.+)$",
+          "file": 1,
+          "line": 2,
+          "message": 3
+        }
+      },
+      {
+        "id": "clean",
+        "title": "%command.clean%",
+        "command": "latexmk",
+        "args": ["-c", "-${setting:engine}", "./${file:name}"],
+        "cwd": "${file:dir}",
+        "in": "background",
+        "when": { "extensions": ["tex"] }
+      }
+    ],
+    "menus": [
+      {
+        "command": "winc.latex.build-pdf",
+        "where": ["file", "tab", "editor"],
+        "title": "%menu.buildPdf%",
+        "when": { "extensions": ["tex"] }
+      },
+      {
+        "command": "winc.latex.watch",
+        "where": ["file", "tab", "editor"],
+        "title": "%menu.watch%",
+        "when": { "extensions": ["tex"] }
+      },
+      {
+        "command": "winc.latex.clean",
+        "where": ["file", "tab", "editor"],
+        "title": "%menu.clean%",
+        "when": { "extensions": ["tex"] }
+      }
+    ]
+  }
+}
