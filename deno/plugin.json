@@ -37,6 +37,7 @@
       {
         "id": "run-file",
         "title": "%command.runFile%",
+        "shell": false,
         "command": "deno",
         "args": ["run", "${file:path}"],
         "cwd": "${file:dir}",
@@ -65,6 +66,7 @@
       {
         "id": "run-file",
         "title": "%command.runFile%",
+        "shell": false,
         "command": "deno",
         "args": ["run", "--allow-all", "${file:path}"],
         "cwd": "${file:dir}",
@@ -93,6 +95,7 @@
       {
         "id": "test",
         "title": "%command.test%",
+        "shell": false,
         "command": "deno",
         "args": ["test"],
         "cwd": "${project:root}",
@@ -119,6 +122,7 @@
       {
         "id": "task",
         "title": "%command.task%",
+        "shell": false,
         "command": "deno",
         "args": ["task", "${input:task}"],
         "cwd": "${project:root}",
@@ -210,6 +214,7 @@
       {
         "id": "fmt",
         "title": "%command.fmt%",
+        "shell": false,
         "command": "deno",
         "args": ["fmt"],
         "cwd": "${project:root}",

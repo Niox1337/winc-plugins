@@ -29,6 +29,7 @@
       {
         "id": "export-html",
         "title": "%command.exportHtml%",
+        "shell": false,
         "command": "pandoc",
         "args": [
           "${file:path}",
@@ -48,6 +49,7 @@
       {
         "id": "export-pdf",
         "title": "%command.exportPdf%",
+        "shell": false,
         "command": "pandoc",
         "args": [
           "${file:path}",
@@ -64,6 +66,7 @@
       {
         "id": "export-docx",
         "title": "%command.exportDocx%",
+        "shell": false,
         "command": "pandoc",
         "args": ["${file:path}", "-o", "${file:dir}/${file:stem}.docx"],
         "cwd": "${file:dir}",

@@ -27,6 +27,7 @@
       {
         "id": "run-file",
         "title": "%command.runFile%",
+        "shell": false,
         "command": { "default": "elixir", "windows": "elixir.bat" },
         "args": ["${file:path}"],
         "cwd": "${file:dir}",
@@ -105,6 +106,7 @@
       {
         "id": "mix-test",
         "title": "%command.mixTest%",
+        "shell": false,
         "command": { "default": "mix", "windows": "mix.bat" },
         "args": ["test"],
         "cwd": "${project:root}",
@@ -143,6 +145,7 @@
       {
         "id": "mix-run",
         "title": "%command.mixRun%",
+        "shell": false,
         "command": { "default": "mix", "windows": "mix.bat" },
         "args": ["run", "--no-halt"],
         "cwd": "${project:root}",
@@ -181,6 +184,7 @@
       {
         "id": "mix-run",
         "title": "%command.mixRun%",
+        "shell": false,
         "command": { "default": "mix", "windows": "mix.bat" },
         "args": ["run"],
         "cwd": "${project:root}",
@@ -219,6 +223,7 @@
       {
         "id": "deps-get",
         "title": "%command.depsGet%",
+        "shell": false,
         "command": { "default": "mix", "windows": "mix.bat" },
         "args": ["deps.get"],
         "cwd": "${project:root}",
@@ -229,6 +234,7 @@
       {
         "id": "phx-server",
         "title": "%command.phxServer%",
+        "shell": false,
         "command": { "default": "mix", "windows": "mix.bat" },
         "args": ["phx.server"],
         "cwd": "${project:root}",

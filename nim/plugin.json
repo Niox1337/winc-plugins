@@ -11,6 +11,7 @@
       {
         "id": "run-file",
         "title": "%command.runFile%",
+        "shell": false,
         "command": "nim",
         "args": ["r", "--hints:off", "${file:path}"],
         "cwd": "${file:dir}",
@@ -38,6 +39,7 @@
       {
         "id": "nimble-build",
         "title": "%command.nimbleBuild%",
+        "shell": false,
         "command": "nimble",
         "args": ["build"],
         "cwd": "${project:root}",
@@ -57,6 +59,7 @@
       {
         "id": "nimble-test",
         "title": "%command.nimbleTest%",
+        "shell": false,
         "command": "nimble",
         "args": ["test"],
         "cwd": "${project:root}",

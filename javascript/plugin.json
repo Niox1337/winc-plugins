@@ -69,6 +69,7 @@
       {
         "id": "run-file",
         "title": "%command.runFile%",
+        "shell": false,
         "command": "node",
         "args": ["${file:path}"],
         "cwd": "${file:dir}",
@@ -94,6 +95,7 @@
       {
         "id": "run-file",
         "title": "%command.runFile%",
+        "shell": false,
         "command": "node",
         "args": ["--experimental-strip-types", "${file:path}"],
         "cwd": "${file:dir}",
@@ -119,6 +121,7 @@
       {
         "id": "run-file",
         "title": "%command.runFile%",
+        "shell": false,
         "command": "node",
         "args": [
           "-e",
@@ -153,6 +156,7 @@
       {
         "id": "run-file-args",
         "title": "%command.runFileArgs%",
+        "shell": false,
         "command": "node",
         "args": [
           "-e",
@@ -184,6 +188,7 @@
       {
         "id": "run-file-args",
         "title": "%command.runFileArgs%",
+        "shell": false,
         "command": "node",
         "args": [
           "-e",
@@ -215,6 +220,7 @@
       {
         "id": "test-file",
         "title": "%command.testFile%",
+        "shell": false,
         "command": "node",
         "args": [
           "-e",
@@ -253,6 +259,7 @@
       {
         "id": "test-at-cursor",
         "title": "%command.testAtCursor%",
+        "shell": false,
         "command": "node",
         "args": [
           "-e",
@@ -469,6 +476,7 @@
       {
         "id": "type-check",
         "title": "%command.typeCheck%",
+        "shell": false,
         "command": "node",
         "args": [
           "-e",
@@ -496,6 +504,7 @@
       {
         "id": "lint",
         "title": "%command.lint%",
+        "shell": false,
         "command": "node",
         "args": [
           "-e",
@@ -534,6 +543,7 @@
       {
         "id": "lint-fix",
         "title": "%command.lintFix%",
+        "shell": false,
         "command": "node",
         "args": [
           "-e",
@@ -573,6 +583,7 @@
       {
         "id": "lint-file",
         "title": "%command.lintFile%",
+        "shell": false,
         "command": "node",
         "args": [
           "-e",
@@ -616,6 +627,7 @@
       {
         "id": "format-file",
         "title": "%command.formatFile%",
+        "shell": false,
         "command": "node",
         "args": [
           "-e",

@@ -15,6 +15,7 @@
       {
         "id": "run-file",
         "title": "%command.runFile%",
+        "shell": false,
         "command": "perl",
         "args": ["${file:path}"],
         "cwd": "${file:dir}",
@@ -28,6 +29,7 @@
       {
         "id": "syntax-check",
         "title": "%command.syntaxCheck%",
+        "shell": false,
         "command": "perl",
         "args": ["-c", "${file:path}"],
         "cwd": "${file:dir}",
@@ -39,6 +41,7 @@
       {
         "id": "prove",
         "title": "%command.prove%",
+        "shell": false,
         "command": { "default": "prove", "windows": "prove.bat" },
         "args": ["-lr", "t"],
         "cwd": "${project:root}",

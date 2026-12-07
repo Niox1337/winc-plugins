@@ -63,6 +63,7 @@
       {
         "id": "run-file",
         "title": "%command.runFile%",
+        "shell": false,
         "command": "powershell",
         "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${file:path}"],
         "cwd": "${file:dir}",
@@ -83,6 +84,7 @@
       {
         "id": "shellcheck",
         "title": "%command.shellcheck%",
+        "shell": false,
         "command": "shellcheck",
         "args": ["-f", "gcc", "${file:path}"],
         "cwd": "${file:dir}",

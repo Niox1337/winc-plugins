@@ -11,6 +11,7 @@
       {
         "id": "run-file",
         "title": "%command.runFile%",
+        "shell": false,
         "command": "swift",
         "args": ["${file:path}"],
         "cwd": "${file:dir}",
@@ -32,6 +33,7 @@
       {
         "id": "build",
         "title": "%command.build%",
+        "shell": false,
         "command": "swift",
         "args": ["build"],
         "cwd": "${project:root}",
@@ -60,6 +62,7 @@
       {
         "id": "run",
         "title": "%command.run%",
+        "shell": false,
         "command": "swift",
         "args": ["run"],
         "cwd": "${project:root}",
@@ -88,6 +91,7 @@
       {
         "id": "test",
         "title": "%command.test%",
+        "shell": false,
         "command": "swift",
         "args": ["test"],
         "cwd": "${project:root}",
@@ -123,6 +127,7 @@
       {
         "id": "resolve",
         "title": "%command.resolve%",
+        "shell": false,
         "command": "swift",
         "args": ["package", "resolve"],
         "cwd": "${project:root}",

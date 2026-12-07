@@ -76,6 +76,7 @@
       {
         "id": "compile",
         "title": "%command.compile%",
+        "shell": false,
         "command": "meson",
         "args": ["compile"],
         "cwd": "${project:root}/${setting:buildDir}",
@@ -120,6 +121,7 @@
       {
         "id": "test",
         "title": "%command.test%",
+        "shell": false,
         "command": "meson",
         "args": ["test", "--print-errorlogs"],
         "cwd": "${project:root}/${setting:buildDir}",
@@ -160,6 +162,7 @@
       {
         "id": "introspect-targets",
         "title": "%command.introspectTargets%",
+        "shell": false,
         "command": "meson",
         "args": ["introspect", "--targets", "--indent"],
         "cwd": "${project:root}/${setting:buildDir}",

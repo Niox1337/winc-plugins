@@ -15,6 +15,7 @@
       {
         "id": "run-file",
         "title": "%command.runFile%",
+        "shell": false,
         "command": "escript",
         "args": ["${file:path}"],
         "cwd": "${file:dir}",
@@ -47,6 +48,7 @@
       {
         "id": "compile",
         "title": "%command.compile%",
+        "shell": false,
         "command": { "default": "rebar3", "windows": "rebar3.cmd" },
         "args": ["compile"],
         "cwd": "${project:root}",
@@ -65,6 +67,7 @@
       {
         "id": "shell",
         "title": "%command.shell%",
+        "shell": false,
         "command": { "default": "rebar3", "windows": "rebar3.cmd" },
         "args": ["shell"],
         "cwd": "${project:root}",
@@ -97,6 +100,7 @@
       {
         "id": "eunit",
         "title": "%command.eunit%",
+        "shell": false,
         "command": { "default": "rebar3", "windows": "rebar3.cmd" },
         "args": ["eunit"],
         "cwd": "${project:root}",
@@ -135,6 +139,7 @@
       {
         "id": "ct",
         "title": "%command.ct%",
+        "shell": false,
         "command": { "default": "rebar3", "windows": "rebar3.cmd" },
         "args": ["ct"],
         "cwd": "${project:root}",

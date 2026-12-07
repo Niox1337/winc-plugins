@@ -97,6 +97,7 @@
       {
         "id": "diff-file",
         "title": "%command.diffFile%",
+        "shell": false,
         "command": "kubectl",
         "args": ["diff", "-f", "${file:path}"],
         "cwd": "${file:dir}",
@@ -144,6 +145,7 @@
       {
         "id": "get-pods",
         "title": "%command.getPods%",
+        "shell": false,
         "command": "kubectl",
         "args": ["get", "pods"],
         "in": "terminal"
@@ -151,6 +153,7 @@
       {
         "id": "logs",
         "title": "%command.logs%",
+        "shell": false,
         "command": "kubectl",
         "args": ["logs", "-f", "${input:pod}"],
         "in": "terminal"
@@ -158,6 +161,7 @@
       {
         "id": "rollout-status",
         "title": "%command.rolloutStatus%",
+        "shell": false,
         "command": "kubectl",
         "args": ["rollout", "status", "${input:workload}"],
         "in": "terminal"
@@ -165,6 +169,7 @@
       {
         "id": "port-forward",
         "title": "%command.portForward%",
+        "shell": false,
         "command": "kubectl",
         "args": ["port-forward", "${input:pod}", "${input:ports}"],
         "in": "terminal"
@@ -172,6 +177,7 @@
       {
         "id": "current-context",
         "title": "%command.currentContext%",
+        "shell": false,
         "command": "kubectl",
         "args": ["config", "current-context"],
         "in": "terminal"
@@ -179,6 +185,7 @@
       {
         "id": "get-contexts",
         "title": "%command.getContexts%",
+        "shell": false,
         "command": "kubectl",
         "args": ["config", "get-contexts"],
         "in": "terminal"
@@ -186,6 +193,7 @@
       {
         "id": "use-context",
         "title": "%command.useContext%",
+        "shell": false,
         "command": "kubectl",
         "args": ["config", "use-context", "${input:context}"],
         "in": "terminal"
@@ -193,6 +201,7 @@
       {
         "id": "set-namespace",
         "title": "%command.setNamespace%",
+        "shell": false,
         "command": "kubectl",
         "args": ["config", "set-context", "--current", "--namespace=${input:namespace}"],
         "in": "terminal"

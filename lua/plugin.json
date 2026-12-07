@@ -59,6 +59,7 @@
       {
         "id": "luarocks-make",
         "title": "%command.luarocksMake%",
+        "shell": false,
         "command": "luarocks",
         "args": ["make"],
         "cwd": "${project:root}",

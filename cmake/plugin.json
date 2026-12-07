@@ -89,6 +89,7 @@
       {
         "id": "configure",
         "title": "%command.configure%",
+        "shell": false,
         "command": "cmake",
         "args": [
           "-S",
@@ -113,6 +114,7 @@
       {
         "id": "configure",
         "title": "%command.configure%",
+        "shell": false,
         "command": "cmake",
         "args": [
           "-S",
@@ -142,6 +144,7 @@
       {
         "id": "configure-preset",
         "title": "%command.configurePreset%",
+        "shell": false,
         "command": "cmake",
         "args": ["--preset=${input:preset}", "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"],
         "cwd": "${project:root}",
@@ -159,6 +162,7 @@
       {
         "id": "build",
         "title": "%command.build%",
+        "shell": false,
         "command": "cmake",
         "args": ["--build", "${setting:buildDir}", "--config", "${setting:buildType}"],
         "cwd": "${project:root}",
@@ -203,6 +207,7 @@
       {
         "id": "build-target",
         "title": "%command.buildTarget%",
+        "shell": false,
         "command": "cmake",
         "args": [
           "--build",
@@ -254,6 +259,7 @@
       {
         "id": "build-preset",
         "title": "%command.buildPreset%",
+        "shell": false,
         "command": "cmake",
         "args": ["--build", "--preset=${input:buildPreset}"],
         "cwd": "${project:root}",
@@ -298,6 +304,7 @@
       {
         "id": "clean",
         "title": "%command.clean%",
+        "shell": false,
         "command": "cmake",
         "args": ["--build", "${setting:buildDir}", "--config", "${setting:buildType}", "--target", "clean"],
         "cwd": "${project:root}",
@@ -307,6 +314,7 @@
       {
         "id": "run-tests",
         "title": "%command.runTests%",
+        "shell": false,
         "command": "ctest",
         "args": ["--test-dir", "${setting:buildDir}", "-C", "${setting:buildType}", "--output-on-failure"],
         "cwd": "${project:root}",
@@ -346,6 +354,7 @@
       {
         "id": "install",
         "title": "%command.install%",
+        "shell": false,
         "command": "cmake",
         "args": ["--install", "${setting:buildDir}", "--config", "${setting:buildType}"],
         "cwd": "${project:root}",

@@ -21,6 +21,7 @@
       {
         "id": "run-file",
         "title": "%command.runFile%",
+        "shell": false,
         "command": "julia",
         "args": ["${file:path}"],
         "cwd": "${file:dir}",
@@ -58,6 +59,7 @@
       {
         "id": "run-project",
         "title": "%command.runProject%",
+        "shell": false,
         "command": "julia",
         "args": ["--project=@.", "${input:entry}"],
         "cwd": "${project:root}",
@@ -95,6 +97,7 @@
       {
         "id": "instantiate",
         "title": "%command.instantiate%",
+        "shell": false,
         "command": "julia",
         "args": ["--project", "-e", "using Pkg; Pkg.instantiate()"],
         "cwd": "${project:root}",
@@ -105,6 +108,7 @@
       {
         "id": "test",
         "title": "%command.test%",
+        "shell": false,
         "command": "julia",
         "args": ["--project", "-e", "using Pkg; Pkg.test()"],
         "cwd": "${project:root}",

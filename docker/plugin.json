@@ -74,6 +74,7 @@
       {
         "id": "build-image",
         "title": "%command.buildImage%",
+        "shell": false,
         "command": "docker",
         "args": ["build", "-t", "${input:tag}", "."],
         "cwd": "${project:root}",
@@ -90,6 +91,7 @@
       {
         "id": "build-file",
         "title": "%command.buildFile%",
+        "shell": false,
         "command": "docker",
         "args": ["build", "-f", "${file:path}", "-t", "${input:tag}", "${input:context}"],
         "cwd": "${file:dir}",
@@ -192,6 +194,7 @@
       {
         "id": "compose-up",
         "title": "%command.composeUp%",
+        "shell": false,
         "command": "docker",
         "args": ["compose", "up", "-d"],
         "cwd": "${project:root}",
@@ -202,6 +205,7 @@
       {
         "id": "compose-up-attached",
         "title": "%command.composeUpAttached%",
+        "shell": false,
         "command": "docker",
         "args": ["compose", "up"],
         "cwd": "${project:root}",
@@ -212,6 +216,7 @@
       {
         "id": "compose-down",
         "title": "%command.composeDown%",
+        "shell": false,
         "command": "docker",
         "args": ["compose", "down"],
         "cwd": "${project:root}",
@@ -221,6 +226,7 @@
       {
         "id": "compose-logs",
         "title": "%command.composeLogs%",
+        "shell": false,
         "command": "docker",
         "args": ["compose", "logs", "-f"],
         "cwd": "${project:root}",
@@ -230,6 +236,7 @@
       {
         "id": "compose-restart",
         "title": "%command.composeRestart%",
+        "shell": false,
         "command": "docker",
         "args": ["compose", "restart", "${input:service}"],
         "cwd": "${project:root}",
@@ -239,16 +246,25 @@
       {
         "id": "compose-ps",
         "title": "%command.composePs%",
+        "shell": false,
         "command": "docker",
         "args": ["compose", "ps"],
         "cwd": "${project:root}",
         "in": "terminal",
         "when": { "projectFiles": ["compose.yaml", "compose.yml", "docker-compose.yml", "docker-compose.yaml"] }
       },
-      { "id": "ps", "title": "%command.ps%", "command": "docker", "args": ["ps"], "in": "terminal" },
+      {
+        "id": "ps",
+        "title": "%command.ps%",
+        "shell": false,
+        "command": "docker",
+        "args": ["ps"],
+        "in": "terminal"
+      },
       {
         "id": "exec-shell",
         "title": "%command.execShell%",
+        "shell": false,
         "command": "docker",
         "args": [
           "exec",
@@ -263,6 +279,7 @@
       {
         "id": "prune",
         "title": "%command.prune%",
+        "shell": false,
         "command": "docker",
         "args": ["system", "prune"],
         "in": "terminal",

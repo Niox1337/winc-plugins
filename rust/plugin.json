@@ -255,6 +255,7 @@
       {
         "id": "cargo-run",
         "title": "%command.cargoRun%",
+        "shell": false,
         "command": "cargo",
         "args": ["run"],
         "in": "terminal",
@@ -302,6 +303,7 @@
       {
         "id": "cargo-build",
         "title": "%command.cargoBuild%",
+        "shell": false,
         "command": "cargo",
         "args": ["build", "--message-format=short"],
         "in": "background",
@@ -320,6 +322,7 @@
       {
         "id": "cargo-build-release",
         "title": "%command.cargoBuildRelease%",
+        "shell": false,
         "command": "cargo",
         "args": ["build", "--release", "--message-format=short"],
         "in": "background",
@@ -338,6 +341,7 @@
       {
         "id": "cargo-test",
         "title": "%command.cargoTest%",
+        "shell": false,
         "command": "cargo",
         "args": ["test"],
         "in": "terminal",
@@ -357,6 +361,7 @@
       {
         "id": "cargo-check",
         "title": "%command.cargoCheck%",
+        "shell": false,
         "command": "cargo",
         "args": ["check", "--all-targets", "--message-format=short"],
         "in": "background",
@@ -375,6 +380,7 @@
       {
         "id": "cargo-clippy",
         "title": "%command.cargoClippy%",
+        "shell": false,
         "command": "cargo",
         "args": ["clippy", "--all-targets", "--message-format=short"],
         "in": "background",
@@ -393,6 +399,7 @@
       {
         "id": "cargo-clippy",
         "title": "%command.cargoClippy%",
+        "shell": false,
         "command": "cargo",
         "args": ["clippy", "--all-targets", "--message-format=short", "--", "-W", "clippy::pedantic"],
         "in": "background",
@@ -411,6 +418,7 @@
       {
         "id": "cargo-fmt",
         "title": "%command.cargoFmt%",
+        "shell": false,
         "command": "cargo",
         "args": ["fmt"],
         "in": "background",
@@ -420,6 +428,7 @@
       {
         "id": "cargo-doc",
         "title": "%command.cargoDoc%",
+        "shell": false,
         "command": "cargo",
         "args": ["doc", "--open"],
         "in": "background",

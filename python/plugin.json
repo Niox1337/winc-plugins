@@ -525,6 +525,7 @@
       {
         "id": "run-notebook",
         "title": "%command.runNotebook%",
+        "shell": false,
         "command": "jupyter",
         "args": ["nbconvert", "--to", "notebook", "--execute", "--inplace", "${file:path}"],
         "cwd": "${file:dir}",
@@ -619,6 +620,7 @@
       {
         "id": "uv-sync",
         "title": "%command.uvSync%",
+        "shell": false,
         "command": "uv",
         "args": ["sync"],
         "cwd": "${project:root}",
@@ -648,6 +650,7 @@
       {
         "id": "poetry-install",
         "title": "%command.poetryInstall%",
+        "shell": false,
         "command": "poetry",
         "args": ["install"],
         "cwd": "${project:root}",

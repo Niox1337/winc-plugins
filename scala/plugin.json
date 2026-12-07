@@ -15,6 +15,7 @@
       {
         "id": "run-file",
         "title": "%command.runFile%",
+        "shell": false,
         "command": "scala-cli",
         "args": ["run", "${file:path}"],
         "cwd": "${file:dir}",
@@ -58,6 +59,7 @@
       {
         "id": "sbt-compile",
         "title": "%command.sbtCompile%",
+        "shell": false,
         "command": { "default": "sbt", "windows": "sbt.bat" },
         "args": ["--batch", "compile"],
         "cwd": "${project:root}",
@@ -87,6 +89,7 @@
       {
         "id": "sbt-run",
         "title": "%command.sbtRun%",
+        "shell": false,
         "command": { "default": "sbt", "windows": "sbt.bat" },
         "args": ["run"],
         "cwd": "${project:root}",
@@ -116,6 +119,7 @@
       {
         "id": "sbt-test",
         "title": "%command.sbtTest%",
+        "shell": false,
         "command": { "default": "sbt", "windows": "sbt.bat" },
         "args": ["test"],
         "cwd": "${project:root}",

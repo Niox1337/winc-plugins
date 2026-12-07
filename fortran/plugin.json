@@ -69,6 +69,7 @@
       {
         "id": "compile-file",
         "title": "%command.compileFile%",
+        "shell": false,
         "command": "gfortran",
         "args": [
           "-fdiagnostics-plain-output",
@@ -104,6 +105,7 @@
       {
         "id": "fpm-build",
         "title": "%command.fpmBuild%",
+        "shell": false,
         "command": "fpm",
         "args": ["build"],
         "cwd": "${project:root}",
@@ -132,6 +134,7 @@
       {
         "id": "fpm-run",
         "title": "%command.fpmRun%",
+        "shell": false,
         "command": "fpm",
         "args": ["run"],
         "cwd": "${project:root}",
@@ -167,6 +170,7 @@
       {
         "id": "fpm-test",
         "title": "%command.fpmTest%",
+        "shell": false,
         "command": "fpm",
         "args": ["test"],
         "cwd": "${project:root}",

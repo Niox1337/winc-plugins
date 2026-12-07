@@ -45,6 +45,7 @@
       {
         "id": "run-file",
         "title": "%command.runFile%",
+        "shell": false,
         "command": "php",
         "args": ["${file:path}"],
         "cwd": "${file:dir}",
@@ -60,6 +61,7 @@
       {
         "id": "serve",
         "title": "%command.serve%",
+        "shell": false,
         "command": "php",
         "args": ["-S", "localhost:${setting:port}", "-t", "${input:documentRoot}"],
         "cwd": "${project:root}",
@@ -75,6 +77,7 @@
       {
         "id": "serve-file-folder",
         "title": "%command.serveFileFolder%",
+        "shell": false,
         "command": "php",
         "args": ["-S", "localhost:${setting:port}"],
         "cwd": "${file:dir}",
@@ -90,6 +93,7 @@
       {
         "id": "composer-install",
         "title": "%command.composerInstall%",
+        "shell": false,
         "command": { "default": "composer", "windows": "composer.bat" },
         "args": ["install"],
         "cwd": "${project:root}",
@@ -100,6 +104,7 @@
       {
         "id": "composer-update",
         "title": "%command.composerUpdate%",
+        "shell": false,
         "command": { "default": "composer", "windows": "composer.bat" },
         "args": ["update"],
         "cwd": "${project:root}",
@@ -110,6 +115,7 @@
       {
         "id": "composer-dump-autoload",
         "title": "%command.composerDumpAutoload%",
+        "shell": false,
         "command": { "default": "composer", "windows": "composer.bat" },
         "args": ["dump-autoload"],
         "cwd": "${project:root}",
@@ -120,6 +126,7 @@
       {
         "id": "composer-run-script",
         "title": "%command.composerRunScript%",
+        "shell": false,
         "command": { "default": "composer", "windows": "composer.bat" },
         "args": ["run-script", "${input:script}"],
         "cwd": "${project:root}",
@@ -136,6 +143,7 @@
       {
         "id": "run-tests",
         "title": "%command.runTests%",
+        "shell": false,
         "command": "php",
         "args": ["vendor/bin/phpunit"],
         "cwd": "${project:root}",

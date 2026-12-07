@@ -36,6 +36,7 @@
       {
         "id": "run-file",
         "title": "%command.runFile%",
+        "shell": false,
         "command": "java",
         "args": ["${file:path}"],
         "cwd": "${file:dir}",
@@ -132,6 +133,7 @@
       {
         "id": "jshell-file",
         "title": "%command.jshellFile%",
+        "shell": false,
         "command": "jshell",
         "args": ["${file:path}"],
         "cwd": "${file:dir}",
@@ -142,6 +144,7 @@
       {
         "id": "jshell",
         "title": "%command.jshell%",
+        "shell": false,
         "command": "jshell",
         "in": "terminal",
         "when": { "languages": ["java"] }

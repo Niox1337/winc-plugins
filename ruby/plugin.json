@@ -32,6 +32,7 @@
       {
         "id": "run-file",
         "title": "%command.runFile%",
+        "shell": false,
         "command": "ruby",
         "args": ["${file:path}"],
         "cwd": "${file:dir}",
@@ -50,6 +51,7 @@
       {
         "id": "bundle-install",
         "title": "%command.bundleInstall%",
+        "shell": false,
         "command": { "default": "bundle", "windows": "bundle.bat" },
         "args": ["install"],
         "cwd": "${project:root}",

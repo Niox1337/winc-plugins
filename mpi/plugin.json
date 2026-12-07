@@ -87,6 +87,7 @@
       {
         "id": "run-executable",
         "title": "%command.runExecutable%",
+        "shell": false,
         "command": "mpirun",
         "args": ["-np", "${input:np}", "${input:executable}"],
         "in": "terminal",
@@ -96,6 +97,7 @@
       {
         "id": "run-executable",
         "title": "%command.runExecutable%",
+        "shell": false,
         "command": "mpiexec",
         "args": ["-n", "${input:np}", "${input:executable}"],
         "in": "terminal",
@@ -104,6 +106,7 @@
       {
         "id": "run-executable",
         "title": "%command.runExecutable%",
+        "shell": false,
         "command": "mpirun",
         "args": ["--oversubscribe", "-np", "${input:np}", "${input:executable}"],
         "in": "terminal",

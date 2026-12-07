@@ -22,6 +22,7 @@
       {
         "id": "run-file",
         "title": "%command.runFile%",
+        "shell": false,
         "command": "bun",
         "args": ["run", "${file:path}"],
         "cwd": "${file:dir}",
@@ -47,6 +48,7 @@
       {
         "id": "test",
         "title": "%command.test%",
+        "shell": false,
         "command": "bun",
         "args": ["test"],
         "cwd": "${project:root}",
@@ -72,6 +74,7 @@
       {
         "id": "install",
         "title": "%command.install%",
+        "shell": false,
         "command": "bun",
         "args": ["install"],
         "cwd": "${project:root}",
@@ -82,6 +85,7 @@
       {
         "id": "run-script",
         "title": "%command.runScript%",
+        "shell": false,
         "command": "bun",
         "args": ["run", "${input:script}"],
         "cwd": "${project:root}",

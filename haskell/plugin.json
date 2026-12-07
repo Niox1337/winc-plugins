@@ -15,6 +15,7 @@
       {
         "id": "run-file",
         "title": "%command.runFile%",
+        "shell": false,
         "command": "runghc",
         "args": ["${file:path}"],
         "cwd": "${file:dir}",
@@ -48,6 +49,7 @@
       {
         "id": "cabal-build",
         "title": "%command.cabalBuild%",
+        "shell": false,
         "command": "cabal",
         "args": ["build"],
         "cwd": "${project:root}",
@@ -78,6 +80,7 @@
       {
         "id": "cabal-run",
         "title": "%command.cabalRun%",
+        "shell": false,
         "command": "cabal",
         "args": ["run"],
         "cwd": "${project:root}",
@@ -111,6 +114,7 @@
       {
         "id": "cabal-test",
         "title": "%command.cabalTest%",
+        "shell": false,
         "command": "cabal",
         "args": ["test", "--test-show-details=direct"],
         "cwd": "${project:root}",
@@ -144,6 +148,7 @@
       {
         "id": "stack-build",
         "title": "%command.stackBuild%",
+        "shell": false,
         "command": "stack",
         "args": ["build"],
         "cwd": "${project:root}",
@@ -174,6 +179,7 @@
       {
         "id": "stack-run",
         "title": "%command.stackRun%",
+        "shell": false,
         "command": "stack",
         "args": ["run"],
         "cwd": "${project:root}",
@@ -207,6 +213,7 @@
       {
         "id": "stack-test",
         "title": "%command.stackTest%",
+        "shell": false,
         "command": "stack",
         "args": ["test"],
         "cwd": "${project:root}",

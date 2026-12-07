@@ -11,6 +11,7 @@
       {
         "id": "run-file",
         "title": "%command.runFile%",
+        "shell": false,
         "command": "zig",
         "args": ["run", "${file:path}"],
         "cwd": "${file:dir}",
@@ -28,6 +29,7 @@
       {
         "id": "build",
         "title": "%command.build%",
+        "shell": false,
         "command": "zig",
         "args": ["build"],
         "cwd": "${project:root}",
@@ -46,6 +48,7 @@
       {
         "id": "build-run",
         "title": "%command.buildRun%",
+        "shell": false,
         "command": "zig",
         "args": ["build", "run"],
         "cwd": "${project:root}",
@@ -63,6 +66,7 @@
       {
         "id": "build-test",
         "title": "%command.buildTest%",
+        "shell": false,
         "command": "zig",
         "args": ["build", "test"],
         "cwd": "${project:root}",
@@ -80,6 +84,7 @@
       {
         "id": "fmt",
         "title": "%command.fmt%",
+        "shell": false,
         "command": "zig",
         "args": ["fmt", "."],
         "cwd": "${project:root}",

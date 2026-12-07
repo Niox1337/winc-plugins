@@ -157,6 +157,7 @@
       {
         "id": "flutter-run",
         "title": "%command.flutterRun%",
+        "shell": false,
         "command": { "default": "flutter", "windows": "flutter.bat" },
         "args": ["run"],
         "cwd": "${project:root}",
@@ -186,6 +187,7 @@
       {
         "id": "flutter-test",
         "title": "%command.flutterTest%",
+        "shell": false,
         "command": { "default": "flutter", "windows": "flutter.bat" },
         "args": ["test"],
         "cwd": "${project:root}",
@@ -222,6 +224,7 @@
       {
         "id": "flutter-build",
         "title": "%command.flutterBuild%",
+        "shell": false,
         "command": { "default": "flutter", "windows": "flutter.bat" },
         "args": ["build", "${input:buildTarget}"],
         "cwd": "${project:root}",
@@ -242,6 +245,7 @@
       {
         "id": "flutter-pub-get",
         "title": "%command.flutterPubGet%",
+        "shell": false,
         "command": { "default": "flutter", "windows": "flutter.bat" },
         "args": ["pub", "get"],
         "cwd": "${project:root}",

@@ -31,6 +31,7 @@
       {
         "id": "run-file",
         "title": "%command.runFile%",
+        "shell": false,
         "command": "dotnet",
         "args": ["run", "${file:path}"],
         "cwd": "${file:dir}",
@@ -60,6 +61,7 @@
       {
         "id": "run-script",
         "title": "%command.runScript%",
+        "shell": false,
         "command": "dotnet",
         "args": ["fsi", "${file:path}"],
         "cwd": "${file:dir}",
@@ -89,6 +91,7 @@
       {
         "id": "run",
         "title": "%command.run%",
+        "shell": false,
         "command": "dotnet",
         "args": ["run", "--project", "${input:project}"],
         "cwd": "${project:root}",
@@ -118,6 +121,7 @@
       {
         "id": "watch",
         "title": "%command.watch%",
+        "shell": false,
         "command": "dotnet",
         "args": ["watch", "run", "--project", "${input:project}"],
         "cwd": "${project:root}",
@@ -147,6 +151,7 @@
       {
         "id": "build",
         "title": "%command.build%",
+        "shell": false,
         "command": "dotnet",
         "args": ["build", "--nologo", "-clp:NoSummary"],
         "cwd": "${project:root}",
@@ -168,6 +173,7 @@
       {
         "id": "test",
         "title": "%command.test%",
+        "shell": false,
         "command": "dotnet",
         "args": ["test"],
         "cwd": "${project:root}",
@@ -197,6 +203,7 @@
       {
         "id": "clean",
         "title": "%command.clean%",
+        "shell": false,
         "command": "dotnet",
         "args": ["clean", "--nologo"],
         "cwd": "${project:root}",
@@ -206,6 +213,7 @@
       {
         "id": "restore",
         "title": "%command.restore%",
+        "shell": false,
         "command": "dotnet",
         "args": ["restore"],
         "cwd": "${project:root}",

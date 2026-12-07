@@ -32,6 +32,7 @@
       {
         "id": "run-file",
         "title": "%command.runFile%",
+        "shell": false,
         "command": "go",
         "args": ["run", "${file:path}"],
         "cwd": "${file:dir}",
@@ -57,6 +58,7 @@
       {
         "id": "run-package",
         "title": "%command.runPackage%",
+        "shell": false,
         "command": "go",
         "args": ["run", "."],
         "cwd": "${file:dir}",
@@ -116,6 +118,7 @@
       {
         "id": "run-tests",
         "title": "%command.runTests%",
+        "shell": false,
         "command": "go",
         "args": ["test", "./..."],
         "cwd": "${project:root}",
@@ -141,6 +144,7 @@
       {
         "id": "test-package",
         "title": "%command.testPackage%",
+        "shell": false,
         "command": "go",
         "args": ["test", "."],
         "cwd": "${file:dir}",
@@ -211,6 +215,7 @@
       {
         "id": "test-matching",
         "title": "%command.testMatching%",
+        "shell": false,
         "command": "go",
         "args": ["test", "-run", "${input:testPattern}", "./..."],
         "cwd": "${project:root}",
@@ -236,6 +241,7 @@
       {
         "id": "build",
         "title": "%command.build%",
+        "shell": false,
         "command": "go",
         "args": ["build", "./..."],
         "cwd": "${project:root}",
@@ -253,6 +259,7 @@
       {
         "id": "vet",
         "title": "%command.vet%",
+        "shell": false,
         "command": "go",
         "args": ["vet", "./..."],
         "cwd": "${project:root}",
@@ -270,6 +277,7 @@
       {
         "id": "fmt",
         "title": "%command.fmt%",
+        "shell": false,
         "command": "go",
         "args": ["fmt", "./..."],
         "cwd": "${project:root}",
@@ -280,6 +288,7 @@
       {
         "id": "generate",
         "title": "%command.generate%",
+        "shell": false,
         "command": "go",
         "args": ["generate", "./..."],
         "cwd": "${project:root}",
@@ -305,6 +314,7 @@
       {
         "id": "mod-tidy",
         "title": "%command.modTidy%",
+        "shell": false,
         "command": "go",
         "args": ["mod", "tidy"],
         "cwd": "${project:root}",

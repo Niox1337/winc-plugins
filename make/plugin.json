@@ -22,6 +22,7 @@
       {
         "id": "build",
         "title": "%command.build%",
+        "shell": false,
         "command": "make",
         "cwd": "${project:root}",
         "in": "background",
@@ -56,6 +57,7 @@
       {
         "id": "build-target",
         "title": "%command.buildTarget%",
+        "shell": false,
         "command": "make",
         "args": ["${input:target}"],
         "cwd": "${project:root}",
@@ -96,6 +98,7 @@
       {
         "id": "clean",
         "title": "%command.clean%",
+        "shell": false,
         "command": "make",
         "args": ["clean"],
         "cwd": "${project:root}",
@@ -112,6 +115,7 @@
       {
         "id": "test",
         "title": "%command.test%",
+        "shell": false,
         "command": "make",
         "args": ["test"],
         "cwd": "${project:root}",
