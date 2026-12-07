@@ -1,0 +1,23 @@
+{
+  "plugin.name": "Elixir",
+  "plugin.description": "运行 Elixir 脚本，以及编译、测试和运行 Mix 项目，包括启动 Phoenix 服务器。",
+
+  "setting.runNoHalt.title": "保持应用运行",
+  "setting.runNoHalt.description": "「Mix 运行」传入 --no-halt，应用将持续运行，直至手动停止。对于会自行结束的应用，请关闭此项。",
+
+  "command.runFile": "Elixir：运行文件",
+  "command.mixCompile": "Elixir：Mix 编译",
+  "command.mixTest": "Elixir：Mix 测试",
+  "command.mixRun": "Elixir：Mix 运行",
+  "command.depsGet": "Elixir：获取依赖",
+  "command.phxServer": "Elixir：启动 Phoenix 服务器",
+
+  "button.runFile": "运行文件",
+
+  "menu.runFile": "运行文件",
+  "menu.mixCompile": "Mix 编译",
+  "menu.mixTest": "Mix 测试",
+  "menu.mixRun": "Mix 运行",
+  "menu.depsGet": "获取依赖",
+  "menu.phxServer": "启动 Phoenix 服务器"
+}

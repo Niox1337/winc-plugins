@@ -1,0 +1,23 @@
+{
+  "plugin.name": "Elixir",
+  "plugin.description": "Run Elixir scripts, and compile, test and run Mix projects, including the Phoenix server.",
+
+  "setting.runNoHalt.title": "Keep the application running",
+  "setting.runNoHalt.description": "Mix Run passes --no-halt, so the application keeps running until you stop it. Turn this off for applications that finish on their own.",
+
+  "command.runFile": "Elixir: Run File",
+  "command.mixCompile": "Elixir: Mix Compile",
+  "command.mixTest": "Elixir: Mix Test",
+  "command.mixRun": "Elixir: Mix Run",
+  "command.depsGet": "Elixir: Get Dependencies",
+  "command.phxServer": "Elixir: Start Phoenix Server",
+
+  "button.runFile": "Run File",
+
+  "menu.runFile": "Run File",
+  "menu.mixCompile": "Mix Compile",
+  "menu.mixTest": "Mix Test",
+  "menu.mixRun": "Mix Run",
+  "menu.depsGet": "Get Dependencies",
+  "menu.phxServer": "Start Phoenix Server"
+}

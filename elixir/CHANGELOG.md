@@ -1,0 +1,12 @@
+# Changelog
+
+## 1.0.0
+
+- First release.
+- Run File runs the current `.exs` or `.ex` file with `elixir`.
+- Mix Compile, Mix Test, Mix Run and Get Dependencies for projects with `mix.exs`, and Start Phoenix
+  Server for Phoenix projects.
+- Mix Compile shows compiler errors and warnings in the editor.
+- A setting chooses whether Mix Run keeps the application running with `--no-halt`.
+- Tab bar button and `ctrl+alt+n` for Run File in Elixir files.
+- English and Simplified Chinese interface text.
