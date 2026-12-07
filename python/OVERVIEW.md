@@ -1,7 +1,8 @@
 # Python
 
-Run Python files, projects, tests and notebooks from Winc, and manage the project's environment
-with venv, uv, Poetry or conda. Winc already chooses a language server and a formatter for Python, so this plugin declares
+Run Python files, modules, projects, tests and notebooks from Winc, lint and type check with Ruff
+and mypy, manage the project's environment with venv, uv, Poetry or conda, and insert common Python
+snippets. Winc already chooses a language server and a formatter for Python, so this plugin declares
 neither.
 
 ## Requirements
@@ -10,17 +11,15 @@ The plugin starts these programs:
 
 | Program      | Platform        | Used for                         |
 | ------------ | --------------- | -------------------------------- |
-| `python3`    | macOS and Linux | Run File, Create Virtual Environment |
-| `py`         | Windows         | Run File, Create Virtual Environment |
-| `sh`         | macOS and Linux | The other commands               |
-| `powershell` | Windows         | The other commands               |
-| `uv`         | All             | uv projects and the uv commands  |
-| `poetry`     | All             | Poetry projects and Install with Poetry |
-| `conda`      | All             | The Conda environment setting    |
+| `sh`         | macOS and Linux | Most commands                    |
+| `powershell` | Windows         | Most commands                    |
+| `uv`         | All             | Sync Environment with uv         |
+| `poetry`     | All             | Install with Poetry              |
 | `jupyter`    | All             | Run Notebook                     |
 
-The scripts started through `sh` and `powershell` run `python3`, `py`, `uv`, `poetry` or `conda`,
-as described under "Interpreter" below. Only the tools a project uses need to be installed.
+The scripts started through `sh` and `powershell` run `python3`, `py`, `uv`, `poetry`, `conda`,
+`ruff` or `mypy`, as described under "Interpreter" and "Lint and type check" below. Only the tools
+a project uses need to be installed.
 
 `sh` and Windows PowerShell come with the system. Install Python 3:
 
@@ -31,8 +30,10 @@ as described under "Interpreter" below. Only the tools a project uses need to be
 - **Windows:** the Python install manager or the installer from python.org. Both provide the `py`
   launcher, which the plugin uses.
 
-pytest is optional. Install it into the project's virtual environment, for example by listing it in
-`requirements.txt`.
+pytest, Ruff and mypy are optional. Install them into the project's virtual environment, for
+example by listing them in `requirements.txt` or with `uv add --dev pytest ruff mypy`. A Ruff or
+mypy installed for the user (`uv tool install ruff`, `pipx install mypy`, `brew install ruff`) on
+`PATH` works too.
 
 uv, Poetry, conda and Jupyter are optional. Install them only if you use them:
 
@@ -47,37 +48,51 @@ uv, Poetry, conda and Jupyter are optional. Install them only if you use them:
 
 | Command | What it does |
 | ------- | ------------ |
-| Python: Run File | Saves the current file and runs it in the terminal with `python3` (`py` on Windows), from the file's folder. |
+| Python: Run File | Saves the current file and runs it in the terminal with the interpreter described below, from the file's folder. |
+| Python: Run File with Arguments | Like Run File, and passes the program arguments you enter. |
 | Python: Run Project | Saves all files and runs the entry file from the project folder. |
+| Python: Run Module | Asks for a module and its arguments and runs `python -m <module>` from the project folder. |
 | Python: Run Tests | Saves all files and runs the project's tests with pytest or unittest. |
 | Python: Run Current Test File | Saves all files and runs the tests in the current file. |
+| Python: Run Test at Cursor | Saves all files and runs the test function, test method or test class at or above the cursor. |
+| Python: Lint Project with Ruff | Saves all files and runs `ruff check` on the project folder in the background. |
+| Python: Fix Project with Ruff | Saves all files and runs `ruff check --fix` on the project folder in the background. |
+| Python: Format Project with Ruff | Saves all files and runs `ruff format` on the project folder in the background. |
+| Python: Type Check Project with mypy | Saves all files and runs `mypy .` in the project folder in the background. |
 | Python: Run Notebook | Saves the current notebook, asks for confirmation, then runs `jupyter nbconvert --to notebook --execute --inplace` on it. |
-| Python: Create Virtual Environment | Runs `python3 -m venv .venv` (`py -m venv .venv` on Windows) in the project folder. |
+| Python: Create Virtual Environment | Runs `python3 -m venv .venv` (`py -m venv .venv` on Windows, or the Python interpreter setting) in the project folder. |
 | Python: Install Requirements | Runs `pip install -r requirements.txt`. |
 | Python: Install Project in Editable Mode | Runs `pip install -e .`. |
 | Python: Sync Environment with uv | Saves all files and runs `uv sync` in the project folder. |
-| Python: Add Packages with uv… | Saves all files, asks for packages and runs `uv add <packages>` in the project folder. |
+| Python: Add Packages with uv | Saves all files, asks for packages and runs `uv add <packages>` in the project folder. |
 | Python: Install with Poetry | Saves all files and runs `poetry install` in the project folder. |
 
-All commands run in the terminal, so scripts can read input.
+The Ruff and mypy commands run in the background. All other commands run in the terminal, so
+scripts can read input.
 
-**Where they appear.** Run File is available for `.py` and `.pyw` files. It has the tab bar button,
-the shortcut `ctrl+alt+n` in Python documents, and an entry in the file, tab and editor menus. The
-project commands are available when the project folder contains `pyproject.toml`, `setup.py`,
-`setup.cfg`, `requirements.txt` or a `.py` file at the top level. Install Requirements also needs
+**Where they appear.** Run File and Run File with Arguments are available for `.py` and `.pyw`
+files. Run File has a toolbar button, the key binding `ctrl+alt+n` in Python documents, and an entry in
+the file, tab and editor menus. The project commands are available when the project folder contains
+`pyproject.toml`, `setup.py`, `setup.cfg`, `requirements.txt` or a `.py` file at the top level. Run
+Current Test File has a toolbar button and entries in the file, tab and editor menus, and Run Test
+at Cursor is in the editor menu. Install Requirements also needs
 `requirements.txt`, and Install Project in Editable Mode needs `pyproject.toml`. The two uv commands
 need `uv.lock` and Install with Poetry needs `poetry.lock` in the project folder. Run Notebook is
 available for `.ipynb` files and has an entry in the file, tab and editor menus. Run Project, Run
-Tests and the environment commands are in the folder menu of the file tree.
+Module, Run Tests, the Ruff and mypy commands and the environment commands are in the folder menu
+of the file tree.
 
-**Interpreter.** Run Project, the test commands and the install commands choose how to start Python
-from the project folder, using the first rule that applies:
+**Interpreter.** All commands that start Python choose how to start it, using the first rule that
+applies. The commands look in the folder they run in (the project folder, or the file's folder for
+Run File) and then in each folder above it, and use the nearest folder that contains `uv.lock`,
+`poetry.lock` or `.venv`:
 
-1. `uv.lock` exists: `uv run python`.
-2. `poetry.lock` exists: `poetry run python`.
-3. `.venv/bin/python` (`.venv\Scripts\python.exe` on Windows) exists: that interpreter.
-4. The Conda environment setting is not empty: `conda run -n <environment> --no-capture-output python`.
-5. Otherwise `python3` (`py` on Windows).
+1. The Python interpreter setting is not empty: that program.
+2. The nearest folder has `uv.lock`: `uv run python`.
+3. The nearest folder has `poetry.lock`: `poetry run python`.
+4. The nearest folder has `.venv/bin/python` (`.venv\Scripts\python.exe` on Windows): that interpreter.
+5. The Conda environment setting is not empty: `conda run -n <environment> --no-capture-output python`.
+6. Otherwise `python3` (`py` on Windows).
 
 In a uv project the install commands run `uv pip install` instead, because environments created by
 uv contain no pip. The install commands print which tool they use.
@@ -100,14 +115,33 @@ the project. Hold ⌥ (Alt on Windows and Linux) while choosing the command to c
 package's parent folder added to `PYTHONPATH`, so relative imports work.
 
 **Tests.** Run Tests runs `python -m pytest` or `python -m unittest discover` in the project
-folder. Run Current Test File passes the current file to the same runner.
+folder. Run Current Test File passes the current file to the same runner. Run Test at Cursor finds
+the nearest `test` function or method, and its class, at or above the cursor. With pytest it runs
+the node such as `tests/test_app.py::TestLogin::test_password`. With unittest it runs the file with
+`-k TestLogin.test_password`. On a class line it runs the whole class.
+
+**Lint and type check.** The Ruff commands use `.venv/bin/ruff` (`.venv\Scripts\ruff.exe` on
+Windows) of the nearest environment when it exists, and `ruff` on `PATH` otherwise. The mypy command
+does the same with `mypy`. A `mypy` from `PATH` checks against the packages of the project's `.venv`
+through `--python-executable`. Both tools read their configuration from `pyproject.toml`,
+`ruff.toml` or `mypy.ini`. Lint Project with Ruff and Type Check Project with mypy show the
+problems in the editor, with the rule code such as `F401` or `arg-type`. A new run replaces the
+previous results.
+
+**Arguments.** Program and module arguments are split at spaces, and quotes are not interpreted.
+They can be remembered per project: tick "Remember these values for this project", and hold ⌥ (Alt
+on Windows and Linux) when choosing the command to change them.
 
 ## Settings
 
 | Setting | Values | Default |
 | ------- | ------ | ------- |
+| Python interpreter | A program name or path, or empty for the automatic choice | Empty |
 | Test runner | Automatic, pytest, unittest | Automatic |
 | Conda environment | The name of a conda environment, or empty | Empty |
+
+The Python interpreter setting takes a name on `PATH`, such as `python3.12`, or a path, such as
+`~/envs/ml/bin/python`. It applies to every project.
 
 Automatic uses pytest when the interpreter can import it, and unittest otherwise. pytest also runs
 unittest style tests.
@@ -117,40 +151,58 @@ or `.venv` decides the interpreter first. Leave it empty to use `python3` (`py` 
 
 ## Snippets
 
-| Prefix | Inserts |
-| ------ | ------- |
-| `main`, `ifmain` | A `main` function and the `if __name__ == "__main__":` guard |
-| `dataclass`, `dc` | A dataclass. It needs `from dataclasses import dataclass`. |
-| `argparse`, `cli` | A command line script that parses arguments with argparse |
+38 snippets. Type the prefix and pick the snippet from the completion list, or use Insert Snippet
+in the command palette. Snippets that use a module, such as `dataclass` or `Path`, do not add the
+import.
+
+| Group | Prefixes |
+| ----- | -------- |
+| Scripts | `main`, `amain`, `argparse`, `logging`, `logger` |
+| Functions | `def`, `adef`, `defs`, `doc`, `cm`, `sm`, `prop`, `repr` |
+| Types | `class`, `dc`, `enum`, `protocol`, `typeddict` |
+| Context managers and files | `ctxm`, `ctxc`, `with`, `path`, `readtext` |
+| Loops and comprehensions | `fore`, `fori`, `lc`, `dictc`, `setc` |
+| Errors | `try`, `tryf` |
+| Tools | `pd`, `timer`, `subprocess` |
+| Tests | `test`, `fixture`, `param`, `raises`, `testcase` |
 
 ## Problem locations
 
 In the terminal output, traceback lines such as `File "app.py", line 3` and pytest locations such as
 `tests/test_app.py:7: AssertionError` become links. Hold ⌘ (Ctrl on Windows and Linux) and click
-to open the file at that line.
+to open the file at that line. Ruff problems such as `app.py:1:8: F401 [*] ...` and mypy problems
+such as `app.py:12:5: error: ...  [arg-type]` appear in the editor.
 
 ## Known limits
 
-- Run File always uses `python3` or `py` from `PATH`, not the project's environment. To run a file
-  with the project's environment, choose it as the entry file of Run Project.
-- Only `uv.lock`, `poetry.lock` and a `.venv` folder at the top of the project are detected.
-  Environments in other folders and environments managed by other tools are not used. Poetry
-  projects without `poetry.lock` are treated like plain projects until `poetry lock` has run.
+- Only `uv.lock`, `poetry.lock` and a folder named `.venv` are detected. Environments with other
+  names, and environments managed by other tools, are used only through the Python interpreter
+  setting. Poetry projects without `poetry.lock` are treated like plain projects until
+  `poetry lock` has run.
+- Because the commands look in the folders above the project, a `.venv`, `uv.lock` or
+  `poetry.lock` in a parent folder is used when the project has none.
 - conda environments cannot be activated. `conda run` starts Python inside the environment, which
   covers most uses.
 - `uv run` and `poetry run` may create the environment or install missing packages before running.
 - Run Notebook uses the `jupyter` found on `PATH`, not one installed in the project's environment.
   The kernel named in the notebook must be installed.
 - `unittest discover` only finds `test*.py` files in the project folder and in packages below it.
-- With unittest, Run Current Test File needs the file to be inside the project folder.
+- With unittest, Run Current Test File and Run Test at Cursor need the file to be inside the
+  project folder.
+- Run Test at Cursor recognizes functions whose names start with `test` and classes at the top
+  level of the file. Nested functions and other test naming schemes are not recognized.
+- Ruff and mypy problems in notebooks are not shown in the editor.
+- The Ruff and mypy commands check the whole project folder. Exclusions come from the tools'
+  configuration.
 - Homebrew and several Linux distributions refuse `pip install` into the system Python. Create a
   virtual environment first.
 - In a remote project the commands run on the remote host, which needs Python installed.
 
 ## 中文
 
-在 Winc 中运行 Python 文件、项目、测试与笔记本，并使用 venv、uv、Poetry 或 conda 管理项目的环境。Winc 已经
-为 Python 自动选择语言服务器与格式化工具，因此本插件不声明这两项。
+在 Winc 中运行 Python 文件、模块、项目、测试与笔记本，使用 Ruff 与 mypy 检查代码与类型，使用 venv、uv、
+Poetry 或 conda 管理项目的环境，并提供常用的 Python 代码片段。Winc 已经为 Python 自动选择语言服务器与格式化
+工具，因此本插件不声明这两项。
 
 ### 所需程序
 
@@ -158,17 +210,14 @@ to open the file at that line.
 
 | 程序         | 系统            | 用途                         |
 | ------------ | --------------- | ---------------------------- |
-| `python3`    | macOS 与 Linux  | 运行文件、创建虚拟环境       |
-| `py`         | Windows         | 运行文件、创建虚拟环境       |
-| `sh`         | macOS 与 Linux  | 其他命令                     |
-| `powershell` | Windows         | 其他命令                     |
-| `uv`         | 全部            | uv 项目与 uv 命令            |
-| `poetry`     | 全部            | Poetry 项目与「使用 Poetry 安装」 |
-| `conda`      | 全部            | 「Conda 环境」设置           |
+| `sh`         | macOS 与 Linux  | 大多数命令                   |
+| `powershell` | Windows         | 大多数命令                   |
+| `uv`         | 全部            | 「使用 uv 同步环境」         |
+| `poetry`     | 全部            | 「使用 Poetry 安装」         |
 | `jupyter`    | 全部            | 运行笔记本                   |
 
-经 `sh` 与 `powershell` 启动的脚本会运行 `python3`、`py`、`uv`、`poetry` 或 `conda`，详见下文「解释器」。只需安装
-项目实际使用的工具。
+经 `sh` 与 `powershell` 启动的脚本会运行 `python3`、`py`、`uv`、`poetry`、`conda`、`ruff` 或 `mypy`，详见下文
+「解释器」与「代码与类型检查」。只需安装项目实际使用的工具。
 
 `sh` 与 Windows PowerShell 随系统提供。Python 3 的安装方式如下：
 
@@ -177,7 +226,9 @@ to open the file at that line.
   （在这些发行版上，创建虚拟环境需要 `python3-venv`），在 Fedora 上执行 `sudo dnf install python3`。
 - **Windows：** 使用 Python 安装管理器或 python.org 提供的安装程序。两者均提供本插件使用的 `py` 启动器。
 
-pytest 为可选项。请将其安装到项目的虚拟环境中，例如在 `requirements.txt` 中列出。
+pytest、Ruff 与 mypy 均为可选项。请将其安装到项目的虚拟环境中，例如在 `requirements.txt` 中列出，或运行
+`uv add --dev pytest ruff mypy`。也可以使用为当前用户安装、位于 `PATH` 中的 Ruff 或 mypy（`uv tool install ruff`、
+`pipx install mypy`、`brew install ruff`）。
 
 uv、Poetry、conda 与 Jupyter 均为可选项，仅在使用时安装：
 
@@ -192,35 +243,46 @@ uv、Poetry、conda 与 Jupyter 均为可选项，仅在使用时安装：
 
 | 命令 | 作用 |
 | ---- | ---- |
-| Python：运行文件 | 保存当前文件，在终端中以 `python3`（Windows 上为 `py`）从文件所在目录运行该文件。 |
+| Python：运行文件 | 保存当前文件，在终端中以下文所述的解释器从文件所在目录运行该文件。 |
+| Python：带参数运行文件 | 与「运行文件」相同，并把填写的参数传给程序。 |
 | Python：运行项目 | 保存全部文件，从项目目录运行入口文件。 |
+| Python：运行模块 | 询问模块及其参数，从项目目录执行 `python -m <模块>`。 |
 | Python：运行测试 | 保存全部文件，使用 pytest 或 unittest 运行项目的测试。 |
 | Python：运行当前测试文件 | 保存全部文件，运行当前文件中的测试。 |
+| Python：运行光标处的测试 | 保存全部文件，运行光标所在行及其上方的测试函数、测试方法或测试类。 |
+| Python：使用 Ruff 检查项目 | 保存全部文件，在后台对项目目录执行 `ruff check`。 |
+| Python：使用 Ruff 修复项目 | 保存全部文件，在后台对项目目录执行 `ruff check --fix`。 |
+| Python：使用 Ruff 格式化项目 | 保存全部文件，在后台对项目目录执行 `ruff format`。 |
+| Python：使用 mypy 检查项目类型 | 保存全部文件，在后台于项目目录执行 `mypy .`。 |
 | Python：运行笔记本 | 保存当前笔记本，经确认后对其执行 `jupyter nbconvert --to notebook --execute --inplace`。 |
-| Python：创建虚拟环境 | 在项目目录中执行 `python3 -m venv .venv`（Windows 上为 `py -m venv .venv`）。 |
+| Python：创建虚拟环境 | 在项目目录中执行 `python3 -m venv .venv`（Windows 上为 `py -m venv .venv`，或使用「Python 解释器」设置）。 |
 | Python：安装依赖 | 执行 `pip install -r requirements.txt`。 |
 | Python：以可编辑模式安装项目 | 执行 `pip install -e .`。 |
 | Python：使用 uv 同步环境 | 保存全部文件，在项目目录中执行 `uv sync`。 |
-| Python：使用 uv 添加软件包… | 保存全部文件，询问要添加的软件包，在项目目录中执行 `uv add <软件包>`。 |
+| Python：使用 uv 添加软件包 | 保存全部文件，询问要添加的软件包，在项目目录中执行 `uv add <软件包>`。 |
 | Python：使用 Poetry 安装 | 保存全部文件，在项目目录中执行 `poetry install`。 |
 
-全部命令均在终端中运行，脚本可以读取输入。
+Ruff 与 mypy 命令在后台运行，其他命令均在终端中运行，脚本可以读取输入。
 
-**可用范围。** 「运行文件」适用于 `.py` 与 `.pyw` 文件，提供标签栏按钮、Python 文档中的快捷键
-`ctrl+alt+n`，以及文件、标签与编辑区右键菜单中的菜单项。项目目录中含有 `pyproject.toml`、`setup.py`、
-`setup.cfg`、`requirements.txt` 或顶层的 `.py` 文件时，项目命令可用。「安装依赖」还要求存在
+**可用范围。** 「运行文件」与「带参数运行文件」适用于 `.py` 与 `.pyw` 文件。「运行文件」提供插件栏按钮、Python
+文档中的快捷键 `ctrl+alt+n`，以及文件、标签与编辑区右键菜单中的菜单项。项目目录中含有 `pyproject.toml`、
+`setup.py`、`setup.cfg`、`requirements.txt` 或顶层的 `.py` 文件时，项目命令可用。「运行当前测试文件」提供插件栏
+按钮以及文件、标签与编辑区菜单中的菜单项，「运行光标处的测试」位于编辑区菜单中。「安装依赖」还要求存在
 `requirements.txt`，「以可编辑模式安装项目」还要求存在 `pyproject.toml`。两个 uv 命令要求项目目录中存在
 `uv.lock`，「使用 Poetry 安装」要求存在 `poetry.lock`。「运行笔记本」适用于 `.ipynb` 文件，并提供文件、标签与
-编辑区右键菜单中的菜单项。「运行项目」「运行测试」以及各个环境命令位于文件树的目录右键菜单中。
+编辑区右键菜单中的菜单项。「运行项目」「运行模块」「运行测试」、Ruff 与 mypy 命令以及各个环境命令位于文件树的
+目录右键菜单中。
 
-**解释器。** 「运行项目」、测试命令与安装命令在项目目录中按以下规则依次判断启动 Python 的方式，采用第一条
-适用的规则：
+**解释器。** 所有启动 Python 的命令按以下规则依次判断启动方式，采用第一条适用的规则。命令从其运行所在的目录
+（项目目录，「运行文件」为文件所在目录）开始逐级向上查找，使用最近的含有 `uv.lock`、`poetry.lock` 或 `.venv`
+的目录：
 
-1. 存在 `uv.lock`：使用 `uv run python`。
-2. 存在 `poetry.lock`：使用 `poetry run python`。
-3. 存在 `.venv/bin/python`（Windows 上为 `.venv\Scripts\python.exe`）：使用该解释器。
-4. 「Conda 环境」设置不为空：使用 `conda run -n <环境> --no-capture-output python`。
-5. 其他情况：使用 `python3`（Windows 上为 `py`）。
+1. 「Python 解释器」设置不为空：使用该程序。
+2. 最近的目录含有 `uv.lock`：使用 `uv run python`。
+3. 最近的目录含有 `poetry.lock`：使用 `poetry run python`。
+4. 最近的目录含有 `.venv/bin/python`（Windows 上为 `.venv\Scripts\python.exe`）：使用该解释器。
+5. 「Conda 环境」设置不为空：使用 `conda run -n <环境> --no-capture-output python`。
+6. 其他情况：使用 `python3`（Windows 上为 `py`）。
 
 在 uv 项目中，安装命令改为执行 `uv pip install`，因为 uv 创建的环境中不含 pip。安装命令会输出所用的工具。
 
@@ -237,14 +299,29 @@ uv、Poetry、conda 与 Jupyter 均为可选项，仅在使用时安装：
 加入 `PYTHONPATH`，因此相对导入可以正常使用。
 
 **测试。** 「运行测试」在项目目录中执行 `python -m pytest` 或 `python -m unittest discover`。「运行当前测试文件」
-将当前文件交给同一测试框架。
+将当前文件交给同一测试框架。「运行光标处的测试」查找光标所在行及其上方最近的 `test` 函数或方法及其所属的类。使用
+pytest 时运行形如 `tests/test_app.py::TestLogin::test_password` 的节点，使用 unittest 时以 `-k TestLogin.test_password`
+运行该文件。光标位于类定义行时运行整个类。
+
+**代码与类型检查。** Ruff 命令在最近的环境中存在 `.venv/bin/ruff`（Windows 上为 `.venv\Scripts\ruff.exe`）时使用它，
+否则使用 `PATH` 中的 `ruff`。mypy 命令对 `mypy` 采用相同的规则。使用 `PATH` 中的 `mypy` 时，通过
+`--python-executable` 按项目 `.venv` 中的软件包检查。两个工具都从 `pyproject.toml`、`ruff.toml` 或 `mypy.ini`
+读取配置。「使用 Ruff 检查项目」与「使用 mypy 检查项目类型」把问题连同 `F401`、`arg-type` 等规则代码显示在编辑器
+中，再次运行时替换上一次的结果。
+
+**参数。** 程序参数与模块参数按空格拆分，不解析引号。这些值可以按项目记住：勾选「为此项目记住这些值」，之后按住
+⌥（Windows 与 Linux 上为 Alt）选择命令即可修改。
 
 ### 设置
 
 | 设置 | 取值 | 默认值 |
 | ---- | ---- | ------ |
+| Python 解释器 | 程序名称或路径，留空时自动选择 | 空 |
 | 测试框架 | 自动、pytest、unittest | 自动 |
 | Conda 环境 | conda 环境的名称，或留空 | 空 |
+
+「Python 解释器」设置可以填写 `PATH` 中的程序名称，例如 `python3.12`，也可以填写路径，例如
+`~/envs/ml/bin/python`。该设置对所有项目生效。
 
 选择「自动」时，解释器能导入 pytest 则使用 pytest，否则使用 unittest。pytest 同样可以运行 unittest 风格的测试。
 
@@ -253,27 +330,27 @@ uv、Poetry、conda 与 Jupyter 均为可选项，仅在使用时安装：
 
 ### 代码片段
 
-| 前缀 | 插入内容 |
-| ---- | -------- |
-| `main`、`ifmain` | `main` 函数与 `if __name__ == "__main__":` 判断 |
-| `dataclass`、`dc` | 数据类，需要 `from dataclasses import dataclass` |
-| `argparse`、`cli` | 使用 argparse 解析参数的命令行脚本 |
+提供 38 个代码片段。输入前缀后从补全列表中选择，或在命令面板中使用「插入代码片段」。使用某个模块的片段（例如
+`dataclass` 或 `Path`）不会自动添加导入语句。前缀见上文英文部分的表格。
 
 ### 问题位置
 
 在终端输出中，形如 `File "app.py", line 3` 的回溯行与形如 `tests/test_app.py:7: AssertionError` 的 pytest
-位置会成为链接。按住 ⌘（Windows 与 Linux 上为 Ctrl）点击即可打开文件并跳转到该行。
+位置会成为链接。按住 ⌘（Windows 与 Linux 上为 Ctrl）点击即可打开文件并跳转到该行。形如 `app.py:1:8: F401 [*] ...` 的 Ruff 问题
+与形如 `app.py:12:5: error: ...  [arg-type]` 的 mypy 问题显示在编辑器中。
 
 ### 已知限制
 
-- 「运行文件」始终使用 `PATH` 中的 `python3` 或 `py`，不使用项目的环境。如需以项目环境运行某个文件，请在
-  「运行项目」中将其选为入口文件。
-- 只识别项目顶层的 `uv.lock`、`poetry.lock` 与 `.venv` 目录。其他目录中的环境以及由其他工具管理的环境不会被
-  使用。没有 `poetry.lock` 的 Poetry 项目在执行 `poetry lock` 之前按普通项目处理。
+- 只识别 `uv.lock`、`poetry.lock` 与名为 `.venv` 的目录。其他名称的环境以及由其他工具管理的环境只能通过
+  「Python 解释器」设置使用。没有 `poetry.lock` 的 Poetry 项目在执行 `poetry lock` 之前按普通项目处理。
+- 命令会查找项目上方的目录，因此项目本身没有 `.venv`、`uv.lock` 或 `poetry.lock` 时，会使用上级目录中的这些文件。
 - 无法激活 conda 环境。`conda run` 在环境中启动 Python，可以满足大多数用途。
 - `uv run` 与 `poetry run` 可能在运行前创建环境或安装缺少的软件包。
 - 「运行笔记本」使用 `PATH` 中的 `jupyter`，不使用安装在项目环境中的 Jupyter。笔记本中指定的内核须已安装。
 - `unittest discover` 只查找项目目录及其下各个包中的 `test*.py` 文件。
-- 使用 unittest 时，「运行当前测试文件」要求该文件位于项目目录之内。
+- 使用 unittest 时，「运行当前测试文件」与「运行光标处的测试」要求该文件位于项目目录之内。
+- 「运行光标处的测试」识别名称以 `test` 开头的函数以及文件顶层的类，不识别嵌套函数与其他测试命名方式。
+- 笔记本中的 Ruff 与 mypy 问题不会显示在编辑器中。
+- Ruff 与 mypy 命令检查整个项目目录，排除的文件由工具的配置决定。
 - Homebrew 与部分 Linux 发行版不允许使用 `pip install` 向系统 Python 安装软件包，请先创建虚拟环境。
 - 在远程项目中，命令在远程主机上运行，远程主机须安装 Python。

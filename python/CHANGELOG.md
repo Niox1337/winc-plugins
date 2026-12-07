@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.0
+
+- Run File now uses the project's environment. Every command looks for `uv.lock`, `poetry.lock` or
+  `.venv` in its folder and the folders above it.
+- Python interpreter setting to choose a specific interpreter for every command.
+- Run File with Arguments, Run Module and Run Test at Cursor.
+- Lint, Fix and Format Project with Ruff, and Type Check Project with mypy, with problems in the
+  editor.
+- Toolbar button for Run Current Test File, and Run Current Test File in the file, tab and editor
+  menus.
+- 35 new snippets, 38 in total.
+- Removed the ellipsis from the Add Packages with uv title.
+
 ## 1.0.0
 
 - First release.
