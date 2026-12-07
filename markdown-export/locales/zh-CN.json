@@ -1,0 +1,15 @@
+{
+  "plugin.name": "Markdown 导出",
+  "plugin.description": "使用 pandoc 将 Markdown 文件导出为 HTML、PDF 和 Word 文档。",
+  "setting.pdfEngine.title": "PDF 引擎",
+  "setting.pdfEngine.description": "pandoc 生成 PDF 文件时使用的程序，须另行安装。",
+  "setting.pdfEngine.xelatex": "XeLaTeX（配合合适的字体可处理中日韩文字）",
+  "setting.pdfEngine.lualatex": "LuaLaTeX",
+  "setting.pdfEngine.pdflatex": "pdfLaTeX（仅限拉丁字母文字）",
+  "setting.pdfEngine.typst": "Typst",
+  "setting.pdfEngine.weasyprint": "WeasyPrint（经由 HTML）",
+  "setting.pdfEngine.wkhtmltopdf": "wkhtmltopdf（经由 HTML）",
+  "command.exportHtml": "导出为 HTML",
+  "command.exportPdf": "导出为 PDF",
+  "command.exportDocx": "导出为 Word 文档"
+}

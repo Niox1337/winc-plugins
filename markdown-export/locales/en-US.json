@@ -1,0 +1,15 @@
+{
+  "plugin.name": "Markdown Export",
+  "plugin.description": "Export Markdown files to HTML, PDF and Word with pandoc.",
+  "setting.pdfEngine.title": "PDF engine",
+  "setting.pdfEngine.description": "The program pandoc uses to produce PDF files. It must be installed separately.",
+  "setting.pdfEngine.xelatex": "XeLaTeX (handles CJK with suitable fonts)",
+  "setting.pdfEngine.lualatex": "LuaLaTeX",
+  "setting.pdfEngine.pdflatex": "pdfLaTeX (Latin text only)",
+  "setting.pdfEngine.typst": "Typst",
+  "setting.pdfEngine.weasyprint": "WeasyPrint (through HTML)",
+  "setting.pdfEngine.wkhtmltopdf": "wkhtmltopdf (through HTML)",
+  "command.exportHtml": "Export to HTML",
+  "command.exportPdf": "Export to PDF",
+  "command.exportDocx": "Export to Word"
+}
