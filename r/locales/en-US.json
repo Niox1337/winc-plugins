@@ -1,0 +1,15 @@
+{
+  "plugin.name": "R",
+  "plugin.description": "Run R scripts, open the R console, restore renv dependencies and render R Markdown.",
+
+  "command.runFile": "R: Run File",
+  "command.console": "R: Open Console",
+  "command.installDependencies": "R: Install Dependencies",
+  "command.render": "R: Render R Markdown",
+
+  "button.runFile": "Run File",
+
+  "menu.runFile": "Run File",
+  "menu.render": "Render R Markdown",
+  "menu.installDependencies": "Install Dependencies"
+}
