@@ -1,0 +1,388 @@
+{
+  "Kubernetes Deployment": {
+    "prefix": [
+      "k8s-deployment",
+      "k8s-deploy"
+    ],
+    "body": [
+      "apiVersion: apps/v1",
+      "kind: Deployment",
+      "metadata:",
+      "  name: ${1:my-app}",
+      "  labels:",
+      "    app: ${1}",
+      "spec:",
+      "  replicas: ${2:2}",
+      "  selector:",
+      "    matchLabels:",
+      "      app: ${1}",
+      "  template:",
+      "    metadata:",
+      "      labels:",
+      "        app: ${1}",
+      "    spec:",
+      "      containers:",
+      "        - name: ${1}",
+      "          image: ${3:registry.example.com/my-app:1.0.0}",
+      "          ports:",
+      "            - containerPort: ${4:8080}",
+      "          resources:",
+      "            requests:",
+      "              cpu: ${5:100m}",
+      "              memory: ${6:128Mi}",
+      "            limits:",
+      "              memory: ${7:256Mi}",
+      "$0"
+    ],
+    "description": "Deployment with a selector, one container, a port and resource requests"
+  },
+  "Kubernetes Service": {
+    "prefix": [
+      "k8s-service",
+      "k8s-svc"
+    ],
+    "body": [
+      "apiVersion: v1",
+      "kind: Service",
+      "metadata:",
+      "  name: ${1:my-app}",
+      "spec:",
+      "  type: ${2|ClusterIP,NodePort,LoadBalancer|}",
+      "  selector:",
+      "    app: ${3:${1}}",
+      "  ports:",
+      "    - name: ${4:http}",
+      "      port: ${5:80}",
+      "      targetPort: ${6:8080}",
+      "$0"
+    ],
+    "description": "Service that routes a port to the pods with a matching label"
+  },
+  "Kubernetes Ingress": {
+    "prefix": [
+      "k8s-ingress"
+    ],
+    "body": [
+      "apiVersion: networking.k8s.io/v1",
+      "kind: Ingress",
+      "metadata:",
+      "  name: ${1:my-app}",
+      "spec:",
+      "  ingressClassName: ${2:nginx}",
+      "  tls:",
+      "    - hosts:",
+      "        - ${3:app.example.com}",
+      "      secretName: ${4:${1}-tls}",
+      "  rules:",
+      "    - host: ${3}",
+      "      http:",
+      "        paths:",
+      "          - path: ${5:/}",
+      "            pathType: Prefix",
+      "            backend:",
+      "              service:",
+      "                name: ${6:${1}}",
+      "                port:",
+      "                  number: ${7:80}",
+      "$0"
+    ],
+    "description": "Ingress with TLS that sends a host and path to a Service"
+  },
+  "Kubernetes ConfigMap": {
+    "prefix": [
+      "k8s-configmap",
+      "k8s-cm"
+    ],
+    "body": [
+      "apiVersion: v1",
+      "kind: ConfigMap",
+      "metadata:",
+      "  name: ${1:my-config}",
+      "data:",
+      "  ${2:KEY}: \"${3:value}\"",
+      "$0"
+    ],
+    "description": "ConfigMap with one key"
+  },
+  "Kubernetes Secret": {
+    "prefix": [
+      "k8s-secret"
+    ],
+    "body": [
+      "apiVersion: v1",
+      "kind: Secret",
+      "metadata:",
+      "  name: ${1:my-secret}",
+      "type: ${2|Opaque,kubernetes.io/tls,kubernetes.io/dockerconfigjson|}",
+      "stringData:",
+      "  ${3:KEY}: \"${4:value}\"",
+      "$0"
+    ],
+    "description": "Secret written as plain text with stringData. Keep real values out of version control"
+  },
+  "Kubernetes Namespace": {
+    "prefix": [
+      "k8s-namespace",
+      "k8s-ns"
+    ],
+    "body": [
+      "apiVersion: v1",
+      "kind: Namespace",
+      "metadata:",
+      "  name: ${1:my-namespace}",
+      "$0"
+    ],
+    "description": "Namespace"
+  },
+  "Kubernetes Job": {
+    "prefix": [
+      "k8s-job"
+    ],
+    "body": [
+      "apiVersion: batch/v1",
+      "kind: Job",
+      "metadata:",
+      "  name: ${1:my-job}",
+      "spec:",
+      "  backoffLimit: ${2:3}",
+      "  ttlSecondsAfterFinished: ${3:3600}",
+      "  template:",
+      "    spec:",
+      "      restartPolicy: Never",
+      "      containers:",
+      "        - name: ${1}",
+      "          image: ${4:busybox:1.37}",
+      "          command: [\"${5:sh}\", \"-c\", \"${6:echo done}\"]",
+      "$0"
+    ],
+    "description": "Job that runs a container to completion and is removed an hour later"
+  },
+  "Kubernetes CronJob": {
+    "prefix": [
+      "k8s-cronjob",
+      "k8s-cron"
+    ],
+    "body": [
+      "apiVersion: batch/v1",
+      "kind: CronJob",
+      "metadata:",
+      "  name: ${1:my-cronjob}",
+      "spec:",
+      "  schedule: \"${2:0 3 * * *}\"",
+      "  concurrencyPolicy: ${3|Forbid,Allow,Replace|}",
+      "  jobTemplate:",
+      "    spec:",
+      "      template:",
+      "        spec:",
+      "          restartPolicy: OnFailure",
+      "          containers:",
+      "            - name: ${1}",
+      "              image: ${4:busybox:1.37}",
+      "              command: [\"${5:sh}\", \"-c\", \"${6:echo run}\"]",
+      "$0"
+    ],
+    "description": "CronJob that runs a container on a cron schedule"
+  },
+  "Kubernetes StatefulSet": {
+    "prefix": [
+      "k8s-statefulset",
+      "k8s-sts"
+    ],
+    "body": [
+      "apiVersion: apps/v1",
+      "kind: StatefulSet",
+      "metadata:",
+      "  name: ${1:my-db}",
+      "spec:",
+      "  serviceName: ${1}",
+      "  replicas: ${2:1}",
+      "  selector:",
+      "    matchLabels:",
+      "      app: ${1}",
+      "  template:",
+      "    metadata:",
+      "      labels:",
+      "        app: ${1}",
+      "    spec:",
+      "      containers:",
+      "        - name: ${1}",
+      "          image: ${3:postgres:17}",
+      "          volumeMounts:",
+      "            - name: data",
+      "              mountPath: ${4:/var/lib/postgresql/data}",
+      "  volumeClaimTemplates:",
+      "    - metadata:",
+      "        name: data",
+      "      spec:",
+      "        accessModes: [\"ReadWriteOnce\"]",
+      "        resources:",
+      "          requests:",
+      "            storage: ${5:10Gi}",
+      "$0"
+    ],
+    "description": "StatefulSet with a persistent volume claim for each replica"
+  },
+  "Kubernetes PersistentVolumeClaim": {
+    "prefix": [
+      "k8s-pvc"
+    ],
+    "body": [
+      "apiVersion: v1",
+      "kind: PersistentVolumeClaim",
+      "metadata:",
+      "  name: ${1:my-data}",
+      "spec:",
+      "  accessModes:",
+      "    - ${2|ReadWriteOnce,ReadWriteMany,ReadOnlyMany|}",
+      "  resources:",
+      "    requests:",
+      "      storage: ${3:1Gi}",
+      "$0"
+    ],
+    "description": "PersistentVolumeClaim using the default storage class"
+  },
+  "Kubernetes HorizontalPodAutoscaler": {
+    "prefix": [
+      "k8s-hpa"
+    ],
+    "body": [
+      "apiVersion: autoscaling/v2",
+      "kind: HorizontalPodAutoscaler",
+      "metadata:",
+      "  name: ${1:my-app}",
+      "spec:",
+      "  scaleTargetRef:",
+      "    apiVersion: apps/v1",
+      "    kind: Deployment",
+      "    name: ${2:${1}}",
+      "  minReplicas: ${3:2}",
+      "  maxReplicas: ${4:10}",
+      "  metrics:",
+      "    - type: Resource",
+      "      resource:",
+      "        name: cpu",
+      "        target:",
+      "          type: Utilization",
+      "          averageUtilization: ${5:70}",
+      "$0"
+    ],
+    "description": "Autoscaler that keeps average CPU use of a Deployment near a target"
+  },
+  "Kubernetes ServiceAccount": {
+    "prefix": [
+      "k8s-serviceaccount",
+      "k8s-sa"
+    ],
+    "body": [
+      "apiVersion: v1",
+      "kind: ServiceAccount",
+      "metadata:",
+      "  name: ${1:my-app}",
+      "$0"
+    ],
+    "description": "ServiceAccount for pods that call the Kubernetes API"
+  },
+  "Kubernetes Role and RoleBinding": {
+    "prefix": [
+      "k8s-role",
+      "k8s-rbac"
+    ],
+    "body": [
+      "apiVersion: rbac.authorization.k8s.io/v1",
+      "kind: Role",
+      "metadata:",
+      "  name: ${1:my-role}",
+      "rules:",
+      "  - apiGroups: [\"${2}\"]",
+      "    resources: [\"${3:pods}\"]",
+      "    verbs: [\"${4:get}\", \"${5:list}\", \"${6:watch}\"]",
+      "---",
+      "apiVersion: rbac.authorization.k8s.io/v1",
+      "kind: RoleBinding",
+      "metadata:",
+      "  name: ${1}",
+      "subjects:",
+      "  - kind: ServiceAccount",
+      "    name: ${7:my-app}",
+      "roleRef:",
+      "  kind: Role",
+      "  name: ${1}",
+      "  apiGroup: rbac.authorization.k8s.io",
+      "$0"
+    ],
+    "description": "Role with namespace permissions and a RoleBinding that grants it to a ServiceAccount"
+  },
+  "Kubernetes container probes": {
+    "prefix": [
+      "k8s-probes",
+      "k8s-probe"
+    ],
+    "body": [
+      "readinessProbe:",
+      "  httpGet:",
+      "    path: ${1:/ready}",
+      "    port: ${2:8080}",
+      "  periodSeconds: ${3:5}",
+      "livenessProbe:",
+      "  httpGet:",
+      "    path: ${4:/health}",
+      "    port: ${2}",
+      "  initialDelaySeconds: ${5:10}",
+      "  periodSeconds: ${6:10}",
+      "$0"
+    ],
+    "description": "Readiness and liveness HTTP probes. Insert inside a container"
+  },
+  "Kubernetes container resources": {
+    "prefix": [
+      "k8s-resources"
+    ],
+    "body": [
+      "resources:",
+      "  requests:",
+      "    cpu: ${1:100m}",
+      "    memory: ${2:128Mi}",
+      "  limits:",
+      "    memory: ${3:256Mi}",
+      "$0"
+    ],
+    "description": "CPU and memory requests with a memory limit. Insert inside a container"
+  },
+  "Kubernetes container env": {
+    "prefix": [
+      "k8s-env"
+    ],
+    "body": [
+      "env:",
+      "  - name: ${1:KEY}",
+      "    value: \"${2:value}\"",
+      "  - name: ${3:PASSWORD}",
+      "    valueFrom:",
+      "      secretKeyRef:",
+      "        name: ${4:my-secret}",
+      "        key: ${5:password}",
+      "envFrom:",
+      "  - configMapRef:",
+      "      name: ${6:my-config}",
+      "$0"
+    ],
+    "description": "Environment variables from values, a Secret key and a whole ConfigMap. Insert inside a container"
+  },
+  "Kubernetes security context": {
+    "prefix": [
+      "k8s-securitycontext",
+      "k8s-nonroot"
+    ],
+    "body": [
+      "securityContext:",
+      "  runAsNonRoot: true",
+      "  runAsUser: ${1:10001}",
+      "  allowPrivilegeEscalation: false",
+      "  readOnlyRootFilesystem: ${2:true}",
+      "  capabilities:",
+      "    drop: [\"ALL\"]",
+      "$0"
+    ],
+    "description": "Restricted container security context. Insert inside a container"
+  }
+}

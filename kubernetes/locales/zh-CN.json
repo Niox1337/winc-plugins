@@ -1,19 +1,36 @@
 {
   "plugin.name": "Kubernetes",
-  "plugin.description": "使用 kubectl 应用与比较 Kubernetes 清单，列出 Pod，显示当前上下文，以及持续查看日志。",
-
+  "plugin.description": "使用 kubectl 应用、比较与删除 Kubernetes 清单，列出 Pod，持续查看日志，跟踪发布进度，转发端口，以及切换上下文与命名空间，并提供常用清单的代码片段。",
   "input.pod.title": "Pod",
   "input.pod.description": "当前上下文所用命名空间中的 Pod 名称，或 deployment/my-app 这样的资源。",
   "input.pod.placeholder": "my-pod 或 deployment/my-app",
   "input.pod.patternMessage": "请使用小写的 Pod 名称，或 deployment/my-app 这样的类型与名称。",
-
+  "input.workload.title": "工作负载",
+  "input.workload.description": "可以跟踪发布进度的资源，例如 deployment/my-app、statefulset/db 或 daemonset/agent。",
+  "input.workload.patternMessage": "请使用 deployment/my-app 这样的类型与名称。",
+  "input.ports.title": "端口",
+  "input.ports.description": "以「本地端口:远程端口」表示的端口，例如 8080:80。只填一个数字时两端使用相同的端口。",
+  "input.ports.patternMessage": "请使用 8080:80 这样的端口映射，或 8080 这样的单个端口。",
+  "input.context.title": "上下文",
+  "input.context.description": "kubeconfig 中的上下文名称，可通过「Kubernetes：列出上下文」查看。",
+  "input.context.patternMessage": "请输入不含空格的上下文名称。",
+  "input.namespace.title": "命名空间",
+  "input.namespace.description": "此后 kubectl 在当前上下文中使用的命名空间。",
+  "input.namespace.patternMessage": "请使用由小写字母、数字和连字符组成的命名空间名称。",
   "command.applyFile": "Kubernetes：应用当前文件",
   "command.applyFile.confirm": "是否将此清单应用到当前 kubectl 上下文所指向的集群？终端会先显示上下文和服务器端试运行的结果，然后请您输入 yes，确认后才会做出更改。",
   "command.diffFile": "Kubernetes：比较当前文件",
+  "command.deleteFile": "Kubernetes：删除当前文件中的对象",
+  "command.deleteFile.confirm": "是否从当前 kubectl 上下文所指向的集群中删除此清单中的对象？终端会先显示上下文和服务器端试运行的结果，然后请您输入 yes，确认后才会删除。",
   "command.getPods": "Kubernetes：列出 Pod",
   "command.currentContext": "Kubernetes：当前上下文",
-  "command.logs": "Kubernetes：查看日志…",
-
+  "command.getContexts": "Kubernetes：列出上下文",
+  "command.useContext": "Kubernetes：切换上下文",
+  "command.setNamespace": "Kubernetes：设置命名空间",
+  "command.logs": "Kubernetes：查看日志",
+  "command.rolloutStatus": "Kubernetes：查看发布状态",
+  "command.portForward": "Kubernetes：端口转发",
   "menu.diffFile": "与集群比较",
-  "menu.applyFile": "应用到集群"
+  "menu.applyFile": "应用到集群",
+  "menu.deleteFile": "从集群中删除"
 }
