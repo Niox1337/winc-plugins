@@ -112,7 +112,7 @@
         "when": { "extensions": ["c", "cpp", "cc", "cxx", "c++"] }
       },
       {
-        "id": "compile-c-cc",
+        "id": "compile-file",
         "title": "%command.compileFile%",
         "command": "cc",
         "args": ["-std=${setting:standardC}", "${setting:optimization}", "-Wall", "${file:path}", "-o", "${file:dir}/${file:stem}"],
@@ -127,7 +127,7 @@
         ]
       },
       {
-        "id": "compile-c-cc",
+        "id": "compile-file",
         "title": "%command.compileFile%",
         "command": "cc",
         "args": ["-std=${setting:standardC}", "${setting:optimization}", "-Wall", "${file:path}", "-o", "${file:dir}/${file:stem}.exe"],
@@ -142,7 +142,7 @@
         ]
       },
       {
-        "id": "compile-c-gcc",
+        "id": "compile-file",
         "title": "%command.compileFile%",
         "command": "gcc",
         "args": ["-std=${setting:standardC}", "${setting:optimization}", "-Wall", "${file:path}", "-o", "${file:dir}/${file:stem}"],
@@ -157,7 +157,7 @@
         ]
       },
       {
-        "id": "compile-c-gcc",
+        "id": "compile-file",
         "title": "%command.compileFile%",
         "command": "gcc",
         "args": ["-std=${setting:standardC}", "${setting:optimization}", "-Wall", "${file:path}", "-o", "${file:dir}/${file:stem}.exe"],
@@ -172,7 +172,7 @@
         ]
       },
       {
-        "id": "compile-c-clang",
+        "id": "compile-file",
         "title": "%command.compileFile%",
         "command": "clang",
         "args": ["-std=${setting:standardC}", "${setting:optimization}", "-Wall", "${file:path}", "-o", "${file:dir}/${file:stem}"],
@@ -187,7 +187,7 @@
         ]
       },
       {
-        "id": "compile-c-clang",
+        "id": "compile-file",
         "title": "%command.compileFile%",
         "command": "clang",
         "args": ["-std=${setting:standardC}", "${setting:optimization}", "-Wall", "${file:path}", "-o", "${file:dir}/${file:stem}.exe"],
@@ -202,7 +202,7 @@
         ]
       },
       {
-        "id": "compile-cpp-cxx",
+        "id": "compile-file",
         "title": "%command.compileFile%",
         "command": "c++",
         "args": ["-std=${setting:standardCxx}", "${setting:optimization}", "-Wall", "${file:path}", "-o", "${file:dir}/${file:stem}"],
@@ -217,7 +217,7 @@
         ]
       },
       {
-        "id": "compile-cpp-cxx",
+        "id": "compile-file",
         "title": "%command.compileFile%",
         "command": "c++",
         "args": ["-std=${setting:standardCxx}", "${setting:optimization}", "-Wall", "${file:path}", "-o", "${file:dir}/${file:stem}.exe"],
@@ -232,7 +232,7 @@
         ]
       },
       {
-        "id": "compile-cpp-gxx",
+        "id": "compile-file",
         "title": "%command.compileFile%",
         "command": "g++",
         "args": ["-std=${setting:standardCxx}", "${setting:optimization}", "-Wall", "${file:path}", "-o", "${file:dir}/${file:stem}"],
@@ -247,7 +247,7 @@
         ]
       },
       {
-        "id": "compile-cpp-gxx",
+        "id": "compile-file",
         "title": "%command.compileFile%",
         "command": "g++",
         "args": ["-std=${setting:standardCxx}", "${setting:optimization}", "-Wall", "${file:path}", "-o", "${file:dir}/${file:stem}.exe"],
@@ -262,7 +262,7 @@
         ]
       },
       {
-        "id": "compile-cpp-clangxx",
+        "id": "compile-file",
         "title": "%command.compileFile%",
         "command": "clang++",
         "args": ["-std=${setting:standardCxx}", "${setting:optimization}", "-Wall", "${file:path}", "-o", "${file:dir}/${file:stem}"],
@@ -277,7 +277,7 @@
         ]
       },
       {
-        "id": "compile-cpp-clangxx",
+        "id": "compile-file",
         "title": "%command.compileFile%",
         "command": "clang++",
         "args": ["-std=${setting:standardCxx}", "${setting:optimization}", "-Wall", "${file:path}", "-o", "${file:dir}/${file:stem}.exe"],
@@ -294,12 +294,7 @@
     ],
     "menus": [
       { "command": "winc.c-cpp.run-file", "where": ["file", "tab", "editor"] },
-      { "command": "winc.c-cpp.compile-c-cc", "where": ["file", "tab", "editor"] },
-      { "command": "winc.c-cpp.compile-c-gcc", "where": ["file", "tab", "editor"] },
-      { "command": "winc.c-cpp.compile-c-clang", "where": ["file", "tab", "editor"] },
-      { "command": "winc.c-cpp.compile-cpp-cxx", "where": ["file", "tab", "editor"] },
-      { "command": "winc.c-cpp.compile-cpp-gxx", "where": ["file", "tab", "editor"] },
-      { "command": "winc.c-cpp.compile-cpp-clangxx", "where": ["file", "tab", "editor"] }
+      { "command": "winc.c-cpp.compile-file", "where": ["file", "tab", "editor"] }
     ],
     "buttons": [
       {

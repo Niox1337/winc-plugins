@@ -326,7 +326,7 @@
         ]
       },
       {
-        "id": "mix-run-once",
+        "id": "mix-run",
         "title": "%command.mixRun%",
         "command": "mix",
         "args": ["run"],
@@ -365,7 +365,7 @@
         ]
       },
       {
-        "id": "mix-run-once",
+        "id": "mix-run",
         "title": "%command.mixRun%",
         "command": "mix.bat",
         "args": ["run"],
@@ -526,7 +526,6 @@
       { "command": "winc.elixir.mix-compile", "where": ["folder"], "title": "%menu.mixCompile%" },
       { "command": "winc.elixir.mix-test", "where": ["folder"], "title": "%menu.mixTest%" },
       { "command": "winc.elixir.mix-run", "where": ["folder"], "title": "%menu.mixRun%" },
-      { "command": "winc.elixir.mix-run-once", "where": ["folder"], "title": "%menu.mixRun%" },
       { "command": "winc.elixir.deps-get", "where": ["folder"], "title": "%menu.depsGet%" },
       { "command": "winc.elixir.phx-server", "where": ["folder"], "title": "%menu.phxServer%" }
     ]

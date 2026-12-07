@@ -63,7 +63,7 @@
         ]
       },
       {
-        "id": "run-file-allow-all",
+        "id": "run-file",
         "title": "%command.runFile%",
         "command": "deno",
         "args": ["run", "--allow-all", "${file:path}"],
@@ -257,12 +257,6 @@
     "menus": [
       {
         "command": "winc.deno.run-file",
-        "where": ["file", "tab", "editor"],
-        "title": "%menu.runFile%",
-        "when": { "extensions": ["js", "mjs", "cjs", "jsx", "ts", "mts", "cts", "tsx"] }
-      },
-      {
-        "command": "winc.deno.run-file-allow-all",
         "where": ["file", "tab", "editor"],
         "title": "%menu.runFile%",
         "when": { "extensions": ["js", "mjs", "cjs", "jsx", "ts", "mts", "cts", "tsx"] }

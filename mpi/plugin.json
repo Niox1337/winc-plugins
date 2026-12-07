@@ -108,7 +108,7 @@
         "platforms": ["windows"]
       },
       {
-        "id": "run-executable-oversubscribe",
+        "id": "run-executable",
         "title": "%command.runExecutable%",
         "command": "mpirun",
         "args": ["--oversubscribe", "-np", "${input:np}", "${input:executable}"],
@@ -119,8 +119,7 @@
     ],
     "menus": [
       { "command": "winc.mpi.compile-run", "where": ["file", "tab", "editor"] },
-      { "command": "winc.mpi.run-executable", "where": ["folder"] },
-      { "command": "winc.mpi.run-executable-oversubscribe", "where": ["folder"] }
+      { "command": "winc.mpi.run-executable", "where": ["folder"] }
     ]
   }
 }

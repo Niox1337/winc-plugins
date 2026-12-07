@@ -25,7 +25,7 @@
     ],
     "commands": [
       {
-        "id": "init-terraform",
+        "id": "init",
         "title": "%command.init%",
         "command": "terraform",
         "args": ["init"],
@@ -38,7 +38,7 @@
         }
       },
       {
-        "id": "init-tofu",
+        "id": "init",
         "title": "%command.init%",
         "command": "tofu",
         "args": ["init"],
@@ -100,7 +100,7 @@
         }
       },
       {
-        "id": "plan-terraform",
+        "id": "plan",
         "title": "%command.plan%",
         "command": "terraform",
         "args": ["plan"],
@@ -113,7 +113,7 @@
         }
       },
       {
-        "id": "plan-tofu",
+        "id": "plan",
         "title": "%command.plan%",
         "command": "tofu",
         "args": ["plan"],
@@ -126,7 +126,7 @@
         }
       },
       {
-        "id": "apply-terraform",
+        "id": "apply",
         "title": "%command.apply%",
         "command": "terraform",
         "args": ["apply"],
@@ -140,7 +140,7 @@
         }
       },
       {
-        "id": "apply-tofu",
+        "id": "apply",
         "title": "%command.apply%",
         "command": "tofu",
         "args": ["apply"],
@@ -154,7 +154,7 @@
         }
       },
       {
-        "id": "fmt-terraform",
+        "id": "fmt",
         "title": "%command.fmt%",
         "command": "terraform",
         "args": ["fmt"],
@@ -167,7 +167,7 @@
         }
       },
       {
-        "id": "fmt-tofu",
+        "id": "fmt",
         "title": "%command.fmt%",
         "command": "tofu",
         "args": ["fmt"],
@@ -181,15 +181,11 @@
       }
     ],
     "menus": [
-      { "command": "winc.terraform.init-terraform", "where": ["folder"], "title": "%menu.init%" },
-      { "command": "winc.terraform.init-tofu", "where": ["folder"], "title": "%menu.init%" },
+      { "command": "winc.terraform.init", "where": ["folder"], "title": "%menu.init%" },
       { "command": "winc.terraform.validate", "where": ["folder"], "title": "%menu.validate%" },
-      { "command": "winc.terraform.plan-terraform", "where": ["folder"], "title": "%menu.plan%" },
-      { "command": "winc.terraform.plan-tofu", "where": ["folder"], "title": "%menu.plan%" },
-      { "command": "winc.terraform.apply-terraform", "where": ["folder"], "title": "%menu.apply%" },
-      { "command": "winc.terraform.apply-tofu", "where": ["folder"], "title": "%menu.apply%" },
-      { "command": "winc.terraform.fmt-terraform", "where": ["folder"], "title": "%menu.fmt%" },
-      { "command": "winc.terraform.fmt-tofu", "where": ["folder"], "title": "%menu.fmt%" }
+      { "command": "winc.terraform.plan", "where": ["folder"], "title": "%menu.plan%" },
+      { "command": "winc.terraform.apply", "where": ["folder"], "title": "%menu.apply%" },
+      { "command": "winc.terraform.fmt", "where": ["folder"], "title": "%menu.fmt%" }
     ]
   }
 }
