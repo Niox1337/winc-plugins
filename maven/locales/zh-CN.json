@@ -1,0 +1,36 @@
+{
+  "plugin.name": "Maven",
+  "plugin.description": "以 Maven Wrapper 或 mvn 构建、测试与打包 Maven 项目。",
+
+  "setting.useWrapper.title": "使用 Maven Wrapper",
+  "setting.useWrapper.description": "项目目录中存在 mvnw（Windows 上为 mvnw.cmd）时运行该文件。文件不存在或关闭此项时运行 mvn。",
+  "setting.offline.title": "离线",
+  "setting.offline.description": "传递 -o，Maven 只使用本地仓库，不下载任何内容。",
+  "setting.batchMode.title": "批处理模式",
+  "setting.batchMode.description": "传递 -B 与 -ntp，关闭颜色、提示与下载进度，使输出更简洁。",
+
+  "input.goals.title": "目标",
+  "input.goals.description": "以空格分隔的目标、阶段与选项。引号不会被解析。",
+  "input.goals.placeholder": "clean install -DskipTests",
+  "input.goals.patternMessage": "请至少输入一个目标或阶段。",
+
+  "command.compile": "Maven：编译",
+  "command.test": "Maven：测试",
+  "command.package": "Maven：打包",
+  "command.install": "Maven：安装",
+  "command.clean": "Maven：清理",
+  "command.verify": "Maven：验证",
+  "command.runGoal": "Maven：运行目标…",
+  "command.testClass": "Maven：测试当前类",
+  "command.dependencyTree": "Maven：依赖树",
+
+  "menu.compile": "mvn compile",
+  "menu.test": "mvn test",
+  "menu.package": "mvn package",
+  "menu.install": "mvn install",
+  "menu.verify": "mvn verify",
+  "menu.clean": "mvn clean",
+  "menu.runGoal": "运行 Maven 目标…",
+  "menu.dependencyTree": "Maven 依赖树",
+  "menu.testClass": "Maven：测试当前类"
+}

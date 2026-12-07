@@ -1,0 +1,36 @@
+{
+  "plugin.name": "Maven",
+  "plugin.description": "Build, test and package Maven projects with the Maven Wrapper or mvn.",
+
+  "setting.useWrapper.title": "Use Maven Wrapper",
+  "setting.useWrapper.description": "Run the project's mvnw (mvnw.cmd on Windows) when it exists in the project folder. Otherwise, or when this is off, run mvn.",
+  "setting.offline.title": "Offline",
+  "setting.offline.description": "Pass -o, so Maven uses only the local repository and downloads nothing.",
+  "setting.batchMode.title": "Batch mode",
+  "setting.batchMode.description": "Pass -B and -ntp, which turn off colors, prompts and download progress for shorter output.",
+
+  "input.goals.title": "Goals",
+  "input.goals.description": "Goals, phases and options separated by spaces. Quotes are not interpreted.",
+  "input.goals.placeholder": "clean install -DskipTests",
+  "input.goals.patternMessage": "Enter at least one goal or phase.",
+
+  "command.compile": "Maven: Compile",
+  "command.test": "Maven: Test",
+  "command.package": "Maven: Package",
+  "command.install": "Maven: Install",
+  "command.clean": "Maven: Clean",
+  "command.verify": "Maven: Verify",
+  "command.runGoal": "Maven: Run Goal…",
+  "command.testClass": "Maven: Test Current Class",
+  "command.dependencyTree": "Maven: Dependency Tree",
+
+  "menu.compile": "mvn compile",
+  "menu.test": "mvn test",
+  "menu.package": "mvn package",
+  "menu.install": "mvn install",
+  "menu.verify": "mvn verify",
+  "menu.clean": "mvn clean",
+  "menu.runGoal": "Run Maven Goal…",
+  "menu.dependencyTree": "Maven Dependency Tree",
+  "menu.testClass": "Maven: Test Current Class"
+}
