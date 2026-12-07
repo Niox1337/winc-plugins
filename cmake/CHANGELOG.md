@@ -1,0 +1,9 @@
+# Changelog
+
+## 1.0.0
+
+- Configure, Build, Build Target, Clean, Run Tests (ctest), Install and Run Executable for projects with `CMakeLists.txt`.
+- Configure Preset and Build Preset for projects with `CMakePresets.json` or `CMakeUserPresets.json`.
+- Build errors and warnings from GCC, Clang, MSVC and CMake in the editor.
+- Settings for the generator, the build folder and the build type.
+- English and Simplified Chinese interface text.
