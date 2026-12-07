@@ -1,0 +1,15 @@
+{
+  "plugin.name": "Rust",
+  "plugin.description": "Run, build, test and lint Cargo projects, run single Rust files with rustc, and show compiler errors in the editor.",
+  "setting.edition.title": "Edition for single files",
+  "setting.edition.description": "The edition passed to rustc by Run File. Cargo projects use the edition in Cargo.toml. Rust 2024 needs Rust 1.85 or later.",
+  "command.runFile": "Run File",
+  "command.runTarget": "Run Current Example or Bin",
+  "command.cargoRun": "Cargo Run",
+  "command.cargoBuild": "Cargo Build",
+  "command.cargoTest": "Cargo Test",
+  "command.cargoCheck": "Cargo Check",
+  "command.cargoClippy": "Cargo Clippy",
+  "command.cargoDoc": "Cargo Doc",
+  "button.runFile": "Run File"
+}

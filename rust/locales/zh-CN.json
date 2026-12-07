@@ -1,0 +1,15 @@
+{
+  "plugin.name": "Rust",
+  "plugin.description": "运行、构建、测试和检查 Cargo 项目，以 rustc 运行单个 Rust 文件，并在编辑器中显示编译错误。",
+  "setting.edition.title": "单个文件的版次",
+  "setting.edition.description": "「运行文件」传给 rustc 的版次。Cargo 项目使用 Cargo.toml 中的版次。Rust 2024 需要 Rust 1.85 及以上版本。",
+  "command.runFile": "运行文件",
+  "command.runTarget": "运行当前示例或二进制目标",
+  "command.cargoRun": "Cargo 运行",
+  "command.cargoBuild": "Cargo 构建",
+  "command.cargoTest": "Cargo 测试",
+  "command.cargoCheck": "Cargo 检查",
+  "command.cargoClippy": "Cargo Clippy 检查",
+  "command.cargoDoc": "Cargo 生成文档",
+  "button.runFile": "运行文件"
+}
