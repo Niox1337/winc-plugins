@@ -221,7 +221,7 @@
     "buttons": [
       {
         "command": "winc.dotnet.run-file",
-        "where": "tabBar",
+        "where": "toolbar",
         "title": "%button.runFile%",
         "icon": "icons/run.svg",
         "when": { "languages": ["csharp"] }

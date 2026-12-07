@@ -234,7 +234,7 @@
     "buttons": [
       {
         "command": "winc.fortran.run-file",
-        "where": "tabBar",
+        "where": "toolbar",
         "title": "%button.runFile%",
         "icon": "icons/run.svg",
         "when": { "extensions": ["f90", "f95", "f03", "f08", "f", "for", "ftn", "fpp"] }

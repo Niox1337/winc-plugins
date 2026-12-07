@@ -91,7 +91,7 @@
     "buttons": [
       {
         "command": "winc.lua.run-file",
-        "where": "tabBar",
+        "where": "toolbar",
         "title": "%button.runFile%",
         "icon": "icons/run.svg",
         "when": { "languages": ["lua"] }

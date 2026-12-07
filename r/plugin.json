@@ -92,7 +92,7 @@
     "buttons": [
       {
         "command": "winc.r.run-file",
-        "where": "tabBar",
+        "where": "toolbar",
         "title": "%button.runFile%",
         "icon": "icons/run.svg",
         "when": { "languages": ["r"] }

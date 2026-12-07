@@ -252,7 +252,7 @@
     "buttons": [
       {
         "command": "winc.scala.run-file",
-        "where": "tabBar",
+        "where": "toolbar",
         "title": "%button.runFile%",
         "icon": "icons/run.svg",
         "when": { "languages": ["scala"] }
