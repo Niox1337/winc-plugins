@@ -1,0 +1,24 @@
+{
+  "plugin.name": "Docker",
+  "plugin.description": "使用 docker 命令构建与运行 Docker 镜像，以及管理 Docker Compose 服务。",
+
+  "input.tag.title": "镜像标签",
+  "input.tag.description": "为项目目录中的 Dockerfile 所构建的镜像指定的名称。",
+  "input.tag.patternMessage": "请使用小写的镜像名称，可附带标签，例如 myapp:latest 或 registry.example.com/team/app:1.0。",
+  "input.image.title": "镜像",
+  "input.image.description": "要运行的镜像，例如 myapp:latest。容器停止后即被删除。",
+  "input.image.patternMessage": "请使用镜像名称，可附带标签或摘要，例如 myapp:latest 或 nginx:1.27。",
+
+  "command.buildImage": "Docker：构建镜像",
+  "command.runImage": "Docker：运行镜像…",
+  "command.buildRunFile": "Docker：构建并运行 Dockerfile",
+  "command.composeUp": "Docker：启动 Compose 服务",
+  "command.composeDown": "Docker：停止并移除 Compose 服务",
+  "command.composeLogs": "Docker：查看 Compose 日志",
+  "command.composePs": "Docker：查看 Compose 服务状态",
+
+  "menu.buildRunFile": "构建并运行 Dockerfile",
+  "menu.buildImage": "构建 Docker 镜像",
+  "menu.composeUp": "启动 Compose 服务",
+  "menu.composeDown": "停止并移除 Compose 服务"
+}

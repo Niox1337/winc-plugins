@@ -1,0 +1,157 @@
+{
+  "$schema": "https://niox1337.github.io/winc-plugin-docs/schema/plugin.schema.json",
+  "id": "winc.docker",
+  "name": "%plugin.name%",
+  "version": "1.0.0",
+  "winc": ">=0.2.713",
+  "description": "%plugin.description%",
+  "permissions": [
+    { "kind": "process", "command": "docker" },
+    { "kind": "process", "command": "sh" },
+    { "kind": "process", "command": "powershell" }
+  ],
+  "contributes": {
+    "inputs": [
+      {
+        "key": "tag",
+        "title": "%input.tag.title%",
+        "description": "%input.tag.description%",
+        "type": "text",
+        "placeholder": "myapp:latest",
+        "pattern": "^(?:[A-Za-z0-9.-]+(?::[0-9]+)?/)?[a-z0-9][a-z0-9._/-]*(?::[A-Za-z0-9_][A-Za-z0-9_.-]{0,127})?$",
+        "patternMessage": "%input.tag.patternMessage%"
+      },
+      {
+        "key": "image",
+        "title": "%input.image.title%",
+        "description": "%input.image.description%",
+        "type": "text",
+        "placeholder": "myapp:latest",
+        "pattern": "^(?:[A-Za-z0-9.-]+(?::[0-9]+)?/)?[a-z0-9][a-z0-9._/-]*(?::[A-Za-z0-9_][A-Za-z0-9_.-]{0,127})?(?:@sha256:[a-f0-9]{64})?$",
+        "patternMessage": "%input.image.patternMessage%"
+      }
+    ],
+    "commands": [
+      {
+        "id": "build-image",
+        "title": "%command.buildImage%",
+        "command": "docker",
+        "args": ["build", "-t", "${input:tag}", "."],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "when": { "projectFiles": ["Dockerfile"] },
+        "problemPattern": {
+          "regexp": "^(([^\\s:]*(?:Dockerfile|Containerfile|dockerfile)[^\\s:]*):(\\d+))$",
+          "file": 2,
+          "line": 3,
+          "message": 1
+        }
+      },
+      {
+        "id": "run-image",
+        "title": "%command.runImage%",
+        "command": "docker",
+        "args": ["run", "--rm", "-it", "${input:image}"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "when": {
+          "projectFiles": ["Dockerfile", "compose.yaml", "compose.yml", "docker-compose.yml", "docker-compose.yaml"]
+        }
+      },
+      {
+        "id": "build-run-file",
+        "title": "%command.buildRunFile%",
+        "command": "sh",
+        "args": [
+          "-c",
+          "iid=$(mktemp) || exit 1\ndocker build --iidfile \"$iid\" -f \"$1\" . || { st=$?; rm -f \"$iid\"; exit $st; }\nimg=$(cat \"$iid\")\nrm -f \"$iid\"\n[ -n \"$img\" ] || { echo 'docker build did not report an image ID.' >&2; exit 1; }\nexec docker run --rm -it \"$img\"",
+          "sh",
+          "${file:path}"
+        ],
+        "cwd": "${file:dir}",
+        "in": "terminal",
+        "save": "file",
+        "platforms": ["macos", "linux"],
+        "when": { "languages": ["dockerfile"] },
+        "problemPattern": {
+          "regexp": "^(([^\\s:]*(?:Dockerfile|Containerfile|dockerfile)[^\\s:]*):(\\d+))$",
+          "file": 2,
+          "line": 3,
+          "message": 1
+        }
+      },
+      {
+        "id": "build-run-file",
+        "title": "%command.buildRunFile%",
+        "command": "powershell",
+        "args": [
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "$LASTEXITCODE = 1; $iid = [IO.Path]::GetTempFileName(); docker build --iidfile $iid -f $env:WINC_FILE .; if ($LASTEXITCODE -ne 0) { $st = $LASTEXITCODE; Remove-Item -LiteralPath $iid -Force -ErrorAction SilentlyContinue; exit $st }; $img = [string](Get-Content -LiteralPath $iid -Raw); Remove-Item -LiteralPath $iid -Force -ErrorAction SilentlyContinue; $img = $img.Trim(); if (-not $img) { [Console]::Error.WriteLine('docker build did not report an image ID.'); exit 1 }; docker run --rm -it $img; exit $LASTEXITCODE"
+        ],
+        "env": { "WINC_FILE": "${file:path}" },
+        "cwd": "${file:dir}",
+        "in": "terminal",
+        "save": "file",
+        "platforms": ["windows"],
+        "when": { "languages": ["dockerfile"] },
+        "problemPattern": {
+          "regexp": "^(([^\\s:]*(?:Dockerfile|Containerfile|dockerfile)[^\\s:]*):(\\d+))$",
+          "file": 2,
+          "line": 3,
+          "message": 1
+        }
+      },
+      {
+        "id": "compose-up",
+        "title": "%command.composeUp%",
+        "command": "docker",
+        "args": ["compose", "up", "-d"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "when": { "projectFiles": ["compose.yaml", "compose.yml", "docker-compose.yml", "docker-compose.yaml"] }
+      },
+      {
+        "id": "compose-down",
+        "title": "%command.composeDown%",
+        "command": "docker",
+        "args": ["compose", "down"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "when": { "projectFiles": ["compose.yaml", "compose.yml", "docker-compose.yml", "docker-compose.yaml"] }
+      },
+      {
+        "id": "compose-logs",
+        "title": "%command.composeLogs%",
+        "command": "docker",
+        "args": ["compose", "logs", "-f"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "when": { "projectFiles": ["compose.yaml", "compose.yml", "docker-compose.yml", "docker-compose.yaml"] }
+      },
+      {
+        "id": "compose-ps",
+        "title": "%command.composePs%",
+        "command": "docker",
+        "args": ["compose", "ps"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "when": { "projectFiles": ["compose.yaml", "compose.yml", "docker-compose.yml", "docker-compose.yaml"] }
+      }
+    ],
+    "menus": [
+      {
+        "command": "winc.docker.build-run-file",
+        "where": ["file", "tab", "editor"],
+        "title": "%menu.buildRunFile%",
+        "when": { "languages": ["dockerfile"] }
+      },
+      { "command": "winc.docker.build-image", "where": ["folder"], "title": "%menu.buildImage%" },
+      { "command": "winc.docker.compose-up", "where": ["folder"], "title": "%menu.composeUp%" },
+      { "command": "winc.docker.compose-down", "where": ["folder"], "title": "%menu.composeDown%" }
+    ]
+  }
+}

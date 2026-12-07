@@ -1,0 +1,24 @@
+{
+  "plugin.name": "Docker",
+  "plugin.description": "Build and run Docker images and manage Docker Compose services with the docker command.",
+
+  "input.tag.title": "Image tag",
+  "input.tag.description": "The name given to the image built from the Dockerfile in the project folder.",
+  "input.tag.patternMessage": "Use a lowercase image name with an optional tag, for example myapp:latest or registry.example.com/team/app:1.0.",
+  "input.image.title": "Image",
+  "input.image.description": "The image to run, for example myapp:latest. The container is removed when it stops.",
+  "input.image.patternMessage": "Use an image name with an optional tag or digest, for example myapp:latest or nginx:1.27.",
+
+  "command.buildImage": "Docker: Build Image",
+  "command.runImage": "Docker: Run Image…",
+  "command.buildRunFile": "Docker: Build and Run Dockerfile",
+  "command.composeUp": "Docker: Compose Up",
+  "command.composeDown": "Docker: Compose Down",
+  "command.composeLogs": "Docker: Compose Logs",
+  "command.composePs": "Docker: Compose Status",
+
+  "menu.buildRunFile": "Build and Run Dockerfile",
+  "menu.buildImage": "Build Docker Image",
+  "menu.composeUp": "Compose Up",
+  "menu.composeDown": "Compose Down"
+}
