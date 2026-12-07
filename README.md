@@ -30,15 +30,15 @@ Requires Winc 0.2.713 or later.
 
 | Plugin                  | Id                 | What it adds                                                        |
 | ----------------------- | ------------------ | ------------------------------------------------------------------- |
-| C & C++                 | `winc.c-cpp`       | Compile and run files with cc, gcc or clang, compiler errors        |
+| C & C++                 | `winc.c-cpp`       | Compile, run and check files, sanitizers, compiler errors, snippets |
 | Dart & Flutter          | `winc.dart`        | Run, test, analyze and format Dart, run, test and build Flutter     |
 | Elixir                  | `winc.elixir`      | Run scripts, Mix compile, test and run, Phoenix server              |
 | Erlang                  | `winc.erlang`      | Run escripts, rebar3 compile, tests and shell                       |
 | Fortran                 | `winc.fortran`     | Compile and run with gfortran, fpm build, run and test              |
-| Go                      | `winc.go`          | Run, test, build and vet                                            |
+| Go                      | `winc.go`          | Run, test at cursor, build, vet, generate, snippets                 |
 | Haskell                 | `winc.haskell`     | Run with runghc, Cabal and Stack build, run and test                |
-| Java                    | `winc.java`        | Run source files, check them with javac                             |
-| JavaScript & TypeScript | `winc.javascript`  | Run with Node.js, npm, pnpm, Yarn or Bun scripts, type check        |
+| Java                    | `winc.java`        | Run source files, javac checks, JShell, snippets                    |
+| JavaScript & TypeScript | `winc.javascript`  | Run JS and TS, scripts, tests, ESLint, Prettier, snippets           |
 | Julia                   | `winc.julia`       | Run files and projects, instantiate, run tests                      |
 | Kotlin                  | `winc.kotlin`      | Compile and run files, run Kotlin scripts                           |
 | Lua                     | `winc.lua`         | Run with Lua or LuaJIT, LuaRocks make                               |
@@ -46,10 +46,10 @@ Requires Winc 0.2.713 or later.
 | OCaml                   | `winc.ocaml`       | Run with the toplevel, dune build, exec, test and format            |
 | Perl                    | `winc.perl`        | Run scripts, syntax check, prove                                    |
 | PHP                     | `winc.php`         | Run files, built-in server, Composer, PHPUnit                       |
-| Python                  | `winc.python`      | Run files, projects, tests and notebooks, venv, uv, Poetry, conda   |
+| Python                  | `winc.python`      | Run, test at cursor, Ruff, mypy, venv, uv, Poetry, snippets         |
 | R                       | `winc.r`           | Run scripts, R console, renv restore, R Markdown                    |
 | Ruby                    | `winc.ruby`        | Run files, Bundler, Rake tasks and tests                            |
-| Rust                    | `winc.rust`        | Run files, Cargo run, build, test, check, Clippy and doc            |
+| Rust                    | `winc.rust`        | Cargo run, test at cursor, Clippy, check, doc, snippets             |
 | Scala                   | `winc.scala`       | Run with Scala CLI, sbt compile, run and test                       |
 | Shell Scripts           | `winc.shell`       | Run sh, bash, zsh and PowerShell scripts, ShellCheck                |
 | Swift                   | `winc.swift`       | Run files, Swift package build, run and test                        |
@@ -82,9 +82,11 @@ Requires Winc 0.2.713 or later.
 | Markdown Export | `winc.markdown-export` | Export Markdown to HTML, PDF and Word with pandoc              |
 | Terraform       | `winc.terraform`       | Init, validate, plan, apply, format, workspaces, OpenTofu      |
 
-Language plugins add one **Run File** button to the tab bar and `ctrl+alt+n` for their own
-languages. Project commands appear in the folder menu and the command palette only when the
-project has the matching files, for example `Cargo.toml` or `pom.xml`.
+Every plugin puts its main actions, such as run, build, test and check, on the plugin toolbar
+under the tabs. The bar only shows the buttons that apply to the current file and project. Every
+command is also in the menus and the command palette, and language plugins keep `ctrl+alt+n` for
+running the current file. Project commands appear only when the project has the matching files,
+for example `Cargo.toml` or `pom.xml`.
 
 ## Repository layout
 
@@ -129,9 +131,10 @@ holds the source SVG icons in the Winc style. Plugins copy the icons they use in
 
 ### 插件
 
-语言插件、运行时与构建工具、其他工具共 41 个，列表见上文英文部分的三张表。语言插件在标签栏为
-各自的语言添加一个「运行文件」按钮和 `ctrl+alt+n` 快捷键。项目命令只在项目含有对应文件时出现在
-文件夹菜单和命令面板中，例如 `Cargo.toml` 或 `pom.xml`。
+语言插件、运行时与构建工具、其他工具共 41 个，列表见上文英文部分的三张表。每个插件把运行、构建、
+测试、检查等主要操作放在标签下方的插件栏中，插件栏只显示适用于当前文件和项目的按钮。全部命令也都在
+菜单和命令面板中，语言插件仍保留运行当前文件的 `ctrl+alt+n` 快捷键。项目命令只在项目含有对应文件时
+出现，例如 `Cargo.toml` 或 `pom.xml`。
 
 ### 许可证
 
