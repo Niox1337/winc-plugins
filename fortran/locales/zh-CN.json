@@ -1,0 +1,18 @@
+{
+  "plugin.name": "Fortran",
+  "plugin.description": "使用 gfortran 编译并运行 Fortran 文件，在编辑器中显示编译错误，并构建、运行与测试 fpm 项目。",
+
+  "command.runFile": "Fortran：编译并运行文件",
+  "command.compileFile": "Fortran：仅编译",
+  "command.fpmBuild": "Fortran：fpm 构建",
+  "command.fpmRun": "Fortran：fpm 运行",
+  "command.fpmTest": "Fortran：fpm 测试",
+
+  "button.runFile": "运行文件",
+
+  "menu.runFile": "运行文件",
+  "menu.compileFile": "仅编译",
+  "menu.fpmBuild": "fpm 构建",
+  "menu.fpmRun": "fpm 运行",
+  "menu.fpmTest": "fpm 测试"
+}

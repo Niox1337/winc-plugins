@@ -1,0 +1,18 @@
+{
+  "plugin.name": "Fortran",
+  "plugin.description": "Compile and run Fortran files with gfortran, show compiler errors in the editor, and build, run and test fpm projects.",
+
+  "command.runFile": "Fortran: Compile and Run File",
+  "command.compileFile": "Fortran: Compile Only",
+  "command.fpmBuild": "Fortran: fpm Build",
+  "command.fpmRun": "Fortran: fpm Run",
+  "command.fpmTest": "Fortran: fpm Test",
+
+  "button.runFile": "Run File",
+
+  "menu.runFile": "Run File",
+  "menu.compileFile": "Compile Only",
+  "menu.fpmBuild": "fpm Build",
+  "menu.fpmRun": "fpm Run",
+  "menu.fpmTest": "fpm Test"
+}
