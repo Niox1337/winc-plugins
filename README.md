@@ -1,0 +1,137 @@
+# Winc Official Plugins
+
+Declarative plugins for [Winc](https://github.com/DEEIX-AI/Winc) that add run buttons, build and
+test commands, problem matching and project tools for popular languages and toolchains.
+
+The plugins call the tools you already have, such as compilers, package managers, `git` and
+`curl`. They never download or install anything themselves. Each plugin folder has an
+`OVERVIEW.md` that lists the programs it needs and how to install them on macOS, Linux and
+Windows.
+
+[中文说明](#中文说明)
+
+## Install
+
+1. In Winc, open **Settings > Plugins**.
+2. Choose **Install Plugin… > Install from Git URL…** and enter
+   `https://github.com/Niox1337/winc-plugins`.
+3. Winc lists every plugin in this repository. Keep the ones you want selected and choose
+   **Install**.
+4. Turn on the installed plugins and approve the programs each one asks to start.
+
+You can also find this repository in **Browse Community Plugins…**, or download it as a `.zip`
+and choose the archive in **Install Plugin…**.
+
+Requires Winc 0.2.713 or later.
+
+## Plugins
+
+### Languages
+
+| Plugin                  | Id                 | What it adds                                                        |
+| ----------------------- | ------------------ | ------------------------------------------------------------------- |
+| C & C++                 | `winc.c-cpp`       | Compile and run files with cc, gcc or clang, compiler errors        |
+| Dart & Flutter          | `winc.dart`        | Run, test, analyze and format Dart, run, test and build Flutter     |
+| Elixir                  | `winc.elixir`      | Run scripts, Mix compile, test and run, Phoenix server              |
+| Erlang                  | `winc.erlang`      | Run escripts, rebar3 compile, tests and shell                       |
+| Fortran                 | `winc.fortran`     | Compile and run with gfortran, fpm build, run and test              |
+| Go                      | `winc.go`          | Run, test, build and vet                                            |
+| Haskell                 | `winc.haskell`     | Run with runghc, Cabal and Stack build, run and test                |
+| Java                    | `winc.java`        | Run source files, check them with javac                             |
+| JavaScript & TypeScript | `winc.javascript`  | Run with Node.js, npm, pnpm, Yarn or Bun scripts, type check        |
+| Julia                   | `winc.julia`       | Run files and projects, instantiate, run tests                      |
+| Kotlin                  | `winc.kotlin`      | Compile and run files, run Kotlin scripts                           |
+| Lua                     | `winc.lua`         | Run with Lua or LuaJIT, LuaRocks make                               |
+| Nim                     | `winc.nim`         | Compile and run, nimble build and test                              |
+| OCaml                   | `winc.ocaml`       | Run with the toplevel, dune build, exec, test and format            |
+| Perl                    | `winc.perl`        | Run scripts, syntax check, prove                                    |
+| PHP                     | `winc.php`         | Run files, built-in server, Composer, PHPUnit                       |
+| Python                  | `winc.python`      | Run files, projects, tests and notebooks, venv, uv, Poetry, conda   |
+| R                       | `winc.r`           | Run scripts, R console, renv restore, R Markdown                    |
+| Ruby                    | `winc.ruby`        | Run files, Bundler, Rake tasks and tests                            |
+| Rust                    | `winc.rust`        | Run files, Cargo run, build, test, check, Clippy and doc            |
+| Scala                   | `winc.scala`       | Run with Scala CLI, sbt compile, run and test                       |
+| Shell Scripts           | `winc.shell`       | Run sh, bash, zsh and PowerShell scripts, ShellCheck                |
+| Swift                   | `winc.swift`       | Run files, Swift package build, run and test                        |
+| Zig                     | `winc.zig`         | Run files, zig build, run, test and format                          |
+| .NET                    | `winc.dotnet`      | Run, build, test and watch C#, F# and VB projects, run C# files     |
+| MPI                     | `winc.mpi`         | Compile with mpicc or mpicxx, run with mpirun or mpiexec            |
+
+### Runtimes and build tools
+
+| Plugin | Id            | What it adds                                         |
+| ------ | ------------- | ---------------------------------------------------- |
+| Bazel  | `winc.bazel`  | Build, test and run targets with bazelisk or bazel   |
+| Bun    | `winc.bun`    | Run files, bun test, install and package scripts     |
+| CMake  | `winc.cmake`  | Configure, presets, build, test, install and run     |
+| Deno   | `winc.deno`   | Run files, test, tasks, check, lint and fmt          |
+| Gradle | `winc.gradle` | Build, test and run with the Gradle Wrapper or gradle |
+| Make   | `winc.make`   | Build, targets, clean and test                       |
+| Maven  | `winc.maven`  | Build, test and package with the Maven Wrapper or mvn |
+| Meson  | `winc.meson`  | Set up, compile, test and list targets               |
+
+### Tools
+
+| Plugin          | Id                     | What it adds                                                   |
+| --------------- | ---------------------- | -------------------------------------------------------------- |
+| Docker          | `winc.docker`          | Build and run images, Docker Compose                           |
+| GitHub          | `winc.github`          | Publish projects, open pages in the browser, create gists      |
+| Kubernetes      | `winc.kubernetes`      | Apply and diff manifests, pods, context and logs               |
+| LaTeX           | `winc.latex`           | Build PDF with latexmk, rebuild on save, clean                 |
+| Markdown Export | `winc.markdown-export` | Export Markdown to HTML, PDF and Word with pandoc              |
+| Terraform       | `winc.terraform`       | Init, validate, plan, apply and format, Terraform or OpenTofu  |
+
+Language plugins add one **Run File** button to the tab bar and `ctrl+alt+n` for their own
+languages. Project commands appear in the folder menu and the command palette only when the
+project has the matching files, for example `Cargo.toml` or `pom.xml`.
+
+## Repository layout
+
+```text
+winc-plugins/
+├── python/
+│   ├── plugin.json
+│   ├── OVERVIEW.md
+│   ├── CHANGELOG.md
+│   ├── locales/
+│   └── icons/
+├── rust/
+└── shared-icons/   source icons used by the plugins
+```
+
+Each plugin is an independent folder with its own id, version and changelog. `shared-icons/`
+holds the source SVG icons in the Winc style. Plugins copy the icons they use into their own
+`icons/` folder.
+
+## License
+
+[MIT](LICENSE)
+
+## 中文说明
+
+[Winc](https://github.com/DEEIX-AI/Winc) 的官方声明式插件，为常用语言和工具链提供运行按钮、
+构建与测试命令、问题定位和项目工具。
+
+插件只调用本机已有的程序，例如编译器、包管理器、`git` 和 `curl`，自身不会下载或安装任何内容。
+每个插件目录中的 `OVERVIEW.md` 列出它需要的程序，以及在 macOS、Linux 和 Windows 上的安装方法。
+
+### 安装
+
+1. 在 Winc 中打开「设置 → 插件」。
+2. 选择「安装插件… → 从 Git 地址安装…」，输入 `https://github.com/Niox1337/winc-plugins`。
+3. Winc 列出本仓库中的全部插件，保留需要的插件并选择「安装」。
+4. 开启已安装的插件，并批准它要启动的程序。
+
+也可以在「浏览社区插件…」中找到本仓库，或者下载 `.zip` 压缩包后在「安装插件…」中选择。
+
+需要 Winc 0.2.713 或更高版本。
+
+### 插件
+
+语言插件、运行时与构建工具、其他工具共 40 个，列表见上文英文部分的三张表。语言插件在标签栏为
+各自的语言添加一个「运行文件」按钮和 `ctrl+alt+n` 快捷键。项目命令只在项目含有对应文件时出现在
+文件夹菜单和命令面板中，例如 `Cargo.toml` 或 `pom.xml`。
+
+### 许可证
+
+[MIT](LICENSE)
