@@ -1,0 +1,19 @@
+{
+  "plugin.name": "Kubernetes",
+  "plugin.description": "Apply and diff Kubernetes manifests, list pods, show the current context and follow logs with kubectl.",
+
+  "input.pod.title": "Pod",
+  "input.pod.description": "A pod name, or a resource such as deployment/my-app, in the namespace of the current context.",
+  "input.pod.placeholder": "my-pod or deployment/my-app",
+  "input.pod.patternMessage": "Use a lowercase pod name, or a type and name such as deployment/my-app.",
+
+  "command.applyFile": "Kubernetes: Apply Current File",
+  "command.applyFile.confirm": "Apply this manifest to the cluster of the current kubectl context? The terminal first shows the context and a server-side dry run, then asks you to type yes before anything changes.",
+  "command.diffFile": "Kubernetes: Diff Current File",
+  "command.getPods": "Kubernetes: Get Pods",
+  "command.currentContext": "Kubernetes: Current Context",
+  "command.logs": "Kubernetes: Logs…",
+
+  "menu.diffFile": "Diff with Cluster",
+  "menu.applyFile": "Apply to Cluster"
+}

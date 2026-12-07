@@ -1,0 +1,19 @@
+{
+  "plugin.name": "Kubernetes",
+  "plugin.description": "使用 kubectl 应用与比较 Kubernetes 清单，列出 Pod，显示当前上下文，以及持续查看日志。",
+
+  "input.pod.title": "Pod",
+  "input.pod.description": "当前上下文所用命名空间中的 Pod 名称，或 deployment/my-app 这样的资源。",
+  "input.pod.placeholder": "my-pod 或 deployment/my-app",
+  "input.pod.patternMessage": "请使用小写的 Pod 名称，或 deployment/my-app 这样的类型与名称。",
+
+  "command.applyFile": "Kubernetes：应用当前文件",
+  "command.applyFile.confirm": "是否将此清单应用到当前 kubectl 上下文所指向的集群？终端会先显示上下文和服务器端试运行的结果，然后请您输入 yes，确认后才会做出更改。",
+  "command.diffFile": "Kubernetes：比较当前文件",
+  "command.getPods": "Kubernetes：列出 Pod",
+  "command.currentContext": "Kubernetes：当前上下文",
+  "command.logs": "Kubernetes：查看日志…",
+
+  "menu.diffFile": "与集群比较",
+  "menu.applyFile": "应用到集群"
+}
