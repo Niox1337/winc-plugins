@@ -1,0 +1,33 @@
+{
+  "plugin.name": "PHP",
+  "plugin.description": "Run PHP files, start the built-in web server, run Composer commands and PHPUnit tests.",
+
+  "setting.port.title": "Server port",
+  "setting.port.description": "The port the built-in server listens on, at localhost.",
+
+  "input.documentRoot.title": "Document root",
+  "input.documentRoot.description": "The folder the built-in server serves. Defaults to the first of public, web and htdocs that exists.",
+  "input.script.title": "Script",
+  "input.script.description": "The name of a script in composer.json.",
+  "input.script.placeholder": "test",
+  "input.script.patternMessage": "Enter one script name without spaces. It cannot start with a hyphen.",
+
+  "command.runFile": "PHP: Run File",
+  "command.serve": "PHP: Start Built-in Server",
+  "command.serveFileFolder": "PHP: Start Built-in Server in File Folder",
+  "command.composerInstall": "Composer: Install",
+  "command.composerUpdate": "Composer: Update",
+  "command.composerDumpAutoload": "Composer: Dump Autoload",
+  "command.composerRunScript": "Composer: Run Script…",
+  "command.runTests": "PHP: Run Tests",
+
+  "button.runFile": "Run File",
+
+  "menu.runFile": "Run File",
+  "menu.serve": "Start PHP Built-in Server",
+  "menu.composerInstall": "composer install",
+  "menu.composerUpdate": "composer update",
+  "menu.composerDumpAutoload": "composer dump-autoload",
+  "menu.composerRunScript": "Run Composer Script…",
+  "menu.runTests": "Run PHPUnit Tests"
+}

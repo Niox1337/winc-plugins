@@ -1,0 +1,232 @@
+{
+  "$schema": "https://niox1337.github.io/winc-plugin-docs/schema/plugin.schema.json",
+  "id": "winc.php",
+  "name": "%plugin.name%",
+  "version": "1.0.0",
+  "winc": ">=0.2.713",
+  "description": "%plugin.description%",
+  "permissions": [
+    { "kind": "process", "command": "php" },
+    { "kind": "process", "command": "composer" },
+    { "kind": "process", "command": "composer.bat" }
+  ],
+  "contributes": {
+    "settings": [
+      {
+        "key": "port",
+        "title": "%setting.port.title%",
+        "description": "%setting.port.description%",
+        "type": "number",
+        "integer": true,
+        "min": 1,
+        "max": 65535,
+        "default": 8000
+      }
+    ],
+    "inputs": [
+      {
+        "key": "documentRoot",
+        "title": "%input.documentRoot.title%",
+        "description": "%input.documentRoot.description%",
+        "type": "folder",
+        "default": ["public", "web", "htdocs"]
+      },
+      {
+        "key": "script",
+        "title": "%input.script.title%",
+        "description": "%input.script.description%",
+        "type": "text",
+        "placeholder": "%input.script.placeholder%",
+        "pattern": "[^\\s-]\\S*",
+        "patternMessage": "%input.script.patternMessage%"
+      }
+    ],
+    "commands": [
+      {
+        "id": "run-file",
+        "title": "%command.runFile%",
+        "command": "php",
+        "args": ["${file:path}"],
+        "cwd": "${file:dir}",
+        "in": "terminal",
+        "save": "file",
+        "when": { "extensions": ["php"] },
+        "problemPattern": [
+          { "regexp": "^(?:\\[[^\\]]*\\] )?(?:PHP )?(\\w[\\w ]*:\\s+.+|\\s+thrown) in (.+?) on line (\\d+)$", "file": 2, "line": 3, "message": 1 },
+          { "regexp": "^(?:\\[[^\\]]*\\] )?(?:PHP )?(Fatal error:\\s+Uncaught .+) in (.+?):(\\d+)$", "file": 2, "line": 3, "message": 1 },
+          { "regexp": "^#\\d+ ((?:[A-Za-z]:)?[\\\\/][^(]*?)\\((\\d+)\\): (.*)$", "file": 1, "line": 2, "message": 3 }
+        ]
+      },
+      {
+        "id": "serve",
+        "title": "%command.serve%",
+        "command": "php",
+        "args": ["-S", "localhost:${setting:port}", "-t", "${input:documentRoot}"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "when": { "projectFiles": ["composer.json", "*.php", "public/*.php", "web/*.php", "htdocs/*.php"] },
+        "problemPattern": [
+          { "regexp": "^(?:\\[[^\\]]*\\] )?(?:PHP )?(\\w[\\w ]*:\\s+.+|\\s+thrown) in (.+?) on line (\\d+)$", "file": 2, "line": 3, "message": 1 },
+          { "regexp": "^(?:\\[[^\\]]*\\] )?(?:PHP )?(Fatal error:\\s+Uncaught .+) in (.+?):(\\d+)$", "file": 2, "line": 3, "message": 1 },
+          { "regexp": "^#\\d+ ((?:[A-Za-z]:)?[\\\\/][^(]*?)\\((\\d+)\\): (.*)$", "file": 1, "line": 2, "message": 3 }
+        ]
+      },
+      {
+        "id": "serve-file-folder",
+        "title": "%command.serveFileFolder%",
+        "command": "php",
+        "args": ["-S", "localhost:${setting:port}"],
+        "cwd": "${file:dir}",
+        "in": "terminal",
+        "save": "all",
+        "when": { "extensions": ["php"] },
+        "problemPattern": [
+          { "regexp": "^(?:\\[[^\\]]*\\] )?(?:PHP )?(\\w[\\w ]*:\\s+.+|\\s+thrown) in (.+?) on line (\\d+)$", "file": 2, "line": 3, "message": 1 },
+          { "regexp": "^(?:\\[[^\\]]*\\] )?(?:PHP )?(Fatal error:\\s+Uncaught .+) in (.+?):(\\d+)$", "file": 2, "line": 3, "message": 1 },
+          { "regexp": "^#\\d+ ((?:[A-Za-z]:)?[\\\\/][^(]*?)\\((\\d+)\\): (.*)$", "file": 1, "line": 2, "message": 3 }
+        ]
+      },
+      {
+        "id": "composer-install",
+        "title": "%command.composerInstall%",
+        "command": "composer",
+        "args": ["install"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["macos", "linux"],
+        "when": { "projectFiles": ["composer.json"] }
+      },
+      {
+        "id": "composer-install",
+        "title": "%command.composerInstall%",
+        "command": "composer.bat",
+        "args": ["install"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["windows"],
+        "when": { "projectFiles": ["composer.json"] }
+      },
+      {
+        "id": "composer-update",
+        "title": "%command.composerUpdate%",
+        "command": "composer",
+        "args": ["update"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["macos", "linux"],
+        "when": { "projectFiles": ["composer.json"] }
+      },
+      {
+        "id": "composer-update",
+        "title": "%command.composerUpdate%",
+        "command": "composer.bat",
+        "args": ["update"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["windows"],
+        "when": { "projectFiles": ["composer.json"] }
+      },
+      {
+        "id": "composer-dump-autoload",
+        "title": "%command.composerDumpAutoload%",
+        "command": "composer",
+        "args": ["dump-autoload"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["macos", "linux"],
+        "when": { "projectFiles": ["composer.json"] }
+      },
+      {
+        "id": "composer-dump-autoload",
+        "title": "%command.composerDumpAutoload%",
+        "command": "composer.bat",
+        "args": ["dump-autoload"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["windows"],
+        "when": { "projectFiles": ["composer.json"] }
+      },
+      {
+        "id": "composer-run-script",
+        "title": "%command.composerRunScript%",
+        "command": "composer",
+        "args": ["run-script", "${input:script}"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["macos", "linux"],
+        "when": { "projectFiles": ["composer.json"] },
+        "problemPattern": [
+          { "regexp": "^(?:\\[[^\\]]*\\] )?(?:PHP )?(\\w[\\w ]*:\\s+.+|\\s+thrown) in (.+?) on line (\\d+)$", "file": 2, "line": 3, "message": 1 },
+          { "regexp": "^(?:\\[[^\\]]*\\] )?(?:PHP )?(Fatal error:\\s+Uncaught .+) in (.+?):(\\d+)$", "file": 2, "line": 3, "message": 1 },
+          { "regexp": "^#\\d+ ((?:[A-Za-z]:)?[\\\\/][^(]*?)\\((\\d+)\\): (.*)$", "file": 1, "line": 2, "message": 3 },
+          { "regexp": "^(((?:[A-Za-z]:)?[\\\\/][^:]*?\\.php):(\\d+))$", "file": 2, "line": 3, "message": 1 }
+        ]
+      },
+      {
+        "id": "composer-run-script",
+        "title": "%command.composerRunScript%",
+        "command": "composer.bat",
+        "args": ["run-script", "${input:script}"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["windows"],
+        "when": { "projectFiles": ["composer.json"] },
+        "problemPattern": [
+          { "regexp": "^(?:\\[[^\\]]*\\] )?(?:PHP )?(\\w[\\w ]*:\\s+.+|\\s+thrown) in (.+?) on line (\\d+)$", "file": 2, "line": 3, "message": 1 },
+          { "regexp": "^(?:\\[[^\\]]*\\] )?(?:PHP )?(Fatal error:\\s+Uncaught .+) in (.+?):(\\d+)$", "file": 2, "line": 3, "message": 1 },
+          { "regexp": "^#\\d+ ((?:[A-Za-z]:)?[\\\\/][^(]*?)\\((\\d+)\\): (.*)$", "file": 1, "line": 2, "message": 3 },
+          { "regexp": "^(((?:[A-Za-z]:)?[\\\\/][^:]*?\\.php):(\\d+))$", "file": 2, "line": 3, "message": 1 }
+        ]
+      },
+      {
+        "id": "run-tests",
+        "title": "%command.runTests%",
+        "command": "php",
+        "args": ["vendor/bin/phpunit"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "when": { "projectFiles": ["vendor/bin/phpunit"] },
+        "problemPattern": [
+          { "regexp": "^(?:\\[[^\\]]*\\] )?(?:PHP )?(\\w[\\w ]*:\\s+.+|\\s+thrown) in (.+?) on line (\\d+)$", "file": 2, "line": 3, "message": 1 },
+          { "regexp": "^(?:\\[[^\\]]*\\] )?(?:PHP )?(Fatal error:\\s+Uncaught .+) in (.+?):(\\d+)$", "file": 2, "line": 3, "message": 1 },
+          { "regexp": "^#\\d+ ((?:[A-Za-z]:)?[\\\\/][^(]*?)\\((\\d+)\\): (.*)$", "file": 1, "line": 2, "message": 3 },
+          { "regexp": "^(((?:[A-Za-z]:)?[\\\\/][^:]*?\\.php):(\\d+))$", "file": 2, "line": 3, "message": 1 }
+        ]
+      }
+    ],
+    "keybindings": [{ "key": "ctrl+alt+n", "command": "winc.php.run-file", "language": "php" }],
+    "buttons": [
+      {
+        "command": "winc.php.run-file",
+        "where": "tabBar",
+        "title": "%button.runFile%",
+        "icon": "icons/run.svg",
+        "when": { "languages": ["php"] }
+      }
+    ],
+    "menus": [
+      {
+        "command": "winc.php.run-file",
+        "where": ["file", "tab", "editor"],
+        "title": "%menu.runFile%",
+        "when": { "extensions": ["php"] }
+      },
+      { "command": "winc.php.serve", "where": ["folder"], "title": "%menu.serve%" },
+      { "command": "winc.php.composer-install", "where": ["folder"], "title": "%menu.composerInstall%" },
+      { "command": "winc.php.composer-update", "where": ["folder"], "title": "%menu.composerUpdate%" },
+      { "command": "winc.php.composer-dump-autoload", "where": ["folder"], "title": "%menu.composerDumpAutoload%" },
+      { "command": "winc.php.composer-run-script", "where": ["folder"], "title": "%menu.composerRunScript%" },
+      { "command": "winc.php.run-tests", "where": ["folder"], "title": "%menu.runTests%" }
+    ]
+  }
+}
