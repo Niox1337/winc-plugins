@@ -1,0 +1,18 @@
+{
+  "plugin.name": "Swift",
+  "plugin.description": "使用 swift 命令运行 Swift 文件，并构建、运行与测试 Swift 包。",
+
+  "command.runFile": "Swift：运行文件",
+  "command.build": "Swift：构建",
+  "command.run": "Swift：运行包",
+  "command.test": "Swift：运行测试",
+  "command.resolve": "Swift：解析依赖",
+
+  "button.runFile": "运行文件",
+
+  "menu.runFile": "运行文件",
+  "menu.build": "构建",
+  "menu.run": "运行包",
+  "menu.test": "运行测试",
+  "menu.resolve": "解析依赖"
+}

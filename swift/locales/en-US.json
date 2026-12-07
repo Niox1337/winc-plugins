@@ -1,0 +1,18 @@
+{
+  "plugin.name": "Swift",
+  "plugin.description": "Run Swift files, and build, run and test Swift packages with the swift command.",
+
+  "command.runFile": "Swift: Run File",
+  "command.build": "Swift: Build",
+  "command.run": "Swift: Run Package",
+  "command.test": "Swift: Run Tests",
+  "command.resolve": "Swift: Resolve Dependencies",
+
+  "button.runFile": "Run File",
+
+  "menu.runFile": "Run File",
+  "menu.build": "Build",
+  "menu.run": "Run Package",
+  "menu.test": "Run Tests",
+  "menu.resolve": "Resolve Dependencies"
+}
