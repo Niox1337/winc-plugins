@@ -52,78 +52,36 @@
       {
         "id": "build",
         "title": "%command.build%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "w=$1 o=$2 c=$3\nset -f\nset -- $4\nif [ \"$c\" = true ]; then set -- --console=plain \"$@\"; fi\nif [ \"$o\" = true ]; then set -- --offline \"$@\"; fi\nif [ \"$w\" = true ] && [ -f gradlew ]; then\n  if [ -x gradlew ]; then exec ./gradlew \"$@\"; fi\n  exec sh ./gradlew \"$@\"\nfi\nexec gradle \"$@\"",
-          "sh",
-          "${setting:useWrapper}",
-          "${setting:offline}",
-          "${setting:consolePlain}",
-          "build"
-        ],
-        "cwd": "${project:root}",
-        "in": "background",
-        "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": {
-          "projectFiles": [
-            "build.gradle",
-            "build.gradle.kts",
-            "settings.gradle",
-            "settings.gradle.kts"
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "w=$1 o=$2 c=$3\nset -f\nset -- $4\nif [ \"$c\" = true ]; then set -- --console=plain \"$@\"; fi\nif [ \"$o\" = true ]; then set -- --offline \"$@\"; fi\nif [ \"$w\" = true ] && [ -f gradlew ]; then\n  if [ -x gradlew ]; then exec ./gradlew \"$@\"; fi\n  exec sh ./gradlew \"$@\"\nfi\nexec gradle \"$@\"",
+            "sh",
+            "${setting:useWrapper}",
+            "${setting:offline}",
+            "${setting:consolePlain}",
+            "build"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $a = @(); if ($env:WINC_OFFLINE -eq 'true') { $a += '--offline' }; if ($env:WINC_PLAIN -eq 'true') { $a += '--console=plain' }; $a += @($env:WINC_TASKS -split '\\s+' | Where-Object { $_ -ne '' }); if ($env:WINC_WRAPPER -eq 'true' -and (Test-Path -LiteralPath 'gradlew.bat' -PathType Leaf)) { & .\\gradlew.bat @a } else { & gradle @a }; exit $LASTEXITCODE"
           ]
         },
-        "problemPattern": [
-          {
-            "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.java):(\\d+): (error|warning): (.*)$",
-            "file": 1,
-            "line": 2,
-            "severity": 3,
-            "message": 4
-          },
-          {
-            "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.java):(\\d+): (?:错误|エラー|Fehler): (.*)$",
-            "file": 1,
-            "line": 2,
-            "message": 3
-          },
-          {
-            "regexp": "^e: file:///?((?:[A-Za-z]:)?/[^:]*?\\.kts?):(\\d+):(\\d+) (.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "message": 4
-          },
-          {
-            "regexp": "^e: ((?:[A-Za-z]:)?[^:\\s][^:]*?\\.kts?): \\((\\d+), (\\d+)\\): (.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "message": 4
-          }
-        ]
-      },
-      {
-        "id": "build",
-        "title": "%command.build%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $a = @(); if ($env:WINC_OFFLINE -eq 'true') { $a += '--offline' }; if ($env:WINC_PLAIN -eq 'true') { $a += '--console=plain' }; $a += @($env:WINC_TASKS -split '\\s+' | Where-Object { $_ -ne '' }); if ($env:WINC_WRAPPER -eq 'true' -and (Test-Path -LiteralPath 'gradlew.bat' -PathType Leaf)) { & .\\gradlew.bat @a } else { & gradle @a }; exit $LASTEXITCODE"
-        ],
         "env": {
-          "WINC_WRAPPER": "${setting:useWrapper}",
-          "WINC_OFFLINE": "${setting:offline}",
-          "WINC_PLAIN": "${setting:consolePlain}",
-          "WINC_TASKS": "build"
+          "default": {},
+          "windows": {
+            "WINC_WRAPPER": "${setting:useWrapper}",
+            "WINC_OFFLINE": "${setting:offline}",
+            "WINC_PLAIN": "${setting:consolePlain}",
+            "WINC_TASKS": "build"
+          }
         },
         "cwd": "${project:root}",
         "in": "background",
         "save": "all",
-        "platforms": ["windows"],
         "when": {
           "projectFiles": [
             "build.gradle",
@@ -165,71 +123,36 @@
       {
         "id": "test",
         "title": "%command.test%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "w=$1 o=$2 c=$3\nset -f\nset -- $4\nif [ \"$c\" = true ]; then set -- --console=plain \"$@\"; fi\nif [ \"$o\" = true ]; then set -- --offline \"$@\"; fi\nif [ \"$w\" = true ] && [ -f gradlew ]; then\n  if [ -x gradlew ]; then exec ./gradlew \"$@\"; fi\n  exec sh ./gradlew \"$@\"\nfi\nexec gradle \"$@\"",
-          "sh",
-          "${setting:useWrapper}",
-          "${setting:offline}",
-          "${setting:consolePlain}",
-          "test"
-        ],
-        "cwd": "${project:root}",
-        "in": "terminal",
-        "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": {
-          "projectFiles": [
-            "build.gradle",
-            "build.gradle.kts",
-            "settings.gradle",
-            "settings.gradle.kts"
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "w=$1 o=$2 c=$3\nset -f\nset -- $4\nif [ \"$c\" = true ]; then set -- --console=plain \"$@\"; fi\nif [ \"$o\" = true ]; then set -- --offline \"$@\"; fi\nif [ \"$w\" = true ] && [ -f gradlew ]; then\n  if [ -x gradlew ]; then exec ./gradlew \"$@\"; fi\n  exec sh ./gradlew \"$@\"\nfi\nexec gradle \"$@\"",
+            "sh",
+            "${setting:useWrapper}",
+            "${setting:offline}",
+            "${setting:consolePlain}",
+            "test"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $a = @(); if ($env:WINC_OFFLINE -eq 'true') { $a += '--offline' }; if ($env:WINC_PLAIN -eq 'true') { $a += '--console=plain' }; $a += @($env:WINC_TASKS -split '\\s+' | Where-Object { $_ -ne '' }); if ($env:WINC_WRAPPER -eq 'true' -and (Test-Path -LiteralPath 'gradlew.bat' -PathType Leaf)) { & .\\gradlew.bat @a } else { & gradle @a }; exit $LASTEXITCODE"
           ]
         },
-        "problemPattern": [
-          {
-            "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.java):(\\d+): (.*)$",
-            "file": 1,
-            "line": 2,
-            "message": 3
-          },
-          {
-            "regexp": "^[ew]: file:///?((?:[A-Za-z]:)?/[^:]*?\\.kts?):(\\d+):(\\d+) (.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "message": 4
-          },
-          {
-            "regexp": "^[ew]: ((?:[A-Za-z]:)?[^:\\s][^:]*?\\.kts?): \\((\\d+), (\\d+)\\): (.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "message": 4
-          }
-        ]
-      },
-      {
-        "id": "test",
-        "title": "%command.test%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $a = @(); if ($env:WINC_OFFLINE -eq 'true') { $a += '--offline' }; if ($env:WINC_PLAIN -eq 'true') { $a += '--console=plain' }; $a += @($env:WINC_TASKS -split '\\s+' | Where-Object { $_ -ne '' }); if ($env:WINC_WRAPPER -eq 'true' -and (Test-Path -LiteralPath 'gradlew.bat' -PathType Leaf)) { & .\\gradlew.bat @a } else { & gradle @a }; exit $LASTEXITCODE"
-        ],
         "env": {
-          "WINC_WRAPPER": "${setting:useWrapper}",
-          "WINC_OFFLINE": "${setting:offline}",
-          "WINC_PLAIN": "${setting:consolePlain}",
-          "WINC_TASKS": "test"
+          "default": {},
+          "windows": {
+            "WINC_WRAPPER": "${setting:useWrapper}",
+            "WINC_OFFLINE": "${setting:offline}",
+            "WINC_PLAIN": "${setting:consolePlain}",
+            "WINC_TASKS": "test"
+          }
         },
         "cwd": "${project:root}",
         "in": "terminal",
         "save": "all",
-        "platforms": ["windows"],
         "when": {
           "projectFiles": [
             "build.gradle",
@@ -264,126 +187,78 @@
       {
         "id": "clean",
         "title": "%command.clean%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "w=$1 o=$2 c=$3\nset -f\nset -- $4\nif [ \"$c\" = true ]; then set -- --console=plain \"$@\"; fi\nif [ \"$o\" = true ]; then set -- --offline \"$@\"; fi\nif [ \"$w\" = true ] && [ -f gradlew ]; then\n  if [ -x gradlew ]; then exec ./gradlew \"$@\"; fi\n  exec sh ./gradlew \"$@\"\nfi\nexec gradle \"$@\"",
-          "sh",
-          "${setting:useWrapper}",
-          "${setting:offline}",
-          "${setting:consolePlain}",
-          "clean"
-        ],
-        "cwd": "${project:root}",
-        "in": "terminal",
-        "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": {
-          "projectFiles": [
-            "build.gradle",
-            "build.gradle.kts",
-            "settings.gradle",
-            "settings.gradle.kts"
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "w=$1 o=$2 c=$3\nset -f\nset -- $4\nif [ \"$c\" = true ]; then set -- --console=plain \"$@\"; fi\nif [ \"$o\" = true ]; then set -- --offline \"$@\"; fi\nif [ \"$w\" = true ] && [ -f gradlew ]; then\n  if [ -x gradlew ]; then exec ./gradlew \"$@\"; fi\n  exec sh ./gradlew \"$@\"\nfi\nexec gradle \"$@\"",
+            "sh",
+            "${setting:useWrapper}",
+            "${setting:offline}",
+            "${setting:consolePlain}",
+            "clean"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $a = @(); if ($env:WINC_OFFLINE -eq 'true') { $a += '--offline' }; if ($env:WINC_PLAIN -eq 'true') { $a += '--console=plain' }; $a += @($env:WINC_TASKS -split '\\s+' | Where-Object { $_ -ne '' }); if ($env:WINC_WRAPPER -eq 'true' -and (Test-Path -LiteralPath 'gradlew.bat' -PathType Leaf)) { & .\\gradlew.bat @a } else { & gradle @a }; exit $LASTEXITCODE"
           ]
-        }
-      },
-      {
-        "id": "clean",
-        "title": "%command.clean%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $a = @(); if ($env:WINC_OFFLINE -eq 'true') { $a += '--offline' }; if ($env:WINC_PLAIN -eq 'true') { $a += '--console=plain' }; $a += @($env:WINC_TASKS -split '\\s+' | Where-Object { $_ -ne '' }); if ($env:WINC_WRAPPER -eq 'true' -and (Test-Path -LiteralPath 'gradlew.bat' -PathType Leaf)) { & .\\gradlew.bat @a } else { & gradle @a }; exit $LASTEXITCODE"
-        ],
+        },
         "env": {
-          "WINC_WRAPPER": "${setting:useWrapper}",
-          "WINC_OFFLINE": "${setting:offline}",
-          "WINC_PLAIN": "${setting:consolePlain}",
-          "WINC_TASKS": "clean"
-        },
-        "cwd": "${project:root}",
-        "in": "terminal",
-        "save": "all",
-        "platforms": ["windows"],
-        "when": {
-          "projectFiles": [
-            "build.gradle",
-            "build.gradle.kts",
-            "settings.gradle",
-            "settings.gradle.kts"
-          ]
-        }
-      },
-      {
-        "id": "run",
-        "title": "%command.run%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "w=$1 o=$2 c=$3\nset -f\nset -- $4\nif [ \"$c\" = true ]; then set -- --console=plain \"$@\"; fi\nif [ \"$o\" = true ]; then set -- --offline \"$@\"; fi\nif [ \"$w\" = true ] && [ -f gradlew ]; then\n  if [ -x gradlew ]; then exec ./gradlew \"$@\"; fi\n  exec sh ./gradlew \"$@\"\nfi\nexec gradle \"$@\"",
-          "sh",
-          "${setting:useWrapper}",
-          "${setting:offline}",
-          "${setting:consolePlain}",
-          "run"
-        ],
-        "cwd": "${project:root}",
-        "in": "terminal",
-        "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": {
-          "projectFiles": [
-            "build.gradle",
-            "build.gradle.kts",
-            "settings.gradle",
-            "settings.gradle.kts"
-          ]
-        },
-        "problemPattern": [
-          {
-            "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.java):(\\d+): (.*)$",
-            "file": 1,
-            "line": 2,
-            "message": 3
-          },
-          {
-            "regexp": "^[ew]: file:///?((?:[A-Za-z]:)?/[^:]*?\\.kts?):(\\d+):(\\d+) (.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "message": 4
-          },
-          {
-            "regexp": "^[ew]: ((?:[A-Za-z]:)?[^:\\s][^:]*?\\.kts?): \\((\\d+), (\\d+)\\): (.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "message": 4
+          "default": {},
+          "windows": {
+            "WINC_WRAPPER": "${setting:useWrapper}",
+            "WINC_OFFLINE": "${setting:offline}",
+            "WINC_PLAIN": "${setting:consolePlain}",
+            "WINC_TASKS": "clean"
           }
-        ]
-      },
-      {
-        "id": "run",
-        "title": "%command.run%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $a = @(); if ($env:WINC_OFFLINE -eq 'true') { $a += '--offline' }; if ($env:WINC_PLAIN -eq 'true') { $a += '--console=plain' }; $a += @($env:WINC_TASKS -split '\\s+' | Where-Object { $_ -ne '' }); if ($env:WINC_WRAPPER -eq 'true' -and (Test-Path -LiteralPath 'gradlew.bat' -PathType Leaf)) { & .\\gradlew.bat @a } else { & gradle @a }; exit $LASTEXITCODE"
-        ],
-        "env": {
-          "WINC_WRAPPER": "${setting:useWrapper}",
-          "WINC_OFFLINE": "${setting:offline}",
-          "WINC_PLAIN": "${setting:consolePlain}",
-          "WINC_TASKS": "run"
         },
         "cwd": "${project:root}",
         "in": "terminal",
         "save": "all",
-        "platforms": ["windows"],
+        "when": {
+          "projectFiles": [
+            "build.gradle",
+            "build.gradle.kts",
+            "settings.gradle",
+            "settings.gradle.kts"
+          ]
+        }
+      },
+      {
+        "id": "run",
+        "title": "%command.run%",
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "w=$1 o=$2 c=$3\nset -f\nset -- $4\nif [ \"$c\" = true ]; then set -- --console=plain \"$@\"; fi\nif [ \"$o\" = true ]; then set -- --offline \"$@\"; fi\nif [ \"$w\" = true ] && [ -f gradlew ]; then\n  if [ -x gradlew ]; then exec ./gradlew \"$@\"; fi\n  exec sh ./gradlew \"$@\"\nfi\nexec gradle \"$@\"",
+            "sh",
+            "${setting:useWrapper}",
+            "${setting:offline}",
+            "${setting:consolePlain}",
+            "run"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $a = @(); if ($env:WINC_OFFLINE -eq 'true') { $a += '--offline' }; if ($env:WINC_PLAIN -eq 'true') { $a += '--console=plain' }; $a += @($env:WINC_TASKS -split '\\s+' | Where-Object { $_ -ne '' }); if ($env:WINC_WRAPPER -eq 'true' -and (Test-Path -LiteralPath 'gradlew.bat' -PathType Leaf)) { & .\\gradlew.bat @a } else { & gradle @a }; exit $LASTEXITCODE"
+          ]
+        },
+        "env": {
+          "default": {},
+          "windows": {
+            "WINC_WRAPPER": "${setting:useWrapper}",
+            "WINC_OFFLINE": "${setting:offline}",
+            "WINC_PLAIN": "${setting:consolePlain}",
+            "WINC_TASKS": "run"
+          }
+        },
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
         "when": {
           "projectFiles": [
             "build.gradle",
@@ -418,71 +293,36 @@
       {
         "id": "run-task",
         "title": "%command.runTask%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "w=$1 o=$2 c=$3\nset -f\nset -- $4\nif [ \"$c\" = true ]; then set -- --console=plain \"$@\"; fi\nif [ \"$o\" = true ]; then set -- --offline \"$@\"; fi\nif [ \"$w\" = true ] && [ -f gradlew ]; then\n  if [ -x gradlew ]; then exec ./gradlew \"$@\"; fi\n  exec sh ./gradlew \"$@\"\nfi\nexec gradle \"$@\"",
-          "sh",
-          "${setting:useWrapper}",
-          "${setting:offline}",
-          "${setting:consolePlain}",
-          "${input:tasks}"
-        ],
-        "cwd": "${project:root}",
-        "in": "terminal",
-        "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": {
-          "projectFiles": [
-            "build.gradle",
-            "build.gradle.kts",
-            "settings.gradle",
-            "settings.gradle.kts"
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "w=$1 o=$2 c=$3\nset -f\nset -- $4\nif [ \"$c\" = true ]; then set -- --console=plain \"$@\"; fi\nif [ \"$o\" = true ]; then set -- --offline \"$@\"; fi\nif [ \"$w\" = true ] && [ -f gradlew ]; then\n  if [ -x gradlew ]; then exec ./gradlew \"$@\"; fi\n  exec sh ./gradlew \"$@\"\nfi\nexec gradle \"$@\"",
+            "sh",
+            "${setting:useWrapper}",
+            "${setting:offline}",
+            "${setting:consolePlain}",
+            "${input:tasks}"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $a = @(); if ($env:WINC_OFFLINE -eq 'true') { $a += '--offline' }; if ($env:WINC_PLAIN -eq 'true') { $a += '--console=plain' }; $a += @($env:WINC_TASKS -split '\\s+' | Where-Object { $_ -ne '' }); if ($env:WINC_WRAPPER -eq 'true' -and (Test-Path -LiteralPath 'gradlew.bat' -PathType Leaf)) { & .\\gradlew.bat @a } else { & gradle @a }; exit $LASTEXITCODE"
           ]
         },
-        "problemPattern": [
-          {
-            "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.java):(\\d+): (.*)$",
-            "file": 1,
-            "line": 2,
-            "message": 3
-          },
-          {
-            "regexp": "^[ew]: file:///?((?:[A-Za-z]:)?/[^:]*?\\.kts?):(\\d+):(\\d+) (.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "message": 4
-          },
-          {
-            "regexp": "^[ew]: ((?:[A-Za-z]:)?[^:\\s][^:]*?\\.kts?): \\((\\d+), (\\d+)\\): (.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "message": 4
-          }
-        ]
-      },
-      {
-        "id": "run-task",
-        "title": "%command.runTask%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $a = @(); if ($env:WINC_OFFLINE -eq 'true') { $a += '--offline' }; if ($env:WINC_PLAIN -eq 'true') { $a += '--console=plain' }; $a += @($env:WINC_TASKS -split '\\s+' | Where-Object { $_ -ne '' }); if ($env:WINC_WRAPPER -eq 'true' -and (Test-Path -LiteralPath 'gradlew.bat' -PathType Leaf)) { & .\\gradlew.bat @a } else { & gradle @a }; exit $LASTEXITCODE"
-        ],
         "env": {
-          "WINC_WRAPPER": "${setting:useWrapper}",
-          "WINC_OFFLINE": "${setting:offline}",
-          "WINC_PLAIN": "${setting:consolePlain}",
-          "WINC_TASKS": "${input:tasks}"
+          "default": {},
+          "windows": {
+            "WINC_WRAPPER": "${setting:useWrapper}",
+            "WINC_OFFLINE": "${setting:offline}",
+            "WINC_PLAIN": "${setting:consolePlain}",
+            "WINC_TASKS": "${input:tasks}"
+          }
         },
         "cwd": "${project:root}",
         "in": "terminal",
         "save": "all",
-        "platforms": ["windows"],
         "when": {
           "projectFiles": [
             "build.gradle",
@@ -517,76 +357,40 @@
       {
         "id": "test-class",
         "title": "%command.testClass%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "w=$1 o=$2 c=$3\nr=${4%/}\nrel=${5#\"$r\"/}\ncase $rel in\n  /*) t= ;;\n  src/test/*) t=:test ;;\n  */src/test/*) m=${rel%%/src/test/*}; t=:$(printf '%s' \"$m\" | tr / :):test ;;\n  *) t= ;;\nesac\nif [ -z \"$t\" ]; then echo \"Not a test source under src/test: $5\" >&2; exit 2; fi\nset -- \"$t\" --tests \"$6\"\nif [ \"$c\" = true ]; then set -- --console=plain \"$@\"; fi\nif [ \"$o\" = true ]; then set -- --offline \"$@\"; fi\nif [ \"$w\" = true ] && [ -f gradlew ]; then\n  if [ -x gradlew ]; then exec ./gradlew \"$@\"; fi\n  exec sh ./gradlew \"$@\"\nfi\nexec gradle \"$@\"",
-          "sh",
-          "${setting:useWrapper}",
-          "${setting:offline}",
-          "${setting:consolePlain}",
-          "${project:root}",
-          "${file:path}",
-          "${file:stem}"
-        ],
-        "cwd": "${project:root}",
-        "in": "terminal",
-        "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": {
-          "extensions": ["java", "kt", "groovy", "scala"],
-          "projectFiles": [
-            "build.gradle",
-            "build.gradle.kts",
-            "settings.gradle",
-            "settings.gradle.kts"
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "w=$1 o=$2 c=$3\nr=${4%/}\nrel=${5#\"$r\"/}\ncase $rel in\n  /*) t= ;;\n  src/test/*) t=:test ;;\n  */src/test/*) m=${rel%%/src/test/*}; t=:$(printf '%s' \"$m\" | tr / :):test ;;\n  *) t= ;;\nesac\nif [ -z \"$t\" ]; then echo \"Not a test source under src/test: $5\" >&2; exit 2; fi\nset -- \"$t\" --tests \"$6\"\nif [ \"$c\" = true ]; then set -- --console=plain \"$@\"; fi\nif [ \"$o\" = true ]; then set -- --offline \"$@\"; fi\nif [ \"$w\" = true ] && [ -f gradlew ]; then\n  if [ -x gradlew ]; then exec ./gradlew \"$@\"; fi\n  exec sh ./gradlew \"$@\"\nfi\nexec gradle \"$@\"",
+            "sh",
+            "${setting:useWrapper}",
+            "${setting:offline}",
+            "${setting:consolePlain}",
+            "${project:root}",
+            "${file:path}",
+            "${file:stem}"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $r = ($env:WINC_ROOT -replace '\\\\', '/').TrimEnd('/'); $f = $env:WINC_FILE -replace '\\\\', '/'; $rel = ''; if ($f.StartsWith($r + '/', [StringComparison]::OrdinalIgnoreCase)) { $rel = $f.Substring($r.Length + 1) }; $i = $rel.IndexOf('/src/test/', [StringComparison]::OrdinalIgnoreCase); if ($rel -like 'src/test/*') { $t = ':test' } elseif ($i -gt 0) { $t = ':' + $rel.Substring(0, $i).Replace('/', ':') + ':test' } else { [Console]::Error.WriteLine('Not a test source under src/test: ' + $env:WINC_FILE); exit 2 }; $a = @(); if ($env:WINC_OFFLINE -eq 'true') { $a += '--offline' }; if ($env:WINC_PLAIN -eq 'true') { $a += '--console=plain' }; $a += $t, '--tests', $env:WINC_STEM; if ($env:WINC_WRAPPER -eq 'true' -and (Test-Path -LiteralPath 'gradlew.bat' -PathType Leaf)) { & .\\gradlew.bat @a } else { & gradle @a }; exit $LASTEXITCODE"
           ]
         },
-        "problemPattern": [
-          {
-            "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.java):(\\d+): (.*)$",
-            "file": 1,
-            "line": 2,
-            "message": 3
-          },
-          {
-            "regexp": "^[ew]: file:///?((?:[A-Za-z]:)?/[^:]*?\\.kts?):(\\d+):(\\d+) (.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "message": 4
-          },
-          {
-            "regexp": "^[ew]: ((?:[A-Za-z]:)?[^:\\s][^:]*?\\.kts?): \\((\\d+), (\\d+)\\): (.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "message": 4
-          }
-        ]
-      },
-      {
-        "id": "test-class",
-        "title": "%command.testClass%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $r = ($env:WINC_ROOT -replace '\\\\', '/').TrimEnd('/'); $f = $env:WINC_FILE -replace '\\\\', '/'; $rel = ''; if ($f.StartsWith($r + '/', [StringComparison]::OrdinalIgnoreCase)) { $rel = $f.Substring($r.Length + 1) }; $i = $rel.IndexOf('/src/test/', [StringComparison]::OrdinalIgnoreCase); if ($rel -like 'src/test/*') { $t = ':test' } elseif ($i -gt 0) { $t = ':' + $rel.Substring(0, $i).Replace('/', ':') + ':test' } else { [Console]::Error.WriteLine('Not a test source under src/test: ' + $env:WINC_FILE); exit 2 }; $a = @(); if ($env:WINC_OFFLINE -eq 'true') { $a += '--offline' }; if ($env:WINC_PLAIN -eq 'true') { $a += '--console=plain' }; $a += $t, '--tests', $env:WINC_STEM; if ($env:WINC_WRAPPER -eq 'true' -and (Test-Path -LiteralPath 'gradlew.bat' -PathType Leaf)) { & .\\gradlew.bat @a } else { & gradle @a }; exit $LASTEXITCODE"
-        ],
         "env": {
-          "WINC_WRAPPER": "${setting:useWrapper}",
-          "WINC_OFFLINE": "${setting:offline}",
-          "WINC_PLAIN": "${setting:consolePlain}",
-          "WINC_ROOT": "${project:root}",
-          "WINC_FILE": "${file:path}",
-          "WINC_STEM": "${file:stem}"
+          "default": {},
+          "windows": {
+            "WINC_WRAPPER": "${setting:useWrapper}",
+            "WINC_OFFLINE": "${setting:offline}",
+            "WINC_PLAIN": "${setting:consolePlain}",
+            "WINC_ROOT": "${project:root}",
+            "WINC_FILE": "${file:path}",
+            "WINC_STEM": "${file:stem}"
+          }
         },
         "cwd": "${project:root}",
         "in": "terminal",
         "save": "all",
-        "platforms": ["windows"],
         "when": {
           "extensions": ["java", "kt", "groovy", "scala"],
           "projectFiles": [
@@ -622,49 +426,36 @@
       {
         "id": "tasks",
         "title": "%command.tasks%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "w=$1 o=$2 c=$3\nset -f\nset -- $4\nif [ \"$c\" = true ]; then set -- --console=plain \"$@\"; fi\nif [ \"$o\" = true ]; then set -- --offline \"$@\"; fi\nif [ \"$w\" = true ] && [ -f gradlew ]; then\n  if [ -x gradlew ]; then exec ./gradlew \"$@\"; fi\n  exec sh ./gradlew \"$@\"\nfi\nexec gradle \"$@\"",
-          "sh",
-          "${setting:useWrapper}",
-          "${setting:offline}",
-          "${setting:consolePlain}",
-          "tasks"
-        ],
-        "cwd": "${project:root}",
-        "in": "terminal",
-        "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": {
-          "projectFiles": [
-            "build.gradle",
-            "build.gradle.kts",
-            "settings.gradle",
-            "settings.gradle.kts"
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "w=$1 o=$2 c=$3\nset -f\nset -- $4\nif [ \"$c\" = true ]; then set -- --console=plain \"$@\"; fi\nif [ \"$o\" = true ]; then set -- --offline \"$@\"; fi\nif [ \"$w\" = true ] && [ -f gradlew ]; then\n  if [ -x gradlew ]; then exec ./gradlew \"$@\"; fi\n  exec sh ./gradlew \"$@\"\nfi\nexec gradle \"$@\"",
+            "sh",
+            "${setting:useWrapper}",
+            "${setting:offline}",
+            "${setting:consolePlain}",
+            "tasks"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $a = @(); if ($env:WINC_OFFLINE -eq 'true') { $a += '--offline' }; if ($env:WINC_PLAIN -eq 'true') { $a += '--console=plain' }; $a += @($env:WINC_TASKS -split '\\s+' | Where-Object { $_ -ne '' }); if ($env:WINC_WRAPPER -eq 'true' -and (Test-Path -LiteralPath 'gradlew.bat' -PathType Leaf)) { & .\\gradlew.bat @a } else { & gradle @a }; exit $LASTEXITCODE"
           ]
-        }
-      },
-      {
-        "id": "tasks",
-        "title": "%command.tasks%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $a = @(); if ($env:WINC_OFFLINE -eq 'true') { $a += '--offline' }; if ($env:WINC_PLAIN -eq 'true') { $a += '--console=plain' }; $a += @($env:WINC_TASKS -split '\\s+' | Where-Object { $_ -ne '' }); if ($env:WINC_WRAPPER -eq 'true' -and (Test-Path -LiteralPath 'gradlew.bat' -PathType Leaf)) { & .\\gradlew.bat @a } else { & gradle @a }; exit $LASTEXITCODE"
-        ],
+        },
         "env": {
-          "WINC_WRAPPER": "${setting:useWrapper}",
-          "WINC_OFFLINE": "${setting:offline}",
-          "WINC_PLAIN": "${setting:consolePlain}",
-          "WINC_TASKS": "tasks"
+          "default": {},
+          "windows": {
+            "WINC_WRAPPER": "${setting:useWrapper}",
+            "WINC_OFFLINE": "${setting:offline}",
+            "WINC_PLAIN": "${setting:consolePlain}",
+            "WINC_TASKS": "tasks"
+          }
         },
         "cwd": "${project:root}",
         "in": "terminal",
         "save": "all",
-        "platforms": ["windows"],
         "when": {
           "projectFiles": [
             "build.gradle",
@@ -677,49 +468,36 @@
       {
         "id": "dependencies",
         "title": "%command.dependencies%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "w=$1 o=$2 c=$3\nset -f\nset -- $4\nif [ \"$c\" = true ]; then set -- --console=plain \"$@\"; fi\nif [ \"$o\" = true ]; then set -- --offline \"$@\"; fi\nif [ \"$w\" = true ] && [ -f gradlew ]; then\n  if [ -x gradlew ]; then exec ./gradlew \"$@\"; fi\n  exec sh ./gradlew \"$@\"\nfi\nexec gradle \"$@\"",
-          "sh",
-          "${setting:useWrapper}",
-          "${setting:offline}",
-          "${setting:consolePlain}",
-          "dependencies"
-        ],
-        "cwd": "${project:root}",
-        "in": "terminal",
-        "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": {
-          "projectFiles": [
-            "build.gradle",
-            "build.gradle.kts",
-            "settings.gradle",
-            "settings.gradle.kts"
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "w=$1 o=$2 c=$3\nset -f\nset -- $4\nif [ \"$c\" = true ]; then set -- --console=plain \"$@\"; fi\nif [ \"$o\" = true ]; then set -- --offline \"$@\"; fi\nif [ \"$w\" = true ] && [ -f gradlew ]; then\n  if [ -x gradlew ]; then exec ./gradlew \"$@\"; fi\n  exec sh ./gradlew \"$@\"\nfi\nexec gradle \"$@\"",
+            "sh",
+            "${setting:useWrapper}",
+            "${setting:offline}",
+            "${setting:consolePlain}",
+            "dependencies"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $a = @(); if ($env:WINC_OFFLINE -eq 'true') { $a += '--offline' }; if ($env:WINC_PLAIN -eq 'true') { $a += '--console=plain' }; $a += @($env:WINC_TASKS -split '\\s+' | Where-Object { $_ -ne '' }); if ($env:WINC_WRAPPER -eq 'true' -and (Test-Path -LiteralPath 'gradlew.bat' -PathType Leaf)) { & .\\gradlew.bat @a } else { & gradle @a }; exit $LASTEXITCODE"
           ]
-        }
-      },
-      {
-        "id": "dependencies",
-        "title": "%command.dependencies%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $a = @(); if ($env:WINC_OFFLINE -eq 'true') { $a += '--offline' }; if ($env:WINC_PLAIN -eq 'true') { $a += '--console=plain' }; $a += @($env:WINC_TASKS -split '\\s+' | Where-Object { $_ -ne '' }); if ($env:WINC_WRAPPER -eq 'true' -and (Test-Path -LiteralPath 'gradlew.bat' -PathType Leaf)) { & .\\gradlew.bat @a } else { & gradle @a }; exit $LASTEXITCODE"
-        ],
+        },
         "env": {
-          "WINC_WRAPPER": "${setting:useWrapper}",
-          "WINC_OFFLINE": "${setting:offline}",
-          "WINC_PLAIN": "${setting:consolePlain}",
-          "WINC_TASKS": "dependencies"
+          "default": {},
+          "windows": {
+            "WINC_WRAPPER": "${setting:useWrapper}",
+            "WINC_OFFLINE": "${setting:offline}",
+            "WINC_PLAIN": "${setting:consolePlain}",
+            "WINC_TASKS": "dependencies"
+          }
         },
         "cwd": "${project:root}",
         "in": "terminal",
         "save": "all",
-        "platforms": ["windows"],
         "when": {
           "projectFiles": [
             "build.gradle",

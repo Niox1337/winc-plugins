@@ -95,392 +95,304 @@
       {
         "id": "run-file",
         "title": "%command.runFile%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "interp=$1 conda_env=$2 file=$3\nd=$PWD\nwhile :; do\n  if [ -f \"$d/uv.lock\" ] || [ -f \"$d/poetry.lock\" ] || [ -x \"$d/.venv/bin/python\" ]; then break; fi\n  if [ -z \"$d\" ] || [ \"$d\" = / ]; then d=; break; fi\n  d=${d%/*}\n  [ -z \"$d\" ] && d=/\ndone\nif [ -n \"$interp\" ]; then\n  case $interp in \"~/\"*) interp=$HOME/${interp#\"~/\"} ;; esac\n  kind=interp; set -- \"$interp\"\nelif [ -n \"$d\" ] && [ -f \"$d/uv.lock\" ]; then kind=uv; set -- uv run python\nelif [ -n \"$d\" ] && [ -f \"$d/poetry.lock\" ]; then kind=poetry; set -- poetry run python\nelif [ -n \"$d\" ]; then kind=venv; set -- \"$d/.venv/bin/python\"\nelif [ -n \"$conda_env\" ]; then kind=conda; set -- conda run -n \"$conda_env\" --no-capture-output python\nelse kind=system; set -- python3\nfi\nexec \"$@\" \"$file\"",
-          "sh",
-          "${setting:interpreter}",
-          "${setting:condaEnv}",
-          "${file:path}"
-        ],
-        "cwd": "${file:dir}",
-        "in": "terminal",
-        "save": "file",
-        "platforms": ["macos", "linux"],
-        "when": { "extensions": ["py", "pyw"] },
-        "problemPattern": [
-          { "regexp": "^\\s*(File \"([^\"<][^\"]*)\", line (\\d+).*)$", "file": 2, "line": 3, "message": 1 }
-        ]
-      },
-      {
-        "id": "run-file",
-        "title": "%command.runFile%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $d = (Get-Location).Path; $found = $null; while ($d) { if ((Test-Path -LiteralPath (Join-Path $d 'uv.lock')) -or (Test-Path -LiteralPath (Join-Path $d 'poetry.lock')) -or (Test-Path -LiteralPath (Join-Path $d '.venv\\Scripts\\python.exe'))) { $found = $d; break }; $q = Split-Path -Parent $d; if ($q -eq $d) { break }; $d = $q }; $p = @('py'); $kind = 'system'; $i = $env:WINC_INTERP; if ($i) { if ($i.StartsWith('~/') -or $i.StartsWith('~\\')) { $i = Join-Path $HOME $i.Substring(2) }; $p = @($i); $kind = 'interp' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'uv.lock'))) { $p = @('uv', 'run', 'python'); $kind = 'uv' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'poetry.lock'))) { $p = @('poetry', 'run', 'python'); $kind = 'poetry' } elseif ($found) { $p = @((Join-Path $found '.venv\\Scripts\\python.exe')); $kind = 'venv' } elseif ($env:WINC_CONDA_ENV) { $p = @('conda', 'run', '-n', $env:WINC_CONDA_ENV, '--no-capture-output', 'python'); $kind = 'conda' }; $exe = $p[0]; $pre = @($p | Select-Object -Skip 1); & $exe @pre $env:WINC_FILE; exit $LASTEXITCODE"
-        ],
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "interp=$1 conda_env=$2 file=$3\nd=$PWD\nwhile :; do\n  if [ -f \"$d/uv.lock\" ] || [ -f \"$d/poetry.lock\" ] || [ -x \"$d/.venv/bin/python\" ]; then break; fi\n  if [ -z \"$d\" ] || [ \"$d\" = / ]; then d=; break; fi\n  d=${d%/*}\n  [ -z \"$d\" ] && d=/\ndone\nif [ -n \"$interp\" ]; then\n  case $interp in \"~/\"*) interp=$HOME/${interp#\"~/\"} ;; esac\n  kind=interp; set -- \"$interp\"\nelif [ -n \"$d\" ] && [ -f \"$d/uv.lock\" ]; then kind=uv; set -- uv run python\nelif [ -n \"$d\" ] && [ -f \"$d/poetry.lock\" ]; then kind=poetry; set -- poetry run python\nelif [ -n \"$d\" ]; then kind=venv; set -- \"$d/.venv/bin/python\"\nelif [ -n \"$conda_env\" ]; then kind=conda; set -- conda run -n \"$conda_env\" --no-capture-output python\nelse kind=system; set -- python3\nfi\nexec \"$@\" \"$file\"",
+            "sh",
+            "${setting:interpreter}",
+            "${setting:condaEnv}",
+            "${file:path}"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $d = (Get-Location).Path; $found = $null; while ($d) { if ((Test-Path -LiteralPath (Join-Path $d 'uv.lock')) -or (Test-Path -LiteralPath (Join-Path $d 'poetry.lock')) -or (Test-Path -LiteralPath (Join-Path $d '.venv\\Scripts\\python.exe'))) { $found = $d; break }; $q = Split-Path -Parent $d; if ($q -eq $d) { break }; $d = $q }; $p = @('py'); $kind = 'system'; $i = $env:WINC_INTERP; if ($i) { if ($i.StartsWith('~/') -or $i.StartsWith('~\\')) { $i = Join-Path $HOME $i.Substring(2) }; $p = @($i); $kind = 'interp' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'uv.lock'))) { $p = @('uv', 'run', 'python'); $kind = 'uv' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'poetry.lock'))) { $p = @('poetry', 'run', 'python'); $kind = 'poetry' } elseif ($found) { $p = @((Join-Path $found '.venv\\Scripts\\python.exe')); $kind = 'venv' } elseif ($env:WINC_CONDA_ENV) { $p = @('conda', 'run', '-n', $env:WINC_CONDA_ENV, '--no-capture-output', 'python'); $kind = 'conda' }; $exe = $p[0]; $pre = @($p | Select-Object -Skip 1); & $exe @pre $env:WINC_FILE; exit $LASTEXITCODE"
+          ]
+        },
         "env": {
-          "WINC_INTERP": "${setting:interpreter}",
-          "WINC_CONDA_ENV": "${setting:condaEnv}",
-          "WINC_FILE": "${file:path}"
-        },
-        "cwd": "${file:dir}",
-        "in": "terminal",
-        "save": "file",
-        "platforms": ["windows"],
-        "when": { "extensions": ["py", "pyw"] },
-        "problemPattern": [
-          { "regexp": "^\\s*(File \"([^\"<][^\"]*)\", line (\\d+).*)$", "file": 2, "line": 3, "message": 1 }
-        ]
-      },
-      {
-        "id": "run-file-args",
-        "title": "%command.runFileArgs%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "interp=$1 conda_env=$2 file=$3 args=$4\nd=$PWD\nwhile :; do\n  if [ -f \"$d/uv.lock\" ] || [ -f \"$d/poetry.lock\" ] || [ -x \"$d/.venv/bin/python\" ]; then break; fi\n  if [ -z \"$d\" ] || [ \"$d\" = / ]; then d=; break; fi\n  d=${d%/*}\n  [ -z \"$d\" ] && d=/\ndone\nif [ -n \"$interp\" ]; then\n  case $interp in \"~/\"*) interp=$HOME/${interp#\"~/\"} ;; esac\n  kind=interp; set -- \"$interp\"\nelif [ -n \"$d\" ] && [ -f \"$d/uv.lock\" ]; then kind=uv; set -- uv run python\nelif [ -n \"$d\" ] && [ -f \"$d/poetry.lock\" ]; then kind=poetry; set -- poetry run python\nelif [ -n \"$d\" ]; then kind=venv; set -- \"$d/.venv/bin/python\"\nelif [ -n \"$conda_env\" ]; then kind=conda; set -- conda run -n \"$conda_env\" --no-capture-output python\nelse kind=system; set -- python3\nfi\nset -f\nexec \"$@\" \"$file\" $args",
-          "sh",
-          "${setting:interpreter}",
-          "${setting:condaEnv}",
-          "${file:path}",
-          "${input:runArgs}"
-        ],
-        "cwd": "${file:dir}",
-        "in": "terminal",
-        "save": "file",
-        "platforms": ["macos", "linux"],
-        "when": { "extensions": ["py", "pyw"] },
-        "problemPattern": [
-          { "regexp": "^\\s*(File \"([^\"<][^\"]*)\", line (\\d+).*)$", "file": 2, "line": 3, "message": 1 }
-        ]
-      },
-      {
-        "id": "run-file-args",
-        "title": "%command.runFileArgs%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $d = (Get-Location).Path; $found = $null; while ($d) { if ((Test-Path -LiteralPath (Join-Path $d 'uv.lock')) -or (Test-Path -LiteralPath (Join-Path $d 'poetry.lock')) -or (Test-Path -LiteralPath (Join-Path $d '.venv\\Scripts\\python.exe'))) { $found = $d; break }; $q = Split-Path -Parent $d; if ($q -eq $d) { break }; $d = $q }; $p = @('py'); $kind = 'system'; $i = $env:WINC_INTERP; if ($i) { if ($i.StartsWith('~/') -or $i.StartsWith('~\\')) { $i = Join-Path $HOME $i.Substring(2) }; $p = @($i); $kind = 'interp' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'uv.lock'))) { $p = @('uv', 'run', 'python'); $kind = 'uv' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'poetry.lock'))) { $p = @('poetry', 'run', 'python'); $kind = 'poetry' } elseif ($found) { $p = @((Join-Path $found '.venv\\Scripts\\python.exe')); $kind = 'venv' } elseif ($env:WINC_CONDA_ENV) { $p = @('conda', 'run', '-n', $env:WINC_CONDA_ENV, '--no-capture-output', 'python'); $kind = 'conda' }; $exe = $p[0]; $pre = @($p | Select-Object -Skip 1); $a = @($env:WINC_ARGS -split '\\s+' | Where-Object { $_ }); & $exe @pre $env:WINC_FILE @a; exit $LASTEXITCODE"
-        ],
-        "env": {
-          "WINC_INTERP": "${setting:interpreter}",
-          "WINC_CONDA_ENV": "${setting:condaEnv}",
-          "WINC_FILE": "${file:path}",
-          "WINC_ARGS": "${input:runArgs}"
-        },
-        "cwd": "${file:dir}",
-        "in": "terminal",
-        "save": "file",
-        "platforms": ["windows"],
-        "when": { "extensions": ["py", "pyw"] },
-        "problemPattern": [
-          { "regexp": "^\\s*(File \"([^\"<][^\"]*)\", line (\\d+).*)$", "file": 2, "line": 3, "message": 1 }
-        ]
-      },
-      {
-        "id": "run-project",
-        "title": "%command.runProject%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "interp=$1 conda_env=$2 entry=$3\nd=$PWD\nwhile :; do\n  if [ -f \"$d/uv.lock\" ] || [ -f \"$d/poetry.lock\" ] || [ -x \"$d/.venv/bin/python\" ]; then break; fi\n  if [ -z \"$d\" ] || [ \"$d\" = / ]; then d=; break; fi\n  d=${d%/*}\n  [ -z \"$d\" ] && d=/\ndone\nif [ -n \"$interp\" ]; then\n  case $interp in \"~/\"*) interp=$HOME/${interp#\"~/\"} ;; esac\n  kind=interp; set -- \"$interp\"\nelif [ -n \"$d\" ] && [ -f \"$d/uv.lock\" ]; then kind=uv; set -- uv run python\nelif [ -n \"$d\" ] && [ -f \"$d/poetry.lock\" ]; then kind=poetry; set -- poetry run python\nelif [ -n \"$d\" ]; then kind=venv; set -- \"$d/.venv/bin/python\"\nelif [ -n \"$conda_env\" ]; then kind=conda; set -- conda run -n \"$conda_env\" --no-capture-output python\nelse kind=system; set -- python3\nfi\npkg=$(dirname \"$entry\")\nif [ \"$(basename \"$entry\")\" = __main__.py ] && [ -f \"$pkg/__init__.py\" ]; then\n  PYTHONPATH=$(dirname \"$pkg\")${PYTHONPATH:+:$PYTHONPATH}\n  export PYTHONPATH\n  exec \"$@\" -m \"$(basename \"$pkg\")\"\nfi\nexec \"$@\" \"$entry\"",
-          "sh",
-          "${setting:interpreter}",
-          "${setting:condaEnv}",
-          "${input:entry}"
-        ],
-        "cwd": "${project:root}",
-        "in": "terminal",
-        "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": { "projectFiles": ["pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "*.py"] },
-        "problemPattern": [
-          { "regexp": "^\\s*(File \"([^\"<][^\"]*)\", line (\\d+).*)$", "file": 2, "line": 3, "message": 1 }
-        ]
-      },
-      {
-        "id": "run-project",
-        "title": "%command.runProject%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $d = (Get-Location).Path; $found = $null; while ($d) { if ((Test-Path -LiteralPath (Join-Path $d 'uv.lock')) -or (Test-Path -LiteralPath (Join-Path $d 'poetry.lock')) -or (Test-Path -LiteralPath (Join-Path $d '.venv\\Scripts\\python.exe'))) { $found = $d; break }; $q = Split-Path -Parent $d; if ($q -eq $d) { break }; $d = $q }; $p = @('py'); $kind = 'system'; $i = $env:WINC_INTERP; if ($i) { if ($i.StartsWith('~/') -or $i.StartsWith('~\\')) { $i = Join-Path $HOME $i.Substring(2) }; $p = @($i); $kind = 'interp' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'uv.lock'))) { $p = @('uv', 'run', 'python'); $kind = 'uv' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'poetry.lock'))) { $p = @('poetry', 'run', 'python'); $kind = 'poetry' } elseif ($found) { $p = @((Join-Path $found '.venv\\Scripts\\python.exe')); $kind = 'venv' } elseif ($env:WINC_CONDA_ENV) { $p = @('conda', 'run', '-n', $env:WINC_CONDA_ENV, '--no-capture-output', 'python'); $kind = 'conda' }; $exe = $p[0]; $pre = @($p | Select-Object -Skip 1); $e = $env:WINC_ENTRY; $pkg = Split-Path -Parent $e; if ((Split-Path -Leaf $e) -eq '__main__.py' -and (Test-Path -LiteralPath (Join-Path $pkg '__init__.py'))) { $parent = Split-Path -Parent $pkg; if ($env:PYTHONPATH) { $env:PYTHONPATH = $parent + ';' + $env:PYTHONPATH } else { $env:PYTHONPATH = $parent }; & $exe @pre -m (Split-Path -Leaf $pkg) } else { & $exe @pre $e }; exit $LASTEXITCODE"
-        ],
-        "env": {
-          "WINC_INTERP": "${setting:interpreter}",
-          "WINC_CONDA_ENV": "${setting:condaEnv}",
-          "WINC_ENTRY": "${input:entry}"
-        },
-        "cwd": "${project:root}",
-        "in": "terminal",
-        "save": "all",
-        "platforms": ["windows"],
-        "when": { "projectFiles": ["pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "*.py"] },
-        "problemPattern": [
-          { "regexp": "^\\s*(File \"([^\"<][^\"]*)\", line (\\d+).*)$", "file": 2, "line": 3, "message": 1 }
-        ]
-      },
-      {
-        "id": "run-module",
-        "title": "%command.runModule%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "interp=$1 conda_env=$2 module=$3 args=$4\nd=$PWD\nwhile :; do\n  if [ -f \"$d/uv.lock\" ] || [ -f \"$d/poetry.lock\" ] || [ -x \"$d/.venv/bin/python\" ]; then break; fi\n  if [ -z \"$d\" ] || [ \"$d\" = / ]; then d=; break; fi\n  d=${d%/*}\n  [ -z \"$d\" ] && d=/\ndone\nif [ -n \"$interp\" ]; then\n  case $interp in \"~/\"*) interp=$HOME/${interp#\"~/\"} ;; esac\n  kind=interp; set -- \"$interp\"\nelif [ -n \"$d\" ] && [ -f \"$d/uv.lock\" ]; then kind=uv; set -- uv run python\nelif [ -n \"$d\" ] && [ -f \"$d/poetry.lock\" ]; then kind=poetry; set -- poetry run python\nelif [ -n \"$d\" ]; then kind=venv; set -- \"$d/.venv/bin/python\"\nelif [ -n \"$conda_env\" ]; then kind=conda; set -- conda run -n \"$conda_env\" --no-capture-output python\nelse kind=system; set -- python3\nfi\nset -f\nexec \"$@\" -m \"$module\" $args",
-          "sh",
-          "${setting:interpreter}",
-          "${setting:condaEnv}",
-          "${input:module}",
-          "${input:moduleArgs}"
-        ],
-        "cwd": "${project:root}",
-        "in": "terminal",
-        "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": { "projectFiles": ["pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "*.py"] },
-        "problemPattern": [
-          { "regexp": "^\\s*(File \"([^\"<][^\"]*)\", line (\\d+).*)$", "file": 2, "line": 3, "message": 1 }
-        ]
-      },
-      {
-        "id": "run-module",
-        "title": "%command.runModule%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $d = (Get-Location).Path; $found = $null; while ($d) { if ((Test-Path -LiteralPath (Join-Path $d 'uv.lock')) -or (Test-Path -LiteralPath (Join-Path $d 'poetry.lock')) -or (Test-Path -LiteralPath (Join-Path $d '.venv\\Scripts\\python.exe'))) { $found = $d; break }; $q = Split-Path -Parent $d; if ($q -eq $d) { break }; $d = $q }; $p = @('py'); $kind = 'system'; $i = $env:WINC_INTERP; if ($i) { if ($i.StartsWith('~/') -or $i.StartsWith('~\\')) { $i = Join-Path $HOME $i.Substring(2) }; $p = @($i); $kind = 'interp' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'uv.lock'))) { $p = @('uv', 'run', 'python'); $kind = 'uv' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'poetry.lock'))) { $p = @('poetry', 'run', 'python'); $kind = 'poetry' } elseif ($found) { $p = @((Join-Path $found '.venv\\Scripts\\python.exe')); $kind = 'venv' } elseif ($env:WINC_CONDA_ENV) { $p = @('conda', 'run', '-n', $env:WINC_CONDA_ENV, '--no-capture-output', 'python'); $kind = 'conda' }; $exe = $p[0]; $pre = @($p | Select-Object -Skip 1); $a = @($env:WINC_ARGS -split '\\s+' | Where-Object { $_ }); & $exe @pre -m $env:WINC_MODULE @a; exit $LASTEXITCODE"
-        ],
-        "env": {
-          "WINC_INTERP": "${setting:interpreter}",
-          "WINC_CONDA_ENV": "${setting:condaEnv}",
-          "WINC_MODULE": "${input:module}",
-          "WINC_ARGS": "${input:moduleArgs}"
-        },
-        "cwd": "${project:root}",
-        "in": "terminal",
-        "save": "all",
-        "platforms": ["windows"],
-        "when": { "projectFiles": ["pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "*.py"] },
-        "problemPattern": [
-          { "regexp": "^\\s*(File \"([^\"<][^\"]*)\", line (\\d+).*)$", "file": 2, "line": 3, "message": 1 }
-        ]
-      },
-      {
-        "id": "run-tests",
-        "title": "%command.runTests%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "interp=$1 conda_env=$2 runner=$3\nd=$PWD\nwhile :; do\n  if [ -f \"$d/uv.lock\" ] || [ -f \"$d/poetry.lock\" ] || [ -x \"$d/.venv/bin/python\" ]; then break; fi\n  if [ -z \"$d\" ] || [ \"$d\" = / ]; then d=; break; fi\n  d=${d%/*}\n  [ -z \"$d\" ] && d=/\ndone\nif [ -n \"$interp\" ]; then\n  case $interp in \"~/\"*) interp=$HOME/${interp#\"~/\"} ;; esac\n  kind=interp; set -- \"$interp\"\nelif [ -n \"$d\" ] && [ -f \"$d/uv.lock\" ]; then kind=uv; set -- uv run python\nelif [ -n \"$d\" ] && [ -f \"$d/poetry.lock\" ]; then kind=poetry; set -- poetry run python\nelif [ -n \"$d\" ]; then kind=venv; set -- \"$d/.venv/bin/python\"\nelif [ -n \"$conda_env\" ]; then kind=conda; set -- conda run -n \"$conda_env\" --no-capture-output python\nelse kind=system; set -- python3\nfi\nif [ \"$runner\" = auto ]; then\n  if \"$@\" -c 'import pytest' >/dev/null 2>&1; then runner=pytest; else runner=unittest; fi\nfi\nif [ \"$runner\" = pytest ]; then exec \"$@\" -m pytest; fi\nexec \"$@\" -m unittest discover",
-          "sh",
-          "${setting:interpreter}",
-          "${setting:condaEnv}",
-          "${setting:testRunner}"
-        ],
-        "cwd": "${project:root}",
-        "in": "terminal",
-        "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": { "projectFiles": ["pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "*.py"] },
-        "problemPattern": [
-          { "regexp": "^\\s*(File \"([^\"<][^\"]*)\", line (\\d+).*)$", "file": 2, "line": 3, "message": 1 },
-          { "regexp": "^(\\S+\\.py):(\\d+): (.+)$", "file": 1, "line": 2, "message": 3 }
-        ]
-      },
-      {
-        "id": "run-tests",
-        "title": "%command.runTests%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $d = (Get-Location).Path; $found = $null; while ($d) { if ((Test-Path -LiteralPath (Join-Path $d 'uv.lock')) -or (Test-Path -LiteralPath (Join-Path $d 'poetry.lock')) -or (Test-Path -LiteralPath (Join-Path $d '.venv\\Scripts\\python.exe'))) { $found = $d; break }; $q = Split-Path -Parent $d; if ($q -eq $d) { break }; $d = $q }; $p = @('py'); $kind = 'system'; $i = $env:WINC_INTERP; if ($i) { if ($i.StartsWith('~/') -or $i.StartsWith('~\\')) { $i = Join-Path $HOME $i.Substring(2) }; $p = @($i); $kind = 'interp' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'uv.lock'))) { $p = @('uv', 'run', 'python'); $kind = 'uv' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'poetry.lock'))) { $p = @('poetry', 'run', 'python'); $kind = 'poetry' } elseif ($found) { $p = @((Join-Path $found '.venv\\Scripts\\python.exe')); $kind = 'venv' } elseif ($env:WINC_CONDA_ENV) { $p = @('conda', 'run', '-n', $env:WINC_CONDA_ENV, '--no-capture-output', 'python'); $kind = 'conda' }; $exe = $p[0]; $pre = @($p | Select-Object -Skip 1); $r = $env:WINC_RUNNER; if ($r -eq 'auto') { & $exe @pre -c 'import pytest' 2>$null; if ($LASTEXITCODE -eq 0) { $r = 'pytest' } else { $r = 'unittest' } }; if ($r -eq 'pytest') { & $exe @pre -m pytest } else { & $exe @pre -m unittest discover }; exit $LASTEXITCODE"
-        ],
-        "env": {
-          "WINC_INTERP": "${setting:interpreter}",
-          "WINC_CONDA_ENV": "${setting:condaEnv}",
-          "WINC_RUNNER": "${setting:testRunner}"
-        },
-        "cwd": "${project:root}",
-        "in": "terminal",
-        "save": "all",
-        "platforms": ["windows"],
-        "when": { "projectFiles": ["pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "*.py"] },
-        "problemPattern": [
-          { "regexp": "^\\s*(File \"([^\"<][^\"]*)\", line (\\d+).*)$", "file": 2, "line": 3, "message": 1 },
-          { "regexp": "^(\\S+\\.py):(\\d+): (.+)$", "file": 1, "line": 2, "message": 3 }
-        ]
-      },
-      {
-        "id": "run-test-file",
-        "title": "%command.runTestFile%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "interp=$1 conda_env=$2 runner=$3 file=$4\nd=$PWD\nwhile :; do\n  if [ -f \"$d/uv.lock\" ] || [ -f \"$d/poetry.lock\" ] || [ -x \"$d/.venv/bin/python\" ]; then break; fi\n  if [ -z \"$d\" ] || [ \"$d\" = / ]; then d=; break; fi\n  d=${d%/*}\n  [ -z \"$d\" ] && d=/\ndone\nif [ -n \"$interp\" ]; then\n  case $interp in \"~/\"*) interp=$HOME/${interp#\"~/\"} ;; esac\n  kind=interp; set -- \"$interp\"\nelif [ -n \"$d\" ] && [ -f \"$d/uv.lock\" ]; then kind=uv; set -- uv run python\nelif [ -n \"$d\" ] && [ -f \"$d/poetry.lock\" ]; then kind=poetry; set -- poetry run python\nelif [ -n \"$d\" ]; then kind=venv; set -- \"$d/.venv/bin/python\"\nelif [ -n \"$conda_env\" ]; then kind=conda; set -- conda run -n \"$conda_env\" --no-capture-output python\nelse kind=system; set -- python3\nfi\nif [ \"$runner\" = auto ]; then\n  if \"$@\" -c 'import pytest' >/dev/null 2>&1; then runner=pytest; else runner=unittest; fi\nfi\nif [ \"$runner\" = pytest ]; then exec \"$@\" -m pytest \"$file\"; fi\nexec \"$@\" -m unittest \"$file\"",
-          "sh",
-          "${setting:interpreter}",
-          "${setting:condaEnv}",
-          "${setting:testRunner}",
-          "${file:path}"
-        ],
-        "cwd": "${project:root}",
-        "in": "terminal",
-        "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": {
-          "extensions": ["py"],
-          "projectFiles": ["pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "*.py"]
-        },
-        "problemPattern": [
-          { "regexp": "^\\s*(File \"([^\"<][^\"]*)\", line (\\d+).*)$", "file": 2, "line": 3, "message": 1 },
-          { "regexp": "^(\\S+\\.py):(\\d+): (.+)$", "file": 1, "line": 2, "message": 3 }
-        ]
-      },
-      {
-        "id": "run-test-file",
-        "title": "%command.runTestFile%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $d = (Get-Location).Path; $found = $null; while ($d) { if ((Test-Path -LiteralPath (Join-Path $d 'uv.lock')) -or (Test-Path -LiteralPath (Join-Path $d 'poetry.lock')) -or (Test-Path -LiteralPath (Join-Path $d '.venv\\Scripts\\python.exe'))) { $found = $d; break }; $q = Split-Path -Parent $d; if ($q -eq $d) { break }; $d = $q }; $p = @('py'); $kind = 'system'; $i = $env:WINC_INTERP; if ($i) { if ($i.StartsWith('~/') -or $i.StartsWith('~\\')) { $i = Join-Path $HOME $i.Substring(2) }; $p = @($i); $kind = 'interp' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'uv.lock'))) { $p = @('uv', 'run', 'python'); $kind = 'uv' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'poetry.lock'))) { $p = @('poetry', 'run', 'python'); $kind = 'poetry' } elseif ($found) { $p = @((Join-Path $found '.venv\\Scripts\\python.exe')); $kind = 'venv' } elseif ($env:WINC_CONDA_ENV) { $p = @('conda', 'run', '-n', $env:WINC_CONDA_ENV, '--no-capture-output', 'python'); $kind = 'conda' }; $exe = $p[0]; $pre = @($p | Select-Object -Skip 1); $r = $env:WINC_RUNNER; if ($r -eq 'auto') { & $exe @pre -c 'import pytest' 2>$null; if ($LASTEXITCODE -eq 0) { $r = 'pytest' } else { $r = 'unittest' } }; if ($r -eq 'pytest') { & $exe @pre -m pytest $env:WINC_FILE } else { & $exe @pre -m unittest $env:WINC_FILE }; exit $LASTEXITCODE"
-        ],
-        "env": {
-          "WINC_INTERP": "${setting:interpreter}",
-          "WINC_CONDA_ENV": "${setting:condaEnv}",
-          "WINC_RUNNER": "${setting:testRunner}",
-          "WINC_FILE": "${file:path}"
-        },
-        "cwd": "${project:root}",
-        "in": "terminal",
-        "save": "all",
-        "platforms": ["windows"],
-        "when": {
-          "extensions": ["py"],
-          "projectFiles": ["pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "*.py"]
-        },
-        "problemPattern": [
-          { "regexp": "^\\s*(File \"([^\"<][^\"]*)\", line (\\d+).*)$", "file": 2, "line": 3, "message": 1 },
-          { "regexp": "^(\\S+\\.py):(\\d+): (.+)$", "file": 1, "line": 2, "message": 3 }
-        ]
-      },
-      {
-        "id": "run-test-at-cursor",
-        "title": "%command.runTestAtCursor%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "interp=$1 conda_env=$2 runner=$3 file=$4 line=$5\nd=$PWD\nwhile :; do\n  if [ -f \"$d/uv.lock\" ] || [ -f \"$d/poetry.lock\" ] || [ -x \"$d/.venv/bin/python\" ]; then break; fi\n  if [ -z \"$d\" ] || [ \"$d\" = / ]; then d=; break; fi\n  d=${d%/*}\n  [ -z \"$d\" ] && d=/\ndone\nif [ -n \"$interp\" ]; then\n  case $interp in \"~/\"*) interp=$HOME/${interp#\"~/\"} ;; esac\n  kind=interp; set -- \"$interp\"\nelif [ -n \"$d\" ] && [ -f \"$d/uv.lock\" ]; then kind=uv; set -- uv run python\nelif [ -n \"$d\" ] && [ -f \"$d/poetry.lock\" ]; then kind=poetry; set -- poetry run python\nelif [ -n \"$d\" ]; then kind=venv; set -- \"$d/.venv/bin/python\"\nelif [ -n \"$conda_env\" ]; then kind=conda; set -- conda run -n \"$conda_env\" --no-capture-output python\nelse kind=system; set -- python3\nfi\nnode=$(awk -v n=\"$line\" 'NR > n { exit } /^class[ \\t]+[A-Za-z_]/ { c = $0; sub(/^class[ \\t]+/, \"\", c); sub(/[^A-Za-z0-9_].*/, \"\", c); cls = c; fn = \"\"; next } /^[^ \\t#@]/ { cls = \"\"; fn = \"\" } /^[ \\t]*(async[ \\t]+)?def[ \\t]+test/ { t = $0; ind = (t ~ /^[ \\t]/); sub(/^[ \\t]*(async[ \\t]+)?def[ \\t]+/, \"\", t); sub(/[^A-Za-z0-9_].*/, \"\", t); if (!ind) cls = \"\"; fn = t } END { if (cls != \"\" && fn != \"\") print cls \"::\" fn; else if (fn != \"\") print fn; else print cls }' \"$file\")\nif [ -z \"$node\" ]; then echo \"No test class or test function found at or above line $line\" >&2; exit 1; fi\nif [ \"$runner\" = auto ]; then\n  if \"$@\" -c 'import pytest' >/dev/null 2>&1; then runner=pytest; else runner=unittest; fi\nfi\nif [ \"$runner\" = pytest ]; then exec \"$@\" -m pytest \"$file::$node\"; fi\nexec \"$@\" -m unittest \"$file\" -k \"$(printf '%s' \"$node\" | sed 's/::/./')\"",
-          "sh",
-          "${setting:interpreter}",
-          "${setting:condaEnv}",
-          "${setting:testRunner}",
-          "${file:path}",
-          "${file:line}"
-        ],
-        "cwd": "${project:root}",
-        "in": "terminal",
-        "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": {
-          "extensions": ["py"],
-          "projectFiles": ["pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "*.py"]
-        },
-        "problemPattern": [
-          { "regexp": "^\\s*(File \"([^\"<][^\"]*)\", line (\\d+).*)$", "file": 2, "line": 3, "message": 1 },
-          { "regexp": "^(\\S+\\.py):(\\d+): (.+)$", "file": 1, "line": 2, "message": 3 }
-        ]
-      },
-      {
-        "id": "run-test-at-cursor",
-        "title": "%command.runTestAtCursor%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $d = (Get-Location).Path; $found = $null; while ($d) { if ((Test-Path -LiteralPath (Join-Path $d 'uv.lock')) -or (Test-Path -LiteralPath (Join-Path $d 'poetry.lock')) -or (Test-Path -LiteralPath (Join-Path $d '.venv\\Scripts\\python.exe'))) { $found = $d; break }; $q = Split-Path -Parent $d; if ($q -eq $d) { break }; $d = $q }; $p = @('py'); $kind = 'system'; $i = $env:WINC_INTERP; if ($i) { if ($i.StartsWith('~/') -or $i.StartsWith('~\\')) { $i = Join-Path $HOME $i.Substring(2) }; $p = @($i); $kind = 'interp' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'uv.lock'))) { $p = @('uv', 'run', 'python'); $kind = 'uv' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'poetry.lock'))) { $p = @('poetry', 'run', 'python'); $kind = 'poetry' } elseif ($found) { $p = @((Join-Path $found '.venv\\Scripts\\python.exe')); $kind = 'venv' } elseif ($env:WINC_CONDA_ENV) { $p = @('conda', 'run', '-n', $env:WINC_CONDA_ENV, '--no-capture-output', 'python'); $kind = 'conda' }; $exe = $p[0]; $pre = @($p | Select-Object -Skip 1); $n = [int]$env:WINC_LINE; $cls = ''; $fn = ''; $k = 0; foreach ($l in [IO.File]::ReadLines($env:WINC_FILE)) { $k++; if ($k -gt $n) { break }; if ($l -cmatch '^class\\s+([A-Za-z_][A-Za-z0-9_]*)') { $cls = $Matches[1]; $fn = ''; continue }; if ($l -cmatch '^[^\\s#@]') { $cls = ''; $fn = '' }; if ($l -cmatch '^(\\s*)(async\\s+)?def\\s+(test[A-Za-z0-9_]*)') { if ($Matches[1] -eq '') { $cls = '' }; $fn = $Matches[3] } }; if ($cls -and $fn) { $node = $cls + '::' + $fn } elseif ($fn) { $node = $fn } else { $node = $cls }; if (-not $node) { [Console]::Error.WriteLine('No test class or test function found at or above line ' + $n); exit 1 }; $r = $env:WINC_RUNNER; if ($r -eq 'auto') { & $exe @pre -c 'import pytest' 2>$null; if ($LASTEXITCODE -eq 0) { $r = 'pytest' } else { $r = 'unittest' } }; if ($r -eq 'pytest') { & $exe @pre -m pytest ($env:WINC_FILE + '::' + $node) } else { & $exe @pre -m unittest $env:WINC_FILE -k $node.Replace('::', '.') }; exit $LASTEXITCODE"
-        ],
-        "env": {
-          "WINC_INTERP": "${setting:interpreter}",
-          "WINC_CONDA_ENV": "${setting:condaEnv}",
-          "WINC_RUNNER": "${setting:testRunner}",
-          "WINC_FILE": "${file:path}",
-          "WINC_LINE": "${file:line}"
-        },
-        "cwd": "${project:root}",
-        "in": "terminal",
-        "save": "all",
-        "platforms": ["windows"],
-        "when": {
-          "extensions": ["py"],
-          "projectFiles": ["pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "*.py"]
-        },
-        "problemPattern": [
-          { "regexp": "^\\s*(File \"([^\"<][^\"]*)\", line (\\d+).*)$", "file": 2, "line": 3, "message": 1 },
-          { "regexp": "^(\\S+\\.py):(\\d+): (.+)$", "file": 1, "line": 2, "message": 3 }
-        ]
-      },
-      {
-        "id": "ruff-check",
-        "title": "%command.ruffCheck%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "interp=$1 conda_env=$2 tool=ruff\nd=$PWD\nwhile :; do\n  if [ -f \"$d/uv.lock\" ] || [ -f \"$d/poetry.lock\" ] || [ -x \"$d/.venv/bin/python\" ]; then break; fi\n  if [ -z \"$d\" ] || [ \"$d\" = / ]; then d=; break; fi\n  d=${d%/*}\n  [ -z \"$d\" ] && d=/\ndone\nif [ -n \"$interp\" ]; then\n  case $interp in \"~/\"*) interp=$HOME/${interp#\"~/\"} ;; esac\n  kind=interp; set -- \"$interp\"\nelif [ -n \"$d\" ] && [ -f \"$d/uv.lock\" ]; then kind=uv; set -- uv run python\nelif [ -n \"$d\" ] && [ -f \"$d/poetry.lock\" ]; then kind=poetry; set -- poetry run python\nelif [ -n \"$d\" ]; then kind=venv; set -- \"$d/.venv/bin/python\"\nelif [ -n \"$conda_env\" ]; then kind=conda; set -- conda run -n \"$conda_env\" --no-capture-output python\nelse kind=system; set -- python3\nfi\nif [ -n \"$d\" ] && [ -x \"$d/.venv/bin/$tool\" ]; then t=$d/.venv/bin/$tool; else t=$tool; fi\nexec \"$t\" check --output-format=concise --no-fix .",
-          "sh",
-          "${setting:interpreter}",
-          "${setting:condaEnv}"
-        ],
-        "cwd": "${project:root}",
-        "in": "background",
-        "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": { "projectFiles": ["pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "*.py"] },
-        "problemPattern": [
-          {
-            "regexp": "^(.+?\\.pyi?):(\\d+):(\\d+): ([A-Z]+[0-9]+|[a-z]+(?:-[a-z]+)*):? (?:\\[\\*\\] )?(.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "code": 4,
-            "message": 5
+          "default": {},
+          "windows": {
+            "WINC_INTERP": "${setting:interpreter}",
+            "WINC_CONDA_ENV": "${setting:condaEnv}",
+            "WINC_FILE": "${file:path}"
           }
+        },
+        "cwd": "${file:dir}",
+        "in": "terminal",
+        "save": "file",
+        "when": { "extensions": ["py", "pyw"] },
+        "problemPattern": [
+          { "regexp": "^\\s*(File \"([^\"<][^\"]*)\", line (\\d+).*)$", "file": 2, "line": 3, "message": 1 }
+        ]
+      },
+      {
+        "id": "run-file-args",
+        "title": "%command.runFileArgs%",
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "interp=$1 conda_env=$2 file=$3 args=$4\nd=$PWD\nwhile :; do\n  if [ -f \"$d/uv.lock\" ] || [ -f \"$d/poetry.lock\" ] || [ -x \"$d/.venv/bin/python\" ]; then break; fi\n  if [ -z \"$d\" ] || [ \"$d\" = / ]; then d=; break; fi\n  d=${d%/*}\n  [ -z \"$d\" ] && d=/\ndone\nif [ -n \"$interp\" ]; then\n  case $interp in \"~/\"*) interp=$HOME/${interp#\"~/\"} ;; esac\n  kind=interp; set -- \"$interp\"\nelif [ -n \"$d\" ] && [ -f \"$d/uv.lock\" ]; then kind=uv; set -- uv run python\nelif [ -n \"$d\" ] && [ -f \"$d/poetry.lock\" ]; then kind=poetry; set -- poetry run python\nelif [ -n \"$d\" ]; then kind=venv; set -- \"$d/.venv/bin/python\"\nelif [ -n \"$conda_env\" ]; then kind=conda; set -- conda run -n \"$conda_env\" --no-capture-output python\nelse kind=system; set -- python3\nfi\nset -f\nexec \"$@\" \"$file\" $args",
+            "sh",
+            "${setting:interpreter}",
+            "${setting:condaEnv}",
+            "${file:path}",
+            "${input:runArgs}"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $d = (Get-Location).Path; $found = $null; while ($d) { if ((Test-Path -LiteralPath (Join-Path $d 'uv.lock')) -or (Test-Path -LiteralPath (Join-Path $d 'poetry.lock')) -or (Test-Path -LiteralPath (Join-Path $d '.venv\\Scripts\\python.exe'))) { $found = $d; break }; $q = Split-Path -Parent $d; if ($q -eq $d) { break }; $d = $q }; $p = @('py'); $kind = 'system'; $i = $env:WINC_INTERP; if ($i) { if ($i.StartsWith('~/') -or $i.StartsWith('~\\')) { $i = Join-Path $HOME $i.Substring(2) }; $p = @($i); $kind = 'interp' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'uv.lock'))) { $p = @('uv', 'run', 'python'); $kind = 'uv' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'poetry.lock'))) { $p = @('poetry', 'run', 'python'); $kind = 'poetry' } elseif ($found) { $p = @((Join-Path $found '.venv\\Scripts\\python.exe')); $kind = 'venv' } elseif ($env:WINC_CONDA_ENV) { $p = @('conda', 'run', '-n', $env:WINC_CONDA_ENV, '--no-capture-output', 'python'); $kind = 'conda' }; $exe = $p[0]; $pre = @($p | Select-Object -Skip 1); $a = @($env:WINC_ARGS -split '\\s+' | Where-Object { $_ }); & $exe @pre $env:WINC_FILE @a; exit $LASTEXITCODE"
+          ]
+        },
+        "env": {
+          "default": {},
+          "windows": {
+            "WINC_INTERP": "${setting:interpreter}",
+            "WINC_CONDA_ENV": "${setting:condaEnv}",
+            "WINC_FILE": "${file:path}",
+            "WINC_ARGS": "${input:runArgs}"
+          }
+        },
+        "cwd": "${file:dir}",
+        "in": "terminal",
+        "save": "file",
+        "when": { "extensions": ["py", "pyw"] },
+        "problemPattern": [
+          { "regexp": "^\\s*(File \"([^\"<][^\"]*)\", line (\\d+).*)$", "file": 2, "line": 3, "message": 1 }
+        ]
+      },
+      {
+        "id": "run-project",
+        "title": "%command.runProject%",
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "interp=$1 conda_env=$2 entry=$3\nd=$PWD\nwhile :; do\n  if [ -f \"$d/uv.lock\" ] || [ -f \"$d/poetry.lock\" ] || [ -x \"$d/.venv/bin/python\" ]; then break; fi\n  if [ -z \"$d\" ] || [ \"$d\" = / ]; then d=; break; fi\n  d=${d%/*}\n  [ -z \"$d\" ] && d=/\ndone\nif [ -n \"$interp\" ]; then\n  case $interp in \"~/\"*) interp=$HOME/${interp#\"~/\"} ;; esac\n  kind=interp; set -- \"$interp\"\nelif [ -n \"$d\" ] && [ -f \"$d/uv.lock\" ]; then kind=uv; set -- uv run python\nelif [ -n \"$d\" ] && [ -f \"$d/poetry.lock\" ]; then kind=poetry; set -- poetry run python\nelif [ -n \"$d\" ]; then kind=venv; set -- \"$d/.venv/bin/python\"\nelif [ -n \"$conda_env\" ]; then kind=conda; set -- conda run -n \"$conda_env\" --no-capture-output python\nelse kind=system; set -- python3\nfi\npkg=$(dirname \"$entry\")\nif [ \"$(basename \"$entry\")\" = __main__.py ] && [ -f \"$pkg/__init__.py\" ]; then\n  PYTHONPATH=$(dirname \"$pkg\")${PYTHONPATH:+:$PYTHONPATH}\n  export PYTHONPATH\n  exec \"$@\" -m \"$(basename \"$pkg\")\"\nfi\nexec \"$@\" \"$entry\"",
+            "sh",
+            "${setting:interpreter}",
+            "${setting:condaEnv}",
+            "${input:entry}"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $d = (Get-Location).Path; $found = $null; while ($d) { if ((Test-Path -LiteralPath (Join-Path $d 'uv.lock')) -or (Test-Path -LiteralPath (Join-Path $d 'poetry.lock')) -or (Test-Path -LiteralPath (Join-Path $d '.venv\\Scripts\\python.exe'))) { $found = $d; break }; $q = Split-Path -Parent $d; if ($q -eq $d) { break }; $d = $q }; $p = @('py'); $kind = 'system'; $i = $env:WINC_INTERP; if ($i) { if ($i.StartsWith('~/') -or $i.StartsWith('~\\')) { $i = Join-Path $HOME $i.Substring(2) }; $p = @($i); $kind = 'interp' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'uv.lock'))) { $p = @('uv', 'run', 'python'); $kind = 'uv' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'poetry.lock'))) { $p = @('poetry', 'run', 'python'); $kind = 'poetry' } elseif ($found) { $p = @((Join-Path $found '.venv\\Scripts\\python.exe')); $kind = 'venv' } elseif ($env:WINC_CONDA_ENV) { $p = @('conda', 'run', '-n', $env:WINC_CONDA_ENV, '--no-capture-output', 'python'); $kind = 'conda' }; $exe = $p[0]; $pre = @($p | Select-Object -Skip 1); $e = $env:WINC_ENTRY; $pkg = Split-Path -Parent $e; if ((Split-Path -Leaf $e) -eq '__main__.py' -and (Test-Path -LiteralPath (Join-Path $pkg '__init__.py'))) { $parent = Split-Path -Parent $pkg; if ($env:PYTHONPATH) { $env:PYTHONPATH = $parent + ';' + $env:PYTHONPATH } else { $env:PYTHONPATH = $parent }; & $exe @pre -m (Split-Path -Leaf $pkg) } else { & $exe @pre $e }; exit $LASTEXITCODE"
+          ]
+        },
+        "env": {
+          "default": {},
+          "windows": {
+            "WINC_INTERP": "${setting:interpreter}",
+            "WINC_CONDA_ENV": "${setting:condaEnv}",
+            "WINC_ENTRY": "${input:entry}"
+          }
+        },
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "when": { "projectFiles": ["pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "*.py"] },
+        "problemPattern": [
+          { "regexp": "^\\s*(File \"([^\"<][^\"]*)\", line (\\d+).*)$", "file": 2, "line": 3, "message": 1 }
+        ]
+      },
+      {
+        "id": "run-module",
+        "title": "%command.runModule%",
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "interp=$1 conda_env=$2 module=$3 args=$4\nd=$PWD\nwhile :; do\n  if [ -f \"$d/uv.lock\" ] || [ -f \"$d/poetry.lock\" ] || [ -x \"$d/.venv/bin/python\" ]; then break; fi\n  if [ -z \"$d\" ] || [ \"$d\" = / ]; then d=; break; fi\n  d=${d%/*}\n  [ -z \"$d\" ] && d=/\ndone\nif [ -n \"$interp\" ]; then\n  case $interp in \"~/\"*) interp=$HOME/${interp#\"~/\"} ;; esac\n  kind=interp; set -- \"$interp\"\nelif [ -n \"$d\" ] && [ -f \"$d/uv.lock\" ]; then kind=uv; set -- uv run python\nelif [ -n \"$d\" ] && [ -f \"$d/poetry.lock\" ]; then kind=poetry; set -- poetry run python\nelif [ -n \"$d\" ]; then kind=venv; set -- \"$d/.venv/bin/python\"\nelif [ -n \"$conda_env\" ]; then kind=conda; set -- conda run -n \"$conda_env\" --no-capture-output python\nelse kind=system; set -- python3\nfi\nset -f\nexec \"$@\" -m \"$module\" $args",
+            "sh",
+            "${setting:interpreter}",
+            "${setting:condaEnv}",
+            "${input:module}",
+            "${input:moduleArgs}"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $d = (Get-Location).Path; $found = $null; while ($d) { if ((Test-Path -LiteralPath (Join-Path $d 'uv.lock')) -or (Test-Path -LiteralPath (Join-Path $d 'poetry.lock')) -or (Test-Path -LiteralPath (Join-Path $d '.venv\\Scripts\\python.exe'))) { $found = $d; break }; $q = Split-Path -Parent $d; if ($q -eq $d) { break }; $d = $q }; $p = @('py'); $kind = 'system'; $i = $env:WINC_INTERP; if ($i) { if ($i.StartsWith('~/') -or $i.StartsWith('~\\')) { $i = Join-Path $HOME $i.Substring(2) }; $p = @($i); $kind = 'interp' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'uv.lock'))) { $p = @('uv', 'run', 'python'); $kind = 'uv' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'poetry.lock'))) { $p = @('poetry', 'run', 'python'); $kind = 'poetry' } elseif ($found) { $p = @((Join-Path $found '.venv\\Scripts\\python.exe')); $kind = 'venv' } elseif ($env:WINC_CONDA_ENV) { $p = @('conda', 'run', '-n', $env:WINC_CONDA_ENV, '--no-capture-output', 'python'); $kind = 'conda' }; $exe = $p[0]; $pre = @($p | Select-Object -Skip 1); $a = @($env:WINC_ARGS -split '\\s+' | Where-Object { $_ }); & $exe @pre -m $env:WINC_MODULE @a; exit $LASTEXITCODE"
+          ]
+        },
+        "env": {
+          "default": {},
+          "windows": {
+            "WINC_INTERP": "${setting:interpreter}",
+            "WINC_CONDA_ENV": "${setting:condaEnv}",
+            "WINC_MODULE": "${input:module}",
+            "WINC_ARGS": "${input:moduleArgs}"
+          }
+        },
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "when": { "projectFiles": ["pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "*.py"] },
+        "problemPattern": [
+          { "regexp": "^\\s*(File \"([^\"<][^\"]*)\", line (\\d+).*)$", "file": 2, "line": 3, "message": 1 }
+        ]
+      },
+      {
+        "id": "run-tests",
+        "title": "%command.runTests%",
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "interp=$1 conda_env=$2 runner=$3\nd=$PWD\nwhile :; do\n  if [ -f \"$d/uv.lock\" ] || [ -f \"$d/poetry.lock\" ] || [ -x \"$d/.venv/bin/python\" ]; then break; fi\n  if [ -z \"$d\" ] || [ \"$d\" = / ]; then d=; break; fi\n  d=${d%/*}\n  [ -z \"$d\" ] && d=/\ndone\nif [ -n \"$interp\" ]; then\n  case $interp in \"~/\"*) interp=$HOME/${interp#\"~/\"} ;; esac\n  kind=interp; set -- \"$interp\"\nelif [ -n \"$d\" ] && [ -f \"$d/uv.lock\" ]; then kind=uv; set -- uv run python\nelif [ -n \"$d\" ] && [ -f \"$d/poetry.lock\" ]; then kind=poetry; set -- poetry run python\nelif [ -n \"$d\" ]; then kind=venv; set -- \"$d/.venv/bin/python\"\nelif [ -n \"$conda_env\" ]; then kind=conda; set -- conda run -n \"$conda_env\" --no-capture-output python\nelse kind=system; set -- python3\nfi\nif [ \"$runner\" = auto ]; then\n  if \"$@\" -c 'import pytest' >/dev/null 2>&1; then runner=pytest; else runner=unittest; fi\nfi\nif [ \"$runner\" = pytest ]; then exec \"$@\" -m pytest; fi\nexec \"$@\" -m unittest discover",
+            "sh",
+            "${setting:interpreter}",
+            "${setting:condaEnv}",
+            "${setting:testRunner}"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $d = (Get-Location).Path; $found = $null; while ($d) { if ((Test-Path -LiteralPath (Join-Path $d 'uv.lock')) -or (Test-Path -LiteralPath (Join-Path $d 'poetry.lock')) -or (Test-Path -LiteralPath (Join-Path $d '.venv\\Scripts\\python.exe'))) { $found = $d; break }; $q = Split-Path -Parent $d; if ($q -eq $d) { break }; $d = $q }; $p = @('py'); $kind = 'system'; $i = $env:WINC_INTERP; if ($i) { if ($i.StartsWith('~/') -or $i.StartsWith('~\\')) { $i = Join-Path $HOME $i.Substring(2) }; $p = @($i); $kind = 'interp' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'uv.lock'))) { $p = @('uv', 'run', 'python'); $kind = 'uv' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'poetry.lock'))) { $p = @('poetry', 'run', 'python'); $kind = 'poetry' } elseif ($found) { $p = @((Join-Path $found '.venv\\Scripts\\python.exe')); $kind = 'venv' } elseif ($env:WINC_CONDA_ENV) { $p = @('conda', 'run', '-n', $env:WINC_CONDA_ENV, '--no-capture-output', 'python'); $kind = 'conda' }; $exe = $p[0]; $pre = @($p | Select-Object -Skip 1); $r = $env:WINC_RUNNER; if ($r -eq 'auto') { & $exe @pre -c 'import pytest' 2>$null; if ($LASTEXITCODE -eq 0) { $r = 'pytest' } else { $r = 'unittest' } }; if ($r -eq 'pytest') { & $exe @pre -m pytest } else { & $exe @pre -m unittest discover }; exit $LASTEXITCODE"
+          ]
+        },
+        "env": {
+          "default": {},
+          "windows": {
+            "WINC_INTERP": "${setting:interpreter}",
+            "WINC_CONDA_ENV": "${setting:condaEnv}",
+            "WINC_RUNNER": "${setting:testRunner}"
+          }
+        },
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "when": { "projectFiles": ["pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "*.py"] },
+        "problemPattern": [
+          { "regexp": "^\\s*(File \"([^\"<][^\"]*)\", line (\\d+).*)$", "file": 2, "line": 3, "message": 1 },
+          { "regexp": "^(\\S+\\.py):(\\d+): (.+)$", "file": 1, "line": 2, "message": 3 }
+        ]
+      },
+      {
+        "id": "run-test-file",
+        "title": "%command.runTestFile%",
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "interp=$1 conda_env=$2 runner=$3 file=$4\nd=$PWD\nwhile :; do\n  if [ -f \"$d/uv.lock\" ] || [ -f \"$d/poetry.lock\" ] || [ -x \"$d/.venv/bin/python\" ]; then break; fi\n  if [ -z \"$d\" ] || [ \"$d\" = / ]; then d=; break; fi\n  d=${d%/*}\n  [ -z \"$d\" ] && d=/\ndone\nif [ -n \"$interp\" ]; then\n  case $interp in \"~/\"*) interp=$HOME/${interp#\"~/\"} ;; esac\n  kind=interp; set -- \"$interp\"\nelif [ -n \"$d\" ] && [ -f \"$d/uv.lock\" ]; then kind=uv; set -- uv run python\nelif [ -n \"$d\" ] && [ -f \"$d/poetry.lock\" ]; then kind=poetry; set -- poetry run python\nelif [ -n \"$d\" ]; then kind=venv; set -- \"$d/.venv/bin/python\"\nelif [ -n \"$conda_env\" ]; then kind=conda; set -- conda run -n \"$conda_env\" --no-capture-output python\nelse kind=system; set -- python3\nfi\nif [ \"$runner\" = auto ]; then\n  if \"$@\" -c 'import pytest' >/dev/null 2>&1; then runner=pytest; else runner=unittest; fi\nfi\nif [ \"$runner\" = pytest ]; then exec \"$@\" -m pytest \"$file\"; fi\nexec \"$@\" -m unittest \"$file\"",
+            "sh",
+            "${setting:interpreter}",
+            "${setting:condaEnv}",
+            "${setting:testRunner}",
+            "${file:path}"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $d = (Get-Location).Path; $found = $null; while ($d) { if ((Test-Path -LiteralPath (Join-Path $d 'uv.lock')) -or (Test-Path -LiteralPath (Join-Path $d 'poetry.lock')) -or (Test-Path -LiteralPath (Join-Path $d '.venv\\Scripts\\python.exe'))) { $found = $d; break }; $q = Split-Path -Parent $d; if ($q -eq $d) { break }; $d = $q }; $p = @('py'); $kind = 'system'; $i = $env:WINC_INTERP; if ($i) { if ($i.StartsWith('~/') -or $i.StartsWith('~\\')) { $i = Join-Path $HOME $i.Substring(2) }; $p = @($i); $kind = 'interp' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'uv.lock'))) { $p = @('uv', 'run', 'python'); $kind = 'uv' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'poetry.lock'))) { $p = @('poetry', 'run', 'python'); $kind = 'poetry' } elseif ($found) { $p = @((Join-Path $found '.venv\\Scripts\\python.exe')); $kind = 'venv' } elseif ($env:WINC_CONDA_ENV) { $p = @('conda', 'run', '-n', $env:WINC_CONDA_ENV, '--no-capture-output', 'python'); $kind = 'conda' }; $exe = $p[0]; $pre = @($p | Select-Object -Skip 1); $r = $env:WINC_RUNNER; if ($r -eq 'auto') { & $exe @pre -c 'import pytest' 2>$null; if ($LASTEXITCODE -eq 0) { $r = 'pytest' } else { $r = 'unittest' } }; if ($r -eq 'pytest') { & $exe @pre -m pytest $env:WINC_FILE } else { & $exe @pre -m unittest $env:WINC_FILE }; exit $LASTEXITCODE"
+          ]
+        },
+        "env": {
+          "default": {},
+          "windows": {
+            "WINC_INTERP": "${setting:interpreter}",
+            "WINC_CONDA_ENV": "${setting:condaEnv}",
+            "WINC_RUNNER": "${setting:testRunner}",
+            "WINC_FILE": "${file:path}"
+          }
+        },
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "when": {
+          "extensions": ["py"],
+          "projectFiles": ["pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "*.py"]
+        },
+        "problemPattern": [
+          { "regexp": "^\\s*(File \"([^\"<][^\"]*)\", line (\\d+).*)$", "file": 2, "line": 3, "message": 1 },
+          { "regexp": "^(\\S+\\.py):(\\d+): (.+)$", "file": 1, "line": 2, "message": 3 }
+        ]
+      },
+      {
+        "id": "run-test-at-cursor",
+        "title": "%command.runTestAtCursor%",
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "interp=$1 conda_env=$2 runner=$3 file=$4 line=$5\nd=$PWD\nwhile :; do\n  if [ -f \"$d/uv.lock\" ] || [ -f \"$d/poetry.lock\" ] || [ -x \"$d/.venv/bin/python\" ]; then break; fi\n  if [ -z \"$d\" ] || [ \"$d\" = / ]; then d=; break; fi\n  d=${d%/*}\n  [ -z \"$d\" ] && d=/\ndone\nif [ -n \"$interp\" ]; then\n  case $interp in \"~/\"*) interp=$HOME/${interp#\"~/\"} ;; esac\n  kind=interp; set -- \"$interp\"\nelif [ -n \"$d\" ] && [ -f \"$d/uv.lock\" ]; then kind=uv; set -- uv run python\nelif [ -n \"$d\" ] && [ -f \"$d/poetry.lock\" ]; then kind=poetry; set -- poetry run python\nelif [ -n \"$d\" ]; then kind=venv; set -- \"$d/.venv/bin/python\"\nelif [ -n \"$conda_env\" ]; then kind=conda; set -- conda run -n \"$conda_env\" --no-capture-output python\nelse kind=system; set -- python3\nfi\nnode=$(awk -v n=\"$line\" 'NR > n { exit } /^class[ \\t]+[A-Za-z_]/ { c = $0; sub(/^class[ \\t]+/, \"\", c); sub(/[^A-Za-z0-9_].*/, \"\", c); cls = c; fn = \"\"; next } /^[^ \\t#@]/ { cls = \"\"; fn = \"\" } /^[ \\t]*(async[ \\t]+)?def[ \\t]+test/ { t = $0; ind = (t ~ /^[ \\t]/); sub(/^[ \\t]*(async[ \\t]+)?def[ \\t]+/, \"\", t); sub(/[^A-Za-z0-9_].*/, \"\", t); if (!ind) cls = \"\"; fn = t } END { if (cls != \"\" && fn != \"\") print cls \"::\" fn; else if (fn != \"\") print fn; else print cls }' \"$file\")\nif [ -z \"$node\" ]; then echo \"No test class or test function found at or above line $line\" >&2; exit 1; fi\nif [ \"$runner\" = auto ]; then\n  if \"$@\" -c 'import pytest' >/dev/null 2>&1; then runner=pytest; else runner=unittest; fi\nfi\nif [ \"$runner\" = pytest ]; then exec \"$@\" -m pytest \"$file::$node\"; fi\nexec \"$@\" -m unittest \"$file\" -k \"$(printf '%s' \"$node\" | sed 's/::/./')\"",
+            "sh",
+            "${setting:interpreter}",
+            "${setting:condaEnv}",
+            "${setting:testRunner}",
+            "${file:path}",
+            "${file:line}"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $d = (Get-Location).Path; $found = $null; while ($d) { if ((Test-Path -LiteralPath (Join-Path $d 'uv.lock')) -or (Test-Path -LiteralPath (Join-Path $d 'poetry.lock')) -or (Test-Path -LiteralPath (Join-Path $d '.venv\\Scripts\\python.exe'))) { $found = $d; break }; $q = Split-Path -Parent $d; if ($q -eq $d) { break }; $d = $q }; $p = @('py'); $kind = 'system'; $i = $env:WINC_INTERP; if ($i) { if ($i.StartsWith('~/') -or $i.StartsWith('~\\')) { $i = Join-Path $HOME $i.Substring(2) }; $p = @($i); $kind = 'interp' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'uv.lock'))) { $p = @('uv', 'run', 'python'); $kind = 'uv' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'poetry.lock'))) { $p = @('poetry', 'run', 'python'); $kind = 'poetry' } elseif ($found) { $p = @((Join-Path $found '.venv\\Scripts\\python.exe')); $kind = 'venv' } elseif ($env:WINC_CONDA_ENV) { $p = @('conda', 'run', '-n', $env:WINC_CONDA_ENV, '--no-capture-output', 'python'); $kind = 'conda' }; $exe = $p[0]; $pre = @($p | Select-Object -Skip 1); $n = [int]$env:WINC_LINE; $cls = ''; $fn = ''; $k = 0; foreach ($l in [IO.File]::ReadLines($env:WINC_FILE)) { $k++; if ($k -gt $n) { break }; if ($l -cmatch '^class\\s+([A-Za-z_][A-Za-z0-9_]*)') { $cls = $Matches[1]; $fn = ''; continue }; if ($l -cmatch '^[^\\s#@]') { $cls = ''; $fn = '' }; if ($l -cmatch '^(\\s*)(async\\s+)?def\\s+(test[A-Za-z0-9_]*)') { if ($Matches[1] -eq '') { $cls = '' }; $fn = $Matches[3] } }; if ($cls -and $fn) { $node = $cls + '::' + $fn } elseif ($fn) { $node = $fn } else { $node = $cls }; if (-not $node) { [Console]::Error.WriteLine('No test class or test function found at or above line ' + $n); exit 1 }; $r = $env:WINC_RUNNER; if ($r -eq 'auto') { & $exe @pre -c 'import pytest' 2>$null; if ($LASTEXITCODE -eq 0) { $r = 'pytest' } else { $r = 'unittest' } }; if ($r -eq 'pytest') { & $exe @pre -m pytest ($env:WINC_FILE + '::' + $node) } else { & $exe @pre -m unittest $env:WINC_FILE -k $node.Replace('::', '.') }; exit $LASTEXITCODE"
+          ]
+        },
+        "env": {
+          "default": {},
+          "windows": {
+            "WINC_INTERP": "${setting:interpreter}",
+            "WINC_CONDA_ENV": "${setting:condaEnv}",
+            "WINC_RUNNER": "${setting:testRunner}",
+            "WINC_FILE": "${file:path}",
+            "WINC_LINE": "${file:line}"
+          }
+        },
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "when": {
+          "extensions": ["py"],
+          "projectFiles": ["pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "*.py"]
+        },
+        "problemPattern": [
+          { "regexp": "^\\s*(File \"([^\"<][^\"]*)\", line (\\d+).*)$", "file": 2, "line": 3, "message": 1 },
+          { "regexp": "^(\\S+\\.py):(\\d+): (.+)$", "file": 1, "line": 2, "message": 3 }
         ]
       },
       {
         "id": "ruff-check",
         "title": "%command.ruffCheck%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $d = (Get-Location).Path; $found = $null; while ($d) { if ((Test-Path -LiteralPath (Join-Path $d 'uv.lock')) -or (Test-Path -LiteralPath (Join-Path $d 'poetry.lock')) -or (Test-Path -LiteralPath (Join-Path $d '.venv\\Scripts\\python.exe'))) { $found = $d; break }; $q = Split-Path -Parent $d; if ($q -eq $d) { break }; $d = $q }; $p = @('py'); $kind = 'system'; $i = $env:WINC_INTERP; if ($i) { if ($i.StartsWith('~/') -or $i.StartsWith('~\\')) { $i = Join-Path $HOME $i.Substring(2) }; $p = @($i); $kind = 'interp' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'uv.lock'))) { $p = @('uv', 'run', 'python'); $kind = 'uv' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'poetry.lock'))) { $p = @('poetry', 'run', 'python'); $kind = 'poetry' } elseif ($found) { $p = @((Join-Path $found '.venv\\Scripts\\python.exe')); $kind = 'venv' } elseif ($env:WINC_CONDA_ENV) { $p = @('conda', 'run', '-n', $env:WINC_CONDA_ENV, '--no-capture-output', 'python'); $kind = 'conda' }; $exe = $p[0]; $pre = @($p | Select-Object -Skip 1); $t = $env:WINC_TOOL; if ($found -and (Test-Path -LiteralPath (Join-Path $found ('.venv\\Scripts\\' + $t + '.exe')))) { $t = Join-Path $found ('.venv\\Scripts\\' + $t + '.exe') }; & $t check --output-format=concise --no-fix .; exit $LASTEXITCODE"
-        ],
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "interp=$1 conda_env=$2 tool=ruff\nd=$PWD\nwhile :; do\n  if [ -f \"$d/uv.lock\" ] || [ -f \"$d/poetry.lock\" ] || [ -x \"$d/.venv/bin/python\" ]; then break; fi\n  if [ -z \"$d\" ] || [ \"$d\" = / ]; then d=; break; fi\n  d=${d%/*}\n  [ -z \"$d\" ] && d=/\ndone\nif [ -n \"$interp\" ]; then\n  case $interp in \"~/\"*) interp=$HOME/${interp#\"~/\"} ;; esac\n  kind=interp; set -- \"$interp\"\nelif [ -n \"$d\" ] && [ -f \"$d/uv.lock\" ]; then kind=uv; set -- uv run python\nelif [ -n \"$d\" ] && [ -f \"$d/poetry.lock\" ]; then kind=poetry; set -- poetry run python\nelif [ -n \"$d\" ]; then kind=venv; set -- \"$d/.venv/bin/python\"\nelif [ -n \"$conda_env\" ]; then kind=conda; set -- conda run -n \"$conda_env\" --no-capture-output python\nelse kind=system; set -- python3\nfi\nif [ -n \"$d\" ] && [ -x \"$d/.venv/bin/$tool\" ]; then t=$d/.venv/bin/$tool; else t=$tool; fi\nexec \"$t\" check --output-format=concise --no-fix .",
+            "sh",
+            "${setting:interpreter}",
+            "${setting:condaEnv}"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $d = (Get-Location).Path; $found = $null; while ($d) { if ((Test-Path -LiteralPath (Join-Path $d 'uv.lock')) -or (Test-Path -LiteralPath (Join-Path $d 'poetry.lock')) -or (Test-Path -LiteralPath (Join-Path $d '.venv\\Scripts\\python.exe'))) { $found = $d; break }; $q = Split-Path -Parent $d; if ($q -eq $d) { break }; $d = $q }; $p = @('py'); $kind = 'system'; $i = $env:WINC_INTERP; if ($i) { if ($i.StartsWith('~/') -or $i.StartsWith('~\\')) { $i = Join-Path $HOME $i.Substring(2) }; $p = @($i); $kind = 'interp' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'uv.lock'))) { $p = @('uv', 'run', 'python'); $kind = 'uv' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'poetry.lock'))) { $p = @('poetry', 'run', 'python'); $kind = 'poetry' } elseif ($found) { $p = @((Join-Path $found '.venv\\Scripts\\python.exe')); $kind = 'venv' } elseif ($env:WINC_CONDA_ENV) { $p = @('conda', 'run', '-n', $env:WINC_CONDA_ENV, '--no-capture-output', 'python'); $kind = 'conda' }; $exe = $p[0]; $pre = @($p | Select-Object -Skip 1); $t = $env:WINC_TOOL; if ($found -and (Test-Path -LiteralPath (Join-Path $found ('.venv\\Scripts\\' + $t + '.exe')))) { $t = Join-Path $found ('.venv\\Scripts\\' + $t + '.exe') }; & $t check --output-format=concise --no-fix .; exit $LASTEXITCODE"
+          ]
+        },
         "env": {
-          "WINC_INTERP": "${setting:interpreter}",
-          "WINC_CONDA_ENV": "${setting:condaEnv}",
-          "WINC_TOOL": "ruff"
+          "default": {},
+          "windows": {
+            "WINC_INTERP": "${setting:interpreter}",
+            "WINC_CONDA_ENV": "${setting:condaEnv}",
+            "WINC_TOOL": "ruff"
+          }
         },
         "cwd": "${project:root}",
         "in": "background",
         "save": "all",
-        "platforms": ["windows"],
         "when": { "projectFiles": ["pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "*.py"] },
         "problemPattern": [
           {
@@ -496,49 +408,33 @@
       {
         "id": "ruff-fix",
         "title": "%command.ruffFix%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "interp=$1 conda_env=$2 tool=ruff\nd=$PWD\nwhile :; do\n  if [ -f \"$d/uv.lock\" ] || [ -f \"$d/poetry.lock\" ] || [ -x \"$d/.venv/bin/python\" ]; then break; fi\n  if [ -z \"$d\" ] || [ \"$d\" = / ]; then d=; break; fi\n  d=${d%/*}\n  [ -z \"$d\" ] && d=/\ndone\nif [ -n \"$interp\" ]; then\n  case $interp in \"~/\"*) interp=$HOME/${interp#\"~/\"} ;; esac\n  kind=interp; set -- \"$interp\"\nelif [ -n \"$d\" ] && [ -f \"$d/uv.lock\" ]; then kind=uv; set -- uv run python\nelif [ -n \"$d\" ] && [ -f \"$d/poetry.lock\" ]; then kind=poetry; set -- poetry run python\nelif [ -n \"$d\" ]; then kind=venv; set -- \"$d/.venv/bin/python\"\nelif [ -n \"$conda_env\" ]; then kind=conda; set -- conda run -n \"$conda_env\" --no-capture-output python\nelse kind=system; set -- python3\nfi\nif [ -n \"$d\" ] && [ -x \"$d/.venv/bin/$tool\" ]; then t=$d/.venv/bin/$tool; else t=$tool; fi\nexec \"$t\" check --output-format=concise --fix .",
-          "sh",
-          "${setting:interpreter}",
-          "${setting:condaEnv}"
-        ],
-        "cwd": "${project:root}",
-        "in": "background",
-        "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": { "projectFiles": ["pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "*.py"] },
-        "problemPattern": [
-          {
-            "regexp": "^(.+?\\.pyi?):(\\d+):(\\d+): ([A-Z]+[0-9]+|[a-z]+(?:-[a-z]+)*):? (?:\\[\\*\\] )?(.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "code": 4,
-            "message": 5
-          }
-        ]
-      },
-      {
-        "id": "ruff-fix",
-        "title": "%command.ruffFix%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $d = (Get-Location).Path; $found = $null; while ($d) { if ((Test-Path -LiteralPath (Join-Path $d 'uv.lock')) -or (Test-Path -LiteralPath (Join-Path $d 'poetry.lock')) -or (Test-Path -LiteralPath (Join-Path $d '.venv\\Scripts\\python.exe'))) { $found = $d; break }; $q = Split-Path -Parent $d; if ($q -eq $d) { break }; $d = $q }; $p = @('py'); $kind = 'system'; $i = $env:WINC_INTERP; if ($i) { if ($i.StartsWith('~/') -or $i.StartsWith('~\\')) { $i = Join-Path $HOME $i.Substring(2) }; $p = @($i); $kind = 'interp' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'uv.lock'))) { $p = @('uv', 'run', 'python'); $kind = 'uv' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'poetry.lock'))) { $p = @('poetry', 'run', 'python'); $kind = 'poetry' } elseif ($found) { $p = @((Join-Path $found '.venv\\Scripts\\python.exe')); $kind = 'venv' } elseif ($env:WINC_CONDA_ENV) { $p = @('conda', 'run', '-n', $env:WINC_CONDA_ENV, '--no-capture-output', 'python'); $kind = 'conda' }; $exe = $p[0]; $pre = @($p | Select-Object -Skip 1); $t = $env:WINC_TOOL; if ($found -and (Test-Path -LiteralPath (Join-Path $found ('.venv\\Scripts\\' + $t + '.exe')))) { $t = Join-Path $found ('.venv\\Scripts\\' + $t + '.exe') }; & $t check --output-format=concise --fix .; exit $LASTEXITCODE"
-        ],
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "interp=$1 conda_env=$2 tool=ruff\nd=$PWD\nwhile :; do\n  if [ -f \"$d/uv.lock\" ] || [ -f \"$d/poetry.lock\" ] || [ -x \"$d/.venv/bin/python\" ]; then break; fi\n  if [ -z \"$d\" ] || [ \"$d\" = / ]; then d=; break; fi\n  d=${d%/*}\n  [ -z \"$d\" ] && d=/\ndone\nif [ -n \"$interp\" ]; then\n  case $interp in \"~/\"*) interp=$HOME/${interp#\"~/\"} ;; esac\n  kind=interp; set -- \"$interp\"\nelif [ -n \"$d\" ] && [ -f \"$d/uv.lock\" ]; then kind=uv; set -- uv run python\nelif [ -n \"$d\" ] && [ -f \"$d/poetry.lock\" ]; then kind=poetry; set -- poetry run python\nelif [ -n \"$d\" ]; then kind=venv; set -- \"$d/.venv/bin/python\"\nelif [ -n \"$conda_env\" ]; then kind=conda; set -- conda run -n \"$conda_env\" --no-capture-output python\nelse kind=system; set -- python3\nfi\nif [ -n \"$d\" ] && [ -x \"$d/.venv/bin/$tool\" ]; then t=$d/.venv/bin/$tool; else t=$tool; fi\nexec \"$t\" check --output-format=concise --fix .",
+            "sh",
+            "${setting:interpreter}",
+            "${setting:condaEnv}"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $d = (Get-Location).Path; $found = $null; while ($d) { if ((Test-Path -LiteralPath (Join-Path $d 'uv.lock')) -or (Test-Path -LiteralPath (Join-Path $d 'poetry.lock')) -or (Test-Path -LiteralPath (Join-Path $d '.venv\\Scripts\\python.exe'))) { $found = $d; break }; $q = Split-Path -Parent $d; if ($q -eq $d) { break }; $d = $q }; $p = @('py'); $kind = 'system'; $i = $env:WINC_INTERP; if ($i) { if ($i.StartsWith('~/') -or $i.StartsWith('~\\')) { $i = Join-Path $HOME $i.Substring(2) }; $p = @($i); $kind = 'interp' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'uv.lock'))) { $p = @('uv', 'run', 'python'); $kind = 'uv' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'poetry.lock'))) { $p = @('poetry', 'run', 'python'); $kind = 'poetry' } elseif ($found) { $p = @((Join-Path $found '.venv\\Scripts\\python.exe')); $kind = 'venv' } elseif ($env:WINC_CONDA_ENV) { $p = @('conda', 'run', '-n', $env:WINC_CONDA_ENV, '--no-capture-output', 'python'); $kind = 'conda' }; $exe = $p[0]; $pre = @($p | Select-Object -Skip 1); $t = $env:WINC_TOOL; if ($found -and (Test-Path -LiteralPath (Join-Path $found ('.venv\\Scripts\\' + $t + '.exe')))) { $t = Join-Path $found ('.venv\\Scripts\\' + $t + '.exe') }; & $t check --output-format=concise --fix .; exit $LASTEXITCODE"
+          ]
+        },
         "env": {
-          "WINC_INTERP": "${setting:interpreter}",
-          "WINC_CONDA_ENV": "${setting:condaEnv}",
-          "WINC_TOOL": "ruff"
+          "default": {},
+          "windows": {
+            "WINC_INTERP": "${setting:interpreter}",
+            "WINC_CONDA_ENV": "${setting:condaEnv}",
+            "WINC_TOOL": "ruff"
+          }
         },
         "cwd": "${project:root}",
         "in": "background",
         "save": "all",
-        "platforms": ["windows"],
         "when": { "projectFiles": ["pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "*.py"] },
         "problemPattern": [
           {
@@ -554,88 +450,65 @@
       {
         "id": "ruff-format",
         "title": "%command.ruffFormat%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "interp=$1 conda_env=$2 tool=ruff\nd=$PWD\nwhile :; do\n  if [ -f \"$d/uv.lock\" ] || [ -f \"$d/poetry.lock\" ] || [ -x \"$d/.venv/bin/python\" ]; then break; fi\n  if [ -z \"$d\" ] || [ \"$d\" = / ]; then d=; break; fi\n  d=${d%/*}\n  [ -z \"$d\" ] && d=/\ndone\nif [ -n \"$interp\" ]; then\n  case $interp in \"~/\"*) interp=$HOME/${interp#\"~/\"} ;; esac\n  kind=interp; set -- \"$interp\"\nelif [ -n \"$d\" ] && [ -f \"$d/uv.lock\" ]; then kind=uv; set -- uv run python\nelif [ -n \"$d\" ] && [ -f \"$d/poetry.lock\" ]; then kind=poetry; set -- poetry run python\nelif [ -n \"$d\" ]; then kind=venv; set -- \"$d/.venv/bin/python\"\nelif [ -n \"$conda_env\" ]; then kind=conda; set -- conda run -n \"$conda_env\" --no-capture-output python\nelse kind=system; set -- python3\nfi\nif [ -n \"$d\" ] && [ -x \"$d/.venv/bin/$tool\" ]; then t=$d/.venv/bin/$tool; else t=$tool; fi\nexec \"$t\" format .",
-          "sh",
-          "${setting:interpreter}",
-          "${setting:condaEnv}"
-        ],
-        "cwd": "${project:root}",
-        "in": "background",
-        "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": { "projectFiles": ["pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "*.py"] }
-      },
-      {
-        "id": "ruff-format",
-        "title": "%command.ruffFormat%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $d = (Get-Location).Path; $found = $null; while ($d) { if ((Test-Path -LiteralPath (Join-Path $d 'uv.lock')) -or (Test-Path -LiteralPath (Join-Path $d 'poetry.lock')) -or (Test-Path -LiteralPath (Join-Path $d '.venv\\Scripts\\python.exe'))) { $found = $d; break }; $q = Split-Path -Parent $d; if ($q -eq $d) { break }; $d = $q }; $p = @('py'); $kind = 'system'; $i = $env:WINC_INTERP; if ($i) { if ($i.StartsWith('~/') -or $i.StartsWith('~\\')) { $i = Join-Path $HOME $i.Substring(2) }; $p = @($i); $kind = 'interp' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'uv.lock'))) { $p = @('uv', 'run', 'python'); $kind = 'uv' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'poetry.lock'))) { $p = @('poetry', 'run', 'python'); $kind = 'poetry' } elseif ($found) { $p = @((Join-Path $found '.venv\\Scripts\\python.exe')); $kind = 'venv' } elseif ($env:WINC_CONDA_ENV) { $p = @('conda', 'run', '-n', $env:WINC_CONDA_ENV, '--no-capture-output', 'python'); $kind = 'conda' }; $exe = $p[0]; $pre = @($p | Select-Object -Skip 1); $t = $env:WINC_TOOL; if ($found -and (Test-Path -LiteralPath (Join-Path $found ('.venv\\Scripts\\' + $t + '.exe')))) { $t = Join-Path $found ('.venv\\Scripts\\' + $t + '.exe') }; & $t format .; exit $LASTEXITCODE"
-        ],
-        "env": {
-          "WINC_INTERP": "${setting:interpreter}",
-          "WINC_CONDA_ENV": "${setting:condaEnv}",
-          "WINC_TOOL": "ruff"
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "interp=$1 conda_env=$2 tool=ruff\nd=$PWD\nwhile :; do\n  if [ -f \"$d/uv.lock\" ] || [ -f \"$d/poetry.lock\" ] || [ -x \"$d/.venv/bin/python\" ]; then break; fi\n  if [ -z \"$d\" ] || [ \"$d\" = / ]; then d=; break; fi\n  d=${d%/*}\n  [ -z \"$d\" ] && d=/\ndone\nif [ -n \"$interp\" ]; then\n  case $interp in \"~/\"*) interp=$HOME/${interp#\"~/\"} ;; esac\n  kind=interp; set -- \"$interp\"\nelif [ -n \"$d\" ] && [ -f \"$d/uv.lock\" ]; then kind=uv; set -- uv run python\nelif [ -n \"$d\" ] && [ -f \"$d/poetry.lock\" ]; then kind=poetry; set -- poetry run python\nelif [ -n \"$d\" ]; then kind=venv; set -- \"$d/.venv/bin/python\"\nelif [ -n \"$conda_env\" ]; then kind=conda; set -- conda run -n \"$conda_env\" --no-capture-output python\nelse kind=system; set -- python3\nfi\nif [ -n \"$d\" ] && [ -x \"$d/.venv/bin/$tool\" ]; then t=$d/.venv/bin/$tool; else t=$tool; fi\nexec \"$t\" format .",
+            "sh",
+            "${setting:interpreter}",
+            "${setting:condaEnv}"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $d = (Get-Location).Path; $found = $null; while ($d) { if ((Test-Path -LiteralPath (Join-Path $d 'uv.lock')) -or (Test-Path -LiteralPath (Join-Path $d 'poetry.lock')) -or (Test-Path -LiteralPath (Join-Path $d '.venv\\Scripts\\python.exe'))) { $found = $d; break }; $q = Split-Path -Parent $d; if ($q -eq $d) { break }; $d = $q }; $p = @('py'); $kind = 'system'; $i = $env:WINC_INTERP; if ($i) { if ($i.StartsWith('~/') -or $i.StartsWith('~\\')) { $i = Join-Path $HOME $i.Substring(2) }; $p = @($i); $kind = 'interp' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'uv.lock'))) { $p = @('uv', 'run', 'python'); $kind = 'uv' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'poetry.lock'))) { $p = @('poetry', 'run', 'python'); $kind = 'poetry' } elseif ($found) { $p = @((Join-Path $found '.venv\\Scripts\\python.exe')); $kind = 'venv' } elseif ($env:WINC_CONDA_ENV) { $p = @('conda', 'run', '-n', $env:WINC_CONDA_ENV, '--no-capture-output', 'python'); $kind = 'conda' }; $exe = $p[0]; $pre = @($p | Select-Object -Skip 1); $t = $env:WINC_TOOL; if ($found -and (Test-Path -LiteralPath (Join-Path $found ('.venv\\Scripts\\' + $t + '.exe')))) { $t = Join-Path $found ('.venv\\Scripts\\' + $t + '.exe') }; & $t format .; exit $LASTEXITCODE"
+          ]
         },
-        "cwd": "${project:root}",
-        "in": "background",
-        "save": "all",
-        "platforms": ["windows"],
-        "when": { "projectFiles": ["pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "*.py"] }
-      },
-      {
-        "id": "mypy",
-        "title": "%command.mypy%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "interp=$1 conda_env=$2 tool=mypy\nd=$PWD\nwhile :; do\n  if [ -f \"$d/uv.lock\" ] || [ -f \"$d/poetry.lock\" ] || [ -x \"$d/.venv/bin/python\" ]; then break; fi\n  if [ -z \"$d\" ] || [ \"$d\" = / ]; then d=; break; fi\n  d=${d%/*}\n  [ -z \"$d\" ] && d=/\ndone\nif [ -n \"$interp\" ]; then\n  case $interp in \"~/\"*) interp=$HOME/${interp#\"~/\"} ;; esac\n  kind=interp; set -- \"$interp\"\nelif [ -n \"$d\" ] && [ -f \"$d/uv.lock\" ]; then kind=uv; set -- uv run python\nelif [ -n \"$d\" ] && [ -f \"$d/poetry.lock\" ]; then kind=poetry; set -- poetry run python\nelif [ -n \"$d\" ]; then kind=venv; set -- \"$d/.venv/bin/python\"\nelif [ -n \"$conda_env\" ]; then kind=conda; set -- conda run -n \"$conda_env\" --no-capture-output python\nelse kind=system; set -- python3\nfi\nif [ -n \"$d\" ] && [ -x \"$d/.venv/bin/$tool\" ]; then t=$d/.venv/bin/$tool; else t=$tool; fi\nif [ \"$t\" = mypy ] && [ \"$kind\" = venv ]; then exec mypy --python-executable \"$1\" --show-column-numbers --no-pretty --no-error-summary .; fi\nexec \"$t\" --show-column-numbers --no-pretty --no-error-summary .",
-          "sh",
-          "${setting:interpreter}",
-          "${setting:condaEnv}"
-        ],
-        "cwd": "${project:root}",
-        "in": "background",
-        "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": { "projectFiles": ["pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "*.py"] },
-        "problemPattern": [
-          {
-            "regexp": "^(.+?\\.pyi?):(\\d+):(?:(\\d+):)? (error|warning|note): (.*?)(?:  \\[([a-z0-9-]+)\\])?$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "severity": 4,
-            "message": 5,
-            "code": 6
+        "env": {
+          "default": {},
+          "windows": {
+            "WINC_INTERP": "${setting:interpreter}",
+            "WINC_CONDA_ENV": "${setting:condaEnv}",
+            "WINC_TOOL": "ruff"
           }
-        ]
-      },
-      {
-        "id": "mypy",
-        "title": "%command.mypy%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $d = (Get-Location).Path; $found = $null; while ($d) { if ((Test-Path -LiteralPath (Join-Path $d 'uv.lock')) -or (Test-Path -LiteralPath (Join-Path $d 'poetry.lock')) -or (Test-Path -LiteralPath (Join-Path $d '.venv\\Scripts\\python.exe'))) { $found = $d; break }; $q = Split-Path -Parent $d; if ($q -eq $d) { break }; $d = $q }; $p = @('py'); $kind = 'system'; $i = $env:WINC_INTERP; if ($i) { if ($i.StartsWith('~/') -or $i.StartsWith('~\\')) { $i = Join-Path $HOME $i.Substring(2) }; $p = @($i); $kind = 'interp' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'uv.lock'))) { $p = @('uv', 'run', 'python'); $kind = 'uv' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'poetry.lock'))) { $p = @('poetry', 'run', 'python'); $kind = 'poetry' } elseif ($found) { $p = @((Join-Path $found '.venv\\Scripts\\python.exe')); $kind = 'venv' } elseif ($env:WINC_CONDA_ENV) { $p = @('conda', 'run', '-n', $env:WINC_CONDA_ENV, '--no-capture-output', 'python'); $kind = 'conda' }; $exe = $p[0]; $pre = @($p | Select-Object -Skip 1); $t = $env:WINC_TOOL; if ($found -and (Test-Path -LiteralPath (Join-Path $found ('.venv\\Scripts\\' + $t + '.exe')))) { $t = Join-Path $found ('.venv\\Scripts\\' + $t + '.exe') }; $a = @('--show-column-numbers', '--no-pretty', '--no-error-summary'); if ($t -eq 'mypy' -and $kind -eq 'venv') { $a += @('--python-executable', $exe) }; & $t @a .; exit $LASTEXITCODE"
-        ],
-        "env": {
-          "WINC_INTERP": "${setting:interpreter}",
-          "WINC_CONDA_ENV": "${setting:condaEnv}",
-          "WINC_TOOL": "mypy"
         },
         "cwd": "${project:root}",
         "in": "background",
         "save": "all",
-        "platforms": ["windows"],
+        "when": { "projectFiles": ["pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "*.py"] }
+      },
+      {
+        "id": "mypy",
+        "title": "%command.mypy%",
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "interp=$1 conda_env=$2 tool=mypy\nd=$PWD\nwhile :; do\n  if [ -f \"$d/uv.lock\" ] || [ -f \"$d/poetry.lock\" ] || [ -x \"$d/.venv/bin/python\" ]; then break; fi\n  if [ -z \"$d\" ] || [ \"$d\" = / ]; then d=; break; fi\n  d=${d%/*}\n  [ -z \"$d\" ] && d=/\ndone\nif [ -n \"$interp\" ]; then\n  case $interp in \"~/\"*) interp=$HOME/${interp#\"~/\"} ;; esac\n  kind=interp; set -- \"$interp\"\nelif [ -n \"$d\" ] && [ -f \"$d/uv.lock\" ]; then kind=uv; set -- uv run python\nelif [ -n \"$d\" ] && [ -f \"$d/poetry.lock\" ]; then kind=poetry; set -- poetry run python\nelif [ -n \"$d\" ]; then kind=venv; set -- \"$d/.venv/bin/python\"\nelif [ -n \"$conda_env\" ]; then kind=conda; set -- conda run -n \"$conda_env\" --no-capture-output python\nelse kind=system; set -- python3\nfi\nif [ -n \"$d\" ] && [ -x \"$d/.venv/bin/$tool\" ]; then t=$d/.venv/bin/$tool; else t=$tool; fi\nif [ \"$t\" = mypy ] && [ \"$kind\" = venv ]; then exec mypy --python-executable \"$1\" --show-column-numbers --no-pretty --no-error-summary .; fi\nexec \"$t\" --show-column-numbers --no-pretty --no-error-summary .",
+            "sh",
+            "${setting:interpreter}",
+            "${setting:condaEnv}"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $d = (Get-Location).Path; $found = $null; while ($d) { if ((Test-Path -LiteralPath (Join-Path $d 'uv.lock')) -or (Test-Path -LiteralPath (Join-Path $d 'poetry.lock')) -or (Test-Path -LiteralPath (Join-Path $d '.venv\\Scripts\\python.exe'))) { $found = $d; break }; $q = Split-Path -Parent $d; if ($q -eq $d) { break }; $d = $q }; $p = @('py'); $kind = 'system'; $i = $env:WINC_INTERP; if ($i) { if ($i.StartsWith('~/') -or $i.StartsWith('~\\')) { $i = Join-Path $HOME $i.Substring(2) }; $p = @($i); $kind = 'interp' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'uv.lock'))) { $p = @('uv', 'run', 'python'); $kind = 'uv' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'poetry.lock'))) { $p = @('poetry', 'run', 'python'); $kind = 'poetry' } elseif ($found) { $p = @((Join-Path $found '.venv\\Scripts\\python.exe')); $kind = 'venv' } elseif ($env:WINC_CONDA_ENV) { $p = @('conda', 'run', '-n', $env:WINC_CONDA_ENV, '--no-capture-output', 'python'); $kind = 'conda' }; $exe = $p[0]; $pre = @($p | Select-Object -Skip 1); $t = $env:WINC_TOOL; if ($found -and (Test-Path -LiteralPath (Join-Path $found ('.venv\\Scripts\\' + $t + '.exe')))) { $t = Join-Path $found ('.venv\\Scripts\\' + $t + '.exe') }; $a = @('--show-column-numbers', '--no-pretty', '--no-error-summary'); if ($t -eq 'mypy' -and $kind -eq 'venv') { $a += @('--python-executable', $exe) }; & $t @a .; exit $LASTEXITCODE"
+          ]
+        },
+        "env": {
+          "default": {},
+          "windows": {
+            "WINC_INTERP": "${setting:interpreter}",
+            "WINC_CONDA_ENV": "${setting:condaEnv}",
+            "WINC_TOOL": "mypy"
+          }
+        },
+        "cwd": "${project:root}",
+        "in": "background",
+        "save": "all",
         "when": { "projectFiles": ["pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "*.py"] },
         "problemPattern": [
           {
@@ -663,101 +536,84 @@
       {
         "id": "create-venv",
         "title": "%command.createVenv%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "interp=$1\ncase $interp in \"~/\"*) interp=$HOME/${interp#\"~/\"} ;; esac\nexec \"${interp:-python3}\" -m venv .venv",
-          "sh",
-          "${setting:interpreter}",
-          "${setting:condaEnv}"
-        ],
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "interp=$1\ncase $interp in \"~/\"*) interp=$HOME/${interp#\"~/\"} ;; esac\nexec \"${interp:-python3}\" -m venv .venv",
+            "sh",
+            "${setting:interpreter}",
+            "${setting:condaEnv}"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $i = $env:WINC_INTERP; if ($i) { if ($i.StartsWith('~/') -or $i.StartsWith('~\\')) { $i = Join-Path $HOME $i.Substring(2) }; & $i -m venv .venv } else { py -m venv .venv }; exit $LASTEXITCODE"
+          ]
+        },
+        "env": {
+          "default": {},
+          "windows": { "WINC_INTERP": "${setting:interpreter}", "WINC_CONDA_ENV": "${setting:condaEnv}" }
+        },
         "cwd": "${project:root}",
         "in": "terminal",
-        "platforms": ["macos", "linux"],
-        "when": { "projectFiles": ["pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "*.py"] }
-      },
-      {
-        "id": "create-venv",
-        "title": "%command.createVenv%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $i = $env:WINC_INTERP; if ($i) { if ($i.StartsWith('~/') -or $i.StartsWith('~\\')) { $i = Join-Path $HOME $i.Substring(2) }; & $i -m venv .venv } else { py -m venv .venv }; exit $LASTEXITCODE"
-        ],
-        "env": { "WINC_INTERP": "${setting:interpreter}", "WINC_CONDA_ENV": "${setting:condaEnv}" },
-        "cwd": "${project:root}",
-        "in": "terminal",
-        "platforms": ["windows"],
         "when": { "projectFiles": ["pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "*.py"] }
       },
       {
         "id": "install-requirements",
         "title": "%command.installRequirements%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "interp=$1 conda_env=$2\nd=$PWD\nwhile :; do\n  if [ -f \"$d/uv.lock\" ] || [ -f \"$d/poetry.lock\" ] || [ -x \"$d/.venv/bin/python\" ]; then break; fi\n  if [ -z \"$d\" ] || [ \"$d\" = / ]; then d=; break; fi\n  d=${d%/*}\n  [ -z \"$d\" ] && d=/\ndone\nif [ -n \"$interp\" ]; then\n  case $interp in \"~/\"*) interp=$HOME/${interp#\"~/\"} ;; esac\n  kind=interp; set -- \"$interp\"\nelif [ -n \"$d\" ] && [ -f \"$d/uv.lock\" ]; then kind=uv; set -- uv run python\nelif [ -n \"$d\" ] && [ -f \"$d/poetry.lock\" ]; then kind=poetry; set -- poetry run python\nelif [ -n \"$d\" ]; then kind=venv; set -- \"$d/.venv/bin/python\"\nelif [ -n \"$conda_env\" ]; then kind=conda; set -- conda run -n \"$conda_env\" --no-capture-output python\nelse kind=system; set -- python3\nfi\nif [ \"$kind\" = uv ]; then\n  echo \"Installing with uv pip\"\n  exec uv pip install -r requirements.txt\nfi\necho \"Installing with $*\"\nexec \"$@\" -m pip install -r requirements.txt",
-          "sh",
-          "${setting:interpreter}",
-          "${setting:condaEnv}"
-        ],
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "interp=$1 conda_env=$2\nd=$PWD\nwhile :; do\n  if [ -f \"$d/uv.lock\" ] || [ -f \"$d/poetry.lock\" ] || [ -x \"$d/.venv/bin/python\" ]; then break; fi\n  if [ -z \"$d\" ] || [ \"$d\" = / ]; then d=; break; fi\n  d=${d%/*}\n  [ -z \"$d\" ] && d=/\ndone\nif [ -n \"$interp\" ]; then\n  case $interp in \"~/\"*) interp=$HOME/${interp#\"~/\"} ;; esac\n  kind=interp; set -- \"$interp\"\nelif [ -n \"$d\" ] && [ -f \"$d/uv.lock\" ]; then kind=uv; set -- uv run python\nelif [ -n \"$d\" ] && [ -f \"$d/poetry.lock\" ]; then kind=poetry; set -- poetry run python\nelif [ -n \"$d\" ]; then kind=venv; set -- \"$d/.venv/bin/python\"\nelif [ -n \"$conda_env\" ]; then kind=conda; set -- conda run -n \"$conda_env\" --no-capture-output python\nelse kind=system; set -- python3\nfi\nif [ \"$kind\" = uv ]; then\n  echo \"Installing with uv pip\"\n  exec uv pip install -r requirements.txt\nfi\necho \"Installing with $*\"\nexec \"$@\" -m pip install -r requirements.txt",
+            "sh",
+            "${setting:interpreter}",
+            "${setting:condaEnv}"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $d = (Get-Location).Path; $found = $null; while ($d) { if ((Test-Path -LiteralPath (Join-Path $d 'uv.lock')) -or (Test-Path -LiteralPath (Join-Path $d 'poetry.lock')) -or (Test-Path -LiteralPath (Join-Path $d '.venv\\Scripts\\python.exe'))) { $found = $d; break }; $q = Split-Path -Parent $d; if ($q -eq $d) { break }; $d = $q }; $p = @('py'); $kind = 'system'; $i = $env:WINC_INTERP; if ($i) { if ($i.StartsWith('~/') -or $i.StartsWith('~\\')) { $i = Join-Path $HOME $i.Substring(2) }; $p = @($i); $kind = 'interp' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'uv.lock'))) { $p = @('uv', 'run', 'python'); $kind = 'uv' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'poetry.lock'))) { $p = @('poetry', 'run', 'python'); $kind = 'poetry' } elseif ($found) { $p = @((Join-Path $found '.venv\\Scripts\\python.exe')); $kind = 'venv' } elseif ($env:WINC_CONDA_ENV) { $p = @('conda', 'run', '-n', $env:WINC_CONDA_ENV, '--no-capture-output', 'python'); $kind = 'conda' }; $exe = $p[0]; $pre = @($p | Select-Object -Skip 1); if ($kind -eq 'uv') { Write-Output 'Installing with uv pip'; & uv pip install -r requirements.txt; exit $LASTEXITCODE }; Write-Output ('Installing with ' + ($p -join ' ')); & $exe @pre -m pip install -r requirements.txt; exit $LASTEXITCODE"
+          ]
+        },
+        "env": {
+          "default": {},
+          "windows": { "WINC_INTERP": "${setting:interpreter}", "WINC_CONDA_ENV": "${setting:condaEnv}" }
+        },
         "cwd": "${project:root}",
         "in": "terminal",
         "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": { "projectFiles": ["requirements.txt"] }
-      },
-      {
-        "id": "install-requirements",
-        "title": "%command.installRequirements%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $d = (Get-Location).Path; $found = $null; while ($d) { if ((Test-Path -LiteralPath (Join-Path $d 'uv.lock')) -or (Test-Path -LiteralPath (Join-Path $d 'poetry.lock')) -or (Test-Path -LiteralPath (Join-Path $d '.venv\\Scripts\\python.exe'))) { $found = $d; break }; $q = Split-Path -Parent $d; if ($q -eq $d) { break }; $d = $q }; $p = @('py'); $kind = 'system'; $i = $env:WINC_INTERP; if ($i) { if ($i.StartsWith('~/') -or $i.StartsWith('~\\')) { $i = Join-Path $HOME $i.Substring(2) }; $p = @($i); $kind = 'interp' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'uv.lock'))) { $p = @('uv', 'run', 'python'); $kind = 'uv' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'poetry.lock'))) { $p = @('poetry', 'run', 'python'); $kind = 'poetry' } elseif ($found) { $p = @((Join-Path $found '.venv\\Scripts\\python.exe')); $kind = 'venv' } elseif ($env:WINC_CONDA_ENV) { $p = @('conda', 'run', '-n', $env:WINC_CONDA_ENV, '--no-capture-output', 'python'); $kind = 'conda' }; $exe = $p[0]; $pre = @($p | Select-Object -Skip 1); if ($kind -eq 'uv') { Write-Output 'Installing with uv pip'; & uv pip install -r requirements.txt; exit $LASTEXITCODE }; Write-Output ('Installing with ' + ($p -join ' ')); & $exe @pre -m pip install -r requirements.txt; exit $LASTEXITCODE"
-        ],
-        "env": { "WINC_INTERP": "${setting:interpreter}", "WINC_CONDA_ENV": "${setting:condaEnv}" },
-        "cwd": "${project:root}",
-        "in": "terminal",
-        "save": "all",
-        "platforms": ["windows"],
         "when": { "projectFiles": ["requirements.txt"] }
       },
       {
         "id": "install-editable",
         "title": "%command.installEditable%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "interp=$1 conda_env=$2\nd=$PWD\nwhile :; do\n  if [ -f \"$d/uv.lock\" ] || [ -f \"$d/poetry.lock\" ] || [ -x \"$d/.venv/bin/python\" ]; then break; fi\n  if [ -z \"$d\" ] || [ \"$d\" = / ]; then d=; break; fi\n  d=${d%/*}\n  [ -z \"$d\" ] && d=/\ndone\nif [ -n \"$interp\" ]; then\n  case $interp in \"~/\"*) interp=$HOME/${interp#\"~/\"} ;; esac\n  kind=interp; set -- \"$interp\"\nelif [ -n \"$d\" ] && [ -f \"$d/uv.lock\" ]; then kind=uv; set -- uv run python\nelif [ -n \"$d\" ] && [ -f \"$d/poetry.lock\" ]; then kind=poetry; set -- poetry run python\nelif [ -n \"$d\" ]; then kind=venv; set -- \"$d/.venv/bin/python\"\nelif [ -n \"$conda_env\" ]; then kind=conda; set -- conda run -n \"$conda_env\" --no-capture-output python\nelse kind=system; set -- python3\nfi\nif [ \"$kind\" = uv ]; then\n  echo \"Installing with uv pip\"\n  exec uv pip install -e .\nfi\necho \"Installing with $*\"\nexec \"$@\" -m pip install -e .",
-          "sh",
-          "${setting:interpreter}",
-          "${setting:condaEnv}"
-        ],
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "interp=$1 conda_env=$2\nd=$PWD\nwhile :; do\n  if [ -f \"$d/uv.lock\" ] || [ -f \"$d/poetry.lock\" ] || [ -x \"$d/.venv/bin/python\" ]; then break; fi\n  if [ -z \"$d\" ] || [ \"$d\" = / ]; then d=; break; fi\n  d=${d%/*}\n  [ -z \"$d\" ] && d=/\ndone\nif [ -n \"$interp\" ]; then\n  case $interp in \"~/\"*) interp=$HOME/${interp#\"~/\"} ;; esac\n  kind=interp; set -- \"$interp\"\nelif [ -n \"$d\" ] && [ -f \"$d/uv.lock\" ]; then kind=uv; set -- uv run python\nelif [ -n \"$d\" ] && [ -f \"$d/poetry.lock\" ]; then kind=poetry; set -- poetry run python\nelif [ -n \"$d\" ]; then kind=venv; set -- \"$d/.venv/bin/python\"\nelif [ -n \"$conda_env\" ]; then kind=conda; set -- conda run -n \"$conda_env\" --no-capture-output python\nelse kind=system; set -- python3\nfi\nif [ \"$kind\" = uv ]; then\n  echo \"Installing with uv pip\"\n  exec uv pip install -e .\nfi\necho \"Installing with $*\"\nexec \"$@\" -m pip install -e .",
+            "sh",
+            "${setting:interpreter}",
+            "${setting:condaEnv}"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $d = (Get-Location).Path; $found = $null; while ($d) { if ((Test-Path -LiteralPath (Join-Path $d 'uv.lock')) -or (Test-Path -LiteralPath (Join-Path $d 'poetry.lock')) -or (Test-Path -LiteralPath (Join-Path $d '.venv\\Scripts\\python.exe'))) { $found = $d; break }; $q = Split-Path -Parent $d; if ($q -eq $d) { break }; $d = $q }; $p = @('py'); $kind = 'system'; $i = $env:WINC_INTERP; if ($i) { if ($i.StartsWith('~/') -or $i.StartsWith('~\\')) { $i = Join-Path $HOME $i.Substring(2) }; $p = @($i); $kind = 'interp' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'uv.lock'))) { $p = @('uv', 'run', 'python'); $kind = 'uv' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'poetry.lock'))) { $p = @('poetry', 'run', 'python'); $kind = 'poetry' } elseif ($found) { $p = @((Join-Path $found '.venv\\Scripts\\python.exe')); $kind = 'venv' } elseif ($env:WINC_CONDA_ENV) { $p = @('conda', 'run', '-n', $env:WINC_CONDA_ENV, '--no-capture-output', 'python'); $kind = 'conda' }; $exe = $p[0]; $pre = @($p | Select-Object -Skip 1); if ($kind -eq 'uv') { Write-Output 'Installing with uv pip'; & uv pip install -e .; exit $LASTEXITCODE }; Write-Output ('Installing with ' + ($p -join ' ')); & $exe @pre -m pip install -e .; exit $LASTEXITCODE"
+          ]
+        },
+        "env": {
+          "default": {},
+          "windows": { "WINC_INTERP": "${setting:interpreter}", "WINC_CONDA_ENV": "${setting:condaEnv}" }
+        },
         "cwd": "${project:root}",
         "in": "terminal",
         "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": { "projectFiles": ["pyproject.toml"] }
-      },
-      {
-        "id": "install-editable",
-        "title": "%command.installEditable%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $d = (Get-Location).Path; $found = $null; while ($d) { if ((Test-Path -LiteralPath (Join-Path $d 'uv.lock')) -or (Test-Path -LiteralPath (Join-Path $d 'poetry.lock')) -or (Test-Path -LiteralPath (Join-Path $d '.venv\\Scripts\\python.exe'))) { $found = $d; break }; $q = Split-Path -Parent $d; if ($q -eq $d) { break }; $d = $q }; $p = @('py'); $kind = 'system'; $i = $env:WINC_INTERP; if ($i) { if ($i.StartsWith('~/') -or $i.StartsWith('~\\')) { $i = Join-Path $HOME $i.Substring(2) }; $p = @($i); $kind = 'interp' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'uv.lock'))) { $p = @('uv', 'run', 'python'); $kind = 'uv' } elseif ($found -and (Test-Path -LiteralPath (Join-Path $found 'poetry.lock'))) { $p = @('poetry', 'run', 'python'); $kind = 'poetry' } elseif ($found) { $p = @((Join-Path $found '.venv\\Scripts\\python.exe')); $kind = 'venv' } elseif ($env:WINC_CONDA_ENV) { $p = @('conda', 'run', '-n', $env:WINC_CONDA_ENV, '--no-capture-output', 'python'); $kind = 'conda' }; $exe = $p[0]; $pre = @($p | Select-Object -Skip 1); if ($kind -eq 'uv') { Write-Output 'Installing with uv pip'; & uv pip install -e .; exit $LASTEXITCODE }; Write-Output ('Installing with ' + ($p -join ' ')); & $exe @pre -m pip install -e .; exit $LASTEXITCODE"
-        ],
-        "env": { "WINC_INTERP": "${setting:interpreter}", "WINC_CONDA_ENV": "${setting:condaEnv}" },
-        "cwd": "${project:root}",
-        "in": "terminal",
-        "save": "all",
-        "platforms": ["windows"],
         "when": { "projectFiles": ["pyproject.toml"] }
       },
       {
@@ -773,29 +629,20 @@
       {
         "id": "uv-add",
         "title": "%command.uvAdd%",
-        "command": "sh",
-        "args": ["-c", "set -f\nexec uv add $1", "sh", "${input:packages}"],
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": ["-c", "set -f\nexec uv add $1", "sh", "${input:packages}"],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $a = @($env:WINC_PACKAGES -split '\\s+' | Where-Object { $_ }); & uv add @a; exit $LASTEXITCODE"
+          ]
+        },
+        "env": { "default": {}, "windows": { "WINC_PACKAGES": "${input:packages}" } },
         "cwd": "${project:root}",
         "in": "terminal",
         "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": { "projectFiles": ["uv.lock"] }
-      },
-      {
-        "id": "uv-add",
-        "title": "%command.uvAdd%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $a = @($env:WINC_PACKAGES -split '\\s+' | Where-Object { $_ }); & uv add @a; exit $LASTEXITCODE"
-        ],
-        "env": { "WINC_PACKAGES": "${input:packages}" },
-        "cwd": "${project:root}",
-        "in": "terminal",
-        "save": "all",
-        "platforms": ["windows"],
         "when": { "projectFiles": ["uv.lock"] }
       },
       {

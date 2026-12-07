@@ -66,42 +66,26 @@
       {
         "id": "apply-file",
         "title": "%command.applyFile%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "ctx=$(kubectl config current-context) || exit\nns=$(kubectl config view --minify -o 'jsonpath={..namespace}' 2>/dev/null)\necho \"Context: $ctx\"\necho \"Default namespace: ${ns:-default}\"\necho \"File: $1\"\necho\nkubectl apply --dry-run=server -f \"$1\" || exit\necho\nprintf 'Apply to context %s? Type yes to continue: ' \"$ctx\"\nread -r answer || answer=\n[ \"$answer\" = yes ] || { echo 'Not applied.'; exit 1; }\nexec kubectl apply -f \"$1\"",
-          "sh",
-          "${file:path}"
-        ],
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "ctx=$(kubectl config current-context) || exit\nns=$(kubectl config view --minify -o 'jsonpath={..namespace}' 2>/dev/null)\necho \"Context: $ctx\"\necho \"Default namespace: ${ns:-default}\"\necho \"File: $1\"\necho\nkubectl apply --dry-run=server -f \"$1\" || exit\necho\nprintf 'Apply to context %s? Type yes to continue: ' \"$ctx\"\nread -r answer || answer=\n[ \"$answer\" = yes ] || { echo 'Not applied.'; exit 1; }\nexec kubectl apply -f \"$1\"",
+            "sh",
+            "${file:path}"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $f = $env:WINC_FILE; $ctx = [string](kubectl config current-context); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; $ns = [string](kubectl config view --minify -o 'jsonpath={..namespace}' 2>$null); if (-not $ns) { $ns = 'default' }; Write-Output ('Context: ' + $ctx); Write-Output ('Default namespace: ' + $ns); Write-Output ('File: ' + $f); Write-Output ''; kubectl apply --dry-run=server -f $f; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; Write-Output ''; [Console]::Write('Apply to context ' + $ctx + '? Type yes to continue: '); $answer = [Console]::ReadLine(); if ($answer -cne 'yes') { Write-Output 'Not applied.'; exit 1 }; kubectl apply -f $f; exit $LASTEXITCODE"
+          ]
+        },
+        "env": { "default": {}, "windows": { "WINC_FILE": "${file:path}" } },
         "cwd": "${file:dir}",
         "in": "terminal",
         "save": "file",
         "confirm": "%command.applyFile.confirm%",
-        "platforms": ["macos", "linux"],
-        "when": { "extensions": ["yaml", "yml"] },
-        "problemPattern": {
-          "regexp": "^(?:error: )?error parsing (.+?): error converting YAML to JSON: yaml: line (\\d+): (.*)$",
-          "file": 1,
-          "line": 2,
-          "message": 3
-        }
-      },
-      {
-        "id": "apply-file",
-        "title": "%command.applyFile%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $f = $env:WINC_FILE; $ctx = [string](kubectl config current-context); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; $ns = [string](kubectl config view --minify -o 'jsonpath={..namespace}' 2>$null); if (-not $ns) { $ns = 'default' }; Write-Output ('Context: ' + $ctx); Write-Output ('Default namespace: ' + $ns); Write-Output ('File: ' + $f); Write-Output ''; kubectl apply --dry-run=server -f $f; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; Write-Output ''; [Console]::Write('Apply to context ' + $ctx + '? Type yes to continue: '); $answer = [Console]::ReadLine(); if ($answer -cne 'yes') { Write-Output 'Not applied.'; exit 1 }; kubectl apply -f $f; exit $LASTEXITCODE"
-        ],
-        "env": { "WINC_FILE": "${file:path}" },
-        "cwd": "${file:dir}",
-        "in": "terminal",
-        "save": "file",
-        "confirm": "%command.applyFile.confirm%",
-        "platforms": ["windows"],
         "when": { "extensions": ["yaml", "yml"] },
         "problemPattern": {
           "regexp": "^(?:error: )?error parsing (.+?): error converting YAML to JSON: yaml: line (\\d+): (.*)$",
@@ -129,42 +113,26 @@
       {
         "id": "delete-file",
         "title": "%command.deleteFile%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "ctx=$(kubectl config current-context) || exit\nns=$(kubectl config view --minify -o 'jsonpath={..namespace}' 2>/dev/null)\necho \"Context: $ctx\"\necho \"Default namespace: ${ns:-default}\"\necho \"File: $1\"\necho\nkubectl delete --dry-run=server -f \"$1\" || exit\necho\nprintf 'Delete these objects from context %s? Type yes to continue: ' \"$ctx\"\nread -r answer || answer=\n[ \"$answer\" = yes ] || { echo 'Not deleted.'; exit 1; }\nexec kubectl delete -f \"$1\"",
-          "sh",
-          "${file:path}"
-        ],
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "ctx=$(kubectl config current-context) || exit\nns=$(kubectl config view --minify -o 'jsonpath={..namespace}' 2>/dev/null)\necho \"Context: $ctx\"\necho \"Default namespace: ${ns:-default}\"\necho \"File: $1\"\necho\nkubectl delete --dry-run=server -f \"$1\" || exit\necho\nprintf 'Delete these objects from context %s? Type yes to continue: ' \"$ctx\"\nread -r answer || answer=\n[ \"$answer\" = yes ] || { echo 'Not deleted.'; exit 1; }\nexec kubectl delete -f \"$1\"",
+            "sh",
+            "${file:path}"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $f = $env:WINC_FILE; $ctx = [string](kubectl config current-context); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; $ns = [string](kubectl config view --minify -o 'jsonpath={..namespace}' 2>$null); if (-not $ns) { $ns = 'default' }; Write-Output ('Context: ' + $ctx); Write-Output ('Default namespace: ' + $ns); Write-Output ('File: ' + $f); Write-Output ''; kubectl delete --dry-run=server -f $f; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; Write-Output ''; [Console]::Write('Delete these objects from context ' + $ctx + '? Type yes to continue: '); $answer = [Console]::ReadLine(); if ($answer -cne 'yes') { Write-Output 'Not deleted.'; exit 1 }; kubectl delete -f $f; exit $LASTEXITCODE"
+          ]
+        },
+        "env": { "default": {}, "windows": { "WINC_FILE": "${file:path}" } },
         "cwd": "${file:dir}",
         "in": "terminal",
         "save": "file",
         "confirm": "%command.deleteFile.confirm%",
-        "platforms": ["macos", "linux"],
-        "when": { "extensions": ["yaml", "yml"] },
-        "problemPattern": {
-          "regexp": "^(?:error: )?error parsing (.+?): error converting YAML to JSON: yaml: line (\\d+): (.*)$",
-          "file": 1,
-          "line": 2,
-          "message": 3
-        }
-      },
-      {
-        "id": "delete-file",
-        "title": "%command.deleteFile%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $f = $env:WINC_FILE; $ctx = [string](kubectl config current-context); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; $ns = [string](kubectl config view --minify -o 'jsonpath={..namespace}' 2>$null); if (-not $ns) { $ns = 'default' }; Write-Output ('Context: ' + $ctx); Write-Output ('Default namespace: ' + $ns); Write-Output ('File: ' + $f); Write-Output ''; kubectl delete --dry-run=server -f $f; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; Write-Output ''; [Console]::Write('Delete these objects from context ' + $ctx + '? Type yes to continue: '); $answer = [Console]::ReadLine(); if ($answer -cne 'yes') { Write-Output 'Not deleted.'; exit 1 }; kubectl delete -f $f; exit $LASTEXITCODE"
-        ],
-        "env": { "WINC_FILE": "${file:path}" },
-        "cwd": "${file:dir}",
-        "in": "terminal",
-        "save": "file",
-        "confirm": "%command.deleteFile.confirm%",
-        "platforms": ["windows"],
         "when": { "extensions": ["yaml", "yml"] },
         "problemPattern": {
           "regexp": "^(?:error: )?error parsing (.+?): error converting YAML to JSON: yaml: line (\\d+): (.*)$",

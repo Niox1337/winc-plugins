@@ -53,51 +53,35 @@
       {
         "id": "run",
         "title": "%command.run%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "mode=$1 f=$2 s=$3 ed=$4\np=$f\nwhile :; do\n  q=${p%/*}\n  if [ -z \"$q\" ] || [ \"$q\" = \"$p\" ]; then p=; break; fi\n  p=$q\n  [ -f \"$p/Cargo.toml\" ] && break\ndone\nif [ -z \"$p\" ]; then\n  if [ \"$mode\" = target ]; then echo \"No Cargo.toml found above $f\" >&2; exit 1; fi\n  mode=file\nfi\nif [ \"$mode\" = file ]; then\n  d=${TMPDIR:-/tmp}; d=${d%/}/winc-rust; mkdir -p \"$d\" || exit\n  rustc --edition \"$ed\" \"$f\" -o \"$d/$s\" || exit\n  exec \"$d/$s\"\nfi\nr=${f#\"$p\"/}\ncase $r in\nexamples/*/main.rs) k=--example; n=${r#examples/}; n=${n%/main.rs} ;;\nexamples/*.rs) k=--example; n=${r#examples/}; n=${n%.rs} ;;\nsrc/bin/*/main.rs) k=--bin; n=${r#src/bin/}; n=${n%/main.rs} ;;\nsrc/bin/*.rs) k=--bin; n=${r#src/bin/}; n=${n%.rs} ;;\n*) n= ;;\nesac\ncase $n in */*) n= ;; esac\ncd \"$p\" || exit\nif [ -n \"$n\" ]; then exec cargo run \"$k\" \"$n\"; fi\nif [ \"$mode\" = target ]; then echo \"$r is not an example or a binary under examples/ or src/bin/\" >&2; exit 1; fi\nif [ -f src/main.rs ] && ! grep -q '^[[:space:]]*default-run[[:space:]]*=' Cargo.toml; then\n  n=$(sed -n '/^[[:space:]]*\\[package\\]/,/^[[:space:]]*\\[/s/^[[:space:]]*name[[:space:]]*=[[:space:]]*\"\\([^\"]*\\)\".*/\\1/p' Cargo.toml | head -n 1)\n  if [ -n \"$n\" ]; then exec cargo run --bin \"$n\"; fi\nfi\nexec cargo run",
-          "sh",
-          "auto",
-          "${file:path}",
-          "${file:stem}",
-          "${setting:edition}"
-        ],
-        "cwd": "${file:dir}",
-        "in": "terminal",
-        "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": { "extensions": ["rs"] },
-        "problemPattern": [
-          { "regexp": "^\\s*(--> (.+?):(\\d+):(\\d+))$", "file": 2, "line": 3, "column": 4, "message": 1 },
-          {
-            "regexp": "^(thread '[^']*'(?: \\(\\d+\\))? panicked) at (.+?):(\\d+):(\\d+):?$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          }
-        ]
-      },
-      {
-        "id": "run",
-        "title": "%command.run%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $mode = 'auto'; $f = $env:WINC_FILE; $p = Split-Path -Parent $f; while ($p -and -not (Test-Path -LiteralPath (Join-Path $p 'Cargo.toml') -PathType Leaf)) { $q = Split-Path -Parent $p; if ($q -eq $p) { $q = '' }; $p = $q }; if (-not $p) { if ($mode -eq 'target') { [Console]::Error.WriteLine('No Cargo.toml found above ' + $f); exit 1 }; $mode = 'file' }; if ($mode -eq 'file') { $d = Join-Path ([IO.Path]::GetTempPath()) 'winc-rust'; New-Item -ItemType Directory -Force -Path $d | Out-Null; $o = Join-Path $d ($env:WINC_STEM + '.exe'); rustc --edition $env:WINC_EDITION $f -o $o; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & $o; exit $LASTEXITCODE }; $r = $f.Substring($p.TrimEnd('\\', '/').Length + 1).Replace('\\', '/'); $k = $null; if ($r -match '^examples/([^/]+)/main\\.rs$' -or $r -match '^examples/([^/]+)\\.rs$') { $k = '--example' } elseif ($r -match '^src/bin/([^/]+)/main\\.rs$' -or $r -match '^src/bin/([^/]+)\\.rs$') { $k = '--bin' }; Set-Location -LiteralPath $p; if ($k) { cargo run $k $Matches[1]; exit $LASTEXITCODE }; if ($mode -eq 'target') { [Console]::Error.WriteLine($r + ' is not an example or a binary under examples/ or src/bin/'); exit 1 }; $t = @(Get-Content -LiteralPath 'Cargo.toml'); $pkg = $null; if ((Test-Path -LiteralPath 'src/main.rs' -PathType Leaf) -and -not ($t -match '^\\s*default-run\\s*=')) { $in = $false; foreach ($l in $t) { if ($l -match '^\\s*\\[') { $in = $l -match '^\\s*\\[package\\]' } elseif ($in -and $l -match '^\\s*name\\s*=\\s*\"([^\"]+)\"') { $pkg = $Matches[1]; break } } }; if ($pkg) { cargo run --bin $pkg } else { cargo run }; exit $LASTEXITCODE"
-        ],
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "mode=$1 f=$2 s=$3 ed=$4\np=$f\nwhile :; do\n  q=${p%/*}\n  if [ -z \"$q\" ] || [ \"$q\" = \"$p\" ]; then p=; break; fi\n  p=$q\n  [ -f \"$p/Cargo.toml\" ] && break\ndone\nif [ -z \"$p\" ]; then\n  if [ \"$mode\" = target ]; then echo \"No Cargo.toml found above $f\" >&2; exit 1; fi\n  mode=file\nfi\nif [ \"$mode\" = file ]; then\n  d=${TMPDIR:-/tmp}; d=${d%/}/winc-rust; mkdir -p \"$d\" || exit\n  rustc --edition \"$ed\" \"$f\" -o \"$d/$s\" || exit\n  exec \"$d/$s\"\nfi\nr=${f#\"$p\"/}\ncase $r in\nexamples/*/main.rs) k=--example; n=${r#examples/}; n=${n%/main.rs} ;;\nexamples/*.rs) k=--example; n=${r#examples/}; n=${n%.rs} ;;\nsrc/bin/*/main.rs) k=--bin; n=${r#src/bin/}; n=${n%/main.rs} ;;\nsrc/bin/*.rs) k=--bin; n=${r#src/bin/}; n=${n%.rs} ;;\n*) n= ;;\nesac\ncase $n in */*) n= ;; esac\ncd \"$p\" || exit\nif [ -n \"$n\" ]; then exec cargo run \"$k\" \"$n\"; fi\nif [ \"$mode\" = target ]; then echo \"$r is not an example or a binary under examples/ or src/bin/\" >&2; exit 1; fi\nif [ -f src/main.rs ] && ! grep -q '^[[:space:]]*default-run[[:space:]]*=' Cargo.toml; then\n  n=$(sed -n '/^[[:space:]]*\\[package\\]/,/^[[:space:]]*\\[/s/^[[:space:]]*name[[:space:]]*=[[:space:]]*\"\\([^\"]*\\)\".*/\\1/p' Cargo.toml | head -n 1)\n  if [ -n \"$n\" ]; then exec cargo run --bin \"$n\"; fi\nfi\nexec cargo run",
+            "sh",
+            "auto",
+            "${file:path}",
+            "${file:stem}",
+            "${setting:edition}"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $mode = 'auto'; $f = $env:WINC_FILE; $p = Split-Path -Parent $f; while ($p -and -not (Test-Path -LiteralPath (Join-Path $p 'Cargo.toml') -PathType Leaf)) { $q = Split-Path -Parent $p; if ($q -eq $p) { $q = '' }; $p = $q }; if (-not $p) { if ($mode -eq 'target') { [Console]::Error.WriteLine('No Cargo.toml found above ' + $f); exit 1 }; $mode = 'file' }; if ($mode -eq 'file') { $d = Join-Path ([IO.Path]::GetTempPath()) 'winc-rust'; New-Item -ItemType Directory -Force -Path $d | Out-Null; $o = Join-Path $d ($env:WINC_STEM + '.exe'); rustc --edition $env:WINC_EDITION $f -o $o; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & $o; exit $LASTEXITCODE }; $r = $f.Substring($p.TrimEnd('\\', '/').Length + 1).Replace('\\', '/'); $k = $null; if ($r -match '^examples/([^/]+)/main\\.rs$' -or $r -match '^examples/([^/]+)\\.rs$') { $k = '--example' } elseif ($r -match '^src/bin/([^/]+)/main\\.rs$' -or $r -match '^src/bin/([^/]+)\\.rs$') { $k = '--bin' }; Set-Location -LiteralPath $p; if ($k) { cargo run $k $Matches[1]; exit $LASTEXITCODE }; if ($mode -eq 'target') { [Console]::Error.WriteLine($r + ' is not an example or a binary under examples/ or src/bin/'); exit 1 }; $t = @(Get-Content -LiteralPath 'Cargo.toml'); $pkg = $null; if ((Test-Path -LiteralPath 'src/main.rs' -PathType Leaf) -and -not ($t -match '^\\s*default-run\\s*=')) { $in = $false; foreach ($l in $t) { if ($l -match '^\\s*\\[') { $in = $l -match '^\\s*\\[package\\]' } elseif ($in -and $l -match '^\\s*name\\s*=\\s*\"([^\"]+)\"') { $pkg = $Matches[1]; break } } }; if ($pkg) { cargo run --bin $pkg } else { cargo run }; exit $LASTEXITCODE"
+          ]
+        },
         "env": {
-          "WINC_FILE": "${file:path}",
-          "WINC_STEM": "${file:stem}",
-          "WINC_EDITION": "${setting:edition}"
+          "default": {},
+          "windows": {
+            "WINC_FILE": "${file:path}",
+            "WINC_STEM": "${file:stem}",
+            "WINC_EDITION": "${setting:edition}"
+          }
         },
         "cwd": "${file:dir}",
         "in": "terminal",
         "save": "all",
-        "platforms": ["windows"],
         "when": { "extensions": ["rs"] },
         "problemPattern": [
           { "regexp": "^\\s*(--> (.+?):(\\d+):(\\d+))$", "file": 2, "line": 3, "column": 4, "message": 1 },
@@ -113,51 +97,35 @@
       {
         "id": "run-file",
         "title": "%command.runFile%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "mode=$1 f=$2 s=$3 ed=$4\np=$f\nwhile :; do\n  q=${p%/*}\n  if [ -z \"$q\" ] || [ \"$q\" = \"$p\" ]; then p=; break; fi\n  p=$q\n  [ -f \"$p/Cargo.toml\" ] && break\ndone\nif [ -z \"$p\" ]; then\n  if [ \"$mode\" = target ]; then echo \"No Cargo.toml found above $f\" >&2; exit 1; fi\n  mode=file\nfi\nif [ \"$mode\" = file ]; then\n  d=${TMPDIR:-/tmp}; d=${d%/}/winc-rust; mkdir -p \"$d\" || exit\n  rustc --edition \"$ed\" \"$f\" -o \"$d/$s\" || exit\n  exec \"$d/$s\"\nfi\nr=${f#\"$p\"/}\ncase $r in\nexamples/*/main.rs) k=--example; n=${r#examples/}; n=${n%/main.rs} ;;\nexamples/*.rs) k=--example; n=${r#examples/}; n=${n%.rs} ;;\nsrc/bin/*/main.rs) k=--bin; n=${r#src/bin/}; n=${n%/main.rs} ;;\nsrc/bin/*.rs) k=--bin; n=${r#src/bin/}; n=${n%.rs} ;;\n*) n= ;;\nesac\ncase $n in */*) n= ;; esac\ncd \"$p\" || exit\nif [ -n \"$n\" ]; then exec cargo run \"$k\" \"$n\"; fi\nif [ \"$mode\" = target ]; then echo \"$r is not an example or a binary under examples/ or src/bin/\" >&2; exit 1; fi\nif [ -f src/main.rs ] && ! grep -q '^[[:space:]]*default-run[[:space:]]*=' Cargo.toml; then\n  n=$(sed -n '/^[[:space:]]*\\[package\\]/,/^[[:space:]]*\\[/s/^[[:space:]]*name[[:space:]]*=[[:space:]]*\"\\([^\"]*\\)\".*/\\1/p' Cargo.toml | head -n 1)\n  if [ -n \"$n\" ]; then exec cargo run --bin \"$n\"; fi\nfi\nexec cargo run",
-          "sh",
-          "file",
-          "${file:path}",
-          "${file:stem}",
-          "${setting:edition}"
-        ],
-        "cwd": "${file:dir}",
-        "in": "terminal",
-        "save": "file",
-        "platforms": ["macos", "linux"],
-        "when": { "extensions": ["rs"] },
-        "problemPattern": [
-          { "regexp": "^\\s*(--> (.+?):(\\d+):(\\d+))$", "file": 2, "line": 3, "column": 4, "message": 1 },
-          {
-            "regexp": "^(thread '[^']*'(?: \\(\\d+\\))? panicked) at (.+?):(\\d+):(\\d+):?$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          }
-        ]
-      },
-      {
-        "id": "run-file",
-        "title": "%command.runFile%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $mode = 'file'; $f = $env:WINC_FILE; $p = Split-Path -Parent $f; while ($p -and -not (Test-Path -LiteralPath (Join-Path $p 'Cargo.toml') -PathType Leaf)) { $q = Split-Path -Parent $p; if ($q -eq $p) { $q = '' }; $p = $q }; if (-not $p) { if ($mode -eq 'target') { [Console]::Error.WriteLine('No Cargo.toml found above ' + $f); exit 1 }; $mode = 'file' }; if ($mode -eq 'file') { $d = Join-Path ([IO.Path]::GetTempPath()) 'winc-rust'; New-Item -ItemType Directory -Force -Path $d | Out-Null; $o = Join-Path $d ($env:WINC_STEM + '.exe'); rustc --edition $env:WINC_EDITION $f -o $o; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & $o; exit $LASTEXITCODE }; $r = $f.Substring($p.TrimEnd('\\', '/').Length + 1).Replace('\\', '/'); $k = $null; if ($r -match '^examples/([^/]+)/main\\.rs$' -or $r -match '^examples/([^/]+)\\.rs$') { $k = '--example' } elseif ($r -match '^src/bin/([^/]+)/main\\.rs$' -or $r -match '^src/bin/([^/]+)\\.rs$') { $k = '--bin' }; Set-Location -LiteralPath $p; if ($k) { cargo run $k $Matches[1]; exit $LASTEXITCODE }; if ($mode -eq 'target') { [Console]::Error.WriteLine($r + ' is not an example or a binary under examples/ or src/bin/'); exit 1 }; $t = @(Get-Content -LiteralPath 'Cargo.toml'); $pkg = $null; if ((Test-Path -LiteralPath 'src/main.rs' -PathType Leaf) -and -not ($t -match '^\\s*default-run\\s*=')) { $in = $false; foreach ($l in $t) { if ($l -match '^\\s*\\[') { $in = $l -match '^\\s*\\[package\\]' } elseif ($in -and $l -match '^\\s*name\\s*=\\s*\"([^\"]+)\"') { $pkg = $Matches[1]; break } } }; if ($pkg) { cargo run --bin $pkg } else { cargo run }; exit $LASTEXITCODE"
-        ],
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "mode=$1 f=$2 s=$3 ed=$4\np=$f\nwhile :; do\n  q=${p%/*}\n  if [ -z \"$q\" ] || [ \"$q\" = \"$p\" ]; then p=; break; fi\n  p=$q\n  [ -f \"$p/Cargo.toml\" ] && break\ndone\nif [ -z \"$p\" ]; then\n  if [ \"$mode\" = target ]; then echo \"No Cargo.toml found above $f\" >&2; exit 1; fi\n  mode=file\nfi\nif [ \"$mode\" = file ]; then\n  d=${TMPDIR:-/tmp}; d=${d%/}/winc-rust; mkdir -p \"$d\" || exit\n  rustc --edition \"$ed\" \"$f\" -o \"$d/$s\" || exit\n  exec \"$d/$s\"\nfi\nr=${f#\"$p\"/}\ncase $r in\nexamples/*/main.rs) k=--example; n=${r#examples/}; n=${n%/main.rs} ;;\nexamples/*.rs) k=--example; n=${r#examples/}; n=${n%.rs} ;;\nsrc/bin/*/main.rs) k=--bin; n=${r#src/bin/}; n=${n%/main.rs} ;;\nsrc/bin/*.rs) k=--bin; n=${r#src/bin/}; n=${n%.rs} ;;\n*) n= ;;\nesac\ncase $n in */*) n= ;; esac\ncd \"$p\" || exit\nif [ -n \"$n\" ]; then exec cargo run \"$k\" \"$n\"; fi\nif [ \"$mode\" = target ]; then echo \"$r is not an example or a binary under examples/ or src/bin/\" >&2; exit 1; fi\nif [ -f src/main.rs ] && ! grep -q '^[[:space:]]*default-run[[:space:]]*=' Cargo.toml; then\n  n=$(sed -n '/^[[:space:]]*\\[package\\]/,/^[[:space:]]*\\[/s/^[[:space:]]*name[[:space:]]*=[[:space:]]*\"\\([^\"]*\\)\".*/\\1/p' Cargo.toml | head -n 1)\n  if [ -n \"$n\" ]; then exec cargo run --bin \"$n\"; fi\nfi\nexec cargo run",
+            "sh",
+            "file",
+            "${file:path}",
+            "${file:stem}",
+            "${setting:edition}"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $mode = 'file'; $f = $env:WINC_FILE; $p = Split-Path -Parent $f; while ($p -and -not (Test-Path -LiteralPath (Join-Path $p 'Cargo.toml') -PathType Leaf)) { $q = Split-Path -Parent $p; if ($q -eq $p) { $q = '' }; $p = $q }; if (-not $p) { if ($mode -eq 'target') { [Console]::Error.WriteLine('No Cargo.toml found above ' + $f); exit 1 }; $mode = 'file' }; if ($mode -eq 'file') { $d = Join-Path ([IO.Path]::GetTempPath()) 'winc-rust'; New-Item -ItemType Directory -Force -Path $d | Out-Null; $o = Join-Path $d ($env:WINC_STEM + '.exe'); rustc --edition $env:WINC_EDITION $f -o $o; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & $o; exit $LASTEXITCODE }; $r = $f.Substring($p.TrimEnd('\\', '/').Length + 1).Replace('\\', '/'); $k = $null; if ($r -match '^examples/([^/]+)/main\\.rs$' -or $r -match '^examples/([^/]+)\\.rs$') { $k = '--example' } elseif ($r -match '^src/bin/([^/]+)/main\\.rs$' -or $r -match '^src/bin/([^/]+)\\.rs$') { $k = '--bin' }; Set-Location -LiteralPath $p; if ($k) { cargo run $k $Matches[1]; exit $LASTEXITCODE }; if ($mode -eq 'target') { [Console]::Error.WriteLine($r + ' is not an example or a binary under examples/ or src/bin/'); exit 1 }; $t = @(Get-Content -LiteralPath 'Cargo.toml'); $pkg = $null; if ((Test-Path -LiteralPath 'src/main.rs' -PathType Leaf) -and -not ($t -match '^\\s*default-run\\s*=')) { $in = $false; foreach ($l in $t) { if ($l -match '^\\s*\\[') { $in = $l -match '^\\s*\\[package\\]' } elseif ($in -and $l -match '^\\s*name\\s*=\\s*\"([^\"]+)\"') { $pkg = $Matches[1]; break } } }; if ($pkg) { cargo run --bin $pkg } else { cargo run }; exit $LASTEXITCODE"
+          ]
+        },
         "env": {
-          "WINC_FILE": "${file:path}",
-          "WINC_STEM": "${file:stem}",
-          "WINC_EDITION": "${setting:edition}"
+          "default": {},
+          "windows": {
+            "WINC_FILE": "${file:path}",
+            "WINC_STEM": "${file:stem}",
+            "WINC_EDITION": "${setting:edition}"
+          }
         },
         "cwd": "${file:dir}",
         "in": "terminal",
         "save": "file",
-        "platforms": ["windows"],
         "when": { "extensions": ["rs"] },
         "problemPattern": [
           { "regexp": "^\\s*(--> (.+?):(\\d+):(\\d+))$", "file": 2, "line": 3, "column": 4, "message": 1 },
@@ -173,51 +141,35 @@
       {
         "id": "run-target",
         "title": "%command.runTarget%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "mode=$1 f=$2 s=$3 ed=$4\np=$f\nwhile :; do\n  q=${p%/*}\n  if [ -z \"$q\" ] || [ \"$q\" = \"$p\" ]; then p=; break; fi\n  p=$q\n  [ -f \"$p/Cargo.toml\" ] && break\ndone\nif [ -z \"$p\" ]; then\n  if [ \"$mode\" = target ]; then echo \"No Cargo.toml found above $f\" >&2; exit 1; fi\n  mode=file\nfi\nif [ \"$mode\" = file ]; then\n  d=${TMPDIR:-/tmp}; d=${d%/}/winc-rust; mkdir -p \"$d\" || exit\n  rustc --edition \"$ed\" \"$f\" -o \"$d/$s\" || exit\n  exec \"$d/$s\"\nfi\nr=${f#\"$p\"/}\ncase $r in\nexamples/*/main.rs) k=--example; n=${r#examples/}; n=${n%/main.rs} ;;\nexamples/*.rs) k=--example; n=${r#examples/}; n=${n%.rs} ;;\nsrc/bin/*/main.rs) k=--bin; n=${r#src/bin/}; n=${n%/main.rs} ;;\nsrc/bin/*.rs) k=--bin; n=${r#src/bin/}; n=${n%.rs} ;;\n*) n= ;;\nesac\ncase $n in */*) n= ;; esac\ncd \"$p\" || exit\nif [ -n \"$n\" ]; then exec cargo run \"$k\" \"$n\"; fi\nif [ \"$mode\" = target ]; then echo \"$r is not an example or a binary under examples/ or src/bin/\" >&2; exit 1; fi\nif [ -f src/main.rs ] && ! grep -q '^[[:space:]]*default-run[[:space:]]*=' Cargo.toml; then\n  n=$(sed -n '/^[[:space:]]*\\[package\\]/,/^[[:space:]]*\\[/s/^[[:space:]]*name[[:space:]]*=[[:space:]]*\"\\([^\"]*\\)\".*/\\1/p' Cargo.toml | head -n 1)\n  if [ -n \"$n\" ]; then exec cargo run --bin \"$n\"; fi\nfi\nexec cargo run",
-          "sh",
-          "target",
-          "${file:path}",
-          "${file:stem}",
-          "${setting:edition}"
-        ],
-        "cwd": "${file:dir}",
-        "in": "terminal",
-        "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": { "extensions": ["rs"], "projectFiles": ["Cargo.toml"] },
-        "problemPattern": [
-          { "regexp": "^\\s*(--> (.+?):(\\d+):(\\d+))$", "file": 2, "line": 3, "column": 4, "message": 1 },
-          {
-            "regexp": "^(thread '[^']*'(?: \\(\\d+\\))? panicked) at (.+?):(\\d+):(\\d+):?$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          }
-        ]
-      },
-      {
-        "id": "run-target",
-        "title": "%command.runTarget%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $mode = 'target'; $f = $env:WINC_FILE; $p = Split-Path -Parent $f; while ($p -and -not (Test-Path -LiteralPath (Join-Path $p 'Cargo.toml') -PathType Leaf)) { $q = Split-Path -Parent $p; if ($q -eq $p) { $q = '' }; $p = $q }; if (-not $p) { if ($mode -eq 'target') { [Console]::Error.WriteLine('No Cargo.toml found above ' + $f); exit 1 }; $mode = 'file' }; if ($mode -eq 'file') { $d = Join-Path ([IO.Path]::GetTempPath()) 'winc-rust'; New-Item -ItemType Directory -Force -Path $d | Out-Null; $o = Join-Path $d ($env:WINC_STEM + '.exe'); rustc --edition $env:WINC_EDITION $f -o $o; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & $o; exit $LASTEXITCODE }; $r = $f.Substring($p.TrimEnd('\\', '/').Length + 1).Replace('\\', '/'); $k = $null; if ($r -match '^examples/([^/]+)/main\\.rs$' -or $r -match '^examples/([^/]+)\\.rs$') { $k = '--example' } elseif ($r -match '^src/bin/([^/]+)/main\\.rs$' -or $r -match '^src/bin/([^/]+)\\.rs$') { $k = '--bin' }; Set-Location -LiteralPath $p; if ($k) { cargo run $k $Matches[1]; exit $LASTEXITCODE }; if ($mode -eq 'target') { [Console]::Error.WriteLine($r + ' is not an example or a binary under examples/ or src/bin/'); exit 1 }; $t = @(Get-Content -LiteralPath 'Cargo.toml'); $pkg = $null; if ((Test-Path -LiteralPath 'src/main.rs' -PathType Leaf) -and -not ($t -match '^\\s*default-run\\s*=')) { $in = $false; foreach ($l in $t) { if ($l -match '^\\s*\\[') { $in = $l -match '^\\s*\\[package\\]' } elseif ($in -and $l -match '^\\s*name\\s*=\\s*\"([^\"]+)\"') { $pkg = $Matches[1]; break } } }; if ($pkg) { cargo run --bin $pkg } else { cargo run }; exit $LASTEXITCODE"
-        ],
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "mode=$1 f=$2 s=$3 ed=$4\np=$f\nwhile :; do\n  q=${p%/*}\n  if [ -z \"$q\" ] || [ \"$q\" = \"$p\" ]; then p=; break; fi\n  p=$q\n  [ -f \"$p/Cargo.toml\" ] && break\ndone\nif [ -z \"$p\" ]; then\n  if [ \"$mode\" = target ]; then echo \"No Cargo.toml found above $f\" >&2; exit 1; fi\n  mode=file\nfi\nif [ \"$mode\" = file ]; then\n  d=${TMPDIR:-/tmp}; d=${d%/}/winc-rust; mkdir -p \"$d\" || exit\n  rustc --edition \"$ed\" \"$f\" -o \"$d/$s\" || exit\n  exec \"$d/$s\"\nfi\nr=${f#\"$p\"/}\ncase $r in\nexamples/*/main.rs) k=--example; n=${r#examples/}; n=${n%/main.rs} ;;\nexamples/*.rs) k=--example; n=${r#examples/}; n=${n%.rs} ;;\nsrc/bin/*/main.rs) k=--bin; n=${r#src/bin/}; n=${n%/main.rs} ;;\nsrc/bin/*.rs) k=--bin; n=${r#src/bin/}; n=${n%.rs} ;;\n*) n= ;;\nesac\ncase $n in */*) n= ;; esac\ncd \"$p\" || exit\nif [ -n \"$n\" ]; then exec cargo run \"$k\" \"$n\"; fi\nif [ \"$mode\" = target ]; then echo \"$r is not an example or a binary under examples/ or src/bin/\" >&2; exit 1; fi\nif [ -f src/main.rs ] && ! grep -q '^[[:space:]]*default-run[[:space:]]*=' Cargo.toml; then\n  n=$(sed -n '/^[[:space:]]*\\[package\\]/,/^[[:space:]]*\\[/s/^[[:space:]]*name[[:space:]]*=[[:space:]]*\"\\([^\"]*\\)\".*/\\1/p' Cargo.toml | head -n 1)\n  if [ -n \"$n\" ]; then exec cargo run --bin \"$n\"; fi\nfi\nexec cargo run",
+            "sh",
+            "target",
+            "${file:path}",
+            "${file:stem}",
+            "${setting:edition}"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $mode = 'target'; $f = $env:WINC_FILE; $p = Split-Path -Parent $f; while ($p -and -not (Test-Path -LiteralPath (Join-Path $p 'Cargo.toml') -PathType Leaf)) { $q = Split-Path -Parent $p; if ($q -eq $p) { $q = '' }; $p = $q }; if (-not $p) { if ($mode -eq 'target') { [Console]::Error.WriteLine('No Cargo.toml found above ' + $f); exit 1 }; $mode = 'file' }; if ($mode -eq 'file') { $d = Join-Path ([IO.Path]::GetTempPath()) 'winc-rust'; New-Item -ItemType Directory -Force -Path $d | Out-Null; $o = Join-Path $d ($env:WINC_STEM + '.exe'); rustc --edition $env:WINC_EDITION $f -o $o; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & $o; exit $LASTEXITCODE }; $r = $f.Substring($p.TrimEnd('\\', '/').Length + 1).Replace('\\', '/'); $k = $null; if ($r -match '^examples/([^/]+)/main\\.rs$' -or $r -match '^examples/([^/]+)\\.rs$') { $k = '--example' } elseif ($r -match '^src/bin/([^/]+)/main\\.rs$' -or $r -match '^src/bin/([^/]+)\\.rs$') { $k = '--bin' }; Set-Location -LiteralPath $p; if ($k) { cargo run $k $Matches[1]; exit $LASTEXITCODE }; if ($mode -eq 'target') { [Console]::Error.WriteLine($r + ' is not an example or a binary under examples/ or src/bin/'); exit 1 }; $t = @(Get-Content -LiteralPath 'Cargo.toml'); $pkg = $null; if ((Test-Path -LiteralPath 'src/main.rs' -PathType Leaf) -and -not ($t -match '^\\s*default-run\\s*=')) { $in = $false; foreach ($l in $t) { if ($l -match '^\\s*\\[') { $in = $l -match '^\\s*\\[package\\]' } elseif ($in -and $l -match '^\\s*name\\s*=\\s*\"([^\"]+)\"') { $pkg = $Matches[1]; break } } }; if ($pkg) { cargo run --bin $pkg } else { cargo run }; exit $LASTEXITCODE"
+          ]
+        },
         "env": {
-          "WINC_FILE": "${file:path}",
-          "WINC_STEM": "${file:stem}",
-          "WINC_EDITION": "${setting:edition}"
+          "default": {},
+          "windows": {
+            "WINC_FILE": "${file:path}",
+            "WINC_STEM": "${file:stem}",
+            "WINC_EDITION": "${setting:edition}"
+          }
         },
         "cwd": "${file:dir}",
         "in": "terminal",
         "save": "all",
-        "platforms": ["windows"],
         "when": { "extensions": ["rs"], "projectFiles": ["Cargo.toml"] },
         "problemPattern": [
           { "regexp": "^\\s*(--> (.+?):(\\d+):(\\d+))$", "file": 2, "line": 3, "column": 4, "message": 1 },
@@ -233,42 +185,24 @@
       {
         "id": "test-file",
         "title": "%command.testFile%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "f=$1\np=$f\nwhile :; do\n  q=${p%/*}\n  if [ -z \"$q\" ] || [ \"$q\" = \"$p\" ]; then p=; break; fi\n  p=$q\n  [ -f \"$p/Cargo.toml\" ] && break\ndone\nif [ -z \"$p\" ]; then echo \"No Cargo.toml found above $f\" >&2; exit 1; fi\nr=${f#\"$p\"/}\ncase $r in\ntests/*/main.rs) n=${r#tests/}; set -- --test \"${n%/main.rs}\" ;;\ntests/*.rs) n=${r#tests/}; set -- --test \"${n%.rs}\" ;;\nexamples/*/main.rs) n=${r#examples/}; set -- --example \"${n%/main.rs}\" ;;\nexamples/*.rs) n=${r#examples/}; set -- --example \"${n%.rs}\" ;;\nsrc/bin/*/main.rs) n=${r#src/bin/}; set -- --bin \"${n%/main.rs}\" ;;\nsrc/bin/*.rs) n=${r#src/bin/}; set -- --bin \"${n%.rs}\" ;;\nsrc/lib.rs) set -- --lib ;;\nsrc/main.rs) set -- --bins ;;\nsrc/*.rs) m=${r#src/}; m=${m%.rs}; m=${m%/mod}; set -- \"$(printf '%s' \"$m\" | sed 's#/#::#g')::\" ;;\n*) set -- ;;\nesac\ncd \"$p\" || exit\necho \"cargo test $*\"\nexec cargo test \"$@\"",
-          "sh",
-          "${file:path}"
-        ],
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "f=$1\np=$f\nwhile :; do\n  q=${p%/*}\n  if [ -z \"$q\" ] || [ \"$q\" = \"$p\" ]; then p=; break; fi\n  p=$q\n  [ -f \"$p/Cargo.toml\" ] && break\ndone\nif [ -z \"$p\" ]; then echo \"No Cargo.toml found above $f\" >&2; exit 1; fi\nr=${f#\"$p\"/}\ncase $r in\ntests/*/main.rs) n=${r#tests/}; set -- --test \"${n%/main.rs}\" ;;\ntests/*.rs) n=${r#tests/}; set -- --test \"${n%.rs}\" ;;\nexamples/*/main.rs) n=${r#examples/}; set -- --example \"${n%/main.rs}\" ;;\nexamples/*.rs) n=${r#examples/}; set -- --example \"${n%.rs}\" ;;\nsrc/bin/*/main.rs) n=${r#src/bin/}; set -- --bin \"${n%/main.rs}\" ;;\nsrc/bin/*.rs) n=${r#src/bin/}; set -- --bin \"${n%.rs}\" ;;\nsrc/lib.rs) set -- --lib ;;\nsrc/main.rs) set -- --bins ;;\nsrc/*.rs) m=${r#src/}; m=${m%.rs}; m=${m%/mod}; set -- \"$(printf '%s' \"$m\" | sed 's#/#::#g')::\" ;;\n*) set -- ;;\nesac\ncd \"$p\" || exit\necho \"cargo test $*\"\nexec cargo test \"$@\"",
+            "sh",
+            "${file:path}"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $f = $env:WINC_FILE; $p = Split-Path -Parent $f; while ($p -and -not (Test-Path -LiteralPath (Join-Path $p 'Cargo.toml') -PathType Leaf)) { $q = Split-Path -Parent $p; if ($q -eq $p) { $q = '' }; $p = $q }; if (-not $p) { [Console]::Error.WriteLine('No Cargo.toml found above ' + $f); exit 1 }; $r = $f.Substring($p.TrimEnd('\\', '/').Length + 1).Replace('\\', '/'); $a = @(); if ($r -match '^tests/([^/]+)/main\\.rs$' -or $r -match '^tests/([^/]+)\\.rs$') { $a = @('--test', $Matches[1]) } elseif ($r -match '^examples/([^/]+)/main\\.rs$' -or $r -match '^examples/([^/]+)\\.rs$') { $a = @('--example', $Matches[1]) } elseif ($r -match '^src/bin/([^/]+)/main\\.rs$' -or $r -match '^src/bin/([^/]+)\\.rs$') { $a = @('--bin', $Matches[1]) } elseif ($r -eq 'src/lib.rs') { $a = @('--lib') } elseif ($r -eq 'src/main.rs') { $a = @('--bins') } elseif ($r -match '^src/(.+)\\.rs$') { $m = $Matches[1] -replace '/mod$', ''; $a = @(($m -replace '/', '::') + '::') }; Set-Location -LiteralPath $p; Write-Output ('cargo test ' + ($a -join ' ')); cargo test @a; exit $LASTEXITCODE"
+          ]
+        },
+        "env": { "default": {}, "windows": { "WINC_FILE": "${file:path}" } },
         "in": "terminal",
         "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": { "extensions": ["rs"], "projectFiles": ["Cargo.toml"] },
-        "problemPattern": [
-          { "regexp": "^\\s*(--> (.+?):(\\d+):(\\d+))$", "file": 2, "line": 3, "column": 4, "message": 1 },
-          {
-            "regexp": "^(thread '[^']*'(?: \\(\\d+\\))? panicked) at (.+?):(\\d+):(\\d+):?$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          }
-        ]
-      },
-      {
-        "id": "test-file",
-        "title": "%command.testFile%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $f = $env:WINC_FILE; $p = Split-Path -Parent $f; while ($p -and -not (Test-Path -LiteralPath (Join-Path $p 'Cargo.toml') -PathType Leaf)) { $q = Split-Path -Parent $p; if ($q -eq $p) { $q = '' }; $p = $q }; if (-not $p) { [Console]::Error.WriteLine('No Cargo.toml found above ' + $f); exit 1 }; $r = $f.Substring($p.TrimEnd('\\', '/').Length + 1).Replace('\\', '/'); $a = @(); if ($r -match '^tests/([^/]+)/main\\.rs$' -or $r -match '^tests/([^/]+)\\.rs$') { $a = @('--test', $Matches[1]) } elseif ($r -match '^examples/([^/]+)/main\\.rs$' -or $r -match '^examples/([^/]+)\\.rs$') { $a = @('--example', $Matches[1]) } elseif ($r -match '^src/bin/([^/]+)/main\\.rs$' -or $r -match '^src/bin/([^/]+)\\.rs$') { $a = @('--bin', $Matches[1]) } elseif ($r -eq 'src/lib.rs') { $a = @('--lib') } elseif ($r -eq 'src/main.rs') { $a = @('--bins') } elseif ($r -match '^src/(.+)\\.rs$') { $m = $Matches[1] -replace '/mod$', ''; $a = @(($m -replace '/', '::') + '::') }; Set-Location -LiteralPath $p; Write-Output ('cargo test ' + ($a -join ' ')); cargo test @a; exit $LASTEXITCODE"
-        ],
-        "env": { "WINC_FILE": "${file:path}" },
-        "in": "terminal",
-        "save": "all",
-        "platforms": ["windows"],
         "when": { "extensions": ["rs"], "projectFiles": ["Cargo.toml"] },
         "problemPattern": [
           { "regexp": "^\\s*(--> (.+?):(\\d+):(\\d+))$", "file": 2, "line": 3, "column": 4, "message": 1 },
@@ -284,43 +218,28 @@
       {
         "id": "test-at-cursor",
         "title": "%command.testAtCursor%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "f=$1 line=$2\nname=$(awk -v n=\"$line\" 'NR > n { exit } match($0, /(^|[ \\t])fn[ \\t]+[A-Za-z_][A-Za-z0-9_]*/) { s = substr($0, RSTART, RLENGTH); sub(/^.*fn[ \\t]+/, \"\", s); name = s } END { print name }' \"$f\")\nif [ -z \"$name\" ]; then echo \"No function found at or above line $line\" >&2; exit 1; fi\np=$f\nwhile :; do\n  q=${p%/*}\n  if [ -z \"$q\" ] || [ \"$q\" = \"$p\" ]; then p=; break; fi\n  p=$q\n  [ -f \"$p/Cargo.toml\" ] && break\ndone\nif [ -z \"$p\" ]; then echo \"No Cargo.toml found above $f\" >&2; exit 1; fi\nr=${f#\"$p\"/}\ncase $r in\ntests/*/main.rs) n=${r#tests/}; set -- --test \"${n%/main.rs}\" ;;\ntests/*.rs) n=${r#tests/}; set -- --test \"${n%.rs}\" ;;\n*) set -- ;;\nesac\ncd \"$p\" || exit\nset -- \"$@\" \"$name\"\necho \"cargo test $*\"\nexec cargo test \"$@\"",
-          "sh",
-          "${file:path}",
-          "${file:line}"
-        ],
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "f=$1 line=$2\nname=$(awk -v n=\"$line\" 'NR > n { exit } match($0, /(^|[ \\t])fn[ \\t]+[A-Za-z_][A-Za-z0-9_]*/) { s = substr($0, RSTART, RLENGTH); sub(/^.*fn[ \\t]+/, \"\", s); name = s } END { print name }' \"$f\")\nif [ -z \"$name\" ]; then echo \"No function found at or above line $line\" >&2; exit 1; fi\np=$f\nwhile :; do\n  q=${p%/*}\n  if [ -z \"$q\" ] || [ \"$q\" = \"$p\" ]; then p=; break; fi\n  p=$q\n  [ -f \"$p/Cargo.toml\" ] && break\ndone\nif [ -z \"$p\" ]; then echo \"No Cargo.toml found above $f\" >&2; exit 1; fi\nr=${f#\"$p\"/}\ncase $r in\ntests/*/main.rs) n=${r#tests/}; set -- --test \"${n%/main.rs}\" ;;\ntests/*.rs) n=${r#tests/}; set -- --test \"${n%.rs}\" ;;\n*) set -- ;;\nesac\ncd \"$p\" || exit\nset -- \"$@\" \"$name\"\necho \"cargo test $*\"\nexec cargo test \"$@\"",
+            "sh",
+            "${file:path}",
+            "${file:line}"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $n = [int]$env:WINC_LINE; $name = $null; $i = 0; foreach ($l in [IO.File]::ReadLines($env:WINC_FILE)) { $i++; if ($i -gt $n) { break }; if ($l -match '(^|\\s)fn\\s+([A-Za-z_][A-Za-z0-9_]*)') { $name = $Matches[2] } }; if (-not $name) { [Console]::Error.WriteLine('No function found at or above line ' + $n); exit 1 }; $f = $env:WINC_FILE; $p = Split-Path -Parent $f; while ($p -and -not (Test-Path -LiteralPath (Join-Path $p 'Cargo.toml') -PathType Leaf)) { $q = Split-Path -Parent $p; if ($q -eq $p) { $q = '' }; $p = $q }; if (-not $p) { [Console]::Error.WriteLine('No Cargo.toml found above ' + $f); exit 1 }; $r = $f.Substring($p.TrimEnd('\\', '/').Length + 1).Replace('\\', '/'); $a = @(); if ($r -match '^tests/([^/]+)/main\\.rs$' -or $r -match '^tests/([^/]+)\\.rs$') { $a = @('--test', $Matches[1]) }; Set-Location -LiteralPath $p; Write-Output ('cargo test ' + (($a + $name) -join ' ')); cargo test @a $name; exit $LASTEXITCODE"
+          ]
+        },
+        "env": {
+          "default": {},
+          "windows": { "WINC_FILE": "${file:path}", "WINC_LINE": "${file:line}" }
+        },
         "in": "terminal",
         "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": { "extensions": ["rs"], "projectFiles": ["Cargo.toml"] },
-        "problemPattern": [
-          { "regexp": "^\\s*(--> (.+?):(\\d+):(\\d+))$", "file": 2, "line": 3, "column": 4, "message": 1 },
-          {
-            "regexp": "^(thread '[^']*'(?: \\(\\d+\\))? panicked) at (.+?):(\\d+):(\\d+):?$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          }
-        ]
-      },
-      {
-        "id": "test-at-cursor",
-        "title": "%command.testAtCursor%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $n = [int]$env:WINC_LINE; $name = $null; $i = 0; foreach ($l in [IO.File]::ReadLines($env:WINC_FILE)) { $i++; if ($i -gt $n) { break }; if ($l -match '(^|\\s)fn\\s+([A-Za-z_][A-Za-z0-9_]*)') { $name = $Matches[2] } }; if (-not $name) { [Console]::Error.WriteLine('No function found at or above line ' + $n); exit 1 }; $f = $env:WINC_FILE; $p = Split-Path -Parent $f; while ($p -and -not (Test-Path -LiteralPath (Join-Path $p 'Cargo.toml') -PathType Leaf)) { $q = Split-Path -Parent $p; if ($q -eq $p) { $q = '' }; $p = $q }; if (-not $p) { [Console]::Error.WriteLine('No Cargo.toml found above ' + $f); exit 1 }; $r = $f.Substring($p.TrimEnd('\\', '/').Length + 1).Replace('\\', '/'); $a = @(); if ($r -match '^tests/([^/]+)/main\\.rs$' -or $r -match '^tests/([^/]+)\\.rs$') { $a = @('--test', $Matches[1]) }; Set-Location -LiteralPath $p; Write-Output ('cargo test ' + (($a + $name) -join ' ')); cargo test @a $name; exit $LASTEXITCODE"
-        ],
-        "env": { "WINC_FILE": "${file:path}", "WINC_LINE": "${file:line}" },
-        "in": "terminal",
-        "save": "all",
-        "platforms": ["windows"],
         "when": { "extensions": ["rs"], "projectFiles": ["Cargo.toml"] },
         "problemPattern": [
           { "regexp": "^\\s*(--> (.+?):(\\d+):(\\d+))$", "file": 2, "line": 3, "column": 4, "message": 1 },
@@ -355,37 +274,19 @@
       {
         "id": "cargo-run-args",
         "title": "%command.cargoRunArgs%",
-        "command": "sh",
-        "args": ["-c", "set -f\nexec cargo run -- $1", "sh", "${input:runArgs}"],
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": ["-c", "set -f\nexec cargo run -- $1", "sh", "${input:runArgs}"],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $a = @($env:WINC_ARGS -split '\\s+' | Where-Object { $_ }); cargo run -- @a; exit $LASTEXITCODE"
+          ]
+        },
+        "env": { "default": {}, "windows": { "WINC_ARGS": "${input:runArgs}" } },
         "in": "terminal",
         "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": { "projectFiles": ["Cargo.toml"] },
-        "problemPattern": [
-          { "regexp": "^\\s*(--> (.+?):(\\d+):(\\d+))$", "file": 2, "line": 3, "column": 4, "message": 1 },
-          {
-            "regexp": "^(thread '[^']*'(?: \\(\\d+\\))? panicked) at (.+?):(\\d+):(\\d+):?$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "message": 1
-          }
-        ]
-      },
-      {
-        "id": "cargo-run-args",
-        "title": "%command.cargoRunArgs%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $a = @($env:WINC_ARGS -split '\\s+' | Where-Object { $_ }); cargo run -- @a; exit $LASTEXITCODE"
-        ],
-        "env": { "WINC_ARGS": "${input:runArgs}" },
-        "in": "terminal",
-        "save": "all",
-        "platforms": ["windows"],
         "when": { "projectFiles": ["Cargo.toml"] },
         "problemPattern": [
           { "regexp": "^\\s*(--> (.+?):(\\d+):(\\d+))$", "file": 2, "line": 3, "column": 4, "message": 1 },
@@ -528,27 +429,19 @@
       {
         "id": "cargo-add",
         "title": "%command.cargoAdd%",
-        "command": "sh",
-        "args": ["-c", "set -f\nexec cargo add $1", "sh", "${input:crates}"],
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": ["-c", "set -f\nexec cargo add $1", "sh", "${input:crates}"],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $a = @($env:WINC_CRATES -split '\\s+' | Where-Object { $_ }); cargo add @a; exit $LASTEXITCODE"
+          ]
+        },
+        "env": { "default": {}, "windows": { "WINC_CRATES": "${input:crates}" } },
         "in": "terminal",
         "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": { "projectFiles": ["Cargo.toml"] }
-      },
-      {
-        "id": "cargo-add",
-        "title": "%command.cargoAdd%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $a = @($env:WINC_CRATES -split '\\s+' | Where-Object { $_ }); cargo add @a; exit $LASTEXITCODE"
-        ],
-        "env": { "WINC_CRATES": "${input:crates}" },
-        "in": "terminal",
-        "save": "all",
-        "platforms": ["windows"],
         "when": { "projectFiles": ["Cargo.toml"] }
       }
     ],

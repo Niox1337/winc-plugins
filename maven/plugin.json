@@ -52,50 +52,36 @@
       {
         "id": "compile",
         "title": "%command.compile%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "w=$1 o=$2 b=$3\nset -f\nset -- $4\nif [ \"$b\" = true ]; then set -- -B -ntp \"$@\"; fi\nif [ \"$o\" = true ]; then set -- -o \"$@\"; fi\nif [ \"$w\" = true ] && [ -f mvnw ]; then\n  if [ -x mvnw ]; then exec ./mvnw \"$@\"; fi\n  exec sh ./mvnw \"$@\"\nfi\nexec mvn \"$@\"",
-          "sh",
-          "${setting:useWrapper}",
-          "${setting:offline}",
-          "${setting:batchMode}",
-          "compile"
-        ],
-        "cwd": "${project:root}",
-        "in": "background",
-        "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": { "projectFiles": ["pom.xml"] },
-        "problemPattern": {
-          "regexp": "^\\[(ERROR|WARNING)\\] ((?:[A-Za-z]:)?[^:\\[\\]\\s][^:\\[\\]]*?):\\[(\\d+),(\\d+)\\] (.*)$",
-          "severity": 1,
-          "file": 2,
-          "line": 3,
-          "column": 4,
-          "message": 5
-        }
-      },
-      {
-        "id": "compile",
-        "title": "%command.compile%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $a = @(); if ($env:WINC_OFFLINE -eq 'true') { $a += '-o' }; if ($env:WINC_BATCH -eq 'true') { $a += '-B', '-ntp' }; $a += @($env:WINC_GOALS -split '\\s+' | Where-Object { $_ -ne '' }); if ($env:WINC_WRAPPER -eq 'true' -and (Test-Path -LiteralPath 'mvnw.cmd' -PathType Leaf)) { & .\\mvnw.cmd @a } else { & mvn @a }; exit $LASTEXITCODE"
-        ],
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "w=$1 o=$2 b=$3\nset -f\nset -- $4\nif [ \"$b\" = true ]; then set -- -B -ntp \"$@\"; fi\nif [ \"$o\" = true ]; then set -- -o \"$@\"; fi\nif [ \"$w\" = true ] && [ -f mvnw ]; then\n  if [ -x mvnw ]; then exec ./mvnw \"$@\"; fi\n  exec sh ./mvnw \"$@\"\nfi\nexec mvn \"$@\"",
+            "sh",
+            "${setting:useWrapper}",
+            "${setting:offline}",
+            "${setting:batchMode}",
+            "compile"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $a = @(); if ($env:WINC_OFFLINE -eq 'true') { $a += '-o' }; if ($env:WINC_BATCH -eq 'true') { $a += '-B', '-ntp' }; $a += @($env:WINC_GOALS -split '\\s+' | Where-Object { $_ -ne '' }); if ($env:WINC_WRAPPER -eq 'true' -and (Test-Path -LiteralPath 'mvnw.cmd' -PathType Leaf)) { & .\\mvnw.cmd @a } else { & mvn @a }; exit $LASTEXITCODE"
+          ]
+        },
         "env": {
-          "WINC_WRAPPER": "${setting:useWrapper}",
-          "WINC_OFFLINE": "${setting:offline}",
-          "WINC_BATCH": "${setting:batchMode}",
-          "WINC_GOALS": "compile"
+          "default": {},
+          "windows": {
+            "WINC_WRAPPER": "${setting:useWrapper}",
+            "WINC_OFFLINE": "${setting:offline}",
+            "WINC_BATCH": "${setting:batchMode}",
+            "WINC_GOALS": "compile"
+          }
         },
         "cwd": "${project:root}",
         "in": "background",
         "save": "all",
-        "platforms": ["windows"],
         "when": { "projectFiles": ["pom.xml"] },
         "problemPattern": {
           "regexp": "^\\[(ERROR|WARNING)\\] ((?:[A-Za-z]:)?[^:\\[\\]\\s][^:\\[\\]]*?):\\[(\\d+),(\\d+)\\] (.*)$",
@@ -109,50 +95,36 @@
       {
         "id": "test",
         "title": "%command.test%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "w=$1 o=$2 b=$3\nset -f\nset -- $4\nif [ \"$b\" = true ]; then set -- -B -ntp \"$@\"; fi\nif [ \"$o\" = true ]; then set -- -o \"$@\"; fi\nif [ \"$w\" = true ] && [ -f mvnw ]; then\n  if [ -x mvnw ]; then exec ./mvnw \"$@\"; fi\n  exec sh ./mvnw \"$@\"\nfi\nexec mvn \"$@\"",
-          "sh",
-          "${setting:useWrapper}",
-          "${setting:offline}",
-          "${setting:batchMode}",
-          "test"
-        ],
-        "cwd": "${project:root}",
-        "in": "terminal",
-        "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": { "projectFiles": ["pom.xml"] },
-        "problemPattern": {
-          "regexp": "^\\[(ERROR|WARNING)\\] ((?:[A-Za-z]:)?[^:\\[\\]\\s][^:\\[\\]]*?):\\[(\\d+),(\\d+)\\] (.*)$",
-          "severity": 1,
-          "file": 2,
-          "line": 3,
-          "column": 4,
-          "message": 5
-        }
-      },
-      {
-        "id": "test",
-        "title": "%command.test%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $a = @(); if ($env:WINC_OFFLINE -eq 'true') { $a += '-o' }; if ($env:WINC_BATCH -eq 'true') { $a += '-B', '-ntp' }; $a += @($env:WINC_GOALS -split '\\s+' | Where-Object { $_ -ne '' }); if ($env:WINC_WRAPPER -eq 'true' -and (Test-Path -LiteralPath 'mvnw.cmd' -PathType Leaf)) { & .\\mvnw.cmd @a } else { & mvn @a }; exit $LASTEXITCODE"
-        ],
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "w=$1 o=$2 b=$3\nset -f\nset -- $4\nif [ \"$b\" = true ]; then set -- -B -ntp \"$@\"; fi\nif [ \"$o\" = true ]; then set -- -o \"$@\"; fi\nif [ \"$w\" = true ] && [ -f mvnw ]; then\n  if [ -x mvnw ]; then exec ./mvnw \"$@\"; fi\n  exec sh ./mvnw \"$@\"\nfi\nexec mvn \"$@\"",
+            "sh",
+            "${setting:useWrapper}",
+            "${setting:offline}",
+            "${setting:batchMode}",
+            "test"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $a = @(); if ($env:WINC_OFFLINE -eq 'true') { $a += '-o' }; if ($env:WINC_BATCH -eq 'true') { $a += '-B', '-ntp' }; $a += @($env:WINC_GOALS -split '\\s+' | Where-Object { $_ -ne '' }); if ($env:WINC_WRAPPER -eq 'true' -and (Test-Path -LiteralPath 'mvnw.cmd' -PathType Leaf)) { & .\\mvnw.cmd @a } else { & mvn @a }; exit $LASTEXITCODE"
+          ]
+        },
         "env": {
-          "WINC_WRAPPER": "${setting:useWrapper}",
-          "WINC_OFFLINE": "${setting:offline}",
-          "WINC_BATCH": "${setting:batchMode}",
-          "WINC_GOALS": "test"
+          "default": {},
+          "windows": {
+            "WINC_WRAPPER": "${setting:useWrapper}",
+            "WINC_OFFLINE": "${setting:offline}",
+            "WINC_BATCH": "${setting:batchMode}",
+            "WINC_GOALS": "test"
+          }
         },
         "cwd": "${project:root}",
         "in": "terminal",
         "save": "all",
-        "platforms": ["windows"],
         "when": { "projectFiles": ["pom.xml"] },
         "problemPattern": {
           "regexp": "^\\[(ERROR|WARNING)\\] ((?:[A-Za-z]:)?[^:\\[\\]\\s][^:\\[\\]]*?):\\[(\\d+),(\\d+)\\] (.*)$",
@@ -166,50 +138,36 @@
       {
         "id": "package",
         "title": "%command.package%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "w=$1 o=$2 b=$3\nset -f\nset -- $4\nif [ \"$b\" = true ]; then set -- -B -ntp \"$@\"; fi\nif [ \"$o\" = true ]; then set -- -o \"$@\"; fi\nif [ \"$w\" = true ] && [ -f mvnw ]; then\n  if [ -x mvnw ]; then exec ./mvnw \"$@\"; fi\n  exec sh ./mvnw \"$@\"\nfi\nexec mvn \"$@\"",
-          "sh",
-          "${setting:useWrapper}",
-          "${setting:offline}",
-          "${setting:batchMode}",
-          "package"
-        ],
-        "cwd": "${project:root}",
-        "in": "background",
-        "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": { "projectFiles": ["pom.xml"] },
-        "problemPattern": {
-          "regexp": "^\\[(ERROR|WARNING)\\] ((?:[A-Za-z]:)?[^:\\[\\]\\s][^:\\[\\]]*?):\\[(\\d+),(\\d+)\\] (.*)$",
-          "severity": 1,
-          "file": 2,
-          "line": 3,
-          "column": 4,
-          "message": 5
-        }
-      },
-      {
-        "id": "package",
-        "title": "%command.package%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $a = @(); if ($env:WINC_OFFLINE -eq 'true') { $a += '-o' }; if ($env:WINC_BATCH -eq 'true') { $a += '-B', '-ntp' }; $a += @($env:WINC_GOALS -split '\\s+' | Where-Object { $_ -ne '' }); if ($env:WINC_WRAPPER -eq 'true' -and (Test-Path -LiteralPath 'mvnw.cmd' -PathType Leaf)) { & .\\mvnw.cmd @a } else { & mvn @a }; exit $LASTEXITCODE"
-        ],
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "w=$1 o=$2 b=$3\nset -f\nset -- $4\nif [ \"$b\" = true ]; then set -- -B -ntp \"$@\"; fi\nif [ \"$o\" = true ]; then set -- -o \"$@\"; fi\nif [ \"$w\" = true ] && [ -f mvnw ]; then\n  if [ -x mvnw ]; then exec ./mvnw \"$@\"; fi\n  exec sh ./mvnw \"$@\"\nfi\nexec mvn \"$@\"",
+            "sh",
+            "${setting:useWrapper}",
+            "${setting:offline}",
+            "${setting:batchMode}",
+            "package"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $a = @(); if ($env:WINC_OFFLINE -eq 'true') { $a += '-o' }; if ($env:WINC_BATCH -eq 'true') { $a += '-B', '-ntp' }; $a += @($env:WINC_GOALS -split '\\s+' | Where-Object { $_ -ne '' }); if ($env:WINC_WRAPPER -eq 'true' -and (Test-Path -LiteralPath 'mvnw.cmd' -PathType Leaf)) { & .\\mvnw.cmd @a } else { & mvn @a }; exit $LASTEXITCODE"
+          ]
+        },
         "env": {
-          "WINC_WRAPPER": "${setting:useWrapper}",
-          "WINC_OFFLINE": "${setting:offline}",
-          "WINC_BATCH": "${setting:batchMode}",
-          "WINC_GOALS": "package"
+          "default": {},
+          "windows": {
+            "WINC_WRAPPER": "${setting:useWrapper}",
+            "WINC_OFFLINE": "${setting:offline}",
+            "WINC_BATCH": "${setting:batchMode}",
+            "WINC_GOALS": "package"
+          }
         },
         "cwd": "${project:root}",
         "in": "background",
         "save": "all",
-        "platforms": ["windows"],
         "when": { "projectFiles": ["pom.xml"] },
         "problemPattern": {
           "regexp": "^\\[(ERROR|WARNING)\\] ((?:[A-Za-z]:)?[^:\\[\\]\\s][^:\\[\\]]*?):\\[(\\d+),(\\d+)\\] (.*)$",
@@ -223,50 +181,36 @@
       {
         "id": "install",
         "title": "%command.install%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "w=$1 o=$2 b=$3\nset -f\nset -- $4\nif [ \"$b\" = true ]; then set -- -B -ntp \"$@\"; fi\nif [ \"$o\" = true ]; then set -- -o \"$@\"; fi\nif [ \"$w\" = true ] && [ -f mvnw ]; then\n  if [ -x mvnw ]; then exec ./mvnw \"$@\"; fi\n  exec sh ./mvnw \"$@\"\nfi\nexec mvn \"$@\"",
-          "sh",
-          "${setting:useWrapper}",
-          "${setting:offline}",
-          "${setting:batchMode}",
-          "install"
-        ],
-        "cwd": "${project:root}",
-        "in": "terminal",
-        "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": { "projectFiles": ["pom.xml"] },
-        "problemPattern": {
-          "regexp": "^\\[(ERROR|WARNING)\\] ((?:[A-Za-z]:)?[^:\\[\\]\\s][^:\\[\\]]*?):\\[(\\d+),(\\d+)\\] (.*)$",
-          "severity": 1,
-          "file": 2,
-          "line": 3,
-          "column": 4,
-          "message": 5
-        }
-      },
-      {
-        "id": "install",
-        "title": "%command.install%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $a = @(); if ($env:WINC_OFFLINE -eq 'true') { $a += '-o' }; if ($env:WINC_BATCH -eq 'true') { $a += '-B', '-ntp' }; $a += @($env:WINC_GOALS -split '\\s+' | Where-Object { $_ -ne '' }); if ($env:WINC_WRAPPER -eq 'true' -and (Test-Path -LiteralPath 'mvnw.cmd' -PathType Leaf)) { & .\\mvnw.cmd @a } else { & mvn @a }; exit $LASTEXITCODE"
-        ],
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "w=$1 o=$2 b=$3\nset -f\nset -- $4\nif [ \"$b\" = true ]; then set -- -B -ntp \"$@\"; fi\nif [ \"$o\" = true ]; then set -- -o \"$@\"; fi\nif [ \"$w\" = true ] && [ -f mvnw ]; then\n  if [ -x mvnw ]; then exec ./mvnw \"$@\"; fi\n  exec sh ./mvnw \"$@\"\nfi\nexec mvn \"$@\"",
+            "sh",
+            "${setting:useWrapper}",
+            "${setting:offline}",
+            "${setting:batchMode}",
+            "install"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $a = @(); if ($env:WINC_OFFLINE -eq 'true') { $a += '-o' }; if ($env:WINC_BATCH -eq 'true') { $a += '-B', '-ntp' }; $a += @($env:WINC_GOALS -split '\\s+' | Where-Object { $_ -ne '' }); if ($env:WINC_WRAPPER -eq 'true' -and (Test-Path -LiteralPath 'mvnw.cmd' -PathType Leaf)) { & .\\mvnw.cmd @a } else { & mvn @a }; exit $LASTEXITCODE"
+          ]
+        },
         "env": {
-          "WINC_WRAPPER": "${setting:useWrapper}",
-          "WINC_OFFLINE": "${setting:offline}",
-          "WINC_BATCH": "${setting:batchMode}",
-          "WINC_GOALS": "install"
+          "default": {},
+          "windows": {
+            "WINC_WRAPPER": "${setting:useWrapper}",
+            "WINC_OFFLINE": "${setting:offline}",
+            "WINC_BATCH": "${setting:batchMode}",
+            "WINC_GOALS": "install"
+          }
         },
         "cwd": "${project:root}",
         "in": "terminal",
         "save": "all",
-        "platforms": ["windows"],
         "when": { "projectFiles": ["pom.xml"] },
         "problemPattern": {
           "regexp": "^\\[(ERROR|WARNING)\\] ((?:[A-Za-z]:)?[^:\\[\\]\\s][^:\\[\\]]*?):\\[(\\d+),(\\d+)\\] (.*)$",
@@ -280,91 +224,71 @@
       {
         "id": "clean",
         "title": "%command.clean%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "w=$1 o=$2 b=$3\nset -f\nset -- $4\nif [ \"$b\" = true ]; then set -- -B -ntp \"$@\"; fi\nif [ \"$o\" = true ]; then set -- -o \"$@\"; fi\nif [ \"$w\" = true ] && [ -f mvnw ]; then\n  if [ -x mvnw ]; then exec ./mvnw \"$@\"; fi\n  exec sh ./mvnw \"$@\"\nfi\nexec mvn \"$@\"",
-          "sh",
-          "${setting:useWrapper}",
-          "${setting:offline}",
-          "${setting:batchMode}",
-          "clean"
-        ],
-        "cwd": "${project:root}",
-        "in": "terminal",
-        "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": { "projectFiles": ["pom.xml"] }
-      },
-      {
-        "id": "clean",
-        "title": "%command.clean%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $a = @(); if ($env:WINC_OFFLINE -eq 'true') { $a += '-o' }; if ($env:WINC_BATCH -eq 'true') { $a += '-B', '-ntp' }; $a += @($env:WINC_GOALS -split '\\s+' | Where-Object { $_ -ne '' }); if ($env:WINC_WRAPPER -eq 'true' -and (Test-Path -LiteralPath 'mvnw.cmd' -PathType Leaf)) { & .\\mvnw.cmd @a } else { & mvn @a }; exit $LASTEXITCODE"
-        ],
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "w=$1 o=$2 b=$3\nset -f\nset -- $4\nif [ \"$b\" = true ]; then set -- -B -ntp \"$@\"; fi\nif [ \"$o\" = true ]; then set -- -o \"$@\"; fi\nif [ \"$w\" = true ] && [ -f mvnw ]; then\n  if [ -x mvnw ]; then exec ./mvnw \"$@\"; fi\n  exec sh ./mvnw \"$@\"\nfi\nexec mvn \"$@\"",
+            "sh",
+            "${setting:useWrapper}",
+            "${setting:offline}",
+            "${setting:batchMode}",
+            "clean"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $a = @(); if ($env:WINC_OFFLINE -eq 'true') { $a += '-o' }; if ($env:WINC_BATCH -eq 'true') { $a += '-B', '-ntp' }; $a += @($env:WINC_GOALS -split '\\s+' | Where-Object { $_ -ne '' }); if ($env:WINC_WRAPPER -eq 'true' -and (Test-Path -LiteralPath 'mvnw.cmd' -PathType Leaf)) { & .\\mvnw.cmd @a } else { & mvn @a }; exit $LASTEXITCODE"
+          ]
+        },
         "env": {
-          "WINC_WRAPPER": "${setting:useWrapper}",
-          "WINC_OFFLINE": "${setting:offline}",
-          "WINC_BATCH": "${setting:batchMode}",
-          "WINC_GOALS": "clean"
+          "default": {},
+          "windows": {
+            "WINC_WRAPPER": "${setting:useWrapper}",
+            "WINC_OFFLINE": "${setting:offline}",
+            "WINC_BATCH": "${setting:batchMode}",
+            "WINC_GOALS": "clean"
+          }
         },
         "cwd": "${project:root}",
         "in": "terminal",
         "save": "all",
-        "platforms": ["windows"],
         "when": { "projectFiles": ["pom.xml"] }
       },
       {
         "id": "verify",
         "title": "%command.verify%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "w=$1 o=$2 b=$3\nset -f\nset -- $4\nif [ \"$b\" = true ]; then set -- -B -ntp \"$@\"; fi\nif [ \"$o\" = true ]; then set -- -o \"$@\"; fi\nif [ \"$w\" = true ] && [ -f mvnw ]; then\n  if [ -x mvnw ]; then exec ./mvnw \"$@\"; fi\n  exec sh ./mvnw \"$@\"\nfi\nexec mvn \"$@\"",
-          "sh",
-          "${setting:useWrapper}",
-          "${setting:offline}",
-          "${setting:batchMode}",
-          "verify"
-        ],
-        "cwd": "${project:root}",
-        "in": "background",
-        "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": { "projectFiles": ["pom.xml"] },
-        "problemPattern": {
-          "regexp": "^\\[(ERROR|WARNING)\\] ((?:[A-Za-z]:)?[^:\\[\\]\\s][^:\\[\\]]*?):\\[(\\d+),(\\d+)\\] (.*)$",
-          "severity": 1,
-          "file": 2,
-          "line": 3,
-          "column": 4,
-          "message": 5
-        }
-      },
-      {
-        "id": "verify",
-        "title": "%command.verify%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $a = @(); if ($env:WINC_OFFLINE -eq 'true') { $a += '-o' }; if ($env:WINC_BATCH -eq 'true') { $a += '-B', '-ntp' }; $a += @($env:WINC_GOALS -split '\\s+' | Where-Object { $_ -ne '' }); if ($env:WINC_WRAPPER -eq 'true' -and (Test-Path -LiteralPath 'mvnw.cmd' -PathType Leaf)) { & .\\mvnw.cmd @a } else { & mvn @a }; exit $LASTEXITCODE"
-        ],
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "w=$1 o=$2 b=$3\nset -f\nset -- $4\nif [ \"$b\" = true ]; then set -- -B -ntp \"$@\"; fi\nif [ \"$o\" = true ]; then set -- -o \"$@\"; fi\nif [ \"$w\" = true ] && [ -f mvnw ]; then\n  if [ -x mvnw ]; then exec ./mvnw \"$@\"; fi\n  exec sh ./mvnw \"$@\"\nfi\nexec mvn \"$@\"",
+            "sh",
+            "${setting:useWrapper}",
+            "${setting:offline}",
+            "${setting:batchMode}",
+            "verify"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $a = @(); if ($env:WINC_OFFLINE -eq 'true') { $a += '-o' }; if ($env:WINC_BATCH -eq 'true') { $a += '-B', '-ntp' }; $a += @($env:WINC_GOALS -split '\\s+' | Where-Object { $_ -ne '' }); if ($env:WINC_WRAPPER -eq 'true' -and (Test-Path -LiteralPath 'mvnw.cmd' -PathType Leaf)) { & .\\mvnw.cmd @a } else { & mvn @a }; exit $LASTEXITCODE"
+          ]
+        },
         "env": {
-          "WINC_WRAPPER": "${setting:useWrapper}",
-          "WINC_OFFLINE": "${setting:offline}",
-          "WINC_BATCH": "${setting:batchMode}",
-          "WINC_GOALS": "verify"
+          "default": {},
+          "windows": {
+            "WINC_WRAPPER": "${setting:useWrapper}",
+            "WINC_OFFLINE": "${setting:offline}",
+            "WINC_BATCH": "${setting:batchMode}",
+            "WINC_GOALS": "verify"
+          }
         },
         "cwd": "${project:root}",
         "in": "background",
         "save": "all",
-        "platforms": ["windows"],
         "when": { "projectFiles": ["pom.xml"] },
         "problemPattern": {
           "regexp": "^\\[(ERROR|WARNING)\\] ((?:[A-Za-z]:)?[^:\\[\\]\\s][^:\\[\\]]*?):\\[(\\d+),(\\d+)\\] (.*)$",
@@ -378,50 +302,36 @@
       {
         "id": "run-goal",
         "title": "%command.runGoal%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "w=$1 o=$2 b=$3\nset -f\nset -- $4\nif [ \"$b\" = true ]; then set -- -B -ntp \"$@\"; fi\nif [ \"$o\" = true ]; then set -- -o \"$@\"; fi\nif [ \"$w\" = true ] && [ -f mvnw ]; then\n  if [ -x mvnw ]; then exec ./mvnw \"$@\"; fi\n  exec sh ./mvnw \"$@\"\nfi\nexec mvn \"$@\"",
-          "sh",
-          "${setting:useWrapper}",
-          "${setting:offline}",
-          "${setting:batchMode}",
-          "${input:goals}"
-        ],
-        "cwd": "${project:root}",
-        "in": "terminal",
-        "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": { "projectFiles": ["pom.xml"] },
-        "problemPattern": {
-          "regexp": "^\\[(ERROR|WARNING)\\] ((?:[A-Za-z]:)?[^:\\[\\]\\s][^:\\[\\]]*?):\\[(\\d+),(\\d+)\\] (.*)$",
-          "severity": 1,
-          "file": 2,
-          "line": 3,
-          "column": 4,
-          "message": 5
-        }
-      },
-      {
-        "id": "run-goal",
-        "title": "%command.runGoal%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $a = @(); if ($env:WINC_OFFLINE -eq 'true') { $a += '-o' }; if ($env:WINC_BATCH -eq 'true') { $a += '-B', '-ntp' }; $a += @($env:WINC_GOALS -split '\\s+' | Where-Object { $_ -ne '' }); if ($env:WINC_WRAPPER -eq 'true' -and (Test-Path -LiteralPath 'mvnw.cmd' -PathType Leaf)) { & .\\mvnw.cmd @a } else { & mvn @a }; exit $LASTEXITCODE"
-        ],
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "w=$1 o=$2 b=$3\nset -f\nset -- $4\nif [ \"$b\" = true ]; then set -- -B -ntp \"$@\"; fi\nif [ \"$o\" = true ]; then set -- -o \"$@\"; fi\nif [ \"$w\" = true ] && [ -f mvnw ]; then\n  if [ -x mvnw ]; then exec ./mvnw \"$@\"; fi\n  exec sh ./mvnw \"$@\"\nfi\nexec mvn \"$@\"",
+            "sh",
+            "${setting:useWrapper}",
+            "${setting:offline}",
+            "${setting:batchMode}",
+            "${input:goals}"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $a = @(); if ($env:WINC_OFFLINE -eq 'true') { $a += '-o' }; if ($env:WINC_BATCH -eq 'true') { $a += '-B', '-ntp' }; $a += @($env:WINC_GOALS -split '\\s+' | Where-Object { $_ -ne '' }); if ($env:WINC_WRAPPER -eq 'true' -and (Test-Path -LiteralPath 'mvnw.cmd' -PathType Leaf)) { & .\\mvnw.cmd @a } else { & mvn @a }; exit $LASTEXITCODE"
+          ]
+        },
         "env": {
-          "WINC_WRAPPER": "${setting:useWrapper}",
-          "WINC_OFFLINE": "${setting:offline}",
-          "WINC_BATCH": "${setting:batchMode}",
-          "WINC_GOALS": "${input:goals}"
+          "default": {},
+          "windows": {
+            "WINC_WRAPPER": "${setting:useWrapper}",
+            "WINC_OFFLINE": "${setting:offline}",
+            "WINC_BATCH": "${setting:batchMode}",
+            "WINC_GOALS": "${input:goals}"
+          }
         },
         "cwd": "${project:root}",
         "in": "terminal",
         "save": "all",
-        "platforms": ["windows"],
         "when": { "projectFiles": ["pom.xml"] },
         "problemPattern": {
           "regexp": "^\\[(ERROR|WARNING)\\] ((?:[A-Za-z]:)?[^:\\[\\]\\s][^:\\[\\]]*?):\\[(\\d+),(\\d+)\\] (.*)$",
@@ -435,54 +345,40 @@
       {
         "id": "test-class",
         "title": "%command.testClass%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "w=$1 o=$2 b=$3\nr=${4%/}\nrel=${5#\"$r\"/}\ncase $rel in\n  src/test/*|*/src/test/*) ;;\n  *) echo \"Not a test source under src/test: $5\" >&2; exit 2 ;;\nesac\nset -- test \"-Dtest=$6\" -Dsurefire.failIfNoSpecifiedTests=false\nif [ \"$b\" = true ]; then set -- -B -ntp \"$@\"; fi\nif [ \"$o\" = true ]; then set -- -o \"$@\"; fi\nif [ \"$w\" = true ] && [ -f mvnw ]; then\n  if [ -x mvnw ]; then exec ./mvnw \"$@\"; fi\n  exec sh ./mvnw \"$@\"\nfi\nexec mvn \"$@\"",
-          "sh",
-          "${setting:useWrapper}",
-          "${setting:offline}",
-          "${setting:batchMode}",
-          "${project:root}",
-          "${file:path}",
-          "${file:stem}"
-        ],
-        "cwd": "${project:root}",
-        "in": "terminal",
-        "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": { "extensions": ["java"], "projectFiles": ["pom.xml"] },
-        "problemPattern": {
-          "regexp": "^\\[(ERROR|WARNING)\\] ((?:[A-Za-z]:)?[^:\\[\\]\\s][^:\\[\\]]*?):\\[(\\d+),(\\d+)\\] (.*)$",
-          "severity": 1,
-          "file": 2,
-          "line": 3,
-          "column": 4,
-          "message": 5
-        }
-      },
-      {
-        "id": "test-class",
-        "title": "%command.testClass%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $r = ($env:WINC_ROOT -replace '\\\\', '/').TrimEnd('/'); $f = $env:WINC_FILE -replace '\\\\', '/'; $rel = ''; if ($f.StartsWith($r + '/', [StringComparison]::OrdinalIgnoreCase)) { $rel = $f.Substring($r.Length + 1) }; if (-not ($rel -like 'src/test/*' -or $rel -like '*/src/test/*')) { [Console]::Error.WriteLine('Not a test source under src/test: ' + $env:WINC_FILE); exit 2 }; $a = @(); if ($env:WINC_OFFLINE -eq 'true') { $a += '-o' }; if ($env:WINC_BATCH -eq 'true') { $a += '-B', '-ntp' }; $a += 'test', ('-Dtest=' + $env:WINC_STEM), '-Dsurefire.failIfNoSpecifiedTests=false'; if ($env:WINC_WRAPPER -eq 'true' -and (Test-Path -LiteralPath 'mvnw.cmd' -PathType Leaf)) { & .\\mvnw.cmd @a } else { & mvn @a }; exit $LASTEXITCODE"
-        ],
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "w=$1 o=$2 b=$3\nr=${4%/}\nrel=${5#\"$r\"/}\ncase $rel in\n  src/test/*|*/src/test/*) ;;\n  *) echo \"Not a test source under src/test: $5\" >&2; exit 2 ;;\nesac\nset -- test \"-Dtest=$6\" -Dsurefire.failIfNoSpecifiedTests=false\nif [ \"$b\" = true ]; then set -- -B -ntp \"$@\"; fi\nif [ \"$o\" = true ]; then set -- -o \"$@\"; fi\nif [ \"$w\" = true ] && [ -f mvnw ]; then\n  if [ -x mvnw ]; then exec ./mvnw \"$@\"; fi\n  exec sh ./mvnw \"$@\"\nfi\nexec mvn \"$@\"",
+            "sh",
+            "${setting:useWrapper}",
+            "${setting:offline}",
+            "${setting:batchMode}",
+            "${project:root}",
+            "${file:path}",
+            "${file:stem}"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $r = ($env:WINC_ROOT -replace '\\\\', '/').TrimEnd('/'); $f = $env:WINC_FILE -replace '\\\\', '/'; $rel = ''; if ($f.StartsWith($r + '/', [StringComparison]::OrdinalIgnoreCase)) { $rel = $f.Substring($r.Length + 1) }; if (-not ($rel -like 'src/test/*' -or $rel -like '*/src/test/*')) { [Console]::Error.WriteLine('Not a test source under src/test: ' + $env:WINC_FILE); exit 2 }; $a = @(); if ($env:WINC_OFFLINE -eq 'true') { $a += '-o' }; if ($env:WINC_BATCH -eq 'true') { $a += '-B', '-ntp' }; $a += 'test', ('-Dtest=' + $env:WINC_STEM), '-Dsurefire.failIfNoSpecifiedTests=false'; if ($env:WINC_WRAPPER -eq 'true' -and (Test-Path -LiteralPath 'mvnw.cmd' -PathType Leaf)) { & .\\mvnw.cmd @a } else { & mvn @a }; exit $LASTEXITCODE"
+          ]
+        },
         "env": {
-          "WINC_WRAPPER": "${setting:useWrapper}",
-          "WINC_OFFLINE": "${setting:offline}",
-          "WINC_BATCH": "${setting:batchMode}",
-          "WINC_ROOT": "${project:root}",
-          "WINC_FILE": "${file:path}",
-          "WINC_STEM": "${file:stem}"
+          "default": {},
+          "windows": {
+            "WINC_WRAPPER": "${setting:useWrapper}",
+            "WINC_OFFLINE": "${setting:offline}",
+            "WINC_BATCH": "${setting:batchMode}",
+            "WINC_ROOT": "${project:root}",
+            "WINC_FILE": "${file:path}",
+            "WINC_STEM": "${file:stem}"
+          }
         },
         "cwd": "${project:root}",
         "in": "terminal",
         "save": "all",
-        "platforms": ["windows"],
         "when": { "extensions": ["java"], "projectFiles": ["pom.xml"] },
         "problemPattern": {
           "regexp": "^\\[(ERROR|WARNING)\\] ((?:[A-Za-z]:)?[^:\\[\\]\\s][^:\\[\\]]*?):\\[(\\d+),(\\d+)\\] (.*)$",
@@ -496,42 +392,36 @@
       {
         "id": "dependency-tree",
         "title": "%command.dependencyTree%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "w=$1 o=$2 b=$3\nset -f\nset -- $4\nif [ \"$b\" = true ]; then set -- -B -ntp \"$@\"; fi\nif [ \"$o\" = true ]; then set -- -o \"$@\"; fi\nif [ \"$w\" = true ] && [ -f mvnw ]; then\n  if [ -x mvnw ]; then exec ./mvnw \"$@\"; fi\n  exec sh ./mvnw \"$@\"\nfi\nexec mvn \"$@\"",
-          "sh",
-          "${setting:useWrapper}",
-          "${setting:offline}",
-          "${setting:batchMode}",
-          "dependency:tree"
-        ],
-        "cwd": "${project:root}",
-        "in": "terminal",
-        "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": { "projectFiles": ["pom.xml"] }
-      },
-      {
-        "id": "dependency-tree",
-        "title": "%command.dependencyTree%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $a = @(); if ($env:WINC_OFFLINE -eq 'true') { $a += '-o' }; if ($env:WINC_BATCH -eq 'true') { $a += '-B', '-ntp' }; $a += @($env:WINC_GOALS -split '\\s+' | Where-Object { $_ -ne '' }); if ($env:WINC_WRAPPER -eq 'true' -and (Test-Path -LiteralPath 'mvnw.cmd' -PathType Leaf)) { & .\\mvnw.cmd @a } else { & mvn @a }; exit $LASTEXITCODE"
-        ],
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "w=$1 o=$2 b=$3\nset -f\nset -- $4\nif [ \"$b\" = true ]; then set -- -B -ntp \"$@\"; fi\nif [ \"$o\" = true ]; then set -- -o \"$@\"; fi\nif [ \"$w\" = true ] && [ -f mvnw ]; then\n  if [ -x mvnw ]; then exec ./mvnw \"$@\"; fi\n  exec sh ./mvnw \"$@\"\nfi\nexec mvn \"$@\"",
+            "sh",
+            "${setting:useWrapper}",
+            "${setting:offline}",
+            "${setting:batchMode}",
+            "dependency:tree"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $a = @(); if ($env:WINC_OFFLINE -eq 'true') { $a += '-o' }; if ($env:WINC_BATCH -eq 'true') { $a += '-B', '-ntp' }; $a += @($env:WINC_GOALS -split '\\s+' | Where-Object { $_ -ne '' }); if ($env:WINC_WRAPPER -eq 'true' -and (Test-Path -LiteralPath 'mvnw.cmd' -PathType Leaf)) { & .\\mvnw.cmd @a } else { & mvn @a }; exit $LASTEXITCODE"
+          ]
+        },
         "env": {
-          "WINC_WRAPPER": "${setting:useWrapper}",
-          "WINC_OFFLINE": "${setting:offline}",
-          "WINC_BATCH": "${setting:batchMode}",
-          "WINC_GOALS": "dependency:tree"
+          "default": {},
+          "windows": {
+            "WINC_WRAPPER": "${setting:useWrapper}",
+            "WINC_OFFLINE": "${setting:offline}",
+            "WINC_BATCH": "${setting:batchMode}",
+            "WINC_GOALS": "dependency:tree"
+          }
         },
         "cwd": "${project:root}",
         "in": "terminal",
         "save": "all",
-        "platforms": ["windows"],
         "when": { "projectFiles": ["pom.xml"] }
       }
     ],

@@ -50,66 +50,35 @@
       {
         "id": "bundle-install",
         "title": "%command.bundleInstall%",
-        "command": "bundle",
+        "command": { "default": "bundle", "windows": "bundle.bat" },
         "args": ["install"],
         "cwd": "${project:root}",
         "in": "terminal",
         "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": { "projectFiles": ["Gemfile"] }
-      },
-      {
-        "id": "bundle-install",
-        "title": "%command.bundleInstall%",
-        "command": "bundle.bat",
-        "args": ["install"],
-        "cwd": "${project:root}",
-        "in": "terminal",
-        "save": "all",
-        "platforms": ["windows"],
         "when": { "projectFiles": ["Gemfile"] }
       },
       {
         "id": "rake-task",
         "title": "%command.rakeTask%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "if [ -f Gemfile ]; then exec bundle exec rake \"$1\"; fi\nexec rake \"$1\"",
-          "sh",
-          "${input:task}"
-        ],
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "if [ -f Gemfile ]; then exec bundle exec rake \"$1\"; fi\nexec rake \"$1\"",
+            "sh",
+            "${input:task}"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; if (Test-Path -LiteralPath Gemfile -PathType Leaf) { & bundle.bat exec rake $env:WINC_TASK } else { & rake.bat $env:WINC_TASK }; exit $LASTEXITCODE"
+          ]
+        },
+        "env": { "default": {}, "windows": { "WINC_TASK": "${input:task}" } },
         "cwd": "${project:root}",
         "in": "terminal",
         "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": { "projectFiles": ["Rakefile", "rakefile", "Rakefile.rb", "rakefile.rb"] },
-        "problemPattern": [
-          {
-            "regexp": "^\\s*(?:from |# )?((?:[A-Za-z]:)?[^\\s:#][^:]*?(?:\\.(?:rb|rake|gemspec|ru)|[Rr]akefile|Gemfile)):(\\d+):\\s*(.*)$",
-            "file": 1,
-            "line": 2,
-            "message": 3
-          },
-          { "regexp": "^rspec ((?:[A-Za-z]:)?[^\\s:][^:]*?\\.rb):(\\d+) # (.*)$", "file": 1, "line": 2, "message": 3 },
-          { "regexp": "^\\s*(.+?) \\[((?:[A-Za-z]:)?[^\\[\\]:]+?\\.rb):(\\d+)\\]:?$", "file": 2, "line": 3, "message": 1 }
-        ]
-      },
-      {
-        "id": "rake-task",
-        "title": "%command.rakeTask%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; if (Test-Path -LiteralPath Gemfile -PathType Leaf) { & bundle.bat exec rake $env:WINC_TASK } else { & rake.bat $env:WINC_TASK }; exit $LASTEXITCODE"
-        ],
-        "env": { "WINC_TASK": "${input:task}" },
-        "cwd": "${project:root}",
-        "in": "terminal",
-        "save": "all",
-        "platforms": ["windows"],
         "when": { "projectFiles": ["Rakefile", "rakefile", "Rakefile.rb", "rakefile.rb"] },
         "problemPattern": [
           {
@@ -125,41 +94,22 @@
       {
         "id": "run-tests",
         "title": "%command.runTests%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "if [ -f Gemfile ]; then set -- bundle exec; else set --; fi\nif [ -f .rspec ] || [ -d spec ]; then exec \"$@\" rspec; fi\nexec \"$@\" rake test"
-        ],
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "if [ -f Gemfile ]; then set -- bundle exec; else set --; fi\nif [ -f .rspec ] || [ -d spec ]; then exec \"$@\" rspec; fi\nexec \"$@\" rake test"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $g = Test-Path -LiteralPath Gemfile -PathType Leaf; if ((Test-Path -LiteralPath .rspec -PathType Leaf) -or (Test-Path -LiteralPath spec -PathType Container)) { if ($g) { & bundle.bat exec rspec } else { & rspec.bat } } else { if ($g) { & bundle.bat exec rake test } else { & rake.bat test } }; exit $LASTEXITCODE"
+          ]
+        },
         "cwd": "${project:root}",
         "in": "terminal",
         "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": { "projectFiles": ["Gemfile", "Rakefile", "rakefile", "Rakefile.rb", "rakefile.rb", ".rspec", "spec"] },
-        "problemPattern": [
-          {
-            "regexp": "^\\s*(?:from |# )?((?:[A-Za-z]:)?[^\\s:#][^:]*?(?:\\.(?:rb|rake|gemspec|ru)|[Rr]akefile|Gemfile)):(\\d+):\\s*(.*)$",
-            "file": 1,
-            "line": 2,
-            "message": 3
-          },
-          { "regexp": "^rspec ((?:[A-Za-z]:)?[^\\s:][^:]*?\\.rb):(\\d+) # (.*)$", "file": 1, "line": 2, "message": 3 },
-          { "regexp": "^\\s*(.+?) \\[((?:[A-Za-z]:)?[^\\[\\]:]+?\\.rb):(\\d+)\\]:?$", "file": 2, "line": 3, "message": 1 }
-        ]
-      },
-      {
-        "id": "run-tests",
-        "title": "%command.runTests%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $g = Test-Path -LiteralPath Gemfile -PathType Leaf; if ((Test-Path -LiteralPath .rspec -PathType Leaf) -or (Test-Path -LiteralPath spec -PathType Container)) { if ($g) { & bundle.bat exec rspec } else { & rspec.bat } } else { if ($g) { & bundle.bat exec rake test } else { & rake.bat test } }; exit $LASTEXITCODE"
-        ],
-        "cwd": "${project:root}",
-        "in": "terminal",
-        "save": "all",
-        "platforms": ["windows"],
         "when": { "projectFiles": ["Gemfile", "Rakefile", "rakefile", "Rakefile.rb", "rakefile.rb", ".rspec", "spec"] },
         "problemPattern": [
           {

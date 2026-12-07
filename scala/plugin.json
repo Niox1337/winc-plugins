@@ -58,42 +58,11 @@
       {
         "id": "sbt-compile",
         "title": "%command.sbtCompile%",
-        "command": "sbt",
+        "command": { "default": "sbt", "windows": "sbt.bat" },
         "args": ["--batch", "compile"],
         "cwd": "${project:root}",
         "in": "background",
         "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": { "projectFiles": ["build.sbt"] },
-        "problemPattern": [
-          {
-            "regexp": "^\\[(error|warn)\\] ((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:scala|sc|java)):(\\d+)(?::(\\d+))?: (.*)$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "severity": 1,
-            "message": 5
-          },
-          {
-            "regexp": "^\\[(error|warn)\\] -- (?:\\[(E\\d+)\\] )?(.*?): ((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:scala|sc|java)):(\\d+):(\\d+)[ -]*$",
-            "file": 4,
-            "line": 5,
-            "column": 6,
-            "severity": 1,
-            "code": 2,
-            "message": 3
-          }
-        ]
-      },
-      {
-        "id": "sbt-compile",
-        "title": "%command.sbtCompile%",
-        "command": "sbt.bat",
-        "args": ["--batch", "compile"],
-        "cwd": "${project:root}",
-        "in": "background",
-        "save": "all",
-        "platforms": ["windows"],
         "when": { "projectFiles": ["build.sbt"] },
         "problemPattern": [
           {
@@ -118,42 +87,11 @@
       {
         "id": "sbt-run",
         "title": "%command.sbtRun%",
-        "command": "sbt",
+        "command": { "default": "sbt", "windows": "sbt.bat" },
         "args": ["run"],
         "cwd": "${project:root}",
         "in": "terminal",
         "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": { "projectFiles": ["build.sbt"] },
-        "problemPattern": [
-          {
-            "regexp": "^\\[(error|warn)\\] ((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:scala|sc|java)):(\\d+)(?::(\\d+))?: (.*)$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "severity": 1,
-            "message": 5
-          },
-          {
-            "regexp": "^\\[(error|warn)\\] -- (?:\\[(E\\d+)\\] )?(.*?): ((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:scala|sc|java)):(\\d+):(\\d+)[ -]*$",
-            "file": 4,
-            "line": 5,
-            "column": 6,
-            "severity": 1,
-            "code": 2,
-            "message": 3
-          }
-        ]
-      },
-      {
-        "id": "sbt-run",
-        "title": "%command.sbtRun%",
-        "command": "sbt.bat",
-        "args": ["run"],
-        "cwd": "${project:root}",
-        "in": "terminal",
-        "save": "all",
-        "platforms": ["windows"],
         "when": { "projectFiles": ["build.sbt"] },
         "problemPattern": [
           {
@@ -178,48 +116,11 @@
       {
         "id": "sbt-test",
         "title": "%command.sbtTest%",
-        "command": "sbt",
+        "command": { "default": "sbt", "windows": "sbt.bat" },
         "args": ["test"],
         "cwd": "${project:root}",
         "in": "terminal",
         "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": { "projectFiles": ["build.sbt"] },
-        "problemPattern": [
-          {
-            "regexp": "^\\[(error|warn)\\] ((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:scala|sc|java)):(\\d+)(?::(\\d+))?: (.*)$",
-            "file": 2,
-            "line": 3,
-            "column": 4,
-            "severity": 1,
-            "message": 5
-          },
-          {
-            "regexp": "^\\[(error|warn)\\] -- (?:\\[(E\\d+)\\] )?(.*?): ((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:scala|sc|java)):(\\d+):(\\d+)[ -]*$",
-            "file": 4,
-            "line": 5,
-            "column": 6,
-            "severity": 1,
-            "code": 2,
-            "message": 3
-          },
-          {
-            "regexp": "^(?:\\[\\w+\\] )?(==> X .*?((?:/|[A-Za-z]:[\\\\/])[^:\\s]*?\\.scala):(\\d+).*)$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          }
-        ]
-      },
-      {
-        "id": "sbt-test",
-        "title": "%command.sbtTest%",
-        "command": "sbt.bat",
-        "args": ["test"],
-        "cwd": "${project:root}",
-        "in": "terminal",
-        "save": "all",
-        "platforms": ["windows"],
         "when": { "projectFiles": ["build.sbt"] },
         "problemPattern": [
           {

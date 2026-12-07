@@ -28,38 +28,29 @@
       {
         "id": "run-file",
         "title": "%command.runFile%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "case $1 in lua|luajit) ;; *) echo \"unsupported interpreter: $1\" >&2; exit 2 ;; esac\nexec \"$1\" \"./$2\"",
-          "sh",
-          "${setting:interpreter}",
-          "${file:name}"
-        ],
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "case $1 in lua|luajit) ;; *) echo \"unsupported interpreter: $1\" >&2; exit 2 ;; esac\nexec \"$1\" \"./$2\"",
+            "sh",
+            "${setting:interpreter}",
+            "${file:name}"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $i = $env:WINC_LUA; if ($i -cnotin @('lua', 'luajit')) { [Console]::Error.WriteLine('unsupported interpreter: ' + $i); exit 2 }; & $i ('./' + $env:WINC_FILE); exit $LASTEXITCODE"
+          ]
+        },
+        "env": {
+          "default": {},
+          "windows": { "WINC_LUA": "${setting:interpreter}", "WINC_FILE": "${file:name}" }
+        },
         "cwd": "${file:dir}",
         "in": "terminal",
         "save": "file",
-        "platforms": ["macos", "linux"],
-        "when": { "extensions": ["lua"] },
-        "problemPattern": [
-          { "regexp": "^(?:\\S+: |\\s+)?((?:[A-Za-z]:)?[^\\s:\\[][^:]*?\\.lua):(\\d+): (.*)$", "file": 1, "line": 2, "message": 3 }
-        ]
-      },
-      {
-        "id": "run-file",
-        "title": "%command.runFile%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $i = $env:WINC_LUA; if ($i -cnotin @('lua', 'luajit')) { [Console]::Error.WriteLine('unsupported interpreter: ' + $i); exit 2 }; & $i ('./' + $env:WINC_FILE); exit $LASTEXITCODE"
-        ],
-        "env": { "WINC_LUA": "${setting:interpreter}", "WINC_FILE": "${file:name}" },
-        "cwd": "${file:dir}",
-        "in": "terminal",
-        "save": "file",
-        "platforms": ["windows"],
         "when": { "extensions": ["lua"] },
         "problemPattern": [
           { "regexp": "^(?:\\S+: |\\s+)?((?:[A-Za-z]:)?[^\\s:\\[][^:]*?\\.lua):(\\d+): (.*)$", "file": 1, "line": 2, "message": 3 }

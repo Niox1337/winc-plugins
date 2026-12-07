@@ -70,42 +70,25 @@
       {
         "id": "validate",
         "title": "%command.validate%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "case $1 in terraform|tofu) ;; *) echo \"unsupported program: $1\" >&2; exit 2 ;; esac\nout=$(\"$1\" validate -no-color 2>&1)\nst=$?\nprintf '%s\\n' \"$out\" | awk '/^(Error|Warning): / { sev = tolower(substr($0, 1, index($0, \":\") - 1)); msg = substr($0, index($0, \":\") + 2) } /^  on .* line [0-9]+/ && msg != \"\" { rest = substr($0, 6); if (match(rest, / line [0-9]+/)) { print substr(rest, 1, RSTART - 1) \":\" substr(rest, RSTART + 6, RLENGTH - 6) \": \" sev \": \" msg; msg = \"\"; next } } { print }'\nexit $st",
-          "sh",
-          "${setting:program}"
-        ],
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "case $1 in terraform|tofu) ;; *) echo \"unsupported program: $1\" >&2; exit 2 ;; esac\nout=$(\"$1\" validate -no-color 2>&1)\nst=$?\nprintf '%s\\n' \"$out\" | awk '/^(Error|Warning): / { sev = tolower(substr($0, 1, index($0, \":\") - 1)); msg = substr($0, index($0, \":\") + 2) } /^  on .* line [0-9]+/ && msg != \"\" { rest = substr($0, 6); if (match(rest, / line [0-9]+/)) { print substr(rest, 1, RSTART - 1) \":\" substr(rest, RSTART + 6, RLENGTH - 6) \": \" sev \": \" msg; msg = \"\"; next } } { print }'\nexit $st",
+            "sh",
+            "${setting:program}"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $p = $env:WINC_TF; if ($p -cnotin @('terraform', 'tofu')) { [Console]::Error.WriteLine('unsupported program: ' + $p); exit 2 }; if (-not (Get-Command $p -CommandType Application -ErrorAction SilentlyContinue)) { [Console]::Error.WriteLine($p + ' was not found on PATH.'); exit 1 }; $out = & $p validate -json | Out-String; $code = $LASTEXITCODE; try { $r = $out | ConvertFrom-Json } catch { Write-Output $out; exit $code }; foreach ($d in $r.diagnostics) { if ($d.range) { Write-Output ([string]$d.range.filename + ':' + $d.range.start.line + ':' + $d.range.start.column + ': ' + $d.severity + ': ' + $d.summary) } else { Write-Output ([string]$d.severity + ': ' + $d.summary) }; if ($d.detail) { Write-Output $d.detail } }; if ($r.valid) { Write-Output 'Success! The configuration is valid.' }; exit $code"
+          ]
+        },
+        "env": { "default": {}, "windows": { "WINC_TF": "${setting:program}" } },
         "cwd": "${project:root}",
         "in": "background",
         "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": { "projectFiles": ["*.tf", "*.tf.json", "*.tofu", "*.tofu.json"] },
-        "problemPattern": {
-          "regexp": "^(.+?):(\\d+):(?:(\\d+):)? (error|warning): (.*)$",
-          "file": 1,
-          "line": 2,
-          "column": 3,
-          "severity": 4,
-          "message": 5
-        }
-      },
-      {
-        "id": "validate",
-        "title": "%command.validate%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $p = $env:WINC_TF; if ($p -cnotin @('terraform', 'tofu')) { [Console]::Error.WriteLine('unsupported program: ' + $p); exit 2 }; if (-not (Get-Command $p -CommandType Application -ErrorAction SilentlyContinue)) { [Console]::Error.WriteLine($p + ' was not found on PATH.'); exit 1 }; $out = & $p validate -json | Out-String; $code = $LASTEXITCODE; try { $r = $out | ConvertFrom-Json } catch { Write-Output $out; exit $code }; foreach ($d in $r.diagnostics) { if ($d.range) { Write-Output ([string]$d.range.filename + ':' + $d.range.start.line + ':' + $d.range.start.column + ': ' + $d.severity + ': ' + $d.summary) } else { Write-Output ([string]$d.severity + ': ' + $d.summary) }; if ($d.detail) { Write-Output $d.detail } }; if ($r.valid) { Write-Output 'Success! The configuration is valid.' }; exit $code"
-        ],
-        "env": { "WINC_TF": "${setting:program}" },
-        "cwd": "${project:root}",
-        "in": "background",
-        "save": "all",
-        "platforms": ["windows"],
         "when": { "projectFiles": ["*.tf", "*.tf.json", "*.tofu", "*.tofu.json"] },
         "problemPattern": {
           "regexp": "^(.+?):(\\d+):(?:(\\d+):)? (error|warning): (.*)$",

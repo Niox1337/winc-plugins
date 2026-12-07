@@ -39,27 +39,11 @@
       {
         "id": "prove",
         "title": "%command.prove%",
-        "command": "prove",
+        "command": { "default": "prove", "windows": "prove.bat" },
         "args": ["-lr", "t"],
         "cwd": "${project:root}",
         "in": "terminal",
         "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": { "projectFiles": ["t"] },
-        "problemPattern": [
-          { "regexp": "^#\\s+((?:.* )?at (.+?) line (\\d+)\\.)$", "file": 2, "line": 3, "message": 1 },
-          { "regexp": "^\\s*([^#\\s].*) at (.+?) line (\\d+)(?:[.,].*)?$", "file": 2, "line": 3, "message": 1 }
-        ]
-      },
-      {
-        "id": "prove",
-        "title": "%command.prove%",
-        "command": "prove.bat",
-        "args": ["-lr", "t"],
-        "cwd": "${project:root}",
-        "in": "terminal",
-        "save": "all",
-        "platforms": ["windows"],
         "when": { "projectFiles": ["t"] },
         "problemPattern": [
           { "regexp": "^#\\s+((?:.* )?at (.+?) line (\\d+)\\.)$", "file": 2, "line": 3, "message": 1 },

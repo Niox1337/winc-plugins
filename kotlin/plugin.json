@@ -16,51 +16,29 @@
       {
         "id": "run-file",
         "title": "%command.runFile%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "d=${TMPDIR:-/tmp}; d=${d%/}/winc-kotlin; mkdir -p \"$d\" || exit; jar=$d/$2.jar; kotlinc \"$1\" -include-runtime -d \"$jar\" || exit; exec java -jar \"$jar\"",
-          "sh",
-          "${file:path}",
-          "${file:stem}"
-        ],
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "d=${TMPDIR:-/tmp}; d=${d%/}/winc-kotlin; mkdir -p \"$d\" || exit; jar=$d/$2.jar; kotlinc \"$1\" -include-runtime -d \"$jar\" || exit; exec java -jar \"$jar\"",
+            "sh",
+            "${file:path}",
+            "${file:stem}"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $d = Join-Path ([IO.Path]::GetTempPath()) 'winc-kotlin'; New-Item -ItemType Directory -Force -Path $d | Out-Null; $jar = Join-Path $d ($env:WINC_STEM + '.jar'); & kotlinc $env:WINC_FILE -include-runtime -d $jar; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & java -jar $jar; exit $LASTEXITCODE"
+          ]
+        },
+        "env": {
+          "default": {},
+          "windows": { "WINC_FILE": "${file:path}", "WINC_STEM": "${file:stem}" }
+        },
         "cwd": "${file:dir}",
         "in": "terminal",
         "save": "file",
-        "platforms": ["macos", "linux"],
-        "when": { "extensions": ["kt"] },
-        "problemPattern": [
-          {
-            "regexp": "^(.+?\\.kts?):(\\d+):(\\d+): (error|warning): (.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "severity": 4,
-            "message": 5
-          },
-          {
-            "regexp": "^\\s+(at \\S+\\(([^():\\s]+\\.kts?):(\\d+)\\))$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          }
-        ]
-      },
-      {
-        "id": "run-file",
-        "title": "%command.runFile%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $d = Join-Path ([IO.Path]::GetTempPath()) 'winc-kotlin'; New-Item -ItemType Directory -Force -Path $d | Out-Null; $jar = Join-Path $d ($env:WINC_STEM + '.jar'); & kotlinc $env:WINC_FILE -include-runtime -d $jar; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & java -jar $jar; exit $LASTEXITCODE"
-        ],
-        "env": { "WINC_FILE": "${file:path}", "WINC_STEM": "${file:stem}" },
-        "cwd": "${file:dir}",
-        "in": "terminal",
-        "save": "file",
-        "platforms": ["windows"],
         "when": { "extensions": ["kt"] },
         "problemPattern": [
           {
@@ -82,45 +60,20 @@
       {
         "id": "run-script",
         "title": "%command.runScript%",
-        "command": "kotlinc",
-        "args": ["-script", "${file:path}"],
+        "command": { "default": "kotlinc", "windows": "powershell" },
+        "args": {
+          "default": ["-script", "${file:path}"],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; & kotlinc -script $env:WINC_FILE; exit $LASTEXITCODE"
+          ]
+        },
+        "env": { "default": {}, "windows": { "WINC_FILE": "${file:path}" } },
         "cwd": "${file:dir}",
         "in": "terminal",
         "save": "file",
-        "platforms": ["macos", "linux"],
-        "when": { "extensions": ["kts"] },
-        "problemPattern": [
-          {
-            "regexp": "^(.+?\\.kts?):(\\d+):(\\d+): (error|warning): (.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "severity": 4,
-            "message": 5
-          },
-          {
-            "regexp": "^\\s+(at \\S+\\(([^():\\s]+\\.kts?):(\\d+)\\))$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          }
-        ]
-      },
-      {
-        "id": "run-script",
-        "title": "%command.runScript%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; & kotlinc -script $env:WINC_FILE; exit $LASTEXITCODE"
-        ],
-        "env": { "WINC_FILE": "${file:path}" },
-        "cwd": "${file:dir}",
-        "in": "terminal",
-        "save": "file",
-        "platforms": ["windows"],
         "when": { "extensions": ["kts"] },
         "problemPattern": [
           {

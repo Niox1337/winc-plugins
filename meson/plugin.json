@@ -41,42 +41,29 @@
       {
         "id": "setup",
         "title": "%command.setup%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "if [ -f \"$1/meson-private/coredata.dat\" ]; then\n  exec meson setup --reconfigure \"$1\" \"--buildtype=$2\"\nfi\nexec meson setup \"$1\" \"--buildtype=$2\"",
-          "sh",
-          "${setting:buildDir}",
-          "${setting:buildType}"
-        ],
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "if [ -f \"$1/meson-private/coredata.dat\" ]; then\n  exec meson setup --reconfigure \"$1\" \"--buildtype=$2\"\nfi\nexec meson setup \"$1\" \"--buildtype=$2\"",
+            "sh",
+            "${setting:buildDir}",
+            "${setting:buildType}"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $d = $env:WINC_BUILD_DIR; $t = '--buildtype=' + $env:WINC_BUILD_TYPE; if (Test-Path -LiteralPath (Join-Path $d 'meson-private\\coredata.dat')) { meson setup --reconfigure $d $t } else { meson setup $d $t }; exit $LASTEXITCODE"
+          ]
+        },
+        "env": {
+          "default": {},
+          "windows": { "WINC_BUILD_DIR": "${setting:buildDir}", "WINC_BUILD_TYPE": "${setting:buildType}" }
+        },
         "cwd": "${project:root}",
         "in": "terminal",
         "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": { "projectFiles": ["meson.build"] },
-        "problemPattern": {
-          "regexp": "^(.+?):(\\d+):\\d+: (ERROR|WARNING): (.*)$",
-          "file": 1,
-          "line": 2,
-          "severity": 3,
-          "message": 4
-        }
-      },
-      {
-        "id": "setup",
-        "title": "%command.setup%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $d = $env:WINC_BUILD_DIR; $t = '--buildtype=' + $env:WINC_BUILD_TYPE; if (Test-Path -LiteralPath (Join-Path $d 'meson-private\\coredata.dat')) { meson setup --reconfigure $d $t } else { meson setup $d $t }; exit $LASTEXITCODE"
-        ],
-        "env": { "WINC_BUILD_DIR": "${setting:buildDir}", "WINC_BUILD_TYPE": "${setting:buildType}" },
-        "cwd": "${project:root}",
-        "in": "terminal",
-        "save": "all",
-        "platforms": ["windows"],
         "when": { "projectFiles": ["meson.build"] },
         "problemPattern": {
           "regexp": "^(.+?):(\\d+):\\d+: (ERROR|WARNING): (.*)$",

@@ -47,31 +47,11 @@
       {
         "id": "compile",
         "title": "%command.compile%",
-        "command": "rebar3",
+        "command": { "default": "rebar3", "windows": "rebar3.cmd" },
         "args": ["compile"],
         "cwd": "${project:root}",
         "in": "background",
         "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": { "projectFiles": ["rebar.config"] },
-        "problemPattern": {
-          "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:erl|hrl|escript|src)):(\\d+)(?::(\\d+))?: (?:([Ww]arning): )?(.*)$",
-          "file": 1,
-          "line": 2,
-          "column": 3,
-          "severity": 4,
-          "message": 5
-        }
-      },
-      {
-        "id": "compile",
-        "title": "%command.compile%",
-        "command": "rebar3.cmd",
-        "args": ["compile"],
-        "cwd": "${project:root}",
-        "in": "background",
-        "save": "all",
-        "platforms": ["windows"],
         "when": { "projectFiles": ["rebar.config"] },
         "problemPattern": {
           "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:erl|hrl|escript|src)):(\\d+)(?::(\\d+))?: (?:([Ww]arning): )?(.*)$",
@@ -85,45 +65,11 @@
       {
         "id": "shell",
         "title": "%command.shell%",
-        "command": "rebar3",
+        "command": { "default": "rebar3", "windows": "rebar3.cmd" },
         "args": ["shell"],
         "cwd": "${project:root}",
         "in": "terminal",
         "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": { "projectFiles": ["rebar.config"] },
-        "problemPattern": [
-          {
-            "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:erl|hrl|escript|src)):(\\d+)(?::(\\d+))?: (?:([Ww]arning): )?(.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "severity": 4,
-            "message": 5
-          },
-          {
-            "regexp": "^(.*?\\(((?:[A-Za-z]:)?[^(),]+?\\.(?:[eh]rl|escript)), line (\\d+)\\).*)$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          },
-          {
-            "regexp": "^(.*?\\{file,\"([^\"]+?\\.(?:[eh]rl|escript))\"\\},\\s*\\{line,(\\d+)\\}.*)$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          }
-        ]
-      },
-      {
-        "id": "shell",
-        "title": "%command.shell%",
-        "command": "rebar3.cmd",
-        "args": ["shell"],
-        "cwd": "${project:root}",
-        "in": "terminal",
-        "save": "all",
-        "platforms": ["windows"],
         "when": { "projectFiles": ["rebar.config"] },
         "problemPattern": [
           {
@@ -151,51 +97,11 @@
       {
         "id": "eunit",
         "title": "%command.eunit%",
-        "command": "rebar3",
+        "command": { "default": "rebar3", "windows": "rebar3.cmd" },
         "args": ["eunit"],
         "cwd": "${project:root}",
         "in": "terminal",
         "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": { "projectFiles": ["rebar.config"] },
-        "problemPattern": [
-          {
-            "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:erl|hrl|escript|src)):(\\d+)(?::(\\d+))?: (?:([Ww]arning): )?(.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "severity": 4,
-            "message": 5
-          },
-          {
-            "regexp": "^\\s*%% ((?:[A-Za-z]:)?[^:\\s][^:]*?\\.erl):(\\d+):\\s*(.*)$",
-            "file": 1,
-            "line": 2,
-            "message": 3
-          },
-          {
-            "regexp": "^(.*?\\(((?:[A-Za-z]:)?[^(),]+?\\.(?:[eh]rl|escript)), line (\\d+)\\).*)$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          },
-          {
-            "regexp": "^(.*?\\{file,\"([^\"]+?\\.(?:[eh]rl|escript))\"\\},\\s*\\{line,(\\d+)\\}.*)$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          }
-        ]
-      },
-      {
-        "id": "eunit",
-        "title": "%command.eunit%",
-        "command": "rebar3.cmd",
-        "args": ["eunit"],
-        "cwd": "${project:root}",
-        "in": "terminal",
-        "save": "all",
-        "platforms": ["windows"],
         "when": { "projectFiles": ["rebar.config"] },
         "problemPattern": [
           {
@@ -229,51 +135,11 @@
       {
         "id": "ct",
         "title": "%command.ct%",
-        "command": "rebar3",
+        "command": { "default": "rebar3", "windows": "rebar3.cmd" },
         "args": ["ct"],
         "cwd": "${project:root}",
         "in": "terminal",
         "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": { "projectFiles": ["rebar.config"] },
-        "problemPattern": [
-          {
-            "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:erl|hrl|escript|src)):(\\d+)(?::(\\d+))?: (?:([Ww]arning): )?(.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "severity": 4,
-            "message": 5
-          },
-          {
-            "regexp": "^\\s*%% ((?:[A-Za-z]:)?[^:\\s][^:]*?\\.erl):(\\d+):\\s*(.*)$",
-            "file": 1,
-            "line": 2,
-            "message": 3
-          },
-          {
-            "regexp": "^(.*?\\(((?:[A-Za-z]:)?[^(),]+?\\.(?:[eh]rl|escript)), line (\\d+)\\).*)$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          },
-          {
-            "regexp": "^(.*?\\{file,\"([^\"]+?\\.(?:[eh]rl|escript))\"\\},\\s*\\{line,(\\d+)\\}.*)$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          }
-        ]
-      },
-      {
-        "id": "ct",
-        "title": "%command.ct%",
-        "command": "rebar3.cmd",
-        "args": ["ct"],
-        "cwd": "${project:root}",
-        "in": "terminal",
-        "save": "all",
-        "platforms": ["windows"],
         "when": { "projectFiles": ["rebar.config"] },
         "problemPattern": [
           {

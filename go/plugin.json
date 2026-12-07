@@ -82,44 +82,20 @@
       {
         "id": "run-package-args",
         "title": "%command.runPackageArgs%",
-        "command": "sh",
-        "args": ["-c", "set -f\nexec go run . $1", "sh", "${input:runArgs}"],
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": ["-c", "set -f\nexec go run . $1", "sh", "${input:runArgs}"],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $a = @($env:WINC_ARGS -split '\\s+' | Where-Object { $_ }); go run . @a; exit $LASTEXITCODE"
+          ]
+        },
+        "env": { "default": {}, "windows": { "WINC_ARGS": "${input:runArgs}" } },
         "cwd": "${file:dir}",
         "in": "terminal",
         "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": { "extensions": ["go"], "projectFiles": ["go.mod"] },
-        "problemPattern": [
-          {
-            "regexp": "^(?:vet: )?((?:[A-Za-z]:)?[^:\\s][^:]*?\\.go):(\\d+):(\\d+): (.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "message": 4
-          },
-          {
-            "regexp": "^\\s+(((?:/|[A-Za-z]:[\\\\/])\\S*?\\.go):(\\d+)(?: \\+0x[0-9a-f]+)?)$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          }
-        ]
-      },
-      {
-        "id": "run-package-args",
-        "title": "%command.runPackageArgs%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $a = @($env:WINC_ARGS -split '\\s+' | Where-Object { $_ }); go run . @a; exit $LASTEXITCODE"
-        ],
-        "env": { "WINC_ARGS": "${input:runArgs}" },
-        "cwd": "${file:dir}",
-        "in": "terminal",
-        "save": "all",
-        "platforms": ["windows"],
         "when": { "extensions": ["go"], "projectFiles": ["go.mod"] },
         "problemPattern": [
           {
@@ -191,51 +167,29 @@
       {
         "id": "test-at-cursor",
         "title": "%command.testAtCursor%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "f=$1 line=$2\nname=$(awk -v n=\"$line\" 'NR > n { exit } match($0, /^func[ \\t]+(Test|Benchmark|Example|Fuzz)[A-Za-z0-9_]*/) { s = substr($0, RSTART, RLENGTH); sub(/^func[ \\t]+/, \"\", s); name = s } END { print name }' \"$f\")\nif [ -z \"$name\" ]; then echo \"No Test, Benchmark, Example or Fuzz function found at or above line $line\" >&2; exit 1; fi\ncase $name in\nBenchmark*) set -- go test -run '^$' -bench \"^$name\\$\" . ;;\n*) set -- go test -run \"^$name\\$\" . ;;\nesac\necho \"$*\"\nexec \"$@\"",
-          "sh",
-          "${file:path}",
-          "${file:line}"
-        ],
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "f=$1 line=$2\nname=$(awk -v n=\"$line\" 'NR > n { exit } match($0, /^func[ \\t]+(Test|Benchmark|Example|Fuzz)[A-Za-z0-9_]*/) { s = substr($0, RSTART, RLENGTH); sub(/^func[ \\t]+/, \"\", s); name = s } END { print name }' \"$f\")\nif [ -z \"$name\" ]; then echo \"No Test, Benchmark, Example or Fuzz function found at or above line $line\" >&2; exit 1; fi\ncase $name in\nBenchmark*) set -- go test -run '^$' -bench \"^$name\\$\" . ;;\n*) set -- go test -run \"^$name\\$\" . ;;\nesac\necho \"$*\"\nexec \"$@\"",
+            "sh",
+            "${file:path}",
+            "${file:line}"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $n = [int]$env:WINC_LINE; $name = $null; $i = 0; foreach ($l in [IO.File]::ReadLines($env:WINC_FILE)) { $i++; if ($i -gt $n) { break }; if ($l -cmatch '^func\\s+((Test|Benchmark|Example|Fuzz)[A-Za-z0-9_]*)') { $name = $Matches[1] } }; if (-not $name) { [Console]::Error.WriteLine('No Test, Benchmark, Example or Fuzz function found at or above line ' + $n); exit 1 }; if ($name.StartsWith('Benchmark')) { $a = @('test', '-run', '^$', '-bench', ('^' + $name + '$'), '.') } else { $a = @('test', '-run', ('^' + $name + '$'), '.') }; Write-Output ('go ' + ($a -join ' ')); go @a; exit $LASTEXITCODE"
+          ]
+        },
+        "env": {
+          "default": {},
+          "windows": { "WINC_FILE": "${file:path}", "WINC_LINE": "${file:line}" }
+        },
         "cwd": "${file:dir}",
         "in": "terminal",
         "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": { "extensions": ["go"], "projectFiles": ["go.mod"] },
-        "problemPattern": [
-          {
-            "regexp": "^(?:vet: )?((?:[A-Za-z]:)?[^:\\s][^:]*?\\.go):(\\d+):(\\d+): (.*)$",
-            "file": 1,
-            "line": 2,
-            "column": 3,
-            "message": 4
-          },
-          {
-            "regexp": "^\\s+(((?:/|[A-Za-z]:[\\\\/])\\S*?\\.go):(\\d+)(?: \\+0x[0-9a-f]+)?)$",
-            "file": 2,
-            "line": 3,
-            "message": 1
-          },
-          { "regexp": "^\\s+([^\\s/\\\\]+_test\\.go):(\\d+): (.*)$", "file": 1, "line": 2, "message": 3 }
-        ]
-      },
-      {
-        "id": "test-at-cursor",
-        "title": "%command.testAtCursor%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $n = [int]$env:WINC_LINE; $name = $null; $i = 0; foreach ($l in [IO.File]::ReadLines($env:WINC_FILE)) { $i++; if ($i -gt $n) { break }; if ($l -cmatch '^func\\s+((Test|Benchmark|Example|Fuzz)[A-Za-z0-9_]*)') { $name = $Matches[1] } }; if (-not $name) { [Console]::Error.WriteLine('No Test, Benchmark, Example or Fuzz function found at or above line ' + $n); exit 1 }; if ($name.StartsWith('Benchmark')) { $a = @('test', '-run', '^$', '-bench', ('^' + $name + '$'), '.') } else { $a = @('test', '-run', ('^' + $name + '$'), '.') }; Write-Output ('go ' + ($a -join ' ')); go @a; exit $LASTEXITCODE"
-        ],
-        "env": { "WINC_FILE": "${file:path}", "WINC_LINE": "${file:line}" },
-        "cwd": "${file:dir}",
-        "in": "terminal",
-        "save": "all",
-        "platforms": ["windows"],
         "when": { "extensions": ["go"], "projectFiles": ["go.mod"] },
         "problemPattern": [
           {

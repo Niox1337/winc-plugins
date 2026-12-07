@@ -144,43 +144,25 @@
       {
         "id": "check",
         "title": "%command.check%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "out=$(NO_COLOR=1 deno \"$@\" 2>&1)\nstatus=$?\nprintf '%s\\n' \"$out\" | LC_ALL=C awk '\nfunction unhex(s,  i, n) {\n  n = 0\n  for (i = 1; i <= 2; i++) n = n * 16 + index(\"0123456789abcdef\", tolower(substr(s, i, 1))) - 1\n  return n\n}\nfunction path(u,  r) {\n  sub(/^file:\\/\\//, \"\", u)\n  if (u ~ /^\\/[A-Za-z]:/) u = substr(u, 2)\n  r = \"\"\n  while (match(u, /%[0-9A-Fa-f][0-9A-Fa-f]/)) {\n    r = r substr(u, 1, RSTART - 1) sprintf(\"%c\", unhex(substr(u, RSTART + 1, 2)))\n    u = substr(u, RSTART + 3)\n  }\n  return r u\n}\n/^TS[0-9]+ \\[(ERROR|WARN)\\]: / {\n  code = $1\n  sev = ($2 == \"[ERROR]:\") ? \"error\" : \"warning\"\n  msg = $0\n  sub(/^[^:]*: /, \"\", msg)\n  print\n  next\n}\ncode != \"\" && /^    at file:\\/\\/.*:[0-9]+:[0-9]+$/ {\n  loc = substr($0, 8)\n  match(loc, /:[0-9]+:[0-9]+$/)\n  split(substr(loc, RSTART + 1), lc, \":\")\n  print path(substr(loc, 1, RSTART - 1)) \":\" lc[1] \":\" lc[2] \": \" sev \" \" code \": \" msg\n  code = \"\"\n  next\n}\n/^file:\\/\\/.*: line [0-9]+, col [0-9]+ - .* \\([^() ]+\\)$/ {\n  match($0, /: line [0-9]+, col [0-9]+ - /)\n  split(substr($0, RSTART + 7, RLENGTH - 10), lc, \", col \")\n  rest = substr($0, RSTART + RLENGTH)\n  file = path(substr($0, 1, RSTART - 1))\n  match(rest, / \\([^() ]+\\)$/)\n  print file \":\" lc[1] \":\" lc[2] \": warning \" substr(rest, RSTART + 2, RLENGTH - 3) \": \" substr(rest, 1, RSTART - 1)\n  next\n}\n{ print }\n'\nexit $status",
-          "sh",
-          "check",
-          "."
-        ],
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "out=$(NO_COLOR=1 deno \"$@\" 2>&1)\nstatus=$?\nprintf '%s\\n' \"$out\" | LC_ALL=C awk '\nfunction unhex(s,  i, n) {\n  n = 0\n  for (i = 1; i <= 2; i++) n = n * 16 + index(\"0123456789abcdef\", tolower(substr(s, i, 1))) - 1\n  return n\n}\nfunction path(u,  r) {\n  sub(/^file:\\/\\//, \"\", u)\n  if (u ~ /^\\/[A-Za-z]:/) u = substr(u, 2)\n  r = \"\"\n  while (match(u, /%[0-9A-Fa-f][0-9A-Fa-f]/)) {\n    r = r substr(u, 1, RSTART - 1) sprintf(\"%c\", unhex(substr(u, RSTART + 1, 2)))\n    u = substr(u, RSTART + 3)\n  }\n  return r u\n}\n/^TS[0-9]+ \\[(ERROR|WARN)\\]: / {\n  code = $1\n  sev = ($2 == \"[ERROR]:\") ? \"error\" : \"warning\"\n  msg = $0\n  sub(/^[^:]*: /, \"\", msg)\n  print\n  next\n}\ncode != \"\" && /^    at file:\\/\\/.*:[0-9]+:[0-9]+$/ {\n  loc = substr($0, 8)\n  match(loc, /:[0-9]+:[0-9]+$/)\n  split(substr(loc, RSTART + 1), lc, \":\")\n  print path(substr(loc, 1, RSTART - 1)) \":\" lc[1] \":\" lc[2] \": \" sev \" \" code \": \" msg\n  code = \"\"\n  next\n}\n/^file:\\/\\/.*: line [0-9]+, col [0-9]+ - .* \\([^() ]+\\)$/ {\n  match($0, /: line [0-9]+, col [0-9]+ - /)\n  split(substr($0, RSTART + 7, RLENGTH - 10), lc, \", col \")\n  rest = substr($0, RSTART + RLENGTH)\n  file = path(substr($0, 1, RSTART - 1))\n  match(rest, / \\([^() ]+\\)$/)\n  print file \":\" lc[1] \":\" lc[2] \": warning \" substr(rest, RSTART + 2, RLENGTH - 3) \": \" substr(rest, 1, RSTART - 1)\n  next\n}\n{ print }\n'\nexit $status",
+            "sh",
+            "check",
+            "."
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $env:NO_COLOR = '1'; $out = @(& deno.exe check . 2>&1 | ForEach-Object { \"$_\" }); $status = $LASTEXITCODE; $code = $null; foreach ($l in $out) { if ($l -match '^(TS\\d+) \\[(ERROR|WARN)\\]: (.*)$') { $code = $Matches[1]; $sev = if ($Matches[2] -eq 'ERROR') { 'error' } else { 'warning' }; $msg = $Matches[3]; $l } elseif ($code -and $l -match '^    at (file://.+):(\\d+):(\\d+)$') { ([uri]$Matches[1]).LocalPath + ':' + $Matches[2] + ':' + $Matches[3] + ': ' + $sev + ' ' + $code + ': ' + $msg; $code = $null } elseif ($l -match '^(file://.+): line (\\d+), col (\\d+) - (.*) \\(([^() ]+)\\)$') { ([uri]$Matches[1]).LocalPath + ':' + $Matches[2] + ':' + $Matches[3] + ': warning ' + $Matches[5] + ': ' + $Matches[4] } else { $l } }; exit $status"
+          ]
+        },
         "cwd": "${project:root}",
         "in": "background",
         "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": { "projectFiles": ["deno.json", "deno.jsonc"] },
-        "problemPattern": {
-          "regexp": "^(.+?):(\\d+):(\\d+): (error|warning) ([A-Za-z0-9-]+): (.*)$",
-          "file": 1,
-          "line": 2,
-          "column": 3,
-          "severity": 4,
-          "code": 5,
-          "message": 6
-        }
-      },
-      {
-        "id": "check",
-        "title": "%command.check%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $env:NO_COLOR = '1'; $out = @(& deno.exe check . 2>&1 | ForEach-Object { \"$_\" }); $status = $LASTEXITCODE; $code = $null; foreach ($l in $out) { if ($l -match '^(TS\\d+) \\[(ERROR|WARN)\\]: (.*)$') { $code = $Matches[1]; $sev = if ($Matches[2] -eq 'ERROR') { 'error' } else { 'warning' }; $msg = $Matches[3]; $l } elseif ($code -and $l -match '^    at (file://.+):(\\d+):(\\d+)$') { ([uri]$Matches[1]).LocalPath + ':' + $Matches[2] + ':' + $Matches[3] + ': ' + $sev + ' ' + $code + ': ' + $msg; $code = $null } elseif ($l -match '^(file://.+): line (\\d+), col (\\d+) - (.*) \\(([^() ]+)\\)$') { ([uri]$Matches[1]).LocalPath + ':' + $Matches[2] + ':' + $Matches[3] + ': warning ' + $Matches[5] + ': ' + $Matches[4] } else { $l } }; exit $status"
-        ],
-        "cwd": "${project:root}",
-        "in": "background",
-        "save": "all",
-        "platforms": ["windows"],
         "when": { "projectFiles": ["deno.json", "deno.jsonc"] },
         "problemPattern": {
           "regexp": "^(.+?):(\\d+):(\\d+): (error|warning) ([A-Za-z0-9-]+): (.*)$",
@@ -195,43 +177,25 @@
       {
         "id": "lint",
         "title": "%command.lint%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "out=$(NO_COLOR=1 deno \"$@\" 2>&1)\nstatus=$?\nprintf '%s\\n' \"$out\" | LC_ALL=C awk '\nfunction unhex(s,  i, n) {\n  n = 0\n  for (i = 1; i <= 2; i++) n = n * 16 + index(\"0123456789abcdef\", tolower(substr(s, i, 1))) - 1\n  return n\n}\nfunction path(u,  r) {\n  sub(/^file:\\/\\//, \"\", u)\n  if (u ~ /^\\/[A-Za-z]:/) u = substr(u, 2)\n  r = \"\"\n  while (match(u, /%[0-9A-Fa-f][0-9A-Fa-f]/)) {\n    r = r substr(u, 1, RSTART - 1) sprintf(\"%c\", unhex(substr(u, RSTART + 1, 2)))\n    u = substr(u, RSTART + 3)\n  }\n  return r u\n}\n/^TS[0-9]+ \\[(ERROR|WARN)\\]: / {\n  code = $1\n  sev = ($2 == \"[ERROR]:\") ? \"error\" : \"warning\"\n  msg = $0\n  sub(/^[^:]*: /, \"\", msg)\n  print\n  next\n}\ncode != \"\" && /^    at file:\\/\\/.*:[0-9]+:[0-9]+$/ {\n  loc = substr($0, 8)\n  match(loc, /:[0-9]+:[0-9]+$/)\n  split(substr(loc, RSTART + 1), lc, \":\")\n  print path(substr(loc, 1, RSTART - 1)) \":\" lc[1] \":\" lc[2] \": \" sev \" \" code \": \" msg\n  code = \"\"\n  next\n}\n/^file:\\/\\/.*: line [0-9]+, col [0-9]+ - .* \\([^() ]+\\)$/ {\n  match($0, /: line [0-9]+, col [0-9]+ - /)\n  split(substr($0, RSTART + 7, RLENGTH - 10), lc, \", col \")\n  rest = substr($0, RSTART + RLENGTH)\n  file = path(substr($0, 1, RSTART - 1))\n  match(rest, / \\([^() ]+\\)$/)\n  print file \":\" lc[1] \":\" lc[2] \": warning \" substr(rest, RSTART + 2, RLENGTH - 3) \": \" substr(rest, 1, RSTART - 1)\n  next\n}\n{ print }\n'\nexit $status",
-          "sh",
-          "lint",
-          "--compact"
-        ],
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "out=$(NO_COLOR=1 deno \"$@\" 2>&1)\nstatus=$?\nprintf '%s\\n' \"$out\" | LC_ALL=C awk '\nfunction unhex(s,  i, n) {\n  n = 0\n  for (i = 1; i <= 2; i++) n = n * 16 + index(\"0123456789abcdef\", tolower(substr(s, i, 1))) - 1\n  return n\n}\nfunction path(u,  r) {\n  sub(/^file:\\/\\//, \"\", u)\n  if (u ~ /^\\/[A-Za-z]:/) u = substr(u, 2)\n  r = \"\"\n  while (match(u, /%[0-9A-Fa-f][0-9A-Fa-f]/)) {\n    r = r substr(u, 1, RSTART - 1) sprintf(\"%c\", unhex(substr(u, RSTART + 1, 2)))\n    u = substr(u, RSTART + 3)\n  }\n  return r u\n}\n/^TS[0-9]+ \\[(ERROR|WARN)\\]: / {\n  code = $1\n  sev = ($2 == \"[ERROR]:\") ? \"error\" : \"warning\"\n  msg = $0\n  sub(/^[^:]*: /, \"\", msg)\n  print\n  next\n}\ncode != \"\" && /^    at file:\\/\\/.*:[0-9]+:[0-9]+$/ {\n  loc = substr($0, 8)\n  match(loc, /:[0-9]+:[0-9]+$/)\n  split(substr(loc, RSTART + 1), lc, \":\")\n  print path(substr(loc, 1, RSTART - 1)) \":\" lc[1] \":\" lc[2] \": \" sev \" \" code \": \" msg\n  code = \"\"\n  next\n}\n/^file:\\/\\/.*: line [0-9]+, col [0-9]+ - .* \\([^() ]+\\)$/ {\n  match($0, /: line [0-9]+, col [0-9]+ - /)\n  split(substr($0, RSTART + 7, RLENGTH - 10), lc, \", col \")\n  rest = substr($0, RSTART + RLENGTH)\n  file = path(substr($0, 1, RSTART - 1))\n  match(rest, / \\([^() ]+\\)$/)\n  print file \":\" lc[1] \":\" lc[2] \": warning \" substr(rest, RSTART + 2, RLENGTH - 3) \": \" substr(rest, 1, RSTART - 1)\n  next\n}\n{ print }\n'\nexit $status",
+            "sh",
+            "lint",
+            "--compact"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $env:NO_COLOR = '1'; $out = @(& deno.exe lint --compact 2>&1 | ForEach-Object { \"$_\" }); $status = $LASTEXITCODE; $code = $null; foreach ($l in $out) { if ($l -match '^(TS\\d+) \\[(ERROR|WARN)\\]: (.*)$') { $code = $Matches[1]; $sev = if ($Matches[2] -eq 'ERROR') { 'error' } else { 'warning' }; $msg = $Matches[3]; $l } elseif ($code -and $l -match '^    at (file://.+):(\\d+):(\\d+)$') { ([uri]$Matches[1]).LocalPath + ':' + $Matches[2] + ':' + $Matches[3] + ': ' + $sev + ' ' + $code + ': ' + $msg; $code = $null } elseif ($l -match '^(file://.+): line (\\d+), col (\\d+) - (.*) \\(([^() ]+)\\)$') { ([uri]$Matches[1]).LocalPath + ':' + $Matches[2] + ':' + $Matches[3] + ': warning ' + $Matches[5] + ': ' + $Matches[4] } else { $l } }; exit $status"
+          ]
+        },
         "cwd": "${project:root}",
         "in": "background",
         "save": "all",
-        "platforms": ["macos", "linux"],
-        "when": { "projectFiles": ["deno.json", "deno.jsonc"] },
-        "problemPattern": {
-          "regexp": "^(.+?):(\\d+):(\\d+): (error|warning) ([A-Za-z0-9-]+): (.*)$",
-          "file": 1,
-          "line": 2,
-          "column": 3,
-          "severity": 4,
-          "code": 5,
-          "message": 6
-        }
-      },
-      {
-        "id": "lint",
-        "title": "%command.lint%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $env:NO_COLOR = '1'; $out = @(& deno.exe lint --compact 2>&1 | ForEach-Object { \"$_\" }); $status = $LASTEXITCODE; $code = $null; foreach ($l in $out) { if ($l -match '^(TS\\d+) \\[(ERROR|WARN)\\]: (.*)$') { $code = $Matches[1]; $sev = if ($Matches[2] -eq 'ERROR') { 'error' } else { 'warning' }; $msg = $Matches[3]; $l } elseif ($code -and $l -match '^    at (file://.+):(\\d+):(\\d+)$') { ([uri]$Matches[1]).LocalPath + ':' + $Matches[2] + ':' + $Matches[3] + ': ' + $sev + ' ' + $code + ': ' + $msg; $code = $null } elseif ($l -match '^(file://.+): line (\\d+), col (\\d+) - (.*) \\(([^() ]+)\\)$') { ([uri]$Matches[1]).LocalPath + ':' + $Matches[2] + ':' + $Matches[3] + ': warning ' + $Matches[5] + ': ' + $Matches[4] } else { $l } }; exit $status"
-        ],
-        "cwd": "${project:root}",
-        "in": "background",
-        "save": "all",
-        "platforms": ["windows"],
         "when": { "projectFiles": ["deno.json", "deno.jsonc"] },
         "problemPattern": {
           "regexp": "^(.+?):(\\d+):(\\d+): (error|warning) ([A-Za-z0-9-]+): (.*)$",

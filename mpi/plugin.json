@@ -53,41 +53,35 @@
       {
         "id": "compile-run",
         "title": "%command.compileRun%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "f=$1; s=$2; case $f in *.c) c=mpicc ;; *) c=mpicxx ;; esac; d=${TMPDIR:-/tmp}; d=${d%/}/winc-mpi; mkdir -p \"$d\" || exit; \"$c\" \"$f\" -o \"$d/$s\" || exit; if [ \"$4\" = true ]; then exec mpirun --oversubscribe -np \"$3\" \"$d/$s\"; else exec mpirun -np \"$3\" \"$d/$s\"; fi",
-          "sh",
-          "${file:path}",
-          "${file:stem}",
-          "${input:np}",
-          "${setting:oversubscribe}"
-        ],
-        "cwd": "${file:dir}",
-        "in": "terminal",
-        "save": "file",
-        "platforms": ["macos", "linux"],
-        "when": { "extensions": ["c", "cpp", "cc", "cxx", "c++"] }
-      },
-      {
-        "id": "compile-run",
-        "title": "%command.compileRun%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; if ($env:WINC_FILE -clike '*.c') { $c = 'mpicc' } else { $c = 'mpicxx' }; $d = Join-Path ([IO.Path]::GetTempPath()) 'winc-mpi'; New-Item -ItemType Directory -Force -Path $d | Out-Null; $o = Join-Path $d ($env:WINC_STEM + '.exe'); & $c $env:WINC_FILE -o $o; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; mpiexec -n $env:WINC_NP $o; exit $LASTEXITCODE"
-        ],
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "f=$1; s=$2; case $f in *.c) c=mpicc ;; *) c=mpicxx ;; esac; d=${TMPDIR:-/tmp}; d=${d%/}/winc-mpi; mkdir -p \"$d\" || exit; \"$c\" \"$f\" -o \"$d/$s\" || exit; if [ \"$4\" = true ]; then exec mpirun --oversubscribe -np \"$3\" \"$d/$s\"; else exec mpirun -np \"$3\" \"$d/$s\"; fi",
+            "sh",
+            "${file:path}",
+            "${file:stem}",
+            "${input:np}",
+            "${setting:oversubscribe}"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; if ($env:WINC_FILE -clike '*.c') { $c = 'mpicc' } else { $c = 'mpicxx' }; $d = Join-Path ([IO.Path]::GetTempPath()) 'winc-mpi'; New-Item -ItemType Directory -Force -Path $d | Out-Null; $o = Join-Path $d ($env:WINC_STEM + '.exe'); & $c $env:WINC_FILE -o $o; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; mpiexec -n $env:WINC_NP $o; exit $LASTEXITCODE"
+          ]
+        },
         "env": {
-          "WINC_FILE": "${file:path}",
-          "WINC_STEM": "${file:stem}",
-          "WINC_NP": "${input:np}"
+          "default": {},
+          "windows": {
+            "WINC_FILE": "${file:path}",
+            "WINC_STEM": "${file:stem}",
+            "WINC_NP": "${input:np}"
+          }
         },
         "cwd": "${file:dir}",
         "in": "terminal",
         "save": "file",
-        "platforms": ["windows"],
         "when": { "extensions": ["c", "cpp", "cc", "cxx", "c++"] }
       },
       {

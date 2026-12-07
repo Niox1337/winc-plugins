@@ -106,40 +106,25 @@
       {
         "id": "build-run-file",
         "title": "%command.buildRunFile%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "iid=$(mktemp) || exit 1\ndocker build --iidfile \"$iid\" -f \"$1\" . || { st=$?; rm -f \"$iid\"; exit $st; }\nimg=$(cat \"$iid\")\nrm -f \"$iid\"\n[ -n \"$img\" ] || { echo 'docker build did not report an image ID.' >&2; exit 1; }\nexec docker run --rm -it \"$img\"",
-          "sh",
-          "${file:path}"
-        ],
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "iid=$(mktemp) || exit 1\ndocker build --iidfile \"$iid\" -f \"$1\" . || { st=$?; rm -f \"$iid\"; exit $st; }\nimg=$(cat \"$iid\")\nrm -f \"$iid\"\n[ -n \"$img\" ] || { echo 'docker build did not report an image ID.' >&2; exit 1; }\nexec docker run --rm -it \"$img\"",
+            "sh",
+            "${file:path}"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $iid = [IO.Path]::GetTempFileName(); docker build --iidfile $iid -f $env:WINC_FILE .; if ($LASTEXITCODE -ne 0) { $st = $LASTEXITCODE; Remove-Item -LiteralPath $iid -Force -ErrorAction SilentlyContinue; exit $st }; $img = [string](Get-Content -LiteralPath $iid -Raw); Remove-Item -LiteralPath $iid -Force -ErrorAction SilentlyContinue; $img = $img.Trim(); if (-not $img) { [Console]::Error.WriteLine('docker build did not report an image ID.'); exit 1 }; docker run --rm -it $img; exit $LASTEXITCODE"
+          ]
+        },
+        "env": { "default": {}, "windows": { "WINC_FILE": "${file:path}" } },
         "cwd": "${file:dir}",
         "in": "terminal",
         "save": "file",
-        "platforms": ["macos", "linux"],
-        "when": { "languages": ["dockerfile"] },
-        "problemPattern": {
-          "regexp": "^(([^\\s:]*(?:Dockerfile|Containerfile|dockerfile)[^\\s:]*):(\\d+))$",
-          "file": 2,
-          "line": 3,
-          "message": 1
-        }
-      },
-      {
-        "id": "build-run-file",
-        "title": "%command.buildRunFile%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $iid = [IO.Path]::GetTempFileName(); docker build --iidfile $iid -f $env:WINC_FILE .; if ($LASTEXITCODE -ne 0) { $st = $LASTEXITCODE; Remove-Item -LiteralPath $iid -Force -ErrorAction SilentlyContinue; exit $st }; $img = [string](Get-Content -LiteralPath $iid -Raw); Remove-Item -LiteralPath $iid -Force -ErrorAction SilentlyContinue; $img = $img.Trim(); if (-not $img) { [Console]::Error.WriteLine('docker build did not report an image ID.'); exit 1 }; docker run --rm -it $img; exit $LASTEXITCODE"
-        ],
-        "env": { "WINC_FILE": "${file:path}" },
-        "cwd": "${file:dir}",
-        "in": "terminal",
-        "save": "file",
-        "platforms": ["windows"],
         "when": { "languages": ["dockerfile"] },
         "problemPattern": {
           "regexp": "^(([^\\s:]*(?:Dockerfile|Containerfile|dockerfile)[^\\s:]*):(\\d+))$",
@@ -151,69 +136,57 @@
       {
         "id": "check-file",
         "title": "%command.checkFile%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "out=$(docker build --check -f \"$1\" . 2>&1)\nst=$?\nprintf '%s\\n' \"$out\" | awk -v f=\"$2\" '\n/^WARNING: [^ ]+ - / { rule = $2; msg = \"\"; print; next }\nrule != \"\" && msg == \"\" && NF { msg = $0; print; next }\nrule != \"\" && /^[^ ]+:[0-9]+$/ { print $0 \": warning: \" rule \": \" msg; rule = \"\" }\n/^ERROR: / && match($0, / line [0-9]+/) { print f \":\" substr($0, RSTART + 6, RLENGTH - 6) \": error: \" substr($0, 8) }\n{ print }'\nexit $st",
-          "sh",
-          "${file:path}",
-          "${file:name}"
-        ],
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "out=$(docker build --check -f \"$1\" . 2>&1)\nst=$?\nprintf '%s\\n' \"$out\" | awk -v f=\"$2\" '\n/^WARNING: [^ ]+ - / { rule = $2; msg = \"\"; print; next }\nrule != \"\" && msg == \"\" && NF { msg = $0; print; next }\nrule != \"\" && /^[^ ]+:[0-9]+$/ { print $0 \": warning: \" rule \": \" msg; rule = \"\" }\n/^ERROR: / && match($0, / line [0-9]+/) { print f \":\" substr($0, RSTART + 6, RLENGTH - 6) \": error: \" substr($0, 8) }\n{ print }'\nexit $st",
+            "sh",
+            "${file:path}",
+            "${file:name}"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; $out = @(docker build --check -f $env:WINC_FILE . 2>&1 | ForEach-Object { [string]$_ }); $code = $LASTEXITCODE; $rule = ''; $msg = ''; foreach ($l in $out) { if ($l -match '^WARNING: (\\S+) - ') { $rule = $Matches[1]; $msg = '' } elseif ($rule -and -not $msg -and $l.Trim()) { $msg = $l.Trim() } elseif ($rule -and $l -match '^(\\S+:\\d+)$') { Write-Output ($Matches[1] + ': warning: ' + $rule + ': ' + $msg); $rule = '' } elseif ($l -match '^ERROR: (.*\\bline (\\d+).*)$') { Write-Output ($env:WINC_FILE_NAME + ':' + $Matches[2] + ': error: ' + $Matches[1]) }; Write-Output $l }; exit $code"
+          ]
+        },
+        "env": {
+          "default": {},
+          "windows": { "WINC_FILE": "${file:path}", "WINC_FILE_NAME": "${file:name}" }
+        },
         "cwd": "${file:dir}",
         "in": "background",
         "save": "file",
-        "platforms": ["macos", "linux"],
-        "when": { "languages": ["dockerfile"] },
-        "problemPattern": { "regexp": "^(.+?):(\\d+): (error|warning): (.*)$", "file": 1, "line": 2, "severity": 3, "message": 4 }
-      },
-      {
-        "id": "check-file",
-        "title": "%command.checkFile%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$LASTEXITCODE = 1; $out = @(docker build --check -f $env:WINC_FILE . 2>&1 | ForEach-Object { [string]$_ }); $code = $LASTEXITCODE; $rule = ''; $msg = ''; foreach ($l in $out) { if ($l -match '^WARNING: (\\S+) - ') { $rule = $Matches[1]; $msg = '' } elseif ($rule -and -not $msg -and $l.Trim()) { $msg = $l.Trim() } elseif ($rule -and $l -match '^(\\S+:\\d+)$') { Write-Output ($Matches[1] + ': warning: ' + $rule + ': ' + $msg); $rule = '' } elseif ($l -match '^ERROR: (.*\\bline (\\d+).*)$') { Write-Output ($env:WINC_FILE_NAME + ':' + $Matches[2] + ': error: ' + $Matches[1]) }; Write-Output $l }; exit $code"
-        ],
-        "env": { "WINC_FILE": "${file:path}", "WINC_FILE_NAME": "${file:name}" },
-        "cwd": "${file:dir}",
-        "in": "background",
-        "save": "file",
-        "platforms": ["windows"],
         "when": { "languages": ["dockerfile"] },
         "problemPattern": { "regexp": "^(.+?):(\\d+): (error|warning): (.*)$", "file": 1, "line": 2, "severity": 3, "message": 4 }
       },
       {
         "id": "run-image",
         "title": "%command.runImage%",
-        "command": "sh",
-        "args": [
-          "-c",
-          "img=$1\nports=$2\nset -f\nset --\nfor p in $(printf '%s' \"$ports\" | tr ',' ' '); do set -- \"$@\" -p \"$p\"; done\nexec docker run --rm -it \"$@\" \"$img\"",
-          "sh",
-          "${input:image}",
-          "${input:ports}"
-        ],
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "img=$1\nports=$2\nset -f\nset --\nfor p in $(printf '%s' \"$ports\" | tr ',' ' '); do set -- \"$@\" -p \"$p\"; done\nexec docker run --rm -it \"$@\" \"$img\"",
+            "sh",
+            "${input:image}",
+            "${input:ports}"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$a = @('run', '--rm', '-it'); foreach ($p in ([string]$env:WINC_PORTS -split '[\\s,]+')) { if ($p) { $a += @('-p', $p) } }; $a += $env:WINC_IMAGE; & docker @a; exit $LASTEXITCODE"
+          ]
+        },
+        "env": {
+          "default": {},
+          "windows": { "WINC_IMAGE": "${input:image}", "WINC_PORTS": "${input:ports}" }
+        },
         "cwd": "${project:root}",
         "in": "terminal",
-        "platforms": ["macos", "linux"],
-        "when": { "projectFiles": ["Dockerfile", "compose.yaml", "compose.yml", "docker-compose.yml", "docker-compose.yaml"] }
-      },
-      {
-        "id": "run-image",
-        "title": "%command.runImage%",
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-Command",
-          "$a = @('run', '--rm', '-it'); foreach ($p in ([string]$env:WINC_PORTS -split '[\\s,]+')) { if ($p) { $a += @('-p', $p) } }; $a += $env:WINC_IMAGE; & docker @a; exit $LASTEXITCODE"
-        ],
-        "env": { "WINC_IMAGE": "${input:image}", "WINC_PORTS": "${input:ports}" },
-        "cwd": "${project:root}",
-        "in": "terminal",
-        "platforms": ["windows"],
         "when": { "projectFiles": ["Dockerfile", "compose.yaml", "compose.yml", "docker-compose.yml", "docker-compose.yaml"] }
       },
       {
