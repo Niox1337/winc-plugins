@@ -2,11 +2,32 @@
   "$schema": "https://niox1337.github.io/winc-plugin-docs/schema/plugin.schema.json",
   "id": "winc.go",
   "name": "%plugin.name%",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "winc": ">=0.2.713",
   "description": "%plugin.description%",
-  "permissions": [{ "kind": "process", "command": "go" }],
+  "permissions": [
+    { "kind": "process", "command": "go" },
+    { "kind": "process", "command": "sh" },
+    { "kind": "process", "command": "powershell" }
+  ],
   "contributes": {
+    "inputs": [
+      {
+        "key": "runArgs",
+        "title": "%input.runArgs.title%",
+        "description": "%input.runArgs.description%",
+        "type": "text",
+        "placeholder": "%input.runArgs.placeholder%",
+        "required": false
+      },
+      {
+        "key": "testPattern",
+        "title": "%input.testPattern.title%",
+        "description": "%input.testPattern.description%",
+        "type": "text",
+        "placeholder": "%input.testPattern.placeholder%"
+      }
+    ],
     "commands": [
       {
         "id": "run-file",
@@ -19,7 +40,7 @@
         "when": { "extensions": ["go"] },
         "problemPattern": [
           {
-            "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.go):(\\d+):(\\d+): (.*)$",
+            "regexp": "^(?:vet: )?((?:[A-Za-z]:)?[^:\\s][^:]*?\\.go):(\\d+):(\\d+): (.*)$",
             "file": 1,
             "line": 2,
             "column": 3,
@@ -44,7 +65,65 @@
         "when": { "extensions": ["go"], "projectFiles": ["go.mod"] },
         "problemPattern": [
           {
-            "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.go):(\\d+):(\\d+): (.*)$",
+            "regexp": "^(?:vet: )?((?:[A-Za-z]:)?[^:\\s][^:]*?\\.go):(\\d+):(\\d+): (.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "message": 4
+          },
+          {
+            "regexp": "^\\s+(((?:/|[A-Za-z]:[\\\\/])\\S*?\\.go):(\\d+)(?: \\+0x[0-9a-f]+)?)$",
+            "file": 2,
+            "line": 3,
+            "message": 1
+          }
+        ]
+      },
+      {
+        "id": "run-package-args",
+        "title": "%command.runPackageArgs%",
+        "command": "sh",
+        "args": ["-c", "set -f\nexec go run . $1", "sh", "${input:runArgs}"],
+        "cwd": "${file:dir}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["macos", "linux"],
+        "when": { "extensions": ["go"], "projectFiles": ["go.mod"] },
+        "problemPattern": [
+          {
+            "regexp": "^(?:vet: )?((?:[A-Za-z]:)?[^:\\s][^:]*?\\.go):(\\d+):(\\d+): (.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "message": 4
+          },
+          {
+            "regexp": "^\\s+(((?:/|[A-Za-z]:[\\\\/])\\S*?\\.go):(\\d+)(?: \\+0x[0-9a-f]+)?)$",
+            "file": 2,
+            "line": 3,
+            "message": 1
+          }
+        ]
+      },
+      {
+        "id": "run-package-args",
+        "title": "%command.runPackageArgs%",
+        "command": "powershell",
+        "args": [
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "$LASTEXITCODE = 1; $a = @($env:WINC_ARGS -split '\\s+' | Where-Object { $_ }); go run . @a; exit $LASTEXITCODE"
+        ],
+        "env": { "WINC_ARGS": "${input:runArgs}" },
+        "cwd": "${file:dir}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["windows"],
+        "when": { "extensions": ["go"], "projectFiles": ["go.mod"] },
+        "problemPattern": [
+          {
+            "regexp": "^(?:vet: )?((?:[A-Za-z]:)?[^:\\s][^:]*?\\.go):(\\d+):(\\d+): (.*)$",
             "file": 1,
             "line": 2,
             "column": 3,
@@ -69,7 +148,7 @@
         "when": { "projectFiles": ["go.mod"] },
         "problemPattern": [
           {
-            "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.go):(\\d+):(\\d+): (.*)$",
+            "regexp": "^(?:vet: )?((?:[A-Za-z]:)?[^:\\s][^:]*?\\.go):(\\d+):(\\d+): (.*)$",
             "file": 1,
             "line": 2,
             "column": 3,
@@ -94,7 +173,7 @@
         "when": { "extensions": ["go"], "projectFiles": ["go.mod"] },
         "problemPattern": [
           {
-            "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.go):(\\d+):(\\d+): (.*)$",
+            "regexp": "^(?:vet: )?((?:[A-Za-z]:)?[^:\\s][^:]*?\\.go):(\\d+):(\\d+): (.*)$",
             "file": 1,
             "line": 2,
             "column": 3,
@@ -106,11 +185,97 @@
             "line": 3,
             "message": 1
           },
+          { "regexp": "^\\s+([^\\s/\\\\]+_test\\.go):(\\d+): (.*)$", "file": 1, "line": 2, "message": 3 }
+        ]
+      },
+      {
+        "id": "test-at-cursor",
+        "title": "%command.testAtCursor%",
+        "command": "sh",
+        "args": [
+          "-c",
+          "f=$1 line=$2\nname=$(awk -v n=\"$line\" 'NR > n { exit } match($0, /^func[ \\t]+(Test|Benchmark|Example|Fuzz)[A-Za-z0-9_]*/) { s = substr($0, RSTART, RLENGTH); sub(/^func[ \\t]+/, \"\", s); name = s } END { print name }' \"$f\")\nif [ -z \"$name\" ]; then echo \"No Test, Benchmark, Example or Fuzz function found at or above line $line\" >&2; exit 1; fi\ncase $name in\nBenchmark*) set -- go test -run '^$' -bench \"^$name\\$\" . ;;\n*) set -- go test -run \"^$name\\$\" . ;;\nesac\necho \"$*\"\nexec \"$@\"",
+          "sh",
+          "${file:path}",
+          "${file:line}"
+        ],
+        "cwd": "${file:dir}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["macos", "linux"],
+        "when": { "extensions": ["go"], "projectFiles": ["go.mod"] },
+        "problemPattern": [
           {
-            "regexp": "^\\s+([^\\s/\\\\]+_test\\.go):(\\d+): (.*)$",
+            "regexp": "^(?:vet: )?((?:[A-Za-z]:)?[^:\\s][^:]*?\\.go):(\\d+):(\\d+): (.*)$",
             "file": 1,
             "line": 2,
-            "message": 3
+            "column": 3,
+            "message": 4
+          },
+          {
+            "regexp": "^\\s+(((?:/|[A-Za-z]:[\\\\/])\\S*?\\.go):(\\d+)(?: \\+0x[0-9a-f]+)?)$",
+            "file": 2,
+            "line": 3,
+            "message": 1
+          },
+          { "regexp": "^\\s+([^\\s/\\\\]+_test\\.go):(\\d+): (.*)$", "file": 1, "line": 2, "message": 3 }
+        ]
+      },
+      {
+        "id": "test-at-cursor",
+        "title": "%command.testAtCursor%",
+        "command": "powershell",
+        "args": [
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "$LASTEXITCODE = 1; $n = [int]$env:WINC_LINE; $name = $null; $i = 0; foreach ($l in [IO.File]::ReadLines($env:WINC_FILE)) { $i++; if ($i -gt $n) { break }; if ($l -cmatch '^func\\s+((Test|Benchmark|Example|Fuzz)[A-Za-z0-9_]*)') { $name = $Matches[1] } }; if (-not $name) { [Console]::Error.WriteLine('No Test, Benchmark, Example or Fuzz function found at or above line ' + $n); exit 1 }; if ($name.StartsWith('Benchmark')) { $a = @('test', '-run', '^$', '-bench', ('^' + $name + '$'), '.') } else { $a = @('test', '-run', ('^' + $name + '$'), '.') }; Write-Output ('go ' + ($a -join ' ')); go @a; exit $LASTEXITCODE"
+        ],
+        "env": { "WINC_FILE": "${file:path}", "WINC_LINE": "${file:line}" },
+        "cwd": "${file:dir}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["windows"],
+        "when": { "extensions": ["go"], "projectFiles": ["go.mod"] },
+        "problemPattern": [
+          {
+            "regexp": "^(?:vet: )?((?:[A-Za-z]:)?[^:\\s][^:]*?\\.go):(\\d+):(\\d+): (.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "message": 4
+          },
+          {
+            "regexp": "^\\s+(((?:/|[A-Za-z]:[\\\\/])\\S*?\\.go):(\\d+)(?: \\+0x[0-9a-f]+)?)$",
+            "file": 2,
+            "line": 3,
+            "message": 1
+          },
+          { "regexp": "^\\s+([^\\s/\\\\]+_test\\.go):(\\d+): (.*)$", "file": 1, "line": 2, "message": 3 }
+        ]
+      },
+      {
+        "id": "test-matching",
+        "title": "%command.testMatching%",
+        "command": "go",
+        "args": ["test", "-run", "${input:testPattern}", "./..."],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "when": { "projectFiles": ["go.mod"] },
+        "problemPattern": [
+          {
+            "regexp": "^(?:vet: )?((?:[A-Za-z]:)?[^:\\s][^:]*?\\.go):(\\d+):(\\d+): (.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "message": 4
+          },
+          {
+            "regexp": "^\\s+(((?:/|[A-Za-z]:[\\\\/])\\S*?\\.go):(\\d+)(?: \\+0x[0-9a-f]+)?)$",
+            "file": 2,
+            "line": 3,
+            "message": 1
           }
         ]
       },
@@ -124,7 +289,7 @@
         "save": "all",
         "when": { "projectFiles": ["go.mod"] },
         "problemPattern": {
-          "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.go):(\\d+):(\\d+): (.*)$",
+          "regexp": "^(?:vet: )?((?:[A-Za-z]:)?[^:\\s][^:]*?\\.go):(\\d+):(\\d+): (.*)$",
           "file": 1,
           "line": 2,
           "column": 3,
@@ -141,12 +306,47 @@
         "save": "all",
         "when": { "projectFiles": ["go.mod"] },
         "problemPattern": {
-          "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.go):(\\d+):(\\d+): (.*)$",
+          "regexp": "^(?:vet: )?((?:[A-Za-z]:)?[^:\\s][^:]*?\\.go):(\\d+):(\\d+): (.*)$",
           "file": 1,
           "line": 2,
           "column": 3,
           "message": 4
         }
+      },
+      {
+        "id": "fmt",
+        "title": "%command.fmt%",
+        "command": "go",
+        "args": ["fmt", "./..."],
+        "cwd": "${project:root}",
+        "in": "background",
+        "save": "all",
+        "when": { "projectFiles": ["go.mod"] }
+      },
+      {
+        "id": "generate",
+        "title": "%command.generate%",
+        "command": "go",
+        "args": ["generate", "./..."],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "when": { "projectFiles": ["go.mod"] },
+        "problemPattern": [
+          {
+            "regexp": "^(?:vet: )?((?:[A-Za-z]:)?[^:\\s][^:]*?\\.go):(\\d+):(\\d+): (.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "message": 4
+          },
+          {
+            "regexp": "^\\s+(((?:/|[A-Za-z]:[\\\\/])\\S*?\\.go):(\\d+)(?: \\+0x[0-9a-f]+)?)$",
+            "file": 2,
+            "line": 3,
+            "message": 1
+          }
+        ]
       },
       {
         "id": "mod-tidy",
@@ -167,6 +367,20 @@
         "title": "%button.runFile%",
         "icon": "icons/run.svg",
         "when": { "languages": ["go"] }
+      },
+      {
+        "command": "winc.go.test-package",
+        "where": "toolbar",
+        "title": "%button.testPackage%",
+        "icon": "icons/test.svg",
+        "when": { "languages": ["go"], "projectFiles": ["go.mod"] }
+      },
+      {
+        "command": "winc.go.vet",
+        "where": "toolbar",
+        "title": "%button.vet%",
+        "icon": "icons/lint.svg",
+        "when": { "languages": ["go"], "projectFiles": ["go.mod"] }
       }
     ],
     "menus": [
@@ -176,10 +390,22 @@
         "title": "%menu.runFile%",
         "when": { "extensions": ["go"] }
       },
+      { "command": "winc.go.run-package", "where": ["file", "tab", "editor"], "title": "%menu.runPackage%" },
+      {
+        "command": "winc.go.run-package-args",
+        "where": ["file", "tab", "editor"],
+        "title": "%menu.runPackageArgs%"
+      },
+      { "command": "winc.go.test-package", "where": ["file", "tab", "editor"], "title": "%menu.testPackage%" },
+      { "command": "winc.go.test-at-cursor", "where": ["editor"], "title": "%menu.testAtCursor%" },
       { "command": "winc.go.run-tests", "where": ["folder"], "title": "%menu.runTests%" },
+      { "command": "winc.go.test-matching", "where": ["folder"], "title": "%menu.testMatching%" },
       { "command": "winc.go.build", "where": ["folder"], "title": "%menu.build%" },
       { "command": "winc.go.vet", "where": ["folder"], "title": "%menu.vet%" },
+      { "command": "winc.go.fmt", "where": ["folder"], "title": "%menu.fmt%" },
+      { "command": "winc.go.generate", "where": ["folder"], "title": "%menu.generate%" },
       { "command": "winc.go.mod-tidy", "where": ["folder"], "title": "%menu.modTidy%" }
-    ]
+    ],
+    "snippets": [{ "language": "go", "path": "snippets/go.json" }]
   }
 }
