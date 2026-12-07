@@ -1,0 +1,18 @@
+{
+  "plugin.name": "Zig",
+  "plugin.description": "Run Zig files, and build, run, test and format Zig projects with the zig command.",
+
+  "command.runFile": "Zig: Run File",
+  "command.build": "Zig: Build",
+  "command.buildRun": "Zig: Build and Run",
+  "command.buildTest": "Zig: Run Tests",
+  "command.fmt": "Zig: Format Project",
+
+  "button.runFile": "Run File",
+
+  "menu.runFile": "Run File",
+  "menu.build": "Build",
+  "menu.buildRun": "Build and Run",
+  "menu.buildTest": "Run Tests",
+  "menu.fmt": "Format Project"
+}

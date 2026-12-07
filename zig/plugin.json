@@ -1,0 +1,121 @@
+{
+  "$schema": "https://niox1337.github.io/winc-plugin-docs/schema/plugin.schema.json",
+  "id": "winc.zig",
+  "name": "%plugin.name%",
+  "version": "1.0.0",
+  "winc": ">=0.2.713",
+  "description": "%plugin.description%",
+  "permissions": [{ "kind": "process", "command": "zig" }],
+  "contributes": {
+    "commands": [
+      {
+        "id": "run-file",
+        "title": "%command.runFile%",
+        "command": "zig",
+        "args": ["run", "${file:path}"],
+        "cwd": "${file:dir}",
+        "in": "terminal",
+        "save": "file",
+        "when": { "extensions": ["zig"] },
+        "problemPattern": {
+          "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:zig|zon)):(\\d+):(\\d+): (.*)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "message": 4
+        }
+      },
+      {
+        "id": "build",
+        "title": "%command.build%",
+        "command": "zig",
+        "args": ["build"],
+        "cwd": "${project:root}",
+        "in": "background",
+        "save": "all",
+        "when": { "projectFiles": ["build.zig"] },
+        "problemPattern": {
+          "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:zig|zon)):(\\d+):(\\d+): (error|warning|note): (.*)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "severity": 4,
+          "message": 5
+        }
+      },
+      {
+        "id": "build-run",
+        "title": "%command.buildRun%",
+        "command": "zig",
+        "args": ["build", "run"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "when": { "projectFiles": ["build.zig"] },
+        "problemPattern": {
+          "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:zig|zon)):(\\d+):(\\d+): (.*)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "message": 4
+        }
+      },
+      {
+        "id": "build-test",
+        "title": "%command.buildTest%",
+        "command": "zig",
+        "args": ["build", "test"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "when": { "projectFiles": ["build.zig"] },
+        "problemPattern": {
+          "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:zig|zon)):(\\d+):(\\d+): (.*)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "message": 4
+        }
+      },
+      {
+        "id": "fmt",
+        "title": "%command.fmt%",
+        "command": "zig",
+        "args": ["fmt", "."],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "when": { "projectFiles": ["build.zig"] },
+        "problemPattern": {
+          "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:zig|zon)):(\\d+):(\\d+): (.*)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "message": 4
+        }
+      }
+    ],
+    "keybindings": [{ "key": "ctrl+alt+n", "command": "winc.zig.run-file", "language": "zig" }],
+    "buttons": [
+      {
+        "command": "winc.zig.run-file",
+        "where": "tabBar",
+        "title": "%button.runFile%",
+        "icon": "icons/run.svg",
+        "when": { "languages": ["zig"] }
+      }
+    ],
+    "menus": [
+      {
+        "command": "winc.zig.run-file",
+        "where": ["file", "tab", "editor"],
+        "title": "%menu.runFile%",
+        "when": { "extensions": ["zig"] }
+      },
+      { "command": "winc.zig.build", "where": ["folder"], "title": "%menu.build%" },
+      { "command": "winc.zig.build-run", "where": ["folder"], "title": "%menu.buildRun%" },
+      { "command": "winc.zig.build-test", "where": ["folder"], "title": "%menu.buildTest%" },
+      { "command": "winc.zig.fmt", "where": ["folder"], "title": "%menu.fmt%" }
+    ]
+  }
+}

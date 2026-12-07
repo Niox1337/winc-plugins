@@ -1,0 +1,18 @@
+{
+  "plugin.name": "Zig",
+  "plugin.description": "使用 zig 命令运行 Zig 文件，以及构建、运行、测试和格式化 Zig 项目。",
+
+  "command.runFile": "Zig：运行文件",
+  "command.build": "Zig：构建",
+  "command.buildRun": "Zig：构建并运行",
+  "command.buildTest": "Zig：运行测试",
+  "command.fmt": "Zig：格式化项目",
+
+  "button.runFile": "运行文件",
+
+  "menu.runFile": "运行文件",
+  "menu.build": "构建",
+  "menu.buildRun": "构建并运行",
+  "menu.buildTest": "运行测试",
+  "menu.fmt": "格式化项目"
+}
