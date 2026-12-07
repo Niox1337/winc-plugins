@@ -2,14 +2,15 @@
   "$schema": "https://niox1337.github.io/winc-plugin-docs/schema/plugin.schema.json",
   "id": "winc.java",
   "name": "%plugin.name%",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "winc": ">=0.2.713",
   "description": "%plugin.description%",
   "permissions": [
     { "kind": "process", "command": "java" },
+    { "kind": "process", "command": "javac" },
+    { "kind": "process", "command": "jshell" },
     { "kind": "process", "command": "sh" },
-    { "kind": "process", "command": "powershell" },
-    { "kind": "process", "command": "javac" }
+    { "kind": "process", "command": "powershell" }
   ],
   "contributes": {
     "settings": [
@@ -21,6 +22,16 @@
         "default": false
       }
     ],
+    "inputs": [
+      {
+        "key": "runArgs",
+        "title": "%input.runArgs.title%",
+        "description": "%input.runArgs.description%",
+        "type": "text",
+        "placeholder": "%input.runArgs.placeholder%",
+        "required": false
+      }
+    ],
     "commands": [
       {
         "id": "run-file",
@@ -30,6 +41,62 @@
         "cwd": "${file:dir}",
         "in": "terminal",
         "save": "all",
+        "when": { "languages": ["java"] },
+        "problemPattern": [
+          {
+            "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.java):(\\d+): (.*)$",
+            "file": 1,
+            "line": 2,
+            "message": 3
+          },
+          {
+            "regexp": "^\\s+(at [\\w$.]+\\(([^:()/\\\\]+\\.java):(\\d+)\\))$",
+            "file": 2,
+            "line": 3,
+            "message": 1
+          }
+        ]
+      },
+      {
+        "id": "run-file-args",
+        "title": "%command.runFileArgs%",
+        "command": "sh",
+        "args": ["-c", "f=$1 a=$2\nset -f\nexec java \"$f\" $a", "sh", "${file:path}", "${input:runArgs}"],
+        "cwd": "${file:dir}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["macos", "linux"],
+        "when": { "languages": ["java"] },
+        "problemPattern": [
+          {
+            "regexp": "^((?:[A-Za-z]:)?[^:\\s][^:]*?\\.java):(\\d+): (.*)$",
+            "file": 1,
+            "line": 2,
+            "message": 3
+          },
+          {
+            "regexp": "^\\s+(at [\\w$.]+\\(([^:()/\\\\]+\\.java):(\\d+)\\))$",
+            "file": 2,
+            "line": 3,
+            "message": 1
+          }
+        ]
+      },
+      {
+        "id": "run-file-args",
+        "title": "%command.runFileArgs%",
+        "command": "powershell",
+        "args": [
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "$LASTEXITCODE = 1; $a = @($env:WINC_ARGS -split '\\s+' | Where-Object { $_ }); java $env:WINC_FILE @a; exit $LASTEXITCODE"
+        ],
+        "env": { "WINC_FILE": "${file:path}", "WINC_ARGS": "${input:runArgs}" },
+        "cwd": "${file:dir}",
+        "in": "terminal",
+        "save": "all",
+        "platforms": ["windows"],
         "when": { "languages": ["java"] },
         "problemPattern": [
           {
@@ -94,6 +161,23 @@
           "severity": 3,
           "message": 4
         }
+      },
+      {
+        "id": "jshell-file",
+        "title": "%command.jshellFile%",
+        "command": "jshell",
+        "args": ["${file:path}"],
+        "cwd": "${file:dir}",
+        "in": "terminal",
+        "save": "file",
+        "when": { "languages": ["java"] }
+      },
+      {
+        "id": "jshell",
+        "title": "%command.jshell%",
+        "command": "jshell",
+        "in": "terminal",
+        "when": { "languages": ["java"] }
       }
     ],
     "keybindings": [{ "key": "ctrl+alt+n", "command": "winc.java.run-file", "language": "java" }],
@@ -103,6 +187,13 @@
         "where": "toolbar",
         "title": "%button.runFile%",
         "icon": "icons/run.svg",
+        "when": { "languages": ["java"] }
+      },
+      {
+        "command": "winc.java.compile-file",
+        "where": "toolbar",
+        "title": "%button.compileFile%",
+        "icon": "icons/check.svg",
         "when": { "languages": ["java"] }
       }
     ],
@@ -114,9 +205,21 @@
         "when": { "extensions": ["java"] }
       },
       {
+        "command": "winc.java.run-file-args",
+        "where": ["file", "tab", "editor"],
+        "title": "%menu.runFileArgs%",
+        "when": { "extensions": ["java"] }
+      },
+      {
         "command": "winc.java.compile-file",
         "where": ["file", "tab", "editor"],
         "title": "%menu.compileFile%",
+        "when": { "extensions": ["java"] }
+      },
+      {
+        "command": "winc.java.jshell-file",
+        "where": ["file", "tab", "editor"],
+        "title": "%menu.jshellFile%",
         "when": { "extensions": ["java"] }
       }
     ],

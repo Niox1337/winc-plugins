@@ -1,6 +1,9 @@
 {
   "Main method": {
-    "prefix": ["main", "psvm"],
+    "prefix": [
+      "main",
+      "psvm"
+    ],
     "body": [
       "public static void main(String[] args) {",
       "\t$0",
@@ -9,7 +12,9 @@
     "description": "The entry point of a program"
   },
   "Class": {
-    "prefix": ["class"],
+    "prefix": [
+      "class"
+    ],
     "body": [
       "public class ${1:$TM_FILENAME_BASE} {",
       "\t$0",
@@ -18,12 +23,424 @@
     "description": "A public class named after the file"
   },
   "Record": {
-    "prefix": ["record"],
+    "prefix": [
+      "record"
+    ],
     "body": [
       "public record ${1:$TM_FILENAME_BASE}(${2:String name}) {",
       "\t$0",
       "}"
     ],
     "description": "A record named after the file. Needs Java 16 or later."
+  },
+  "Interface": {
+    "prefix": [
+      "interface"
+    ],
+    "body": [
+      "public interface ${1:$TM_FILENAME_BASE} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "A public interface named after the file"
+  },
+  "Enum": {
+    "prefix": [
+      "enum"
+    ],
+    "body": [
+      "public enum ${1:$TM_FILENAME_BASE} {",
+      "\t${2:FIRST},",
+      "\t$0",
+      "}"
+    ],
+    "description": "A public enum named after the file"
+  },
+  "Sealed interface": {
+    "prefix": [
+      "sealed"
+    ],
+    "body": [
+      "public sealed interface ${1:$TM_FILENAME_BASE} permits ${2:Circle}, ${3:Square} {",
+      "\trecord $2(${4:double radius}) implements $1 {}",
+      "\trecord $3(${5:double side}) implements $1 {}",
+      "}$0"
+    ],
+    "description": "A sealed interface with two record implementations. Needs Java 17 or later"
+  },
+  "Exception class": {
+    "prefix": [
+      "exception",
+      "exc"
+    ],
+    "body": [
+      "public class ${1:$TM_FILENAME_BASE} extends ${2:RuntimeException} {",
+      "\tpublic $1(String message) {",
+      "\t\tsuper(message);",
+      "\t}",
+      "",
+      "\tpublic $1(String message, Throwable cause) {",
+      "\t\tsuper(message, cause);",
+      "\t}",
+      "}$0"
+    ],
+    "description": "An exception class with message and cause constructors"
+  },
+  "Constructor": {
+    "prefix": [
+      "ctor"
+    ],
+    "body": [
+      "public ${1:$TM_FILENAME_BASE}(${2}) {",
+      "\t$0",
+      "}"
+    ],
+    "description": "A public constructor"
+  },
+  "Method": {
+    "prefix": [
+      "method",
+      "pm"
+    ],
+    "body": [
+      "${1:public} ${2:void} ${3:name}(${4}) {",
+      "\t$0",
+      "}"
+    ],
+    "description": "A method"
+  },
+  "Private final field": {
+    "prefix": [
+      "pf",
+      "field"
+    ],
+    "body": [
+      "private final ${1:String} ${2:name};$0"
+    ],
+    "description": "A private final field"
+  },
+  "Getter and setter": {
+    "prefix": [
+      "getset"
+    ],
+    "body": [
+      "public ${1:String} get${2/(.*)/${1:/capitalize}/}() {",
+      "\treturn ${2:name};",
+      "}",
+      "",
+      "public void set${2/(.*)/${1:/capitalize}/}($1 $2) {",
+      "\tthis.$2 = $2;",
+      "}$0"
+    ],
+    "description": "A getter and a setter for a field"
+  },
+  "Equals and hashCode": {
+    "prefix": [
+      "equals",
+      "eqhash"
+    ],
+    "body": [
+      "@Override",
+      "public boolean equals(Object o) {",
+      "\tif (this == o) return true;",
+      "\tif (!(o instanceof ${1:$TM_FILENAME_BASE} other)) return false;",
+      "\treturn Objects.equals(${2:name}, other.$2);",
+      "}",
+      "",
+      "@Override",
+      "public int hashCode() {",
+      "\treturn Objects.hash($2);",
+      "}$0"
+    ],
+    "description": "equals and hashCode based on fields. Needs java.util.Objects and Java 16 or later"
+  },
+  "toString": {
+    "prefix": [
+      "tostring",
+      "tostr"
+    ],
+    "body": [
+      "@Override",
+      "public String toString() {",
+      "\treturn \"${1:$TM_FILENAME_BASE}[${2:name}=\" + ${2} + \"]\";",
+      "}$0"
+    ],
+    "description": "A toString method"
+  },
+  "Null check": {
+    "prefix": [
+      "nn",
+      "requirenonnull"
+    ],
+    "body": [
+      "this.${1:name} = Objects.requireNonNull($1, \"$1\");$0"
+    ],
+    "description": "Assign a field and reject null"
+  },
+  "For each": {
+    "prefix": [
+      "iter",
+      "fore"
+    ],
+    "body": [
+      "for (${1:var} ${2:item} : ${3:items}) {",
+      "\t$0",
+      "}"
+    ],
+    "description": "An enhanced for loop"
+  },
+  "For index": {
+    "prefix": [
+      "fori"
+    ],
+    "body": [
+      "for (int ${1:i} = 0; $1 < ${2:n}; $1++) {",
+      "\t$0",
+      "}"
+    ],
+    "description": "A counting for loop"
+  },
+  "For map entries": {
+    "prefix": [
+      "form",
+      "formap"
+    ],
+    "body": [
+      "for (var ${1:entry} : ${2:map}.entrySet()) {",
+      "\tvar ${3:key} = $1.getKey();",
+      "\tvar ${4:value} = $1.getValue();",
+      "\t$0",
+      "}"
+    ],
+    "description": "Loop over the entries of a map"
+  },
+  "Try catch": {
+    "prefix": [
+      "try"
+    ],
+    "body": [
+      "try {",
+      "\t$1",
+      "} catch (${2:Exception} ${3:e}) {",
+      "\t${0:throw new RuntimeException($3);}",
+      "}"
+    ],
+    "description": "A try block with one catch clause"
+  },
+  "Try with resources": {
+    "prefix": [
+      "twr",
+      "trywith"
+    ],
+    "body": [
+      "try (${1:var} ${2:reader} = ${3:Files.newBufferedReader(Path.of(\"${4:input.txt}\"))}) {",
+      "\t$0",
+      "} catch (${5:IOException} ${6:e}) {",
+      "\tthrow new ${7:UncheckedIOException}($6);",
+      "}"
+    ],
+    "description": "A try with resources block"
+  },
+  "Switch expression": {
+    "prefix": [
+      "switch",
+      "switchx"
+    ],
+    "body": [
+      "${1:var} ${2:result} = switch (${3:value}) {",
+      "\tcase ${4:A} -> ${5:1};",
+      "\tdefault -> ${6:0};",
+      "};$0"
+    ],
+    "description": "A switch expression with arrow labels. Needs Java 14 or later"
+  },
+  "Stream pipeline": {
+    "prefix": [
+      "stream"
+    ],
+    "body": [
+      "${1:items}.stream()",
+      "\t.filter(${2:x} -> ${3:true})",
+      "\t.map(${4:String::valueOf})",
+      "\t.${5:toList()};$0"
+    ],
+    "description": "Filter, map and collect a stream. toList needs Java 16 or later"
+  },
+  "Optional handling": {
+    "prefix": [
+      "opt",
+      "optional"
+    ],
+    "body": [
+      "${1:optional}",
+      "\t.map(${2:value} -> ${3:value})",
+      "\t.orElse(${4:fallback});$0"
+    ],
+    "description": "Transform an Optional and supply a fallback"
+  },
+  "Lambda": {
+    "prefix": [
+      "lambda"
+    ],
+    "body": [
+      "(${1:x}) -> ${2:x}$0"
+    ],
+    "description": "A lambda expression"
+  },
+  "ArrayList": {
+    "prefix": [
+      "list",
+      "arraylist"
+    ],
+    "body": [
+      "List<${1:String}> ${2:list} = new ArrayList<>();$0"
+    ],
+    "description": "A new ArrayList. Needs java.util"
+  },
+  "HashMap": {
+    "prefix": [
+      "map",
+      "hashmap"
+    ],
+    "body": [
+      "Map<${1:String}, ${2:Integer}> ${3:map} = new HashMap<>();$0"
+    ],
+    "description": "A new HashMap. Needs java.util"
+  },
+  "StringBuilder": {
+    "prefix": [
+      "sb"
+    ],
+    "body": [
+      "StringBuilder ${1:sb} = new StringBuilder();",
+      "$1.append(${2});$0"
+    ],
+    "description": "A StringBuilder"
+  },
+  "Read lines": {
+    "prefix": [
+      "readlines"
+    ],
+    "body": [
+      "List<String> ${1:lines} = Files.readAllLines(Path.of(${2:\"input.txt\"}));$0"
+    ],
+    "description": "Read all lines of a file. Needs java.nio.file"
+  },
+  "Print": {
+    "prefix": [
+      "sout"
+    ],
+    "body": [
+      "System.out.println(${1});$0"
+    ],
+    "description": "Print a line to standard output"
+  },
+  "Print error": {
+    "prefix": [
+      "serr"
+    ],
+    "body": [
+      "System.err.println(${1});$0"
+    ],
+    "description": "Print a line to standard error"
+  },
+  "Printf": {
+    "prefix": [
+      "souf",
+      "printf"
+    ],
+    "body": [
+      "System.out.printf(\"${1:%s}%n\", ${2});$0"
+    ],
+    "description": "Print formatted text"
+  },
+  "Debug print": {
+    "prefix": [
+      "soutv",
+      "dbg"
+    ],
+    "body": [
+      "System.out.println(\"${1:value} = \" + $1);$0"
+    ],
+    "description": "Print a variable with its name"
+  },
+  "SLF4J logger": {
+    "prefix": [
+      "logger",
+      "log"
+    ],
+    "body": [
+      "private static final Logger ${1:log} = LoggerFactory.getLogger(${2:$TM_FILENAME_BASE}.class);$0"
+    ],
+    "description": "An SLF4J logger. Needs org.slf4j.Logger and LoggerFactory"
+  },
+  "JUL logger": {
+    "prefix": [
+      "jul"
+    ],
+    "body": [
+      "private static final Logger ${1:LOG} = Logger.getLogger(${2:$TM_FILENAME_BASE}.class.getName());$0"
+    ],
+    "description": "A java.util.logging logger"
+  },
+  "Virtual threads": {
+    "prefix": [
+      "vthreads",
+      "executor"
+    ],
+    "body": [
+      "try (var ${1:executor} = Executors.newVirtualThreadPerTaskExecutor()) {",
+      "\t$1.submit(() -> {",
+      "\t\t$0",
+      "\t});",
+      "}"
+    ],
+    "description": "Run tasks on virtual threads and wait for them. Needs Java 21 or later"
+  },
+  "JUnit test": {
+    "prefix": [
+      "test"
+    ],
+    "body": [
+      "@Test",
+      "void ${1:name}() {",
+      "\t$0",
+      "}"
+    ],
+    "description": "A JUnit 5 test method"
+  },
+  "JUnit test class": {
+    "prefix": [
+      "testclass"
+    ],
+    "body": [
+      "import static org.junit.jupiter.api.Assertions.*;",
+      "",
+      "import org.junit.jupiter.api.BeforeEach;",
+      "import org.junit.jupiter.api.Test;",
+      "",
+      "class ${1:$TM_FILENAME_BASE} {",
+      "\t@BeforeEach",
+      "\tvoid setUp() {",
+      "\t\t$2",
+      "\t}",
+      "",
+      "\t@Test",
+      "\tvoid ${3:works}() {",
+      "\t\t${0:assertEquals(1, 1);}",
+      "\t}",
+      "}"
+    ],
+    "description": "A JUnit 5 test class"
+  },
+  "Assert throws": {
+    "prefix": [
+      "athrows",
+      "assertthrows"
+    ],
+    "body": [
+      "assertThrows(${1:IllegalArgumentException}.class, () -> ${2:call()});$0"
+    ],
+    "description": "Check that code throws an exception in JUnit 5"
   }
 }

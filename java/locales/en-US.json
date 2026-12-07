@@ -1,15 +1,20 @@
 {
   "plugin.name": "Java",
-  "plugin.description": "Run Java source files with the java launcher and check them with javac.",
-
+  "plugin.description": "Run Java source files with the java launcher, check them with javac, try code in JShell, and insert common snippets.",
   "setting.lintAll.title": "All javac warnings",
   "setting.lintAll.description": "Compile File passes -Xlint:all to javac, which reports every lint warning, not only the default ones.",
-
   "command.runFile": "Java: Run File",
   "command.compileFile": "Java: Compile File",
-
   "button.runFile": "Run File",
-
   "menu.runFile": "Run File",
-  "menu.compileFile": "Compile File"
+  "menu.compileFile": "Compile File",
+  "input.runArgs.title": "Program arguments",
+  "input.runArgs.description": "Passed to the main method, separated by spaces. Quotes are not interpreted.",
+  "input.runArgs.placeholder": "input.txt --verbose",
+  "command.runFileArgs": "Java: Run File with Arguments",
+  "command.jshellFile": "Java: Open File in JShell",
+  "command.jshell": "Java: Start JShell",
+  "button.compileFile": "Compile File",
+  "menu.runFileArgs": "Run File with Arguments",
+  "menu.jshellFile": "Open in JShell"
 }
