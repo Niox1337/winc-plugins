@@ -1,0 +1,195 @@
+{
+  "$schema": "https://niox1337.github.io/winc-plugin-docs/schema/plugin.schema.json",
+  "id": "winc.terraform",
+  "name": "%plugin.name%",
+  "version": "1.0.0",
+  "winc": ">=0.2.713",
+  "description": "%plugin.description%",
+  "permissions": [
+    { "kind": "process", "command": "terraform" },
+    { "kind": "process", "command": "tofu" },
+    { "kind": "process", "command": "sh" },
+    { "kind": "process", "command": "powershell" }
+  ],
+  "contributes": {
+    "settings": [
+      {
+        "key": "program",
+        "title": "%setting.program.title%",
+        "description": "%setting.program.description%",
+        "type": "choice",
+        "options": ["terraform", "tofu"],
+        "optionLabels": ["%setting.program.terraform%", "%setting.program.tofu%"],
+        "default": "terraform"
+      }
+    ],
+    "commands": [
+      {
+        "id": "init-terraform",
+        "title": "%command.init%",
+        "command": "terraform",
+        "args": ["init"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "when": {
+          "projectFiles": ["*.tf", "*.tf.json", "*.tofu", "*.tofu.json"],
+          "settings": { "program": "terraform" }
+        }
+      },
+      {
+        "id": "init-tofu",
+        "title": "%command.init%",
+        "command": "tofu",
+        "args": ["init"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "when": {
+          "projectFiles": ["*.tf", "*.tf.json", "*.tofu", "*.tofu.json"],
+          "settings": { "program": "tofu" }
+        }
+      },
+      {
+        "id": "validate",
+        "title": "%command.validate%",
+        "command": "sh",
+        "args": [
+          "-c",
+          "case $1 in terraform|tofu) ;; *) echo \"unsupported program: $1\" >&2; exit 2 ;; esac\nout=$(\"$1\" validate -no-color 2>&1)\nst=$?\nprintf '%s\\n' \"$out\" | awk '/^(Error|Warning): / { sev = tolower(substr($0, 1, index($0, \":\") - 1)); msg = substr($0, index($0, \":\") + 2) } /^  on .* line [0-9]+/ && msg != \"\" { rest = substr($0, 6); if (match(rest, / line [0-9]+/)) { print substr(rest, 1, RSTART - 1) \":\" substr(rest, RSTART + 6, RLENGTH - 6) \": \" sev \": \" msg; msg = \"\"; next } } { print }'\nexit $st",
+          "sh",
+          "${setting:program}"
+        ],
+        "cwd": "${project:root}",
+        "in": "background",
+        "save": "all",
+        "platforms": ["macos", "linux"],
+        "when": { "projectFiles": ["*.tf", "*.tf.json", "*.tofu", "*.tofu.json"] },
+        "problemPattern": {
+          "regexp": "^(.+?):(\\d+):(?:(\\d+):)? (error|warning): (.*)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "severity": 4,
+          "message": 5
+        }
+      },
+      {
+        "id": "validate",
+        "title": "%command.validate%",
+        "command": "powershell",
+        "args": [
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "$LASTEXITCODE = 1; $p = $env:WINC_TF; if ($p -cnotin @('terraform', 'tofu')) { [Console]::Error.WriteLine('unsupported program: ' + $p); exit 2 }; if (-not (Get-Command $p -CommandType Application -ErrorAction SilentlyContinue)) { [Console]::Error.WriteLine($p + ' was not found on PATH.'); exit 1 }; $out = & $p validate -json | Out-String; $code = $LASTEXITCODE; try { $r = $out | ConvertFrom-Json } catch { Write-Output $out; exit $code }; foreach ($d in $r.diagnostics) { if ($d.range) { Write-Output ([string]$d.range.filename + ':' + $d.range.start.line + ':' + $d.range.start.column + ': ' + $d.severity + ': ' + $d.summary) } else { Write-Output ([string]$d.severity + ': ' + $d.summary) }; if ($d.detail) { Write-Output $d.detail } }; if ($r.valid) { Write-Output 'Success! The configuration is valid.' }; exit $code"
+        ],
+        "env": { "WINC_TF": "${setting:program}" },
+        "cwd": "${project:root}",
+        "in": "background",
+        "save": "all",
+        "platforms": ["windows"],
+        "when": { "projectFiles": ["*.tf", "*.tf.json", "*.tofu", "*.tofu.json"] },
+        "problemPattern": {
+          "regexp": "^(.+?):(\\d+):(?:(\\d+):)? (error|warning): (.*)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "severity": 4,
+          "message": 5
+        }
+      },
+      {
+        "id": "plan-terraform",
+        "title": "%command.plan%",
+        "command": "terraform",
+        "args": ["plan"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "when": {
+          "projectFiles": ["*.tf", "*.tf.json", "*.tofu", "*.tofu.json"],
+          "settings": { "program": "terraform" }
+        }
+      },
+      {
+        "id": "plan-tofu",
+        "title": "%command.plan%",
+        "command": "tofu",
+        "args": ["plan"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "when": {
+          "projectFiles": ["*.tf", "*.tf.json", "*.tofu", "*.tofu.json"],
+          "settings": { "program": "tofu" }
+        }
+      },
+      {
+        "id": "apply-terraform",
+        "title": "%command.apply%",
+        "command": "terraform",
+        "args": ["apply"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "confirm": "%command.apply.confirm%",
+        "when": {
+          "projectFiles": ["*.tf", "*.tf.json", "*.tofu", "*.tofu.json"],
+          "settings": { "program": "terraform" }
+        }
+      },
+      {
+        "id": "apply-tofu",
+        "title": "%command.apply%",
+        "command": "tofu",
+        "args": ["apply"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "confirm": "%command.apply.confirm%",
+        "when": {
+          "projectFiles": ["*.tf", "*.tf.json", "*.tofu", "*.tofu.json"],
+          "settings": { "program": "tofu" }
+        }
+      },
+      {
+        "id": "fmt-terraform",
+        "title": "%command.fmt%",
+        "command": "terraform",
+        "args": ["fmt"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "when": {
+          "projectFiles": ["*.tf", "*.tf.json", "*.tofu", "*.tofu.json"],
+          "settings": { "program": "terraform" }
+        }
+      },
+      {
+        "id": "fmt-tofu",
+        "title": "%command.fmt%",
+        "command": "tofu",
+        "args": ["fmt"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "when": {
+          "projectFiles": ["*.tf", "*.tf.json", "*.tofu", "*.tofu.json"],
+          "settings": { "program": "tofu" }
+        }
+      }
+    ],
+    "menus": [
+      { "command": "winc.terraform.init-terraform", "where": ["folder"], "title": "%menu.init%" },
+      { "command": "winc.terraform.init-tofu", "where": ["folder"], "title": "%menu.init%" },
+      { "command": "winc.terraform.validate", "where": ["folder"], "title": "%menu.validate%" },
+      { "command": "winc.terraform.plan-terraform", "where": ["folder"], "title": "%menu.plan%" },
+      { "command": "winc.terraform.plan-tofu", "where": ["folder"], "title": "%menu.plan%" },
+      { "command": "winc.terraform.apply-terraform", "where": ["folder"], "title": "%menu.apply%" },
+      { "command": "winc.terraform.apply-tofu", "where": ["folder"], "title": "%menu.apply%" },
+      { "command": "winc.terraform.fmt-terraform", "where": ["folder"], "title": "%menu.fmt%" },
+      { "command": "winc.terraform.fmt-tofu", "where": ["folder"], "title": "%menu.fmt%" }
+    ]
+  }
+}

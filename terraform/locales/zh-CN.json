@@ -1,0 +1,22 @@
+{
+  "plugin.name": "Terraform",
+  "plugin.description": "初始化、校验、规划、应用与格式化 Terraform 或 OpenTofu 配置。",
+
+  "setting.program.title": "程序",
+  "setting.program.description": "插件所运行的命令：terraform，或用于 OpenTofu 的 tofu。",
+  "setting.program.terraform": "Terraform（terraform）",
+  "setting.program.tofu": "OpenTofu（tofu）",
+
+  "command.init": "Terraform：初始化",
+  "command.validate": "Terraform：校验",
+  "command.plan": "Terraform：规划",
+  "command.apply": "Terraform：应用",
+  "command.apply.confirm": "是否应用此配置？此操作可能创建、更改或销毁真实的基础设施。终端会先显示执行计划，并请您输入 yes，确认后才会做出更改。",
+  "command.fmt": "Terraform：格式化",
+
+  "menu.init": "Terraform 初始化",
+  "menu.validate": "Terraform 校验",
+  "menu.plan": "Terraform 规划",
+  "menu.apply": "Terraform 应用",
+  "menu.fmt": "Terraform 格式化"
+}

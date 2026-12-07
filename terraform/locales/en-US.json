@@ -1,0 +1,22 @@
+{
+  "plugin.name": "Terraform",
+  "plugin.description": "Initialize, validate, plan, apply and format Terraform or OpenTofu configurations.",
+
+  "setting.program.title": "Program",
+  "setting.program.description": "The command the plugin runs: terraform, or tofu for OpenTofu.",
+  "setting.program.terraform": "Terraform (terraform)",
+  "setting.program.tofu": "OpenTofu (tofu)",
+
+  "command.init": "Terraform: Init",
+  "command.validate": "Terraform: Validate",
+  "command.plan": "Terraform: Plan",
+  "command.apply": "Terraform: Apply",
+  "command.apply.confirm": "Apply this configuration? It can create, change or destroy real infrastructure. The terminal shows the plan and asks you to type yes before any change is made.",
+  "command.fmt": "Terraform: Format",
+
+  "menu.init": "Terraform Init",
+  "menu.validate": "Terraform Validate",
+  "menu.plan": "Terraform Plan",
+  "menu.apply": "Terraform Apply",
+  "menu.fmt": "Terraform Format"
+}
