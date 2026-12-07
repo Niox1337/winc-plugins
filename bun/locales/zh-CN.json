@@ -1,0 +1,19 @@
+{
+  "plugin.name": "Bun",
+  "plugin.description": "以 Bun 运行 JavaScript 与 TypeScript 文件，并在 Bun 项目中执行 bun test、bun install 与项目脚本。",
+
+  "input.script.title": "脚本",
+  "input.script.description": "package.json 中的脚本名称。",
+  "input.script.placeholder": "build:prod",
+  "input.script.patternMessage": "请输入一个不含空格的脚本名称，且不能以连字符开头。",
+
+  "command.runFile": "Bun：运行文件",
+  "command.test": "Bun：测试",
+  "command.install": "Bun：安装依赖",
+  "command.runScript": "Bun：运行脚本…",
+
+  "menu.runFile": "以 Bun 运行文件",
+  "menu.test": "bun test",
+  "menu.install": "bun install",
+  "menu.runScript": "运行 Bun 脚本…"
+}

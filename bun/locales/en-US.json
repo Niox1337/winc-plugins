@@ -1,0 +1,19 @@
+{
+  "plugin.name": "Bun",
+  "plugin.description": "Run JavaScript and TypeScript files with Bun, and run bun test, bun install and package scripts in Bun projects.",
+
+  "input.script.title": "Script",
+  "input.script.description": "The name of a script in package.json.",
+  "input.script.placeholder": "build:prod",
+  "input.script.patternMessage": "Enter one script name without spaces. It cannot start with a hyphen.",
+
+  "command.runFile": "Bun: Run File",
+  "command.test": "Bun: Test",
+  "command.install": "Bun: Install",
+  "command.runScript": "Bun: Run Script…",
+
+  "menu.runFile": "Run File with Bun",
+  "menu.test": "bun test",
+  "menu.install": "bun install",
+  "menu.runScript": "Run Bun Script…"
+}
