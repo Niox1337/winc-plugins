@@ -1,0 +1,20 @@
+{
+  "plugin.name": "Go",
+  "plugin.description": "Run, test, build and vet Go code with the go command.",
+
+  "command.runFile": "Go: Run File",
+  "command.runPackage": "Go: Run Package",
+  "command.runTests": "Go: Run Tests",
+  "command.testPackage": "Go: Test Current Package",
+  "command.build": "Go: Build",
+  "command.vet": "Go: Vet",
+  "command.modTidy": "Go: Mod Tidy",
+
+  "button.runFile": "Run File",
+
+  "menu.runFile": "Run File",
+  "menu.runTests": "Run Tests",
+  "menu.build": "Build",
+  "menu.vet": "Vet",
+  "menu.modTidy": "Mod Tidy"
+}

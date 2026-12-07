@@ -1,0 +1,20 @@
+{
+  "plugin.name": "Go",
+  "plugin.description": "使用 go 命令运行、测试、构建与检查 Go 代码。",
+
+  "command.runFile": "Go：运行文件",
+  "command.runPackage": "Go：运行包",
+  "command.runTests": "Go：运行测试",
+  "command.testPackage": "Go：测试当前包",
+  "command.build": "Go：构建",
+  "command.vet": "Go：静态检查",
+  "command.modTidy": "Go：整理模块依赖",
+
+  "button.runFile": "运行文件",
+
+  "menu.runFile": "运行文件",
+  "menu.runTests": "运行测试",
+  "menu.build": "构建",
+  "menu.vet": "静态检查",
+  "menu.modTidy": "整理模块依赖"
+}
