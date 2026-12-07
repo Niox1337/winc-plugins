@@ -1,0 +1,22 @@
+{
+  "plugin.name": "Haskell",
+  "plugin.description": "使用 runghc 运行 Haskell 文件，以及构建、运行和测试 Cabal 与 Stack 项目。",
+
+  "command.runFile": "Haskell：运行文件",
+  "command.cabalBuild": "Haskell：Cabal 构建",
+  "command.cabalRun": "Haskell：Cabal 运行",
+  "command.cabalTest": "Haskell：Cabal 测试",
+  "command.stackBuild": "Haskell：Stack 构建",
+  "command.stackRun": "Haskell：Stack 运行",
+  "command.stackTest": "Haskell：Stack 测试",
+
+  "button.runFile": "运行文件",
+
+  "menu.runFile": "运行文件",
+  "menu.cabalBuild": "Cabal 构建",
+  "menu.cabalRun": "Cabal 运行",
+  "menu.cabalTest": "Cabal 测试",
+  "menu.stackBuild": "Stack 构建",
+  "menu.stackRun": "Stack 运行",
+  "menu.stackTest": "Stack 测试"
+}

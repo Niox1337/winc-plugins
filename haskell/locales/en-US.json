@@ -1,0 +1,22 @@
+{
+  "plugin.name": "Haskell",
+  "plugin.description": "Run Haskell files with runghc, and build, run and test Cabal and Stack projects.",
+
+  "command.runFile": "Haskell: Run File",
+  "command.cabalBuild": "Haskell: Cabal Build",
+  "command.cabalRun": "Haskell: Cabal Run",
+  "command.cabalTest": "Haskell: Cabal Test",
+  "command.stackBuild": "Haskell: Stack Build",
+  "command.stackRun": "Haskell: Stack Run",
+  "command.stackTest": "Haskell: Stack Test",
+
+  "button.runFile": "Run File",
+
+  "menu.runFile": "Run File",
+  "menu.cabalBuild": "Cabal Build",
+  "menu.cabalRun": "Cabal Run",
+  "menu.cabalTest": "Cabal Test",
+  "menu.stackBuild": "Stack Build",
+  "menu.stackRun": "Stack Run",
+  "menu.stackTest": "Stack Test"
+}

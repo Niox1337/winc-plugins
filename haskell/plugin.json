@@ -1,0 +1,268 @@
+{
+  "$schema": "https://niox1337.github.io/winc-plugin-docs/schema/plugin.schema.json",
+  "id": "winc.haskell",
+  "name": "%plugin.name%",
+  "version": "1.0.0",
+  "winc": ">=0.2.713",
+  "description": "%plugin.description%",
+  "permissions": [
+    { "kind": "process", "command": "runghc" },
+    { "kind": "process", "command": "cabal" },
+    { "kind": "process", "command": "stack" }
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "id": "run-file",
+        "title": "%command.runFile%",
+        "command": "runghc",
+        "args": ["${file:path}"],
+        "cwd": "${file:dir}",
+        "in": "terminal",
+        "save": "file",
+        "when": { "extensions": ["hs", "lhs"] },
+        "problemPattern": [
+          {
+            "regexp": "^(?:\\S+> )?\\s*(((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:hs|lhs|hs-boot)):(\\d+):(\\d+)(?:-\\d+)?:.*)$",
+            "file": 2,
+            "line": 3,
+            "column": 4,
+            "message": 1
+          },
+          {
+            "regexp": "^(?:\\S+> )?\\s*(((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:hs|lhs|hs-boot)):\\((\\d+),(\\d+)\\)-\\(\\d+,\\d+\\):.*)$",
+            "file": 2,
+            "line": 3,
+            "column": 4,
+            "message": 1
+          },
+          {
+            "regexp": "^\\s+(\\S+, called at ((?:/|[A-Za-z]:[\\\\/])[^:]*?\\.(?:hs|lhs)):(\\d+):(\\d+) in \\S+)$",
+            "file": 2,
+            "line": 3,
+            "column": 4,
+            "message": 1
+          }
+        ]
+      },
+      {
+        "id": "cabal-build",
+        "title": "%command.cabalBuild%",
+        "command": "cabal",
+        "args": ["build"],
+        "cwd": "${project:root}",
+        "in": "background",
+        "save": "all",
+        "when": { "projectFiles": ["*.cabal", "cabal.project"] },
+        "problemPattern": [
+          {
+            "regexp": "^(?:\\S+> )?((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:hs|lhs|hs-boot)):(\\d+):(\\d+)(?:-\\d+)?: ((error|warning):?(?: \\[(GHC-\\d+)\\])?.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "severity": 5,
+            "code": 6,
+            "message": 4
+          },
+          {
+            "regexp": "^(?:\\S+> )?((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:hs|lhs|hs-boot)):\\((\\d+),(\\d+)\\)-\\(\\d+,\\d+\\): ((error|warning):?(?: \\[(GHC-\\d+)\\])?.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "severity": 5,
+            "code": 6,
+            "message": 4
+          }
+        ]
+      },
+      {
+        "id": "cabal-run",
+        "title": "%command.cabalRun%",
+        "command": "cabal",
+        "args": ["run"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "when": { "projectFiles": ["*.cabal", "cabal.project"] },
+        "problemPattern": [
+          {
+            "regexp": "^(?:\\S+> )?\\s*(((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:hs|lhs|hs-boot)):(\\d+):(\\d+)(?:-\\d+)?:.*)$",
+            "file": 2,
+            "line": 3,
+            "column": 4,
+            "message": 1
+          },
+          {
+            "regexp": "^(?:\\S+> )?\\s*(((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:hs|lhs|hs-boot)):\\((\\d+),(\\d+)\\)-\\(\\d+,\\d+\\):.*)$",
+            "file": 2,
+            "line": 3,
+            "column": 4,
+            "message": 1
+          },
+          {
+            "regexp": "^(?:\\S+> )?\\s+(\\S+, called at ((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:hs|lhs)):(\\d+):(\\d+) in \\S+)$",
+            "file": 2,
+            "line": 3,
+            "column": 4,
+            "message": 1
+          }
+        ]
+      },
+      {
+        "id": "cabal-test",
+        "title": "%command.cabalTest%",
+        "command": "cabal",
+        "args": ["test", "--test-show-details=direct"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "when": { "projectFiles": ["*.cabal", "cabal.project"] },
+        "problemPattern": [
+          {
+            "regexp": "^(?:\\S+> )?\\s*(((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:hs|lhs|hs-boot)):(\\d+):(\\d+)(?:-\\d+)?:.*)$",
+            "file": 2,
+            "line": 3,
+            "column": 4,
+            "message": 1
+          },
+          {
+            "regexp": "^(?:\\S+> )?\\s*(((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:hs|lhs|hs-boot)):\\((\\d+),(\\d+)\\)-\\(\\d+,\\d+\\):.*)$",
+            "file": 2,
+            "line": 3,
+            "column": 4,
+            "message": 1
+          },
+          {
+            "regexp": "^(?:\\S+> )?\\s+(\\S+, called at ((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:hs|lhs)):(\\d+):(\\d+) in \\S+)$",
+            "file": 2,
+            "line": 3,
+            "column": 4,
+            "message": 1
+          }
+        ]
+      },
+      {
+        "id": "stack-build",
+        "title": "%command.stackBuild%",
+        "command": "stack",
+        "args": ["build"],
+        "cwd": "${project:root}",
+        "in": "background",
+        "save": "all",
+        "when": { "projectFiles": ["stack.yaml"] },
+        "problemPattern": [
+          {
+            "regexp": "^(?:\\S+> )?((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:hs|lhs|hs-boot)):(\\d+):(\\d+)(?:-\\d+)?: ((error|warning):?(?: \\[(GHC-\\d+)\\])?.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "severity": 5,
+            "code": 6,
+            "message": 4
+          },
+          {
+            "regexp": "^(?:\\S+> )?((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:hs|lhs|hs-boot)):\\((\\d+),(\\d+)\\)-\\(\\d+,\\d+\\): ((error|warning):?(?: \\[(GHC-\\d+)\\])?.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "severity": 5,
+            "code": 6,
+            "message": 4
+          }
+        ]
+      },
+      {
+        "id": "stack-run",
+        "title": "%command.stackRun%",
+        "command": "stack",
+        "args": ["run"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "when": { "projectFiles": ["stack.yaml"] },
+        "problemPattern": [
+          {
+            "regexp": "^(?:\\S+> )?\\s*(((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:hs|lhs|hs-boot)):(\\d+):(\\d+)(?:-\\d+)?:.*)$",
+            "file": 2,
+            "line": 3,
+            "column": 4,
+            "message": 1
+          },
+          {
+            "regexp": "^(?:\\S+> )?\\s*(((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:hs|lhs|hs-boot)):\\((\\d+),(\\d+)\\)-\\(\\d+,\\d+\\):.*)$",
+            "file": 2,
+            "line": 3,
+            "column": 4,
+            "message": 1
+          },
+          {
+            "regexp": "^(?:\\S+> )?\\s+(\\S+, called at ((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:hs|lhs)):(\\d+):(\\d+) in \\S+)$",
+            "file": 2,
+            "line": 3,
+            "column": 4,
+            "message": 1
+          }
+        ]
+      },
+      {
+        "id": "stack-test",
+        "title": "%command.stackTest%",
+        "command": "stack",
+        "args": ["test"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "when": { "projectFiles": ["stack.yaml"] },
+        "problemPattern": [
+          {
+            "regexp": "^(?:\\S+> )?\\s*(((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:hs|lhs|hs-boot)):(\\d+):(\\d+)(?:-\\d+)?:.*)$",
+            "file": 2,
+            "line": 3,
+            "column": 4,
+            "message": 1
+          },
+          {
+            "regexp": "^(?:\\S+> )?\\s*(((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:hs|lhs|hs-boot)):\\((\\d+),(\\d+)\\)-\\(\\d+,\\d+\\):.*)$",
+            "file": 2,
+            "line": 3,
+            "column": 4,
+            "message": 1
+          },
+          {
+            "regexp": "^(?:\\S+> )?\\s+(\\S+, called at ((?:[A-Za-z]:)?[^:\\s][^:]*?\\.(?:hs|lhs)):(\\d+):(\\d+) in \\S+)$",
+            "file": 2,
+            "line": 3,
+            "column": 4,
+            "message": 1
+          }
+        ]
+      }
+    ],
+    "keybindings": [
+      { "key": "ctrl+alt+n", "command": "winc.haskell.run-file", "language": "haskell" }
+    ],
+    "buttons": [
+      {
+        "command": "winc.haskell.run-file",
+        "where": "tabBar",
+        "title": "%button.runFile%",
+        "icon": "icons/run.svg",
+        "when": { "languages": ["haskell"] }
+      }
+    ],
+    "menus": [
+      {
+        "command": "winc.haskell.run-file",
+        "where": ["file", "tab", "editor"],
+        "title": "%menu.runFile%",
+        "when": { "extensions": ["hs", "lhs"] }
+      },
+      { "command": "winc.haskell.cabal-build", "where": ["folder"], "title": "%menu.cabalBuild%" },
+      { "command": "winc.haskell.cabal-run", "where": ["folder"], "title": "%menu.cabalRun%" },
+      { "command": "winc.haskell.cabal-test", "where": ["folder"], "title": "%menu.cabalTest%" },
+      { "command": "winc.haskell.stack-build", "where": ["folder"], "title": "%menu.stackBuild%" },
+      { "command": "winc.haskell.stack-run", "where": ["folder"], "title": "%menu.stackRun%" },
+      { "command": "winc.haskell.stack-test", "where": ["folder"], "title": "%menu.stackTest%" }
+    ]
+  }
+}
