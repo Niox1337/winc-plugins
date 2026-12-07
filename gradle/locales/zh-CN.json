@@ -1,0 +1,34 @@
+{
+  "plugin.name": "Gradle",
+  "plugin.description": "以 Gradle Wrapper 或 gradle 构建、测试与运行 Gradle 项目。",
+
+  "setting.useWrapper.title": "使用 Gradle Wrapper",
+  "setting.useWrapper.description": "项目目录中存在 gradlew（Windows 上为 gradlew.bat）时运行该文件。文件不存在或关闭此项时运行 gradle。",
+  "setting.offline.title": "离线",
+  "setting.offline.description": "传递 --offline，Gradle 只使用已缓存的依赖，不下载任何内容。",
+  "setting.consolePlain.title": "纯文本输出",
+  "setting.consolePlain.description": "传递 --console=plain，每个任务单独占一行，不显示颜色与进度条。",
+
+  "input.tasks.title": "任务",
+  "input.tasks.description": "以空格分隔的任务与选项。引号不会被解析。",
+  "input.tasks.placeholder": ":app:assemble -x test",
+  "input.tasks.patternMessage": "请至少输入一个任务。",
+
+  "command.build": "Gradle：构建",
+  "command.test": "Gradle：测试",
+  "command.clean": "Gradle：清理",
+  "command.run": "Gradle：运行",
+  "command.runTask": "Gradle：运行任务…",
+  "command.testClass": "Gradle：测试当前类",
+  "command.tasks": "Gradle：列出任务",
+  "command.dependencies": "Gradle：依赖",
+
+  "menu.build": "gradle build",
+  "menu.test": "gradle test",
+  "menu.run": "gradle run",
+  "menu.clean": "gradle clean",
+  "menu.runTask": "运行 Gradle 任务…",
+  "menu.tasks": "列出 Gradle 任务",
+  "menu.dependencies": "Gradle 依赖",
+  "menu.testClass": "Gradle：测试当前类"
+}

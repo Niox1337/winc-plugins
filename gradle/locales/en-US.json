@@ -1,0 +1,34 @@
+{
+  "plugin.name": "Gradle",
+  "plugin.description": "Build, test and run Gradle projects with the Gradle Wrapper or gradle.",
+
+  "setting.useWrapper.title": "Use Gradle Wrapper",
+  "setting.useWrapper.description": "Run the project's gradlew (gradlew.bat on Windows) when it exists in the project folder. Otherwise, or when this is off, run gradle.",
+  "setting.offline.title": "Offline",
+  "setting.offline.description": "Pass --offline, so Gradle uses only cached dependencies and downloads nothing.",
+  "setting.consolePlain.title": "Plain console output",
+  "setting.consolePlain.description": "Pass --console=plain, which prints each task on its own line without colors or progress bars.",
+
+  "input.tasks.title": "Tasks",
+  "input.tasks.description": "Tasks and options separated by spaces. Quotes are not interpreted.",
+  "input.tasks.placeholder": ":app:assemble -x test",
+  "input.tasks.patternMessage": "Enter at least one task.",
+
+  "command.build": "Gradle: Build",
+  "command.test": "Gradle: Test",
+  "command.clean": "Gradle: Clean",
+  "command.run": "Gradle: Run",
+  "command.runTask": "Gradle: Run Task…",
+  "command.testClass": "Gradle: Test Current Class",
+  "command.tasks": "Gradle: Tasks",
+  "command.dependencies": "Gradle: Dependencies",
+
+  "menu.build": "gradle build",
+  "menu.test": "gradle test",
+  "menu.run": "gradle run",
+  "menu.clean": "gradle clean",
+  "menu.runTask": "Run Gradle Task…",
+  "menu.tasks": "Gradle Tasks",
+  "menu.dependencies": "Gradle Dependencies",
+  "menu.testClass": "Gradle: Test Current Class"
+}
