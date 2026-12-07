@@ -2,7 +2,7 @@
   "$schema": "https://niox1337.github.io/winc-plugin-docs/schema/plugin.schema.json",
   "id": "winc.github",
   "name": "%plugin.name%",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "winc": ">=0.2.713",
   "description": "%plugin.description%",
   "permissions": [
@@ -168,6 +168,9 @@
         "when": {
           "projectFiles": [
             ".git"
+          ],
+          "gitHosts": [
+            "github.com"
           ]
         },
         "platforms": [
@@ -189,6 +192,9 @@
         "when": {
           "projectFiles": [
             ".git"
+          ],
+          "gitHosts": [
+            "github.com"
           ]
         },
         "platforms": [
@@ -211,6 +217,9 @@
         "when": {
           "projectFiles": [
             ".git"
+          ],
+          "gitHosts": [
+            "github.com"
           ]
         },
         "platforms": [
@@ -237,6 +246,9 @@
         "when": {
           "projectFiles": [
             ".git"
+          ],
+          "gitHosts": [
+            "github.com"
           ]
         },
         "platforms": [
@@ -260,6 +272,9 @@
         "when": {
           "projectFiles": [
             ".git"
+          ],
+          "gitHosts": [
+            "github.com"
           ]
         },
         "platforms": [
@@ -287,6 +302,9 @@
         "when": {
           "projectFiles": [
             ".git"
+          ],
+          "gitHosts": [
+            "github.com"
           ]
         },
         "platforms": [
@@ -309,6 +327,9 @@
         "when": {
           "projectFiles": [
             ".git"
+          ],
+          "gitHosts": [
+            "github.com"
           ]
         },
         "platforms": [
@@ -335,6 +356,9 @@
         "when": {
           "projectFiles": [
             ".git"
+          ],
+          "gitHosts": [
+            "github.com"
           ]
         },
         "platforms": [
@@ -354,6 +378,9 @@
         "when": {
           "projectFiles": [
             ".git"
+          ],
+          "gitHosts": [
+            "github.com"
           ]
         },
         "platforms": [
@@ -375,6 +402,9 @@
         "when": {
           "projectFiles": [
             ".git"
+          ],
+          "gitHosts": [
+            "github.com"
           ]
         },
         "platforms": [
@@ -394,6 +424,9 @@
         "when": {
           "projectFiles": [
             ".git"
+          ],
+          "gitHosts": [
+            "github.com"
           ]
         },
         "platforms": [
@@ -415,6 +448,9 @@
         "when": {
           "projectFiles": [
             ".git"
+          ],
+          "gitHosts": [
+            "github.com"
           ]
         },
         "platforms": [
@@ -434,6 +470,9 @@
         "when": {
           "projectFiles": [
             ".git"
+          ],
+          "gitHosts": [
+            "github.com"
           ]
         },
         "platforms": [
@@ -455,6 +494,9 @@
         "when": {
           "projectFiles": [
             ".git"
+          ],
+          "gitHosts": [
+            "github.com"
           ]
         },
         "platforms": [
@@ -475,6 +517,9 @@
         "when": {
           "projectFiles": [
             ".git"
+          ],
+          "gitHosts": [
+            "github.com"
           ]
         },
         "platforms": [
@@ -499,6 +544,9 @@
         "when": {
           "projectFiles": [
             ".git"
+          ],
+          "gitHosts": [
+            "github.com"
           ]
         },
         "platforms": [
@@ -520,6 +568,9 @@
         "when": {
           "projectFiles": [
             ".git"
+          ],
+          "gitHosts": [
+            "github.com"
           ]
         },
         "platforms": [
@@ -545,6 +596,9 @@
         "when": {
           "projectFiles": [
             ".git"
+          ],
+          "gitHosts": [
+            "github.com"
           ]
         },
         "platforms": [
@@ -565,6 +619,9 @@
         "when": {
           "projectFiles": [
             ".git"
+          ],
+          "gitHosts": [
+            "github.com"
           ]
         },
         "platforms": [
@@ -589,6 +646,9 @@
         "when": {
           "projectFiles": [
             ".git"
+          ],
+          "gitHosts": [
+            "github.com"
           ]
         },
         "platforms": [
@@ -609,6 +669,9 @@
         "when": {
           "projectFiles": [
             ".git"
+          ],
+          "gitHosts": [
+            "github.com"
           ]
         },
         "platforms": [
@@ -633,6 +696,9 @@
         "when": {
           "projectFiles": [
             ".git"
+          ],
+          "gitHosts": [
+            "github.com"
           ]
         },
         "platforms": [
@@ -653,6 +719,9 @@
         "when": {
           "projectFiles": [
             ".git"
+          ],
+          "gitHosts": [
+            "github.com"
           ]
         },
         "platforms": [
@@ -677,6 +746,9 @@
         "when": {
           "projectFiles": [
             ".git"
+          ],
+          "gitHosts": [
+            "github.com"
           ]
         },
         "platforms": [
@@ -697,6 +769,9 @@
         "when": {
           "projectFiles": [
             ".git"
+          ],
+          "gitHosts": [
+            "github.com"
           ]
         },
         "platforms": [
@@ -721,6 +796,9 @@
         "when": {
           "projectFiles": [
             ".git"
+          ],
+          "gitHosts": [
+            "github.com"
           ]
         },
         "platforms": [

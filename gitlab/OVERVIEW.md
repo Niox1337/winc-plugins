@@ -49,8 +49,10 @@ remotes or your SSH key for SSH remotes, so set those up as for any other GitLab
 
 ## Commands
 
-The project commands are available when the project folder contains `.git`. Publish to GitLab
-needs an open project. The snippet commands work on any saved file.
+The project commands are available when the project folder contains `.git` and the `origin`
+remote, or any remote when there is no `origin`, is on the host of the instance URL or on a host
+whose name contains `gitlab`. Publish to GitLab needs an open project. The snippet commands work
+on any saved file.
 
 | Command                              | What it does                                                       |
 | ------------------------------------ | ------------------------------------------------------------------ |
@@ -125,8 +127,6 @@ browser.
   diverged. Delete or rename that branch first.
 - Snippet content drops control characters other than tab, form feed and line breaks. Binary files
   cannot be uploaded. Creating snippets needs GitLab 13.5 or later.
-- With both the GitHub and the GitLab plugin turned on, a project with `.git` shows the project
-  menu items of both, whatever host its remote is on.
 - In remote and WSL projects, git and curl must be installed on the remote host, and the browser
   opens on that host, so the browser commands are meant for local projects.
 - PowerShell 5.1 or later is required on Windows.
@@ -166,7 +166,7 @@ Winc 在 macOS 和 Linux 上启动 `sh`，在 Windows 上启动 `powershell`，�
 
 ## 命令
 
-项目目录中含有 `.git` 时，项目相关命令可用。「发布到 GitLab」需要已打开项目。代码片段命令适用于任何已保存的文件。
+项目目录中含有 `.git`，且 `origin` 远程地址（没有 `origin` 时为任一远程地址）位于实例地址的主机或名称中含有 `gitlab` 的主机时，项目相关命令可用。「发布到 GitLab」需要已打开项目。代码片段命令适用于任何已保存的文件。
 
 | 命令                      | 作用                                                                          |
 | ------------------------- | ----------------------------------------------------------------------------- |
@@ -224,6 +224,5 @@ Winc 在 macOS 和 Linux 上启动 `sh`，在 Windows 上启动 `powershell`，�
 - 「创建合并请求」以项目的默认分支为目标分支。已有上游分支时，新提交须由您自行推送。
 - 未使用 glab 检出时，已存在且已分叉的 `mr-<编号>` 分支无法更新，请先删除或重命名该分支。
 - 代码片段内容会去掉制表符、换页符和换行符以外的控制字符。无法上传二进制文件。创建代码片段需要 GitLab 13.5 或更高版本。
-- 同时开启 GitHub 插件和 GitLab 插件时，含有 `.git` 的项目会同时显示两者的项目菜单项，与远程地址所在的主机无关。
 - 在远程项目和 WSL 项目中，git 和 curl 须安装在远程主机上，浏览器也在该主机上打开，因此浏览器相关命令适用于本机项目。
 - Windows 上需要 PowerShell 5.1 或更高版本。

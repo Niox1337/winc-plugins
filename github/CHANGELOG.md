@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0
+
+- The repository commands and their menu items appear only when the `origin` remote, or any remote
+  when there is no `origin`, is on github.com. Projects hosted elsewhere no longer show them.
+
 ## 1.1.0
 
 - Copy GitHub Permalink, Open Blame on GitHub and Open Commit on GitHub.

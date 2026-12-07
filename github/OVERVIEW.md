@@ -40,8 +40,9 @@ remotes or your SSH key for SSH remotes, so set those up as for any other GitHub
 
 ## Commands
 
-The repository commands are available when the project folder contains `.git`. Publish to GitHub
-needs an open project. The gist commands work on any saved file.
+The repository commands are available when the project folder contains `.git` and the `origin`
+remote, or any remote when there is no `origin`, is on github.com. Publish to GitHub needs an open
+project. The gist commands work on any saved file.
 
 | Command                    | What it does                                                                 |
 | -------------------------- | ---------------------------------------------------------------------------- |
@@ -151,7 +152,7 @@ Winc 在 macOS 和 Linux 上启动 `sh`，在 Windows 上启动 `powershell`，�
 
 ## 命令
 
-项目目录中含有 `.git` 时，仓库相关命令可用。「发布到 GitHub」需要已打开项目。Gist 命令适用于任何已保存的文件。
+项目目录中含有 `.git`，且 `origin` 远程地址（没有 `origin` 时为任一远程地址）位于 github.com 时，仓库相关命令可用。「发布到 GitHub」需要已打开项目。Gist 命令适用于任何已保存的文件。
 
 | 命令                  | 作用                                                                          |
 | --------------------- | ----------------------------------------------------------------------------- |

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+- The project commands and their menu items appear only when the `origin` remote, or any remote
+  when there is no `origin`, is on the host of the instance URL or on a host whose name contains
+  `gitlab`. Projects hosted elsewhere, such as on github.com, no longer show them.
+
 ## 1.0.0
 
 - First release.
