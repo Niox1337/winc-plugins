@@ -1,0 +1,105 @@
+{
+  "$schema": "https://niox1337.github.io/winc-plugin-docs/schema/plugin.schema.json",
+  "id": "winc.nim",
+  "name": "%plugin.name%",
+  "version": "1.0.0",
+  "winc": ">=0.2.713",
+  "description": "%plugin.description%",
+  "permissions": [{ "kind": "process", "command": "nim" }, { "kind": "process", "command": "nimble" }],
+  "contributes": {
+    "commands": [
+      {
+        "id": "run-file",
+        "title": "%command.runFile%",
+        "command": "nim",
+        "args": ["r", "--hints:off", "${file:path}"],
+        "cwd": "${file:dir}",
+        "in": "terminal",
+        "save": "file",
+        "when": { "extensions": ["nim"] },
+        "problemPattern": [
+          {
+            "regexp": "^\\s*((?:[A-Za-z]:)?[^():]*?\\.nims?)\\((\\d+), (\\d+)\\):? (?:(Error|Warning|Hint): )?(.*?)(?: \\[(\\w+)\\])?$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "severity": 4,
+            "message": 5,
+            "code": 6
+          },
+          {
+            "regexp": "^((?:[A-Za-z]:)?[^():\\s][^():]*?\\.nims?)\\((\\d+)\\)\\s+(\\S.*)$",
+            "file": 1,
+            "line": 2,
+            "message": 3
+          }
+        ]
+      },
+      {
+        "id": "nimble-build",
+        "title": "%command.nimbleBuild%",
+        "command": "nimble",
+        "args": ["build"],
+        "cwd": "${project:root}",
+        "in": "background",
+        "save": "all",
+        "when": { "projectFiles": ["*.nimble"] },
+        "problemPattern": {
+          "regexp": "^\\s*((?:[A-Za-z]:)?[^():]*?\\.nims?)\\((\\d+), (\\d+)\\):? (?:(Error|Warning|Hint): )?(.*?)(?: \\[(\\w+)\\])?$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "severity": 4,
+          "message": 5,
+          "code": 6
+        }
+      },
+      {
+        "id": "nimble-test",
+        "title": "%command.nimbleTest%",
+        "command": "nimble",
+        "args": ["test"],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "when": { "projectFiles": ["*.nimble"] },
+        "problemPattern": [
+          {
+            "regexp": "^\\s*((?:[A-Za-z]:)?[^():]*?\\.nims?)\\((\\d+), (\\d+)\\):? (?:(Error|Warning|Hint): )?(.*?)(?: \\[(\\w+)\\])?$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "severity": 4,
+            "message": 5,
+            "code": 6
+          },
+          {
+            "regexp": "^((?:[A-Za-z]:)?[^():\\s][^():]*?\\.nims?)\\((\\d+)\\)\\s+(\\S.*)$",
+            "file": 1,
+            "line": 2,
+            "message": 3
+          }
+        ]
+      }
+    ],
+    "buttons": [
+      {
+        "command": "winc.nim.run-file",
+        "where": "tabBar",
+        "title": "%button.runFile%",
+        "icon": "icons/run.svg",
+        "when": { "extensions": ["nim"] }
+      }
+    ],
+    "menus": [
+      {
+        "command": "winc.nim.run-file",
+        "where": ["file", "tab", "editor"],
+        "title": "%menu.runFile%",
+        "when": { "extensions": ["nim"] }
+      },
+      { "command": "winc.nim.nimble-build", "where": ["folder"], "title": "%menu.nimbleBuild%" },
+      { "command": "winc.nim.nimble-test", "where": ["folder"], "title": "%menu.nimbleTest%" }
+    ]
+  }
+}

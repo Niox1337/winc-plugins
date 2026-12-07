@@ -1,0 +1,14 @@
+{
+  "plugin.name": "Nim",
+  "plugin.description": "Compile and run Nim files, and build and test nimble packages.",
+
+  "command.runFile": "Nim: Run File",
+  "command.nimbleBuild": "Nim: Nimble Build",
+  "command.nimbleTest": "Nim: Nimble Test",
+
+  "button.runFile": "Run File",
+
+  "menu.runFile": "Run File",
+  "menu.nimbleBuild": "Nimble Build",
+  "menu.nimbleTest": "Nimble Test"
+}

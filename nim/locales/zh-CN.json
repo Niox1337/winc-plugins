@@ -1,0 +1,14 @@
+{
+  "plugin.name": "Nim",
+  "plugin.description": "编译并运行 Nim 文件，并构建与测试 nimble 包。",
+
+  "command.runFile": "Nim：运行文件",
+  "command.nimbleBuild": "Nim：Nimble 构建",
+  "command.nimbleTest": "Nim：Nimble 测试",
+
+  "button.runFile": "运行文件",
+
+  "menu.runFile": "运行文件",
+  "menu.nimbleBuild": "Nimble 构建",
+  "menu.nimbleTest": "Nimble 测试"
+}
