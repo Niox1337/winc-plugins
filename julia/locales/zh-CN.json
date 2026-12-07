@@ -1,0 +1,19 @@
+{
+  "plugin.name": "Julia",
+  "plugin.description": "运行 Julia 文件与项目，实例化项目环境并运行包的测试。",
+
+  "input.entry.title": "入口文件",
+  "input.entry.description": "以项目环境运行的脚本。默认取 main.jl、run.jl、app.jl、src/main.jl、scripts/main.jl 与 scripts/run.jl 中第一个存在的文件。",
+
+  "command.runFile": "Julia：运行文件",
+  "command.runProject": "Julia：运行项目",
+  "command.instantiate": "Julia：实例化项目",
+  "command.test": "Julia：运行测试",
+
+  "button.runFile": "运行文件",
+
+  "menu.runFile": "运行文件",
+  "menu.runProject": "运行项目",
+  "menu.instantiate": "实例化项目",
+  "menu.test": "运行测试"
+}

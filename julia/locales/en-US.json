@@ -1,0 +1,19 @@
+{
+  "plugin.name": "Julia",
+  "plugin.description": "Run Julia files and projects, instantiate project environments and run package tests.",
+
+  "input.entry.title": "Entry file",
+  "input.entry.description": "The script to run with the project environment. Defaults to the first of main.jl, run.jl, app.jl, src/main.jl, scripts/main.jl and scripts/run.jl that exists.",
+
+  "command.runFile": "Julia: Run File",
+  "command.runProject": "Julia: Run Project",
+  "command.instantiate": "Julia: Instantiate Project",
+  "command.test": "Julia: Run Tests",
+
+  "button.runFile": "Run File",
+
+  "menu.runFile": "Run File",
+  "menu.runProject": "Run Project",
+  "menu.instantiate": "Instantiate Project",
+  "menu.test": "Run Tests"
+}
