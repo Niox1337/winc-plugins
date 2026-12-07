@@ -1,0 +1,21 @@
+{
+  "plugin.name": "OCaml",
+  "plugin.description": "使用 OCaml 顶层环境运行 OCaml 文件，并构建、运行、测试与格式化 dune 项目。",
+
+  "input.executable.title": "可执行文件",
+  "input.executable.description": "dune exec 运行的程序，可以是 ./bin/main.exe 这样的路径，也可以是可执行文件的公开名称。",
+
+  "command.runFile": "OCaml：运行文件",
+  "command.duneBuild": "OCaml：Dune 构建",
+  "command.duneExec": "OCaml：Dune 运行",
+  "command.duneTest": "OCaml：Dune 测试",
+  "command.duneFmt": "OCaml：Dune 格式化",
+
+  "button.runFile": "运行文件",
+
+  "menu.runFile": "运行文件",
+  "menu.duneBuild": "Dune 构建",
+  "menu.duneExec": "Dune 运行",
+  "menu.duneTest": "Dune 测试",
+  "menu.duneFmt": "Dune 格式化"
+}

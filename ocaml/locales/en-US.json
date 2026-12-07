@@ -1,0 +1,21 @@
+{
+  "plugin.name": "OCaml",
+  "plugin.description": "Run OCaml files with the toplevel, and build, run, test and format dune projects.",
+
+  "input.executable.title": "Executable",
+  "input.executable.description": "The program dune exec runs: a path such as ./bin/main.exe, or the public name of an executable.",
+
+  "command.runFile": "OCaml: Run File",
+  "command.duneBuild": "OCaml: Dune Build",
+  "command.duneExec": "OCaml: Dune Exec",
+  "command.duneTest": "OCaml: Dune Test",
+  "command.duneFmt": "OCaml: Dune Format",
+
+  "button.runFile": "Run File",
+
+  "menu.runFile": "Run File",
+  "menu.duneBuild": "Dune Build",
+  "menu.duneExec": "Dune Exec",
+  "menu.duneTest": "Dune Test",
+  "menu.duneFmt": "Dune Format"
+}
