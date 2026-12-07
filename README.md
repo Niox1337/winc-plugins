@@ -13,14 +13,14 @@ Windows.
 ## Install
 
 1. In Winc, open **Settings > Plugins**.
-2. Choose **Install Plugin… > Install from Git URL…** and enter
+2. Choose **Add plugin > Install from Git URL** and enter
    `https://github.com/Niox1337/winc-plugins`.
 3. Winc lists every plugin in this repository. Keep the ones you want selected and choose
    **Install**.
 4. Turn on the installed plugins and approve the programs each one asks to start.
 
-You can also find this repository in **Browse Community Plugins…**, or download it as a `.zip`
-and choose the archive in **Install Plugin…**.
+You can also find this repository under **Community plugins** on the same page, or download it
+as a `.zip` and choose **Add plugin > Choose ZIP Archive**.
 
 Requires Winc 0.2.713 or later.
 
@@ -74,12 +74,13 @@ Requires Winc 0.2.713 or later.
 
 | Plugin          | Id                     | What it adds                                                   |
 | --------------- | ---------------------- | -------------------------------------------------------------- |
-| Docker          | `winc.docker`          | Build and run images, Docker Compose                           |
-| GitHub          | `winc.github`          | Publish projects, open pages in the browser, create gists      |
-| Kubernetes      | `winc.kubernetes`      | Apply and diff manifests, pods, context and logs               |
+| Docker          | `winc.docker`          | Build, check and run images, Compose, containers, snippets     |
+| GitHub          | `winc.github`          | Publish, open pages, permalinks, pull requests, gists          |
+| GitLab          | `winc.gitlab`          | Publish, open pages, permalinks, merge requests, snippets      |
+| Kubernetes      | `winc.kubernetes`      | Apply, diff and delete manifests, logs, contexts, snippets     |
 | LaTeX           | `winc.latex`           | Build PDF with latexmk, rebuild on save, clean                 |
 | Markdown Export | `winc.markdown-export` | Export Markdown to HTML, PDF and Word with pandoc              |
-| Terraform       | `winc.terraform`       | Init, validate, plan, apply and format, Terraform or OpenTofu  |
+| Terraform       | `winc.terraform`       | Init, validate, plan, apply, format, workspaces, OpenTofu      |
 
 Language plugins add one **Run File** button to the tab bar and `ctrl+alt+n` for their own
 languages. Project commands appear in the folder menu and the command palette only when the
@@ -118,17 +119,17 @@ holds the source SVG icons in the Winc style. Plugins copy the icons they use in
 ### 安装
 
 1. 在 Winc 中打开「设置 → 插件」。
-2. 选择「安装插件… → 从 Git 地址安装…」，输入 `https://github.com/Niox1337/winc-plugins`。
+2. 选择「添加插件 → 从 Git 地址安装」，输入 `https://github.com/Niox1337/winc-plugins`。
 3. Winc 列出本仓库中的全部插件，保留需要的插件并选择「安装」。
 4. 开启已安装的插件，并批准它要启动的程序。
 
-也可以在「浏览社区插件…」中找到本仓库，或者下载 `.zip` 压缩包后在「安装插件…」中选择。
+也可以在同一页的「社区插件」中找到本仓库，或者下载 `.zip` 压缩包后选择「添加插件 → 选择 ZIP 压缩包」。
 
 需要 Winc 0.2.713 或更高版本。
 
 ### 插件
 
-语言插件、运行时与构建工具、其他工具共 40 个，列表见上文英文部分的三张表。语言插件在标签栏为
+语言插件、运行时与构建工具、其他工具共 41 个，列表见上文英文部分的三张表。语言插件在标签栏为
 各自的语言添加一个「运行文件」按钮和 `ctrl+alt+n` 快捷键。项目命令只在项目含有对应文件时出现在
 文件夹菜单和命令面板中，例如 `Cargo.toml` 或 `pom.xml`。
 
