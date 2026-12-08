@@ -1,6 +1,6 @@
 {
   "plugin.name": "GitHub",
-  "plugin.description": "将项目发布到 GitHub，在浏览器中打开仓库、文件、Blame、提交、拉取请求、议题、Actions 和发行版，复制永久链接，检出拉取请求，以及创建 Gist。使用 git 和 curl，已安装 GitHub CLI 时也会使用它。",
+  "plugin.description": "将项目发布到 GitHub，克隆您的仓库，在浏览器中打开仓库、文件、Blame、提交、拉取请求、议题、Actions 和发行版，复制永久链接，检出拉取请求，以及创建 Gist。使用 git 和 curl，已安装 GitHub CLI 时也会使用它。",
   "setting.token.title": "访问令牌",
   "setting.token.description": "用于创建仓库和 Gist。可使用具有 Administration（写入）仓库权限和 Gists（写入）账户权限的细粒度令牌，或具有 repo 与 gist 范围的经典令牌。推送使用您自己的 Git 凭据。",
   "setting.visibility.title": "默认仓库可见性",
@@ -21,8 +21,13 @@
   "input.gistPublic.title": "公开 Gist",
   "input.gistPublic.description": "公开的 Gist 列于您的个人主页。秘密 Gist 不公开列出，但任何获得链接的人均可查看。",
   "input.prNumber.title": "拉取请求编号",
+  "input.cloneRepo.title": "仓库",
+  "input.cloneRepo.description": "由 GitHub CLI 列出的您的仓库。没有列出任何仓库时，请在终端中运行 gh auth login 登录。",
+  "input.cloneParent.title": "上级文件夹",
+  "input.cloneParent.description": "仓库会克隆到此文件夹中以仓库名称命名的新文件夹。",
   "command.publish": "发布到 GitHub",
   "command.publish.confirm": "是否新建 GitHub 仓库并将此项目推送到该仓库？尚无提交的项目会先提交全部文件，请确认 .gitignore 已排除机密信息和构建产物。",
+  "command.clone": "从 GitHub 克隆仓库",
   "command.openRepo": "在 GitHub 上打开仓库",
   "command.openFile": "在 GitHub 上打开文件",
   "command.copyPermalink": "复制 GitHub 永久链接",
@@ -38,5 +43,7 @@
   "command.openReleases": "在 GitHub 上打开发行版",
   "command.gistSelection": "以所选内容创建 Gist",
   "command.gistFile": "以文件创建 Gist",
-  "command.gist.confirm": "是否将此内容上传为新的 GitHub Gist？Gist 链接将复制到剪贴板并在浏览器中打开。"
+  "command.gist.confirm": "是否将此内容上传为新的 GitHub Gist？Gist 链接将复制到剪贴板并在浏览器中打开。",
+  "requires.gh": "克隆仓库时通过 GitHub CLI 列出并克隆您的仓库。请安装后运行 gh auth login 登录。",
+  "requires.git": "克隆仓库需要 Git。"
 }

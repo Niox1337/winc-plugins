@@ -1,6 +1,6 @@
 {
   "plugin.name": "GitHub",
-  "plugin.description": "Publish projects to GitHub, open repositories, files, blame, commits, pull requests, issues, actions and releases in the browser, copy permalinks, check out pull requests and create gists. Uses git and curl, and the GitHub CLI when it is installed.",
+  "plugin.description": "Publish projects to GitHub, clone your repositories, open repositories, files, blame, commits, pull requests, issues, actions and releases in the browser, copy permalinks, check out pull requests and create gists. Uses git and curl, and the GitHub CLI when it is installed.",
   "setting.token.title": "Access token",
   "setting.token.description": "Used for creating repositories and gists. A fine-grained token with the Administration (write) repository permission and the Gists (write) account permission, or a classic token with the repo and gist scopes. Pushing uses your own Git credentials.",
   "setting.visibility.title": "Default repository visibility",
@@ -21,8 +21,13 @@
   "input.gistPublic.title": "Public gist",
   "input.gistPublic.description": "Public gists are listed on your profile. Secret gists are unlisted, but anyone with the link can open them.",
   "input.prNumber.title": "Pull request number",
+  "input.cloneRepo.title": "Repository",
+  "input.cloneRepo.description": "Your repositories, listed by the GitHub CLI. If none are listed, sign in with gh auth login in a terminal.",
+  "input.cloneParent.title": "Parent folder",
+  "input.cloneParent.description": "The repository is cloned into a new folder with its name inside this folder.",
   "command.publish": "Publish to GitHub",
   "command.publish.confirm": "Create a new GitHub repository and push this project to it? A project without commits is committed in full first, so check that .gitignore excludes secrets and build output.",
+  "command.clone": "Clone Repository from GitHub",
   "command.openRepo": "Open Repository on GitHub",
   "command.openFile": "Open File on GitHub",
   "command.copyPermalink": "Copy GitHub Permalink",
@@ -38,5 +43,7 @@
   "command.openReleases": "Open Releases on GitHub",
   "command.gistSelection": "Create Gist from Selection",
   "command.gistFile": "Create Gist from File",
-  "command.gist.confirm": "Upload this content to a new GitHub gist? The gist link is copied to the clipboard and opened in the browser."
+  "command.gist.confirm": "Upload this content to a new GitHub gist? The gist link is copied to the clipboard and opened in the browser.",
+  "requires.gh": "Cloning lists and clones your repositories with the GitHub CLI. Install it, then sign in with gh auth login.",
+  "requires.git": "Cloning needs Git."
 }

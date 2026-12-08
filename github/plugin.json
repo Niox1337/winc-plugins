@@ -2,8 +2,8 @@
   "$schema": "https://niox1337.github.io/winc-plugin-docs/schema/plugin.schema.json",
   "id": "winc.github",
   "name": "%plugin.name%",
-  "version": "1.2.0",
-  "winc": ">=0.2.713",
+  "version": "1.3.0",
+  "winc": ">=0.2.720",
   "description": "%plugin.description%",
   "permissions": [
     { "kind": "process", "command": "sh" },
@@ -102,6 +102,37 @@
         "integer": true,
         "min": 1,
         "remember": false
+      },
+      {
+        "key": "cloneRepo",
+        "title": "%input.cloneRepo.title%",
+        "description": "%input.cloneRepo.description%",
+        "type": "choice",
+        "discover": {
+          "command": {
+            "command": "gh",
+            "shell": false,
+            "args": [
+              "repo",
+              "list",
+              "--limit",
+              "200",
+              "--json",
+              "name,nameWithOwner,description",
+              "--jq",
+              ".[] | .nameWithOwner + \"\\t\" + .name + (((.description // \"\") | gsub(\"[[:cntrl:]]\"; \" \")) as $d | if $d != \"\" and ($d | length) <= 60 then \" · \" + $d else \"\" end)"
+            ]
+          }
+        },
+        "required": true,
+        "remember": false
+      },
+      {
+        "key": "cloneParent",
+        "title": "%input.cloneParent.title%",
+        "description": "%input.cloneParent.description%",
+        "type": "folder",
+        "default": "~/"
       }
     ],
     "commands": [
@@ -142,6 +173,50 @@
         "in": "terminal",
         "save": "all",
         "confirm": "%command.publish.confirm%"
+      },
+      {
+        "id": "clone",
+        "title": "%command.clone%",
+        "shell": false,
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "r=$1; case $r in '') echo 'Choose a repository to clone.' >&2; exit 1 ;; esac; case $r in -*|*/*/*|/*|*/|./*|../*|*/.|*/..|*[!A-Za-z0-9._/-]*) r= ;; */*) ;; *) r= ;; esac; [ -n \"$r\" ] || { echo \"Not a GitHub repository: $1\" >&2; exit 1; }; name=${r#*/}; dir=$PWD/$name; if [ -e \"$dir\" ] || [ -L \"$dir\" ]; then echo \"A folder named $name already exists in $PWD.\" >&2; exit 1; fi; gh repo clone \"$r\" \"$dir\" >&2 || exit 1; printf '%s\\n' \"$dir\"",
+            "sh",
+            "${input:cloneRepo}"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; [Console]::OutputEncoding = [Text.Encoding]::UTF8; $r = [string]$env:WINC_REPO; if (-not $r) { [Console]::Error.WriteLine('Choose a repository to clone.'); exit 1 }; if ($r -notmatch '^[A-Za-z0-9._][A-Za-z0-9._-]*/[A-Za-z0-9._-]+\\z' -or $r -match '^\\.\\.?/|/\\.\\.?\\z') { [Console]::Error.WriteLine('Not a GitHub repository: ' + $r); exit 1 }; $name = $r.Split('/')[1]; $here = (Get-Location).ProviderPath; $dir = Join-Path $here $name; if (Get-Item -LiteralPath $dir -Force -ErrorAction SilentlyContinue) { [Console]::Error.WriteLine('A folder named ' + $name + ' already exists in ' + $here + '.'); exit 1 }; gh repo clone $r $dir; if ($LASTEXITCODE) { exit 1 }; [Console]::Out.WriteLine($dir)"
+          ]
+        },
+        "cwd": "${input:cloneParent}",
+        "env": {
+          "default": {
+            "GIT_TERMINAL_PROMPT": "0"
+          },
+          "windows": {
+            "GIT_TERMINAL_PROMPT": "0",
+            "WINC_REPO": "${input:cloneRepo}"
+          }
+        },
+        "in": "background",
+        "output": "openFolder",
+        "requires": [
+          {
+            "program": "gh",
+            "message": "%requires.gh%",
+            "url": "https://cli.github.com/"
+          },
+          {
+            "program": "git",
+            "message": "%requires.git%",
+            "url": "https://git-scm.com/downloads"
+          }
+        ]
       },
       {
         "id": "open-repo",

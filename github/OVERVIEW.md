@@ -1,8 +1,9 @@
 # GitHub
 
-Work with github.com from Winc: publish a project as a new repository, open the repository, the
-current file, its blame, the current commit, pull requests, issues, actions or releases in the
-browser, copy a permalink to the current line, check out a pull request, and share code as a gist.
+Work with github.com from Winc: publish a project as a new repository, clone one of your
+repositories, open the repository, the current file, its blame, the current commit, pull requests,
+issues, actions or releases in the browser, copy a permalink to the current line, check out a pull
+request, and share code as a gist.
 
 Only github.com is supported. GitHub Enterprise Server and other hosts are not.
 
@@ -12,14 +13,15 @@ Only github.com is supported. GitHub Enterprise Server and other hosts are not.
 | ---------- | ------------------------------------------ | --------------------------------------- | -------------------------------- |
 | git        | every command                              | `xcode-select --install` or `brew install git`, `sudo apt install git` | `winget install --id Git.Git` |
 | curl       | publishing and gists                       | included in macOS, `sudo apt install curl` | not needed                     |
-| gh         | optional, pull request of the current branch and checking out pull requests | `brew install gh`, `sudo apt install gh` | `winget install --id GitHub.cli` |
+| gh         | cloning, and optional for the pull request of the current branch and checking out pull requests | `brew install gh`, `sudo apt install gh` | `winget install --id GitHub.cli` |
 | sh         | runs the commands                          | included                                | not needed                       |
 | PowerShell | runs the commands                          | not needed                              | included in Windows              |
 
 Winc starts `sh` on macOS and Linux and `powershell` on Windows, and these run git, curl and gh. On
-Linux, opening the browser uses `xdg-open`. The GitHub CLI is optional. When it is installed and
-signed in (`gh auth login`), two commands use it as described below. It keeps its own sign-in and
-never sees the token from the plugin settings.
+Linux, opening the browser uses `xdg-open`. Clone Repository from GitHub needs the GitHub CLI,
+signed in with `gh auth login`. For the other commands it is optional: when it is installed and
+signed in, two of them use it as described below. It keeps its own sign-in and never sees the
+token from the plugin settings.
 
 ### Access token
 
@@ -42,11 +44,13 @@ remotes or your SSH key for SSH remotes, so set those up as for any other GitHub
 
 The repository commands are available when the project folder contains `.git` and the `origin`
 remote, or any remote when there is no `origin`, is on github.com. Publish to GitHub needs an open
-project. The gist commands work on any saved file.
+project. Clone Repository from GitHub works with or without an open project. The gist commands
+work on any saved file.
 
 | Command                    | What it does                                                                 |
 | -------------------------- | ---------------------------------------------------------------------------- |
 | Publish to GitHub          | Asks for a name, visibility and description, then creates the repository and pushes. See below |
+| Clone Repository from GitHub | Asks for one of your repositories and a parent folder, clones the repository there and opens it. See below |
 | Open Repository on GitHub  | Opens the repository page                                                   |
 | Open File on GitHub        | Opens the current file at the cursor line, linked to the current commit so the link stays valid. Also in the tab and editor menus |
 | Copy GitHub Permalink      | Copies the same link to the clipboard instead of opening it. Also in the tab and editor menus |
@@ -86,6 +90,24 @@ Runs in the terminal after a confirmation:
 Name, visibility and description are asked every time. If GitHub refuses the request, the message
 from GitHub is shown, for example "Bad credentials" or "name already exists on this account".
 
+### Clone Repository from GitHub
+
+Runs in the background:
+
+1. The Repository menu lists your own repositories with `gh repo list`, the 200 most recently
+   pushed, each with its description when that is short. Repositories of organizations are not
+   listed.
+2. The parent folder starts at your home folder and is remembered for the project.
+3. Stops if the parent folder already has a file or folder with the name of the repository.
+4. Clones with `gh repo clone` into a new folder named after the repository, over the Git protocol
+   chosen for gh (`gh config get git_protocol`, HTTPS unless changed). Over HTTPS gh signs in for
+   Git itself, so private repositories need no other Git credentials. A fork also gets an `upstream`
+   remote for its parent.
+5. Opens the clone in this window when no folder is open, otherwise in a new window.
+
+Over SSH, your SSH key must already work with github.com, because a background run cannot answer
+a passphrase or host key prompt.
+
 ### Gists
 
 Both gist commands ask whether the gist is public and confirm before uploading. Secret gists are
@@ -115,15 +137,19 @@ the clipboard and opened in the browser.
   commits to a branch that already has an upstream is left to you.
 - Gist content drops control characters other than tab, form feed and line breaks. Binary files
   cannot be uploaded.
+- Clone Repository from GitHub lists only repositories you own, not those of organizations or
+  other users.
 - In remote and WSL projects, git and curl must be installed on the remote host, and the browser
-  opens on that host, so the browser commands are meant for local projects.
+  opens on that host, so the browser commands are meant for local projects. Cloning runs gh there
+  too, and the clone opens on that host. The parent folder does not start at the home folder there,
+  so choose one.
 - PowerShell 5.1 or later is required on Windows.
 
 ---
 
 # 中文
 
-在 Winc 中使用 github.com：将项目发布为新仓库，在浏览器中打开仓库、当前文件、文件的 Blame、当前提交、拉取请求、议题、Actions 或发行版，复制指向当前行的永久链接，检出拉取请求，以及将代码分享为 Gist。
+在 Winc 中使用 github.com：将项目发布为新仓库，克隆您的仓库，在浏览器中打开仓库、当前文件、文件的 Blame、当前提交、拉取请求、议题、Actions 或发行版，复制指向当前行的永久链接，检出拉取请求，以及将代码分享为 Gist。
 
 仅支持 github.com，不支持 GitHub Enterprise Server 及其他托管服务。
 
@@ -133,11 +159,11 @@ the clipboard and opened in the browser.
 | ---------- | ------------------ | --------------------------------------- | -------------------------------- |
 | git        | 所有命令           | `xcode-select --install` 或 `brew install git`，`sudo apt install git` | `winget install --id Git.Git` |
 | curl       | 发布与 Gist        | macOS 已自带，`sudo apt install curl`    | 不需要                           |
-| gh         | 可选，用于当前分支的拉取请求和检出拉取请求 | `brew install gh`，`sudo apt install gh` | `winget install --id GitHub.cli` |
+| gh         | 克隆仓库，另可选用于当前分支的拉取请求和检出拉取请求 | `brew install gh`，`sudo apt install gh` | `winget install --id GitHub.cli` |
 | sh         | 运行命令           | 系统自带                                | 不需要                           |
 | PowerShell | 运行命令           | 不需要                                  | Windows 自带                     |
 
-Winc 在 macOS 和 Linux 上启动 `sh`，在 Windows 上启动 `powershell`，再由它们运行 git、curl 和 gh。在 Linux 上通过 `xdg-open` 打开浏览器。GitHub CLI 为可选程序。已安装并登录（`gh auth login`）时，下文所述的两个命令会使用它。gh 使用自己的登录信息，不会获得插件设置中的令牌。
+Winc 在 macOS 和 Linux 上启动 `sh`，在 Windows 上启动 `powershell`，再由它们运行 git、curl 和 gh。在 Linux 上通过 `xdg-open` 打开浏览器。「从 GitHub 克隆仓库」需要 GitHub CLI，并已通过 `gh auth login` 登录。对于其他命令，GitHub CLI 为可选程序：已安装并登录时，下文所述的两个命令会使用它。gh 使用自己的登录信息，不会获得插件设置中的令牌。
 
 ### 访问令牌
 
@@ -152,11 +178,12 @@ Winc 在 macOS 和 Linux 上启动 `sh`，在 Windows 上启动 `powershell`，�
 
 ## 命令
 
-项目目录中含有 `.git`，且 `origin` 远程地址（没有 `origin` 时为任一远程地址）位于 github.com 时，仓库相关命令可用。「发布到 GitHub」需要已打开项目。Gist 命令适用于任何已保存的文件。
+项目目录中含有 `.git`，且 `origin` 远程地址（没有 `origin` 时为任一远程地址）位于 github.com 时，仓库相关命令可用。「发布到 GitHub」需要已打开项目。「从 GitHub 克隆仓库」无论是否打开项目均可使用。Gist 命令适用于任何已保存的文件。
 
 | 命令                  | 作用                                                                          |
 | --------------------- | ----------------------------------------------------------------------------- |
 | 发布到 GitHub         | 询问名称、可见性和说明，然后创建仓库并推送，详见下文                            |
+| 从 GitHub 克隆仓库    | 询问要克隆的仓库和上级文件夹，将仓库克隆到该文件夹中并打开，详见下文              |
 | 在 GitHub 上打开仓库  | 打开仓库主页                                                                  |
 | 在 GitHub 上打开文件  | 打开当前文件并定位到光标所在行，链接指向当前提交，因此链接长期有效。标签和编辑区的右键菜单中也提供此命令 |
 | 复制 GitHub 永久链接  | 将同一链接复制到剪贴板，而不是打开它。标签和编辑区的右键菜单中也提供此命令      |
@@ -189,6 +216,18 @@ Winc 在 macOS 和 Linux 上启动 `sh`，在 Windows 上启动 `powershell`，�
 
 每次运行都会询问名称、可见性和说明。GitHub 拒绝请求时显示 GitHub 返回的信息，例如「Bad credentials」或「name already exists on this account」。
 
+### 从 GitHub 克隆仓库
+
+在后台运行：
+
+1. 「仓库」菜单通过 `gh repo list` 列出您自己的仓库，即最近推送的 200 个，说明较短时一并显示。不列出组织的仓库。
+2. 上级文件夹默认为主目录，并按项目记住。
+3. 上级文件夹中已有与仓库同名的文件或文件夹时停止。
+4. 通过 `gh repo clone` 克隆到以仓库名称命名的新文件夹，使用为 gh 选择的 Git 协议（`gh config get git_protocol`，未更改时为 HTTPS）。使用 HTTPS 时由 gh 为 Git 提供登录信息，因此克隆私有仓库无需另行配置 Git 凭据。派生仓库还会添加指向上游仓库的 `upstream` 远程地址。
+5. 当前窗口没有打开文件夹时在当前窗口打开克隆的仓库，否则在新窗口中打开。
+
+使用 SSH 时，您的 SSH 密钥须已能访问 github.com，因为后台运行无法回答密码短语或主机密钥的询问。
+
 ### Gist
 
 两个 Gist 命令都会询问是否公开，并在上传前请求确认。秘密 Gist 不公开列出，但任何获得链接的人均可查看。创建完成后，Gist 链接会复制到剪贴板并在浏览器中打开。
@@ -210,5 +249,6 @@ Winc 在 macOS 和 Linux 上启动 `sh`，在 Windows 上启动 `powershell`，�
 - 未使用 gh 检出时，已存在且已分叉的 `pr-<编号>` 分支无法更新，请先删除或重命名该分支。
 - 「创建拉取请求」将当前分支与仓库的默认分支比较。已有上游分支时，新提交须由您自行推送。
 - Gist 内容会去掉制表符、换页符和换行符以外的控制字符。无法上传二进制文件。
-- 在远程项目和 WSL 项目中，git 和 curl 须安装在远程主机上，浏览器也在该主机上打开，因此浏览器相关命令适用于本机项目。
+- 「从 GitHub 克隆仓库」只列出您拥有的仓库，不列出组织或其他用户的仓库。
+- 在远程项目和 WSL 项目中，git 和 curl 须安装在远程主机上，浏览器也在该主机上打开，因此浏览器相关命令适用于本机项目。克隆同样在该主机上运行 gh，克隆的仓库也在该主机上打开。上级文件夹在那里不会默认为主目录，请自行选择。
 - Windows 上需要 PowerShell 5.1 或更高版本。

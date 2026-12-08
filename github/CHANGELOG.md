@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0
+
+- Clone Repository from GitHub: choose one of your repositories, listed by the GitHub CLI, and a
+  parent folder. The clone opens in this window when no folder is open, otherwise in a new window.
+  Needs Winc 0.2.720 or later and a signed in GitHub CLI.
+
 ## 1.2.0
 
 - The repository commands and their menu items appear only when the `origin` remote, or any remote
