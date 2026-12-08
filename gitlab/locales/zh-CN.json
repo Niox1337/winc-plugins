@@ -1,6 +1,6 @@
 {
   "plugin.name": "GitLab",
-  "plugin.description": "将项目发布到 GitLab.com 或自托管的 GitLab，在浏览器中打开项目、文件、Blame、提交、合并请求、议题、流水线和发布，复制永久链接，检出合并请求，以及创建代码片段。使用 git 和 curl，已安装 GitLab CLI 时也会使用它。",
+  "plugin.description": "将项目发布到 GitLab.com 或自托管的 GitLab，克隆您的项目，在浏览器中打开项目、文件、Blame、提交、合并请求、议题、流水线和发布，复制永久链接，检出合并请求，以及创建代码片段。使用 git 和 curl，已安装 GitLab CLI 时也会使用它。",
   "setting.token.title": "访问令牌",
   "setting.token.description": "用于创建项目和代码片段。请使用具有 api 范围的个人访问令牌。推送使用您自己的 Git 凭据。",
   "setting.instanceUrl.title": "GitLab 实例地址",
@@ -29,8 +29,13 @@
   "input.snippetVisibility.title": "代码片段可见性",
   "input.snippetVisibility.description": "私有代码片段仅您本人可见。内部代码片段对该实例中所有已登录的用户可见。公开代码片段对所有人可见。",
   "input.mrNumber.title": "合并请求编号",
+  "input.cloneProject.title": "项目",
+  "input.cloneProject.description": "由 GitLab CLI 列出的您在该 GitLab 实例上的项目。没有列出任何项目时，请在终端中运行 glab auth login 登录。",
+  "input.cloneParent.title": "上级文件夹",
+  "input.cloneParent.description": "项目会克隆到此文件夹中以项目路径名称命名的新文件夹。",
   "command.publish": "发布到 GitLab",
   "command.publish.confirm": "是否新建 GitLab 项目并将此项目推送到该项目？尚无提交的项目会先提交全部文件，请确认 .gitignore 已排除机密信息和构建产物。",
+  "command.clone": "从 GitLab 克隆项目",
   "command.openProject": "在 GitLab 上打开项目",
   "command.openFile": "在 GitLab 上打开文件",
   "command.copyPermalink": "复制 GitLab 永久链接",
@@ -46,5 +51,7 @@
   "command.openReleases": "在 GitLab 上打开发布",
   "command.snippetSelection": "以所选内容创建代码片段",
   "command.snippetFile": "以文件创建代码片段",
-  "command.snippet.confirm": "是否将此内容上传为新的 GitLab 代码片段？代码片段链接将复制到剪贴板并在浏览器中打开。"
+  "command.snippet.confirm": "是否将此内容上传为新的 GitLab 代码片段？代码片段链接将复制到剪贴板并在浏览器中打开。",
+  "requires.glab": "克隆项目时通过 GitLab CLI 列出并克隆您的项目。请安装后运行 glab auth login 登录。",
+  "requires.git": "克隆项目需要 Git。"
 }

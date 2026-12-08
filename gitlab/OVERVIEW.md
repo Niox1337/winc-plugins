@@ -1,9 +1,9 @@
 # GitLab
 
 Work with GitLab.com or a self-managed GitLab from Winc: publish a project as a new GitLab project,
-open the project, the current file, its blame, the current commit, merge requests, issues,
-pipelines or releases in the browser, copy a permalink to the current line, check out a merge
-request, and share code as a snippet.
+clone one of your projects, open the project, the current file, its blame, the current commit,
+merge requests, issues, pipelines or releases in the browser, copy a permalink to the current line,
+check out a merge request, and share code as a snippet.
 
 ## Requirements
 
@@ -11,13 +11,14 @@ request, and share code as a snippet.
 | ---------- | ------------------------------------------ | --------------------------------------- | -------------------------------- |
 | git        | every command                              | `xcode-select --install` or `brew install git`, `sudo apt install git` | `winget install --id Git.Git` |
 | curl       | publishing and snippets                    | included in macOS, `sudo apt install curl` | not needed                     |
-| glab       | optional, merge request of the current branch and checking out merge requests | `brew install glab`, the packages listed at gitlab.com/gitlab-org/cli | `winget install --id GLab.GLab` |
+| glab       | cloning, and optional for the merge request of the current branch and checking out merge requests | `brew install glab`, the packages listed at gitlab.com/gitlab-org/cli | `winget install --id GLab.GLab` |
 | sh         | runs the commands                          | included                                | not needed                       |
 | PowerShell | runs the commands                          | not needed                              | included in Windows              |
 
 Winc starts `sh` on macOS and Linux and `powershell` on Windows, and these run git, curl and glab.
-On Linux, opening the browser uses `xdg-open`. The GitLab CLI is optional. When it is installed and
-signed in (`glab auth login`), two commands use it as described below. It keeps its own sign-in and
+On Linux, opening the browser uses `xdg-open`. Clone Project from GitLab needs the GitLab CLI,
+signed in with `glab auth login` to the instance URL. For the other commands it is optional: when it
+is installed and signed in, two of them use it as described below. It keeps its own sign-in and
 never sees the token from the plugin settings.
 
 ### Instance URL
@@ -26,7 +27,7 @@ The GitLab instance URL setting is `https://gitlab.com` by default. For a self-m
 it to the address you open in the browser, for example `https://gitlab.example.com`, including the
 path when GitLab runs under one, such as `https://example.com/gitlab`.
 
-- Publishing and snippets always use this address.
+- Publishing, snippets and cloning always use this address.
 - The browser commands read the host of the `origin` remote. A remote on the same host as the
   instance URL uses the instance URL, with its port and path. A remote on another host whose name
   contains `gitlab`, such as `gitlab.example.org`, opens `https://<host>`. Other hosts give a clear
@@ -51,12 +52,13 @@ remotes or your SSH key for SSH remotes, so set those up as for any other GitLab
 
 The project commands are available when the project folder contains `.git` and the `origin`
 remote, or any remote when there is no `origin`, is on the host of the instance URL or on a host
-whose name contains `gitlab`. Publish to GitLab needs an open project. The snippet commands work
-on any saved file.
+whose name contains `gitlab`. Publish to GitLab needs an open project. Clone Project from GitLab
+works with or without an open project. The snippet commands work on any saved file.
 
 | Command                              | What it does                                                       |
 | ------------------------------------ | ------------------------------------------------------------------ |
 | Publish to GitLab                    | Asks for a name, group, visibility and description, then creates the project and pushes. See below |
+| Clone Project from GitLab            | Asks for one of your projects and a parent folder, clones the project there and opens it. See below |
 | Open Project on GitLab               | Opens the project page                                             |
 | Open File on GitLab                  | Opens the current file at the cursor line, linked to the current commit so the link stays valid. Also in the tab and editor menus |
 | Copy GitLab Permalink                | Copies the same link to the clipboard instead of opening it. Also in the tab and editor menus |
@@ -98,6 +100,24 @@ Runs in the terminal after a confirmation:
 Name, group, visibility and description are asked every time. If GitLab refuses the request, the
 message from GitLab is shown, for example "401 Unauthorized" or "has already been taken".
 
+### Clone Project from GitLab
+
+Runs in the background:
+
+1. The Project menu lists the projects you own on the instance with
+   `glab repo list --mine --output json`, the 100 most recently active, each with its description
+   when that is short. Projects of groups you are only a member of are not listed.
+2. The parent folder starts at your home folder and is remembered for the project.
+3. Stops if the parent folder already has a file or folder with the path name of the project.
+4. Clones with `glab repo clone` into a new folder named after the project path, over the Git
+   protocol chosen for glab (`glab config get git_protocol`). Over HTTPS, Git signs in through
+   glab for this clone, so private projects need no other Git credentials. A fork of yours also
+   gets an `upstream` remote for its parent.
+5. Opens the clone in this window when no folder is open, otherwise in a new window.
+
+Over SSH, your SSH key must already work with the instance, because a background run cannot
+answer a passphrase or host key prompt.
+
 ### Snippets
 
 Both snippet commands ask for the visibility, private, internal or public, and confirm before
@@ -109,7 +129,7 @@ browser.
 | Setting                    | Default              | Description                                          |
 | -------------------------- | -------------------- | ---------------------------------------------------- |
 | Access token               | not set              | The token described above                            |
-| GitLab instance URL        | `https://gitlab.com` | The GitLab used for publishing, snippets and remotes on its host |
+| GitLab instance URL        | `https://gitlab.com` | The GitLab used for publishing, snippets, cloning and remotes on its host |
 | Default project visibility | Private              | Preselected when publishing                          |
 | Remote protocol            | HTTPS                | HTTPS or SSH URL for the `origin` of a published project |
 
@@ -127,15 +147,19 @@ browser.
   diverged. Delete or rename that branch first.
 - Snippet content drops control characters other than tab, form feed and line breaks. Binary files
   cannot be uploaded. Creating snippets needs GitLab 13.5 or later.
+- Clone Project from GitLab needs a GitLab CLI whose `repo list` has `--output json`. It lists only
+  the 100 most recently active projects you own.
 - In remote and WSL projects, git and curl must be installed on the remote host, and the browser
-  opens on that host, so the browser commands are meant for local projects.
+  opens on that host, so the browser commands are meant for local projects. Cloning runs glab there
+  too, and the clone opens on that host. The parent folder does not start at the home folder there,
+  so choose one.
 - PowerShell 5.1 or later is required on Windows.
 
 ---
 
 # 中文
 
-在 Winc 中使用 GitLab.com 或自托管的 GitLab：将项目发布为新的 GitLab 项目，在浏览器中打开项目、当前文件、文件的 Blame、当前提交、合并请求、议题、流水线或发布，复制指向当前行的永久链接，检出合并请求，以及将代码分享为代码片段。
+在 Winc 中使用 GitLab.com 或自托管的 GitLab：将项目发布为新的 GitLab 项目，克隆您的项目，在浏览器中打开项目、当前文件、文件的 Blame、当前提交、合并请求、议题、流水线或发布，复制指向当前行的永久链接，检出合并请求，以及将代码分享为代码片段。
 
 ## 所需软件
 
@@ -143,17 +167,17 @@ browser.
 | ---------- | ------------------ | --------------------------------------- | -------------------------------- |
 | git        | 所有命令           | `xcode-select --install` 或 `brew install git`，`sudo apt install git` | `winget install --id Git.Git` |
 | curl       | 发布与代码片段     | macOS 已自带，`sudo apt install curl`    | 不需要                           |
-| glab       | 可选，用于当前分支的合并请求和检出合并请求 | `brew install glab`，或 gitlab.com/gitlab-org/cli 列出的软件包 | `winget install --id GLab.GLab` |
+| glab       | 克隆项目，另可选用于当前分支的合并请求和检出合并请求 | `brew install glab`，或 gitlab.com/gitlab-org/cli 列出的软件包 | `winget install --id GLab.GLab` |
 | sh         | 运行命令           | 系统自带                                | 不需要                           |
 | PowerShell | 运行命令           | 不需要                                  | Windows 自带                     |
 
-Winc 在 macOS 和 Linux 上启动 `sh`，在 Windows 上启动 `powershell`，再由它们运行 git、curl 和 glab。在 Linux 上通过 `xdg-open` 打开浏览器。GitLab CLI 为可选程序。已安装并登录（`glab auth login`）时，下文所述的两个命令会使用它。glab 使用自己的登录信息，不会获得插件设置中的令牌。
+Winc 在 macOS 和 Linux 上启动 `sh`，在 Windows 上启动 `powershell`，再由它们运行 git、curl 和 glab。在 Linux 上通过 `xdg-open` 打开浏览器。「从 GitLab 克隆项目」需要 GitLab CLI，并已通过 `glab auth login` 登录到实例地址。对于其他命令，GitLab CLI 为可选程序：已安装并登录时，下文所述的两个命令会使用它。glab 使用自己的登录信息，不会获得插件设置中的令牌。
 
 ### 实例地址
 
 「GitLab 实例地址」设置默认为 `https://gitlab.com`。使用自托管的 GitLab 时，请将其设为在浏览器中打开的地址，例如 `https://gitlab.example.com`。GitLab 部署在子路径下时请包含该路径，例如 `https://example.com/gitlab`。
 
-- 发布和代码片段始终使用此地址。
+- 发布、代码片段和克隆始终使用此地址。
 - 浏览器相关命令读取 `origin` 远程地址的主机。与实例地址位于同一主机的远程地址使用实例地址及其端口和路径。主机名称中含有 `gitlab` 的其他主机（例如 `gitlab.example.org`）打开 `https://<主机>`。其他主机会给出明确的错误提示。
 
 ### 访问令牌
@@ -166,11 +190,12 @@ Winc 在 macOS 和 Linux 上启动 `sh`，在 Windows 上启动 `powershell`，�
 
 ## 命令
 
-项目目录中含有 `.git`，且 `origin` 远程地址（没有 `origin` 时为任一远程地址）位于实例地址的主机或名称中含有 `gitlab` 的主机时，项目相关命令可用。「发布到 GitLab」需要已打开项目。代码片段命令适用于任何已保存的文件。
+项目目录中含有 `.git`，且 `origin` 远程地址（没有 `origin` 时为任一远程地址）位于实例地址的主机或名称中含有 `gitlab` 的主机时，项目相关命令可用。「发布到 GitLab」需要已打开项目。「从 GitLab 克隆项目」无论是否打开项目均可使用。代码片段命令适用于任何已保存的文件。
 
 | 命令                      | 作用                                                                          |
 | ------------------------- | ----------------------------------------------------------------------------- |
 | 发布到 GitLab             | 询问名称、群组、可见性和说明，然后创建项目并推送，详见下文                      |
+| 从 GitLab 克隆项目        | 询问要克隆的项目和上级文件夹，将项目克隆到该文件夹中并打开，详见下文              |
 | 在 GitLab 上打开项目      | 打开项目主页                                                                  |
 | 在 GitLab 上打开文件      | 打开当前文件并定位到光标所在行，链接指向当前提交，因此链接长期有效。标签和编辑区的右键菜单中也提供此命令 |
 | 复制 GitLab 永久链接      | 将同一链接复制到剪贴板，而不是打开它。标签和编辑区的右键菜单中也提供此命令      |
@@ -203,6 +228,18 @@ Winc 在 macOS 和 Linux 上启动 `sh`，在 Windows 上启动 `powershell`，�
 
 每次运行都会询问名称、群组、可见性和说明。GitLab 拒绝请求时显示 GitLab 返回的信息，例如「401 Unauthorized」或「has already been taken」。
 
+### 从 GitLab 克隆项目
+
+在后台运行：
+
+1. 「项目」菜单通过 `glab repo list --mine --output json` 列出您在该实例上拥有的项目，即最近有活动的 100 个，说明较短时一并显示。不列出您仅是成员的群组中的项目。
+2. 上级文件夹默认为主目录，并按项目记住。
+3. 上级文件夹中已有与项目路径名称相同的文件或文件夹时停止。
+4. 通过 `glab repo clone` 克隆到以项目路径名称命名的新文件夹，使用为 glab 选择的 Git 协议（`glab config get git_protocol`）。使用 HTTPS 时，Git 在这次克隆中通过 glab 登录，因此克隆私有项目无需另行配置 Git 凭据。您的派生项目还会添加指向上游项目的 `upstream` 远程地址。
+5. 当前窗口没有打开文件夹时在当前窗口打开克隆的项目，否则在新窗口中打开。
+
+使用 SSH 时，您的 SSH 密钥须已能访问该实例，因为后台运行无法回答密码短语或主机密钥的询问。
+
 ### 代码片段
 
 两个代码片段命令都会询问可见性（私有、内部或公开），并在上传前请求确认。创建完成后，代码片段链接会复制到剪贴板并在浏览器中打开。
@@ -212,7 +249,7 @@ Winc 在 macOS 和 Linux 上启动 `sh`，在 Windows 上启动 `powershell`，�
 | 设置           | 默认值               | 说明                                     |
 | -------------- | -------------------- | ---------------------------------------- |
 | 访问令牌       | 未设置               | 见上文                                   |
-| GitLab 实例地址 | `https://gitlab.com` | 用于发布、代码片段以及该主机上的远程地址 |
+| GitLab 实例地址 | `https://gitlab.com` | 用于发布、代码片段、克隆以及该主机上的远程地址 |
 | 默认项目可见性 | 私有                 | 发布时预先选定的可见性                   |
 | 远程地址协议   | HTTPS                | 已发布项目的 `origin` 使用 HTTPS 或 SSH 地址 |
 
@@ -224,5 +261,6 @@ Winc 在 macOS 和 Linux 上启动 `sh`，在 Windows 上启动 `powershell`，�
 - 「创建合并请求」以项目的默认分支为目标分支。已有上游分支时，新提交须由您自行推送。
 - 未使用 glab 检出时，已存在且已分叉的 `mr-<编号>` 分支无法更新，请先删除或重命名该分支。
 - 代码片段内容会去掉制表符、换页符和换行符以外的控制字符。无法上传二进制文件。创建代码片段需要 GitLab 13.5 或更高版本。
-- 在远程项目和 WSL 项目中，git 和 curl 须安装在远程主机上，浏览器也在该主机上打开，因此浏览器相关命令适用于本机项目。
+- 「从 GitLab 克隆项目」需要 `repo list` 支持 `--output json` 的 GitLab CLI，并且只列出您拥有的、最近有活动的 100 个项目。
+- 在远程项目和 WSL 项目中，git 和 curl 须安装在远程主机上，浏览器也在该主机上打开，因此浏览器相关命令适用于本机项目。克隆同样在该主机上运行 glab，克隆的项目也在该主机上打开。上级文件夹在那里不会默认为主目录，请自行选择。
 - Windows 上需要 PowerShell 5.1 或更高版本。

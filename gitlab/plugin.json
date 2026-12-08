@@ -2,8 +2,8 @@
   "$schema": "https://niox1337.github.io/winc-plugin-docs/schema/plugin.schema.json",
   "id": "winc.gitlab",
   "name": "%plugin.name%",
-  "version": "1.1.0",
-  "winc": ">=0.2.713",
+  "version": "1.2.0",
+  "winc": ">=0.2.720",
   "description": "%plugin.description%",
   "permissions": [
     { "kind": "process", "command": "sh" },
@@ -137,6 +137,42 @@
         "integer": true,
         "min": 1,
         "remember": false
+      },
+      {
+        "key": "cloneProject",
+        "title": "%input.cloneProject.title%",
+        "description": "%input.cloneProject.description%",
+        "type": "choice",
+        "discover": {
+          "command": {
+            "command": { "default": "sh", "windows": "powershell" },
+            "shell": false,
+            "args": {
+              "default": [
+                "-c",
+                "glab repo list --mine --output json --per-page 100 2>/dev/null | LC_ALL=C grep -o -E '\"([^\"\\\\]|\\\\.)*\"|[][{}:,]' | LC_ALL=C awk 'function str(t,  s, out, i, c, h) { s = substr(t, 2, length(t) - 2); out = \"\"; while ((i = index(s, \"\\\\\")) > 0) { out = out substr(s, 1, i - 1); c = substr(s, i + 1, 1); if (c == \"u\") { h = tolower(substr(s, i + 2, 4)); out = out (h == \"003c\" ? \"<\" : (h == \"003e\" ? \">\" : (h == \"0026\" ? \"&\" : \" \"))); s = substr(s, i + 6) } else { out = out (c == \"\\\"\" || c == \"\\\\\" || c == \"/\" ? c : \" \"); s = substr(s, i + 2) } } return out s } $0 == \"{\" || $0 == \"[\" { d++; if (d == 2) { p = \"\"; n = \"\"; ds = \"\" } k = \"\"; v = 0; next } $0 == \"}\" || $0 == \"]\" { if (d == 2 && $0 == \"}\" && p != \"\") { c = ds; gsub(/[\\200-\\277]/, \"\", c); print p \"\\t\" (n != \"\" ? n : p) (ds != \"\" && length(c) <= 60 ? \" · \" ds : \"\") } d--; next } $0 == \":\" { v = 1; next } $0 == \",\" { v = 0; k = \"\"; next } d == 2 { if (v) { s = str($0); if (k == \"path_with_namespace\") p = s; else if (k == \"name\") n = s; else if (k == \"description\") ds = s; v = 0 } else k = str($0) }'"
+              ],
+              "windows": [
+                "-NoProfile",
+                "-NonInteractive",
+                "-Command",
+                "[Console]::OutputEncoding = [Text.Encoding]::UTF8; $j = [string]::Join([char]10, @(glab repo list --mine --output json --per-page 100 2>$null)); try { $list = ConvertFrom-Json $j } catch { exit 1 }; foreach ($p in @($list)) { $v = [string]$p.path_with_namespace; if (-not $v) { continue }; $n = [string]$p.name; if (-not $n) { $n = $v }; $d = ([string]$p.description) -replace '[\\x00-\\x1f\\x7f]', ' '; if ($d -and $d.Length -le 60) { $n = $n + ' · ' + $d }; [Console]::Out.WriteLine($v + [char]9 + $n) }"
+              ]
+            },
+            "env": {
+              "GITLAB_HOST": "${setting:instanceUrl}"
+            }
+          }
+        },
+        "required": true,
+        "remember": false
+      },
+      {
+        "key": "cloneParent",
+        "title": "%input.cloneParent.title%",
+        "description": "%input.cloneParent.description%",
+        "type": "folder",
+        "default": "~/"
       }
     ],
     "commands": [
@@ -181,6 +217,62 @@
         "in": "terminal",
         "save": "all",
         "confirm": "%command.publish.confirm%"
+      },
+      {
+        "id": "clone",
+        "title": "%command.clone%",
+        "shell": false,
+        "command": { "default": "sh", "windows": "powershell" },
+        "args": {
+          "default": [
+            "-c",
+            "p=$1; case $p in '') echo 'Choose a project to clone.' >&2; exit 1 ;; esac; case /$p/ in */-*|*/./*|*/../*|*//*) p= ;; esac; case $p in *[!A-Za-z0-9._/-]*) p= ;; */*) ;; *) p= ;; esac; [ -n \"$p\" ] || { echo \"Not a GitLab project: $1\" >&2; exit 1; }; name=${p##*/}; dir=$PWD/$name; if [ -e \"$dir\" ] || [ -L \"$dir\" ]; then echo \"A folder named $name already exists in $PWD.\" >&2; exit 1; fi; glab repo clone \"$p\" \"$dir\" >&2 || exit 1; printf '%s\\n' \"$dir\"",
+            "sh",
+            "${input:cloneProject}"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$LASTEXITCODE = 1; [Console]::OutputEncoding = [Text.Encoding]::UTF8; $p = [string]$env:WINC_PROJECT; if (-not $p) { [Console]::Error.WriteLine('Choose a project to clone.'); exit 1 }; if ($p -notmatch '^[A-Za-z0-9._][A-Za-z0-9._-]*(/[A-Za-z0-9._][A-Za-z0-9._-]*)+\\z' -or ('/' + $p + '/') -match '/\\.\\.?/') { [Console]::Error.WriteLine('Not a GitLab project: ' + $p); exit 1 }; $name = $p.Substring($p.LastIndexOf('/') + 1); $here = (Get-Location).ProviderPath; $dir = Join-Path $here $name; if (Get-Item -LiteralPath $dir -Force -ErrorAction SilentlyContinue) { [Console]::Error.WriteLine('A folder named ' + $name + ' already exists in ' + $here + '.'); exit 1 }; glab repo clone $p $dir; if ($LASTEXITCODE) { exit 1 }; [Console]::Out.WriteLine($dir)"
+          ]
+        },
+        "cwd": "${input:cloneParent}",
+        "env": {
+          "default": {
+            "GITLAB_HOST": "${setting:instanceUrl}",
+            "GIT_TERMINAL_PROMPT": "0",
+            "GIT_CONFIG_COUNT": "2",
+            "GIT_CONFIG_KEY_0": "credential.helper",
+            "GIT_CONFIG_VALUE_0": "",
+            "GIT_CONFIG_KEY_1": "credential.helper",
+            "GIT_CONFIG_VALUE_1": "!glab auth git-credential"
+          },
+          "windows": {
+            "GITLAB_HOST": "${setting:instanceUrl}",
+            "GIT_TERMINAL_PROMPT": "0",
+            "GIT_CONFIG_COUNT": "2",
+            "GIT_CONFIG_KEY_0": "credential.helper",
+            "GIT_CONFIG_VALUE_0": "",
+            "GIT_CONFIG_KEY_1": "credential.helper",
+            "GIT_CONFIG_VALUE_1": "!glab auth git-credential",
+            "WINC_PROJECT": "${input:cloneProject}"
+          }
+        },
+        "in": "background",
+        "output": "openFolder",
+        "requires": [
+          {
+            "program": "glab",
+            "message": "%requires.glab%",
+            "url": "https://gitlab.com/gitlab-org/cli#installation"
+          },
+          {
+            "program": "git",
+            "message": "%requires.git%",
+            "url": "https://git-scm.com/downloads"
+          }
+        ]
       },
       {
         "id": "open-project",

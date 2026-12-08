@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0
+
+- Clone Project from GitLab: choose one of your projects, listed by the GitLab CLI, and a parent
+  folder. The clone opens in this window when no folder is open, otherwise in a new window. Needs
+  Winc 0.2.720 or later and a GitLab CLI signed in to the instance URL.
+
 ## 1.1.0
 
 - The project commands and their menu items appear only when the `origin` remote, or any remote
