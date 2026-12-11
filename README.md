@@ -14,7 +14,7 @@ Windows.
 
 1. In Winc, open **Settings > Plugins**.
 2. Choose **Add plugin > Install from Git URL** and enter
-   `https://github.com/Niox1337/winc-plugins`.
+   `https://github.com/DEEIX-AI/winc-plugins`.
 3. Winc lists every plugin in this repository. Keep the ones you want selected and choose
    **Install**.
 4. Turn on the installed plugins and approve the programs each one asks to start.
@@ -121,7 +121,7 @@ holds the source SVG icons in the Winc style. Plugins copy the icons they use in
 ### 安装
 
 1. 在 Winc 中打开「设置 → 插件」。
-2. 选择「添加插件 → 从 Git 地址安装」，输入 `https://github.com/Niox1337/winc-plugins`。
+2. 选择「添加插件 → 从 Git 地址安装」，输入 `https://github.com/DEEIX-AI/winc-plugins`。
 3. Winc 列出本仓库中的全部插件，保留需要的插件并选择「安装」。
 4. 开启已安装的插件，并批准它要启动的程序。
 
